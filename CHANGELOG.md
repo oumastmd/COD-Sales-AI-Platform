@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are documented here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- 2026-10-20 — Project docs (FR): specification v2.0, competitive analysis, technical study, architecture design, technical requirements, task list.
+- 2026-10-20 — Git repository and monorepo structure (`apps/`, `supabase/`, `evals/`, `docs/`).
+- 2026-10-20 — `apps/api`: TypeScript backend skeleton (Fastify 5, Zod env validation, `GET /health`, Vitest test).
+- 2026-10-20 — `apps/app`: Flutter app (web, Android, iOS), empty template.
+- 2026-10-20 — `supabase/`: Supabase CLI config and empty migrations folder.
+- 2026-10-20 — `.gitignore`, `apps/api/.env.example`, `README.md`.
+- 2026-10-20 — Supabase dev project `cod-sales-ai-dev` created (Europe, free plan, automatic RLS on, new tables not auto-exposed).
+- 2026-10-20 — Official Flutter plugin `dart-flutter` installed for Claude Code (skills and Dart MCP server).
+- 2026-10-20 — Git remote `origin` set to the GitHub repository (SSH); Supabase CLI linked to `cod-sales-ai-dev`.
+- 2026-10-20 — Supabase MCP server added (`.mcp.json`, scoped to the dev project).
+- 2026-10-20 — `docs/design/`: features/screens/components file and Claude Design prompt for the design system.

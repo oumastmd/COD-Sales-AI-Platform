@@ -1,0 +1,45 @@
+# COD Sales AI Platform
+
+AI sales agent and order management platform for cash-on-delivery e-commerce in Morocco (WhatsApp first).
+
+## Structure
+
+```
+apps/api/      TypeScript backend (Fastify)
+apps/app/      Flutter app (web, Android, iOS)
+supabase/      Supabase config and SQL migrations
+evals/         Agent test scenarios and benchmark runner
+docs/          Specification, analyses, architecture, tasks
+```
+
+## Requirements
+
+- Node.js >= 24
+- Flutter 3.44+ (Dart 3.12+)
+- Supabase CLI (`npx supabase`)
+
+## Getting started
+
+```bash
+# Backend
+cd apps/api
+cp .env.example .env
+npm install
+npm run dev        # http://localhost:3000/health
+
+# Flutter app
+cd apps/app
+flutter pub get
+flutter run -d chrome
+```
+
+## Docs
+
+- [Project specification](docs/project-specification.md) (FR)
+- [Competitive analysis](docs/competitive-analysis.md) (FR)
+- [Technical study](docs/technical-study.md) (FR)
+- [Architecture](docs/architecture.md) (FR)
+- [Technical requirements](docs/technical-requirements.md) (FR)
+- [Design system inputs](docs/design/) (FR): prompt and features/components
+- [Tasks](docs/tasks.md) (FR)
+- [Changelog](CHANGELOG.md)
