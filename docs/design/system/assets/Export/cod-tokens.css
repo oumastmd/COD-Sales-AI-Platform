@@ -1,0 +1,285 @@
+/* COD Agent — variables CSS (miroir de tokens.json). Polices : chemins relatifs à assets/Export/ → ../../fonts/. */
+@font-face { font-family: "Instrument Sans"; src: url("../../fonts/InstrumentSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("../../fonts/IBMPlexSansArabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("../../fonts/IBMPlexSansArabic-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("../../fonts/IBMPlexSansArabic-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("../../fonts/IBMPlexSansArabic-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../../fonts/Newsreader-Variable.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Naskh Arabic"; src: url("../../fonts/NotoNaskhArabic-Variable.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../fonts/IBMPlexMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../../fonts/IBMPlexMono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --sable-50: #fdf8f3;
+  --sable-100: #f5f0eb;
+  --sable-200: #e7e3dd;
+  --sable-300: #d5d1cb;
+  --sable-400: #b1aba4;
+  --sable-500: #8c8780;
+  --sable-600: #706b64;
+  --sable-700: #544f49;
+  --sable-800: #39352f;
+  --sable-900: #211d18;
+  --nuit-50: #f3f7ff;
+  --nuit-100: #e2ecfd;
+  --nuit-200: #c9d8f3;
+  --nuit-300: #a6bbe2;
+  --nuit-400: #7d99ca;
+  --nuit-500: #5677b2;
+  --nuit-600: #395995;
+  --nuit-700: #284273;
+  --nuit-800: #1a2f56;
+  --nuit-900: #101f3d;
+  --nuit-950: #071226;
+  --or-50: #fff6e5;
+  --or-100: #fce9c6;
+  --or-200: #f5d69e;
+  --or-300: #ebc070;
+  --or-400: #dcac4d;
+  --or-500: #c6952c;
+  --or-600: #a4780e;
+  --or-700: #7f5d09;
+  --or-800: #5d4304;
+  --or-900: #3d2a02;
+  --bg: var(--sable-50);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--sable-100);
+  --surface-hover: rgba(33, 29, 24, 0.05);
+  --surface-pressed: rgba(33, 29, 24, 0.09);
+  --scrim: rgba(7, 18, 38, 0.48);
+  --border: var(--sable-200);
+  --border-strong: var(--sable-500);
+  --text: var(--sable-900);
+  --text-muted: #625d56;
+  --text-disabled: var(--sable-400);
+  --text-inverse: #ffffff;
+  --surface-inverse: var(--sable-900);
+  --link: var(--nuit-600);
+  --brand-primary: var(--nuit-800);
+  --brand-primary-hover: var(--nuit-700);
+  --brand-primary-pressed: var(--nuit-900);
+  --on-brand-primary: #ffffff;
+  --brand-primary-soft: var(--nuit-50);
+  --brand-secondary: var(--nuit-600);
+  --accent: var(--or-500);
+  --accent-ink: var(--or-700);
+  --accent-soft: var(--or-50);
+  --on-accent: #2b1d00;
+  --focus: var(--or-600);
+  --success: #24783f;
+  --success-soft: #e6fae9;
+  --warning: #945b03;
+  --warning-soft: #fff1e2;
+  --danger: #bc3832;
+  --danger-soft: #ffefed;
+  --info: #256da3;
+  --info-soft: #eaf5ff;
+  --on-danger: #ffffff;
+  --whatsapp: #25d366;
+  --whatsapp-ink: #207f40;
+  --whatsapp-soft: #e1fce6;
+  --ai: #0f7075;
+  --ai-soft: #dff7f8;
+  --on-ai: #ffffff;
+  --status-new: #5c6b7a;
+  --status-new-soft: #eaf1f9;
+  --status-to-validate: #925e04;
+  --status-to-validate-soft: #ffedd9;
+  --status-confirmed: #2f6ab3;
+  --status-confirmed-soft: #e7f1fe;
+  --status-preparing: #047488;
+  --status-preparing-soft: #d7f7ff;
+  --status-shipped: #6f5e9e;
+  --status-shipped-soft: #f1edff;
+  --status-delivered: #2b7933;
+  --status-delivered-soft: #def9de;
+  --status-paid: #087864;
+  --status-paid-soft: #d2fbee;
+  --status-unreachable: #ac4c18;
+  --status-unreachable-soft: #feece4;
+  --status-postponed: #756924;
+  --status-postponed-soft: #f6f1d3;
+  --status-cancelled: #6d6863;
+  --status-cancelled-soft: #f2f0ec;
+  --status-returned: #bd3838;
+  --status-returned-soft: #ffebe9;
+  --status-duplicate: #a04a7f;
+  --status-duplicate-soft: #fee9f4;
+  --metal-gold: #cfa74a;
+  --metal-silver: #c3c8cf;
+  --metal-rose-gold: #d9a090;
+  --metal-outline: rgba(33, 29, 24, 0.28);
+  --chart-1: #0072b2;
+  --chart-2: #bb7f0b;
+  --chart-3: #009e73;
+  --chart-4: #c2689b;
+  --chart-5: #6b7785;
+  --chart-6: #d55e00;
+  --shadow-1: 0 1px 2px rgba(33, 29, 24, 0.06), 0 1px 1px rgba(33, 29, 24, 0.04);
+  --shadow-2: 0 2px 4px rgba(33, 29, 24, 0.06), 0 8px 20px rgba(33, 29, 24, 0.10);
+  --shadow-3: 0 8px 16px rgba(33, 29, 24, 0.08), 0 24px 56px rgba(7, 18, 38, 0.18);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #a4780e;
+}
+[data-theme="dark"] {
+  --bg: #0d111b;
+  --surface: #131720;
+  --surface-raised: #1b212a;
+  --surface-sunken: #0b0e15;
+  --surface-hover: rgba(242, 238, 232, 0.06);
+  --surface-pressed: rgba(242, 238, 232, 0.11);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --border: #282e38;
+  --border-strong: #60697b;
+  --text: #f2eee8;
+  --text-muted: #b2b8c1;
+  --text-disabled: #4f5661;
+  --text-inverse: var(--sable-900);
+  --surface-inverse: #f2eee8;
+  --link: var(--nuit-300);
+  --brand-primary: var(--nuit-300);
+  --brand-primary-hover: var(--nuit-200);
+  --brand-primary-pressed: var(--nuit-400);
+  --on-brand-primary: var(--nuit-950);
+  --brand-primary-soft: #1d2b44;
+  --brand-secondary: var(--nuit-300);
+  --accent: var(--or-400);
+  --accent-ink: var(--or-300);
+  --accent-soft: #30240e;
+  --on-accent: #2b1d00;
+  --focus: var(--or-300);
+  --success: #8dd19b;
+  --success-soft: #17321e;
+  --warning: #e9b174;
+  --warning-soft: #3c260d;
+  --danger: #fea197;
+  --danger-soft: #41211e;
+  --info: #8ac4f6;
+  --info-soft: #142e43;
+  --on-danger: #0d111b;
+  --whatsapp: #25d366;
+  --whatsapp-ink: #75df8f;
+  --whatsapp-soft: #15301b;
+  --ai: #83d4d8;
+  --ai-soft: #0b2f31;
+  --on-ai: #0d111b;
+  --status-new: #b9c6d3;
+  --status-new-soft: #282f35;
+  --status-to-validate: #eeb976;
+  --status-to-validate-soft: #402804;
+  --status-confirmed: #9dc7fe;
+  --status-confirmed-soft: #182e4b;
+  --status-preparing: #85d2e5;
+  --status-preparing-soft: #05343d;
+  --status-shipped: #c7baf3;
+  --status-shipped-soft: #302844;
+  --status-delivered: #99d69a;
+  --status-delivered-soft: #18361a;
+  --status-paid: #8bd6c1;
+  --status-paid-soft: #0a362c;
+  --status-unreachable: #feae8a;
+  --status-unreachable-soft: #462312;
+  --status-postponed: #cfc690;
+  --status-postponed-soft: #332e12;
+  --status-cancelled: #c7c3be;
+  --status-cancelled-soft: #2f2d2b;
+  --status-returned: #ffaba3;
+  --status-returned-soft: #47211e;
+  --status-duplicate: #f5a9d4;
+  --status-duplicate-soft: #432135;
+  --metal-gold: #d8b25a;
+  --metal-silver: #c9ced6;
+  --metal-rose-gold: #e0a998;
+  --metal-outline: rgba(242, 238, 232, 0.36);
+  --chart-1: #56a8e0;
+  --chart-2: #f0b429;
+  --chart-3: #2fc495;
+  --chart-4: #e29cc4;
+  --chart-5: #a9b4c2;
+  --chart-6: #f08a3c;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 8px 20px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 24px 56px rgba(0, 0, 0, 0.7);
+  --focus-ring: 0 0 0 2px #0d111b, 0 0 0 4px #ebc070;
+}
+:root {
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --touch-target: 44px;
+  --control-h: 44px;
+  --control-h-dense: 36px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --avatar-sm: 28px;
+  --avatar-md: 40px;
+  --thumb: 48px;
+  --grid-columns-mobile: 4;
+  --grid-columns-tablet: 8;
+  --grid-columns-desktop: 12;
+  --margin-mobile: 16px;
+  --margin-tablet: 24px;
+  --margin-desktop: 32px;
+  --gutter-mobile: 12px;
+  --gutter-tablet: 16px;
+  --gutter-desktop: 24px;
+  --appbar-h: 56px;
+  --bottomnav-h: 64px;
+  --sidebar-w: 248px;
+  --content-max: 1440px;
+  --bp-tablet: 600px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1440px;
+  --z-sticky: 10;
+  --z-nav: 20;
+  --z-overlay: 40;
+  --z-toast: 60;
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-deliberate: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --opacity-disabled: 0.48;
+  --opacity-drag-ghost: 0.4;
+  --font-sans: "Instrument Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: Newsreader, "Noto Naskh Arabic", Georgia, serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Instrument Sans", system-ui, sans-serif;
+  --font-arabic-display: "Noto Naskh Arabic", Newsreader, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.display-lg { font-family: var(--font-display); font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.01em; }
+.title-lg { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 500; letter-spacing: -0.005em; }
+.display-sm { font-family: var(--font-display); font-size: 28px; line-height: 32px; font-weight: 500; letter-spacing: -0.01em; }
+.title-sm { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 500; }
+.heading { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 600; }
+.subheading { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+.body-lg { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 600; }
+.label-sm { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.01em; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.overline { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.06em; }
+.kpi { font-family: var(--font-sans); font-size: 28px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.price-lg { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; }
+.price { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 600; }
+.ar-title { font-family: var(--font-arabic-display); font-size: 24px; line-height: 36px; font-weight: 600; }
+.ar-body { font-family: var(--font-arabic); font-size: 16px; line-height: 26px; font-weight: 400; }
+.ar-label { font-family: var(--font-arabic); font-size: 14px; line-height: 22px; font-weight: 600; }
+.code { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

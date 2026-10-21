@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>COD Agent</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .nuit { fill:var(--brand-primary); }
+  .tint { fill:var(--brand-primary-soft); }
+  .or { fill:var(--accent); }
+  .or2 { fill:var(--or-400); }
+  .ia { fill:var(--ai); }
+  .ring { fill:none; stroke:var(--accent); stroke-width:8px; stroke-linecap:round; }
+  .ring-ia { fill:none; stroke:var(--ai-soft); stroke-width:8px; stroke-linecap:round; }
+  .ring-cut { fill:none; stroke:var(--bg); stroke-width:8px; stroke-linecap:round; }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-family:var(--font-display); font-size:88px; line-height:.92; font-weight:500; letter-spacing:-.02em; color:var(--text); white-space:nowrap; }
+  .tag { margin:var(--space-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand-primary 208×256 slab bled off the top (identity, largest) · brand-primary-soft 160×144 (relief tint) · ai 64×112 (the agent) · accent 48×48 gem block, once — ≈ 38 % of 960×288
+  arrangement one tall night-blue slab with satellites, bottoms on one line space-8 above the edge, space-4 gutters, slab corners radius-lg
+  pattern     literal motif « bague » : open rings (stroke = logo weight, ends rounded like the mark) cut out of the slab in bg, one gold ring on the tint, one ai-soft ring on the ai block — 6 units
+  scales      sides in space-4 multiples; gutters space-4; radii radius-lg (16) on blocks, radius-md (10) on the gem block; ring stroke 8 (logo stroke ×1.1)
+-->
+<rect class="tint" x="16" y="112" width="160" height="144" rx="16"/>
+<rect class="nuit" x="192" y="-16" width="208" height="272" rx="16"/>
+<rect class="ia" x="416" y="144" width="80" height="112" rx="16"/>
+<rect class="or" x="416" y="80" width="48" height="48" rx="10"/>
+<path class="ring" d="M108 152 A40 40 0 1 1 72 152"/>
+<path class="ring-cut" d="M318 64 A36 36 0 1 1 286 64"/>
+<path class="ring-cut" d="M314 176 A24 24 0 1 1 290 176"/>
+<path class="ring-cut" d="M250 216 A16 16 0 1 1 234 216"/>
+<path class="ring-ia" d="M466 188 A18 18 0 1 1 446 188"/>
+<path class="or2" d="M84 132 h12 l5 7 h-22 z"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">COD Agent</h1>
+<p class="tag">Votre boutique répond toute seule, vous gardez la main.</p>
+</div>
+</div>
+</body>
+</html>
