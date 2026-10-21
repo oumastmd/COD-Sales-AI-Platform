@@ -1,8 +1,15 @@
 # Suivi des Tâches
 
-> Mis à jour : 20 octobre 2026
+> Mis à jour : 21 octobre 2026
+> Plan détaillé : [development-plan.md](development-plan.md)
+
+## 📍 Où on en est
+
+**La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
 
 ## ✅ Terminé
+
+### Cadrage et conception
 
 | Date | Tâche | Résultat |
 |---|---|---|
@@ -13,45 +20,76 @@
 | 20/10/2026 | Étude technique | [technical-study.md](technical-study.md) (T-01 à T-10) |
 | 20/10/2026 | Architecture technique | [architecture.md](architecture.md) |
 | 20/10/2026 | Exigences techniques | [technical-requirements.md](technical-requirements.md) |
-| 20/10/2026 | Initialisation du dépôt git | Branche `main`, `.gitignore`, `README.md`, `CHANGELOG.md` |
-| 20/10/2026 | Initialisation du backend | `apps/api` : Fastify + TypeScript + Zod, `GET /health` ; typecheck, test et build OK |
-| 20/10/2026 | Initialisation de l'application | `apps/app` : Flutter (web, Android, iOS) ; `flutter analyze` OK |
-| 20/10/2026 | Initialisation de Supabase | `supabase/config.toml`, dossier `migrations/` |
-| 20/10/2026 | Dossier du banc d'essai | `evals/scenarios/`, `evals/runner/` |
-| 20/10/2026 | Projet Supabase `cod-sales-ai-dev` | Créé (plan gratuit, Europe, RLS automatique, tables non exposées par défaut) ; URL dans `apps/api/.env` |
-| 20/10/2026 | Clé OpenAI | Enregistrée dans `apps/api/.env` (ignoré par git) |
-| 20/10/2026 | Clés Supabase | Clé publishable et clé secrète dans `apps/api/.env` ; API REST testée (200 avec la clé secrète) |
-| 20/10/2026 | Dépôt GitHub | `origin` = `git@github.com:oumastmd/COD-Sales-AI-Platform.git` (SSH, dépôt distant vide, rien poussé) |
-| 20/10/2026 | Supabase CLI relié | `supabase login` puis `supabase link` : projet `uwhbeibmodkjfjuswgbu` (Postgres 17, eu-west-1, ACTIVE_HEALTHY) |
-| 20/10/2026 | MCP Supabase | Installé (`.mcp.json`, limité au projet de dev), authentifié et testé : base vide, extension `vector` disponible, 2 alertes sur `rls_auto_enable()` à corriger |
 | 20/10/2026 | Fichiers pour le system design | [features-and-components.md](design/features-and-components.md) et [design-system-prompt.md](design/design-system-prompt.md) |
-| 21/10/2026 | Design system « COD Agent » | Ajouté dans [`design-system/`](../design-system/) (PR #1) |
+| 21/10/2026 | Design system « COD Agent » | [`design-system/`](../design-system/) : logo, couleurs, typographie, 73 icônes, composants, exports CSS / JSON / Flutter (`cod_theme.dart`) |
 | 21/10/2026 | Prompt du prototype et de la démo | [prototype-prompt.md](design/prototype-prompt.md) |
-| 20/10/2026 | Plugin Flutter officiel | `dart-flutter@dart-flutter` installé (skills + serveur MCP Dart) |
+| 21/10/2026 | Prototype interactif | [`prototype/`](../prototype/) : mobile et bureau, 24 écrans reliés, données simulées, démo guidée de 3 minutes, thème sombre, arabe RTL, carte de navigation, 13 nouveaux composants |
+| 21/10/2026 | Test du prototype en local | Parcours vérifiés : question de l'IA, commande et validation, réponse bloquée (« or massif »), coûts, statistiques, thème sombre, arabe RTL, nuit |
+| 21/10/2026 | Corrections de la revue | Validation à deux volets sur bureau, réponse neutre à la réclamation, ordre des chiffres en arabe, Kanban sur 7 colonnes, barre de démo réduite (vérifiées) |
+| 21/10/2026 | Plan de développement | [development-plan.md](development-plan.md) : jalons M1 à M8, méthode, contrôles, risques, définition du MVP |
 
-## ⏳ À faire (prochaines étapes proposées)
+### Mise en place technique
 
-| # | Tâche | Dépend de |
+| Date | Tâche | Résultat |
 |---|---|---|
-| 0 | **Générer le prototype et la démo avec Claude Design** | Prompt prêt, design system disponible |
-| 2 | Première migration : schéma (`shop_id`, RLS, Agadir 19 DH) | 1 |
-| 3 | Créer l'application Meta et récupérer le numéro de test WhatsApp | Compte Meta |
-| 5 | Rédiger le jeu de 60 à 80 scénarios | — |
-| 6 | Webhook WhatsApp (vérification, signature, enregistrement) | 2, 3 |
-| 7 | Agent IA avec outils et contrôle avant envoi | 2, 4 |
-| 8 | Banc d'essai et premier benchmark des modèles | 5, 7 |
-| 9 | Application Flutter : authentification, navigation, inbox | 1 |
+| 20/10/2026 | Dépôt git et GitHub | `main` poussé sur `git@github.com:oumastmd/COD-Sales-AI-Platform.git` ; branche `prototype` fusionnée dans `main` (21/10) |
+| 20/10/2026 | Backend (`apps/api`) | Fastify + TypeScript + Zod, `GET /health` ; typecheck, test et build OK |
+| 20/10/2026 | Application (`apps/app`) | Flutter (web, Android, iOS), modèle vide ; `flutter analyze` OK |
+| 20/10/2026 | Dossiers Supabase et banc d'essai | `supabase/config.toml`, `supabase/migrations/`, `evals/scenarios/`, `evals/runner/` |
+| 20/10/2026 | Projet Supabase `cod-sales-ai-dev` | Créé (plan gratuit, Europe, RLS automatique, tables non exposées par défaut) |
+| 20/10/2026 | Clés OpenAI et Supabase | Dans `apps/api/.env` (ignoré par git) ; API REST Supabase et OpenAI testées (200) |
+| 20/10/2026 | Supabase CLI relié | Projet `uwhbeibmodkjfjuswgbu` (Postgres 17, eu-west-1, ACTIVE_HEALTHY) |
+| 20/10/2026 | MCP Supabase | `.mcp.json` limité au projet de dev ; testé : base vide, extension `vector` disponible, 2 alertes sur `rls_auto_enable()` à corriger |
+| 20/10/2026 | Plugin Flutter officiel | `dart-flutter@dart-flutter` (skills et serveur MCP Dart) |
+
+## ⏳ À faire
+
+### Maintenant
+
+| # | Tâche | Qui | Jalon |
+|---|---|---|---|
+| 1 | **Régénérer** la clé OpenAI et la clé secrète Supabase (collées dans le chat), mettre à jour `apps/api/.env` | Vendeur | — |
+| 2 | **Première migration** : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
+| 3 | Tests de RLS et relecture des alertes de sécurité et de performance | Claude | M1 |
+| 4 | Générer les types TypeScript et Dart depuis le schéma | Claude | M1 |
+| 5 | **Créer l'application Meta** et récupérer le numéro de test WhatsApp | Vendeur (guidé) | M2 |
+
+### Ensuite (dans l'ordre)
+
+| Jalon | Contenu | Détail |
+|---|---|---|
+| **M2** | Backend WhatsApp | Webhook (signature, idempotence), file pg-boss, enregistrement, médias, envoi, statuts avec coût réel |
+| **M3** | Agent IA | Couche IA, contexte en cache, outils, contrôle avant envoi, regroupement, transcription, bac à sable |
+| **M4** | Banc d'essai | 60 à 80 scénarios relus par le vendeur, lanceur, benchmark, choix du modèle |
+| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push |
+| **M6** | Escalade et apprentissage | Escalade, notification, secours WhatsApp, horaires calmes, retenir pour toutes, base de connaissances |
+| **M7** | Commandes et livraison | Cycle de vie, validation, stock, doublons, livreurs, export, intégration du livreur |
+| **M8** | Production | Vérification Meta, numéro dédié, templates, Supabase Pro, Railway, Sentry, revue de sécurité, lancement progressif |
 
 ## 🧭 Préparation côté vendeur
 
-| Tâche | Statut |
+| Tâche | Pour | Statut |
+|---|---|---|
+| Régénérer la clé OpenAI et la clé secrète Supabase | Maintenant | À faire |
+| Limite de dépense OpenAI à 5 $ | Maintenant | À faire |
+| Noter ou réinitialiser le mot de passe de la base Supabase (Settings > Database) | M2 | À faire |
+| Compte développeur Meta et application WhatsApp (numéro de test) | M2 | À faire |
+| Un téléphone de test pour recevoir les messages | M2 | À faire |
+| Relire les scénarios de test (darija) | M4 | À faire |
+| Rédiger la fiche « Qualité et garantie » et les phrases interdites | M5 | À faire |
+| 5 vraies photos de bijoux (et une vidéo portée si possible) | M5 | À faire |
+| Compte Firebase pour les notifications | M5 | À faire |
+| Choisir le livreur (et savoir s'il a une API) | M7 | À faire |
+| Demande du statut auto-entrepreneur | M8 | À faire |
+| Vérifier l'existence d'un compte Meta Business | M8 | À faire |
+| Choisir le nom de la boutique (modifiable dans les réglages) | M8 | À faire |
+
+## ⚠️ Points ouverts du prototype (non bloquants)
+
+| Point | Détail |
 |---|---|
-| Demande du statut auto-entrepreneur | À faire |
-| Vérifier l'existence d'un compte Meta Business | À faire |
-| Photos réelles par variante et vidéos portées | À faire |
-| Rédiger la fiche « Qualité et garantie » et les phrases interdites | À faire |
-| Choisir le nom de la boutique | À faire |
-| Limite de dépense OpenAI à 5 $ | À faire |
-| **Remplacer la clé OpenAI** (elle a été collée dans le chat) : en créer une nouvelle sur platform.openai.com et mettre à jour `apps/api/.env` | À faire |
-| **Régénérer la clé secrète Supabase** (elle a été collée dans le chat) puis mettre à jour `apps/api/.env` | À faire |
-| Noter le mot de passe de la base Supabase (ou le réinitialiser dans Settings > Database) | À faire |
+| Photos des bijoux | Le prototype montre des icônes tant que les vraies photos ne sont pas fournies |
+| Arabe de droite à gauche | Seule une partie des écrans est traduite |
+| Filtre « Reportée » | Légèrement coupé à droite dans la barre de filtres des commandes |
+| Nom de la plateforme | « COD Agent » est un nom provisoire |
+| Questions du design system | [14-choix-et-questions.md](../design-system/guide/14-choix-et-questions.md) : nom, police des titres, statuts ajoutés, focus en or, écran d'ouverture |

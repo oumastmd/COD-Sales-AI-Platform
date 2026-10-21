@@ -42,6 +42,7 @@ flutter run -d chrome
 - [Technical study](docs/technical-study.md) (FR)
 - [Architecture](docs/architecture.md) (FR)
 - [Technical requirements](docs/technical-requirements.md) (FR)
+- [Development plan](docs/development-plan.md) (FR)
 - [Design system inputs](docs/design/) (FR): prompt and features/components
 - [Design system v1.0](design-system/) (FR): brand book, tokens (CSS / JSON / Flutter), components, key screens
 - [Interactive prototype](prototype/) (FR): all screens, simulated data, 3-min guided demo

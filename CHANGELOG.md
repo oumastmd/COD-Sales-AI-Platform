@@ -20,3 +20,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-21 — `design-system/`: design system v1.0 « COD Agent » — logo (3 routes, chosen « bague-bulle » with all variants), light/dark colors with verified contrast, 12 order statuses, typography (Instrument Sans, Newsreader, IBM Plex Sans Arabic, Noto Naskh Arabic; OFL font files), grid/spacing/radii/shadows, 73 custom icons, 6 illustrations, motion, 46 components with all states, 11 key screens mobile + desktop and one RTL screen, usage principles, token exports (`cod-tokens.css`, DTCG `cod-tokens.json`, Flutter `cod_theme.dart`).
 - 2026-10-21 — `docs/design/prototype-prompt.md`: Claude Design prompt for the interactive prototype and guided demo.
 - 2026-10-21 — `prototype/`: interactive demo prototype « COD Agent » (Claude Design canvas) — mobile and desktop, 24 linked screens, simulated data (8 jewels, 25 customers, 30 orders on 12 statuses, 30 days of costs), guided 3-min demo, light/dark themes, Arabic RTL toggle, navigation map, 13 new components documented.
+- 2026-10-21 — `prototype/` tested locally (mobile and desktop flows, dark theme, Arabic RTL, quiet hours, guided demo); review fixes verified: two-pane order validation on desktop, neutral complaint reply, RTL number order, 7-column Kanban, smaller demo bar.
+- 2026-10-21 — `prototype/` merged into `main`; `main` pushed to GitHub.
+- 2026-10-21 — `docs/development-plan.md`: technical roadmap (milestones M1–M8, working method, checks, risks, MVP definition).
+
+### Changed
+- 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.
