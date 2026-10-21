@@ -10,6 +10,7 @@ abstract final class CodSize {
   static const double iconSm = 16;
   static const double iconMd = 20;
   static const double iconLg = 24;
+  static const double avatarTiny = 18;
   static const double avatarSm = 28;
   static const double avatarMd = 40;
   static const double avatarLg = 56;

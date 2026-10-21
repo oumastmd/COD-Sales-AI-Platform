@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/conversations/conversations_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/more/more_screen.dart';
@@ -20,7 +21,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, child) => AppShell(child: child),
         routes: [
           for (final screen in AppScreen.values.where((s) => !s.outsideShell))
-            GoRoute(name: screen.name, path: screen.path, pageBuilder: (context, state) => _page(state, _screen(screen))),
+            GoRoute(name: screen.name, path: screen.path, pageBuilder: (context, state) => _page(state, _screen(screen, state))),
         ],
       ),
       for (final screen in AppScreen.values.where((s) => s.outsideShell))
@@ -36,8 +37,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-Widget _screen(AppScreen screen) => switch (screen) {
+Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.home => const HomeScreen(),
+  AppScreen.conversations => const ConversationsScreen(),
+  AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),
 };

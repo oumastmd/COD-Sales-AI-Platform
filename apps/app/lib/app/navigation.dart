@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../data/models/activity.dart';
+import '../theme/cod_tokens.dart';
 import 'screens.dart';
 
 extension AppNavigation on BuildContext {
@@ -17,7 +18,18 @@ AppScreen currentScreen(GoRouter router) => AppScreen.values.asNameMap()[router.
 
 /// Opens what a line of activity, a notification or a toast action points to (`follow()` in the prototype).
 void followTarget(BuildContext context, NavTarget target) => switch (target) {
-  ConversationTarget(:final conversationId) => context.openScreen(AppScreen.conversation, conversationId),
+  ConversationTarget(:final conversationId) => context.openConversation(conversationId),
   EscalationTarget() => context.openScreen(AppScreen.questions),
   OrderTarget(:final orderId) => context.openScreen(AppScreen.order, orderId),
 };
+
+extension ConversationNavigation on BuildContext {
+  /// Opens a conversation (`openConv`): replaces the one shown when already in the conversations area
+  /// (desktop list, or another conversation), otherwise pushes it so the back arrow returns.
+  void openConversation(String id) {
+    final screen = currentScreen(GoRouter.of(this));
+    final replace = screen == AppScreen.conversation || (isDesktop && screen == AppScreen.conversations);
+    final path = AppScreen.conversation.location(id);
+    replace ? go(path) : push(path);
+  }
+}

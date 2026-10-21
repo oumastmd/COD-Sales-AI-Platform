@@ -65,3 +65,11 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
   await settle(tester);
 }
+
+/// The app's French typography applied to a plain-text expectation: a no-break space before `? ! : ; % »`,
+/// after `«`, between a number and its unit, and inside thousands (`1 500 DH`).
+String fr(String text) => text
+    .replaceAllMapped(RegExp(r'[  ]([?!:;%»])'), (m) => ' ${m[1]}')
+    .replaceAll(RegExp(r'«[  ]'), '« ')
+    .replaceAllMapped(RegExp(r'(\d)[  ](DH|s|h|min|pts|j)\b'), (m) => '${m[1]} ${m[2]}')
+    .replaceAllMapped(RegExp(r'(\d)[  ](\d{3})\b'), (m) => '${m[1]} ${m[2]}');

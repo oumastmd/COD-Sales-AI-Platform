@@ -658,5 +658,168 @@
   },
   "homeShortcuts": "Raccourcis",
   "homeShortcutSandbox": "Tester l’IA dans le bac à sable",
-  "homeShortcutLock": "Voir l’écran verrouillé"
+  "homeShortcutLock": "Voir l’écran verrouillé",
+  "actionRetry": "Réessayer",
+  "listErrorHint": "Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.",
+  "convCount": "{count} au total",
+  "@convCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "convSearchPlaceholder": "Rechercher une cliente, une ville, un bijou",
+  "convSearchLabel": "Rechercher",
+  "convFilterAll": "Toutes",
+  "convFilterUnread": "Non lues",
+  "convFilterQuestions": "Questions",
+  "convFilterToHandle": "À traiter",
+  "convFilterWithOrder": "Avec commande",
+  "convFilterSeller": "Vous",
+  "convFilterAi": "IA",
+  "modeSeller": "Vous",
+  "modeWaiting": "Question en attente",
+  "modeToHandle": "À traiter",
+  "modeAiPaused": "IA en pause",
+  "modeAi": "IA",
+  "previewAi": "IA : {text}",
+  "@previewAi": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "previewSeller": "Vous : {text}",
+  "@previewSeller": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "previewVoice": "Vocal · {duration}",
+  "@previewVoice": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "previewPhoto": "Photo envoyée",
+  "previewRecap": "Récapitulatif de commande",
+  "convLoadError": "Impossible de charger les conversations.",
+  "convEmptyTitle": "Aucune conversation ici.",
+  "convEmptyHint": "Changez de filtre ou de recherche.",
+  "convOrderTag": "#{id} · {status}",
+  "@convOrderTag": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "convOrderTagTotal": "#{id} · {status} · {amount}",
+  "@convOrderTagTotal": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "convAdArrival": "Arrivée par une publicité",
+  "convAdTitle": "« {name} » · {network} {format}",
+  "@convAdTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "network": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "convAdProduct": "Produit reconnu : {product} · {date}",
+  "@convAdProduct": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "convCostFree": "Gratuit jusqu’au {date} · {amount}",
+  "@convCostFree": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "convCost": "Coût : {amount}",
+  "@convCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whoAi": "IA",
+  "whoAiTemplate": "IA · confirmation automatique",
+  "whoSeller": "Vous",
+  "whoSellerRelayed": "Vous · reformulé par l’IA",
+  "convAiTyping": "L’IA écrit…",
+  "voicePlay": "Écouter le vocal",
+  "voicePause": "Mettre en pause le vocal",
+  "transcriptShow": "Lire la transcription",
+  "transcriptHide": "Masquer la transcription",
+  "photoReal": "Photo réelle",
+  "recapTitle": "Récapitulatif de commande",
+  "recapTotal": "Total",
+  "recapParcelOpening": "Vous pourrez ouvrir le colis avant de payer.",
+  "metaFree": "Message gratuit",
+  "metaTemplate": "Modèle WhatsApp",
+  "deliveryRead": "Lu",
+  "deliveryDelivered": "Livré",
+  "deliveryFailed": "Échec",
+  "deliverySent": "Envoyé",
+  "whyButton": "Pourquoi cette réponse ?",
+  "convComposePlaceholder": "Écrire à {name}…",
+  "@convComposePlaceholder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convComposeLabel": "Votre message",
+  "convSend": "Envoyer",
+  "convSellerReplying": "Vous répondez. L’IA est en pause pour cette cliente.",
+  "convGiveBack": "Rendre la main à l’IA",
+  "convTakeOver": "Prendre la main",
+  "convAiReplying": "L’IA répond à cette cliente.",
+  "convAiPausedShop": "L’IA est en pause pour toute la boutique.",
+  "convQuietNote": "Réponse prévue le matin : la cliente a été prévenue.",
+  "convWaiting": "L’IA attend votre réponse pour continuer.",
+  "convToHandle": "À traiter par un humain. L’IA ne promet rien.",
+  "toastTakenOver": "Vous avez la main. L’IA ne répond plus à cette cliente.",
+  "toastHandedBack": "L’IA reprend la conversation."
 }

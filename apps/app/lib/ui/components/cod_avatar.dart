@@ -7,7 +7,8 @@ import 'cod_icon.dart';
 /// Status-colour pairs used for customer initials (the prototype picks one per customer).
 enum CodAvatarTone { confirmed, toValidate, preparing, shipped, paid, unreachable, postponed, duplicate }
 
-enum CodAvatarSize { small, medium, large }
+/// [tiny] (18 px) marks the sender line above AI messages.
+enum CodAvatarSize { tiny, small, medium, large }
 
 enum _AvatarKind { customer, ai, seller }
 
@@ -44,6 +45,7 @@ class CodAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final (double d, double font) = switch (size) {
+      CodAvatarSize.tiny => (CodSize.avatarTiny, 10),
       CodAvatarSize.small => (CodSize.avatarSm, 12),
       CodAvatarSize.medium => (CodSize.avatarMd, 14),
       CodAvatarSize.large => (CodSize.avatarLg, 20),
@@ -62,7 +64,7 @@ class CodAvatar extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
             child: _kind == _AvatarKind.ai
-                ? CodIcon(CodIcons.ai, size: d * 0.55, color: fg)
+                ? CodIcon(CodIcons.ai, size: size == CodAvatarSize.tiny ? 12 : d * 0.55, color: fg)
                 : Text(initials!.toUpperCase(), style: CodText.label.copyWith(fontSize: font, height: 1, color: fg)),
           ),
           if (whatsapp)

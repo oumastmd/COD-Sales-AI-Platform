@@ -1,0 +1,271 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/clock.dart';
+import '../../core/formats.dart';
+import '../../data/models/ad.dart';
+import '../../data/models/conversation.dart';
+import '../../data/models/message.dart';
+import '../../data/models/product.dart';
+import '../../data/streams.dart';
+import '../../l10n/app_localizations.dart';
+import '../../theme/cod_theme.dart';
+import '../../theme/cod_tokens.dart';
+import '../../ui/components/cod_auto_text.dart';
+import '../../ui/components/cod_chip.dart';
+import '../../ui/components/cod_icon.dart';
+import '../../ui/components/cod_message_bubble.dart';
+import '../../ui/components/cod_order_recap.dart';
+import '../../ui/components/cod_photo.dart';
+import '../../ui/components/cod_typing_dots.dart';
+import '../../ui/components/cod_voice_player.dart';
+import '../../ui/labels/event_labels.dart';
+import '../../ui/labels/time_labels.dart';
+import '../../ui/new_components/why_trail.dart';
+import 'conversations_state.dart';
+
+/// The messages of a conversation, oldest first, each as the prototype draws it.
+class ConversationThread extends ConsumerWidget {
+  const ConversationThread({super.key, required this.conversation});
+
+  final Conversation conversation;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final ads = ref.watch(adsByIdProvider);
+    final products = ref.watch(productsByIdProvider);
+    final now = ref.watch(clockProvider);
+    final ui = ref.watch(messageUiProvider);
+    final typing = ref.watch(typingConversationProvider) == conversation.id;
+    final desktop = context.isDesktop;
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: desktop ? CodSpace.space8 : CodSpace.space4,
+        vertical: desktop ? CodSpace.space4 : CodSpace.space3,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final m in conversation.messages) ...[
+            _MessageView(key: ValueKey(m.id), message: m, conversation: conversation, l: l, ads: ads, products: products, now: now, ui: ui),
+            const SizedBox(height: 10),
+          ],
+          if (typing)
+            CodMessageBubble(
+              side: CodMessageSide.ai,
+              who: l.convAiTyping,
+              child: CodTypingDots(semanticLabel: l.convAiTyping),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MessageView extends ConsumerWidget {
+  const _MessageView({
+    super.key,
+    required this.message,
+    required this.conversation,
+    required this.l,
+    required this.ads,
+    required this.products,
+    required this.now,
+    required this.ui,
+  });
+
+  final Message message;
+  final Conversation conversation;
+  final AppLocalizations l;
+  final Map<String, Ad> ads;
+  final Map<String, Product> products;
+  final DateTime now;
+  final MessageUiState ui;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.cod;
+    final m = message;
+    if (m is SystemMessage) {
+      return CodSystemEvent(
+        text: systemMessageText(l, m, ads),
+        icon: CodIcon(_systemIcon(m.event), size: 12, color: c.textMuted),
+      );
+    }
+
+    final notifier = ref.read(messageUiProvider.notifier);
+    final side = switch (m.sender) {
+      MessageSender.customer => CodMessageSide.incoming,
+      MessageSender.ai => CodMessageSide.ai,
+      _ => CodMessageSide.seller,
+    };
+    final text = m is TextMessage ? m : null;
+    final who = switch (m.sender) {
+      MessageSender.ai => text?.template ?? false ? l.whoAiTemplate : l.whoAi,
+      MessageSender.seller => text?.relayed ?? false ? l.whoSellerRelayed : l.whoSeller,
+      _ => null,
+    };
+    final reasons = switch (m) {
+      TextMessage() => m.why,
+      ImageMessage() => m.why,
+      RecapMessage() => m.why,
+      _ => const <String>[],
+    };
+    final status = switch (m) {
+      TextMessage() => m.status,
+      ImageMessage() => m.status,
+      RecapMessage() => m.status,
+      _ => null,
+    };
+    final free = m.sender != MessageSender.customer && conversation.freeUntil != null;
+
+    return CodMessageBubble(
+      side: side,
+      who: who,
+      meta: _Meta(
+        free: free,
+        template: text?.template ?? false,
+        time: clockOrDay(l, m.at, now),
+        status: m.sender == MessageSender.ai || m.sender == MessageSender.seller ? status : null,
+      ),
+      below: reasons.isEmpty
+          ? null
+          : WhyTrail(reasons: reasons, open: ui.reasonsOpen.contains(m.id), onToggle: () => notifier.update((s) => s.toggleReasons(m.id))),
+      child: switch (m) {
+        TextMessage() => _TextBody(text: m.text, translation: m.translation),
+        VoiceMessage() => CodVoicePlayer(
+          durationLabel: '${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}',
+          seed: int.tryParse(m.id.replaceAll(RegExp(r'\D'), '')) ?? 3,
+          playing: ui.playing == m.id,
+          onTogglePlay: () => notifier.update((s) => s.togglePlaying(m.id)),
+          transcript: m.transcript,
+          translation: m.translation,
+          transcriptOpen: ui.transcriptsOpen.contains(m.id),
+          onToggleTranscript: () => notifier.update((s) => s.toggleTranscript(m.id)),
+        ),
+        ImageMessage() => _PhotoBody(message: m, product: products[m.productId]),
+        RecapMessage() => CodOrderRecap(
+          lines: [for (final line in m.lines) (label: line.label, amount: line.amount)],
+          total: m.total,
+          address: m.address,
+          question: m.question,
+        ),
+        SystemMessage() => const SizedBox.shrink(),
+      },
+    );
+  }
+
+  static CodIcons _systemIcon(SystemEvent event) => switch (event) {
+    SystemEvent.adArrival => CodIcons.megaphone,
+    SystemEvent.escalated => CodIcons.bell,
+    SystemEvent.awaitingPhone || SystemEvent.incompleteDetails || SystemEvent.orderCreated => CodIcons.bag,
+    SystemEvent.takenOver || SystemEvent.handedBack => CodIcons.hand,
+    SystemEvent.replyBlocked => CodIcons.shield,
+    SystemEvent.routedToHuman => CodIcons.inbox,
+  };
+}
+
+class _TextBody extends StatelessWidget {
+  const _TextBody({required this.text, required this.translation});
+
+  final String text;
+  final String? translation;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CodAutoText(text, expand: false, style: CodText.bodyLg.copyWith(color: c.text)),
+        if (translation != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            translation!,
+            style: CodText.bodySm.copyWith(color: c.textMuted, height: 18 / 13),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _PhotoBody extends StatelessWidget {
+  const _PhotoBody({required this.message, required this.product});
+
+  final ImageMessage message;
+  final Product? product;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CodPhoto(
+          category: product?.category ?? ProductCategory.ring,
+          metal: message.metal,
+          width: 210,
+          height: 168,
+          artSize: 110,
+          background: c.surface,
+          semanticLabel: message.caption,
+          corner: CodTag(label: l.photoReal),
+        ),
+        const SizedBox(height: 6),
+        Text(message.caption, style: CodText.caption.copyWith(color: c.text)),
+      ],
+    );
+  }
+}
+
+/// Delivery line under a bubble: free window, template, time and ticks.
+class _Meta extends StatelessWidget {
+  const _Meta({required this.free, required this.template, required this.time, required this.status});
+
+  final bool free;
+  final bool template;
+  final String time;
+  final DeliveryStatus? status;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    final l = AppLocalizations.of(context);
+    final style = CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400);
+    Widget dot() => Text('·', style: style);
+    final read = status == DeliveryStatus.read;
+    return Wrap(
+      spacing: 6,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (free) ...[
+          Text(
+            l.metaFree,
+            style: style.copyWith(color: c.whatsappInk, fontWeight: FontWeight.w600),
+          ),
+          dot(),
+        ],
+        if (template) ...[Text(l.metaTemplate, style: style), dot()],
+        Text(time, style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+        if (status != null) ...[
+          CodIcon(
+            status == DeliveryStatus.sent ? CodIcons.check : CodIcons.checkDouble,
+            size: CodSize.iconSm,
+            color: read ? c.info : c.textMuted,
+          ),
+          Text(switch (status!) {
+            DeliveryStatus.read => l.deliveryRead,
+            DeliveryStatus.delivered => l.deliveryDelivered,
+            DeliveryStatus.failed => l.deliveryFailed,
+            DeliveryStatus.sent => l.deliverySent,
+          }, style: style),
+        ],
+      ],
+    );
+  }
+}

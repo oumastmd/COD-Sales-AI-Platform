@@ -7,7 +7,7 @@
 
 **La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
 
-En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 3 terminées, étape 4 en cours (Accueil fait)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
+En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 3 terminées, étape 4 en cours (Accueil, Conversations faits)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
 
 ## ✅ Terminé
 
@@ -51,6 +51,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 21/10/2026 | M5 · étape 2 (données) | Modèles, 11 interfaces de dépôt (flux), base simulée en mémoire, horloge fixe (21/10, 21:42), port de `rnd` et de toutes les données du prototype (8 bijoux, 25 clientes, 24 conversations, 30 commandes sur 12 statuts, 30 jours de coûts…) ; actions simulées (valider et annuler, changer un statut, répondre à une question, ajouter une ville, prendre la main…) ; parité vérifiée valeur par valeur avec un export du prototype ; 46 tests au vert |
 | 21/10/2026 | M5 · étape 3 (navigation) | 24 adresses ; barre latérale (268 px, 76 px sur les commandes) avec badges calculés sur les données ; barre du bas à 5 entrées ; écran « Plus » ; bandeaux globaux (pause, horaires calmes, hors ligne) ; pause de l'IA avec confirmation ; thème sombre, arabe en droite à gauche et nuit simulée depuis les barres ; écrans vides à leur titre ; 54 tests au vert |
 | 21/10/2026 | M5 · étape 4a (Accueil) | Écran d'accueil complet : salutation et date, carte « L’IA répond » avec pause, « À faire maintenant » (questions, commandes à valider, demandes à traiter, question la plus ancienne), activité récente, chiffres du jour avec courbes, coût du jour et jauge de budget, raccourcis ; chaque tuile ouvre son écran (parcours 11) ; 71 tests au vert |
+| 21/10/2026 | M5 · étape 4b (Conversations) | Liste (recherche, 7 filtres avec compteurs, pastilles de mode, publicité, commande) et conversation (publicité d'origine, coût, langue, commande ; messages texte avec traduction, vocal avec transcription, photo, récapitulatif, lignes système, « Pourquoi cette réponse ? », indicateur de frappe ; pied selon qui répond) ; bureau en deux volets, mobile en deux écrans ; lecture à l'ouverture ; parcours 6 (prendre la main, écrire, rendre la main) ; états de liste (chargement, vide, erreur) ; 85 tests au vert |
 
 ## ⏳ À faire
 
@@ -71,7 +72,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | **M2** | Backend WhatsApp | Webhook (signature, idempotence), file pg-boss, enregistrement, médias, envoi, statuts avec coût réel |
 | **M3** | Agent IA | Couche IA, contexte en cache, outils, contrôle avant envoi, regroupement, transcription, bac à sable |
 | **M4** | Banc d'essai | 60 à 80 scénarios relus par le vendeur, lanceur, benchmark, choix du modèle |
-| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 3 faites, prochaine : étape 4 (écrans de valeur : Accueil, Conversations, Questions de l'IA, Validation, Commandes) |
+| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 3 faites, étape 4 en cours (Accueil, Conversations faits ; restent Questions de l'IA, Validation, Commandes) |
 | **M6** | Escalade et apprentissage | Escalade, notification, secours WhatsApp, horaires calmes, retenir pour toutes, base de connaissances |
 | **M7** | Commandes et livraison | Cycle de vie, validation, stock, doublons, livreurs, export, intégration du livreur |
 | **M8** | Production | Vérification Meta, numéro dédié, templates, Supabase Pro, Railway, Sentry, revue de sécurité, lancement progressif |

@@ -31,5 +31,7 @@
   "homeGreeting": "مساء الخير سلمى",
   "homeTodoTitle": "المطلوب الآن",
   "homeToday": "اليوم",
-  "homeDayCost": "تكلفة اليوم"
+  "homeDayCost": "تكلفة اليوم",
+  "convGiveBack": "إرجاعها للمساعد",
+  "convTakeOver": "تولّي المحادثة"
 }

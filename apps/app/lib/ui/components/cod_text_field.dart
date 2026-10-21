@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import 'cod_icon.dart';
 
 /// Text field (`field` + `inp`): label above, help or error below, never a placeholder-only label.
 /// Optional fixed prefix/suffix (« +212 », « DH ») like the prototype's `affix`; gold ring when focused.
@@ -15,6 +16,7 @@ class CodTextField extends StatefulWidget {
     this.help,
     this.error,
     this.prefix,
+    this.prefixIcon,
     this.suffix,
     this.multiline = false,
     this.maxLength,
@@ -22,6 +24,7 @@ class CodTextField extends StatefulWidget {
     this.obscureText = false,
     this.keyboardType,
     this.onChanged,
+    this.onSubmitted,
     this.semanticLabel,
   }) : assert(label != null || semanticLabel != null, 'A field needs a visible label or an accessible one');
 
@@ -36,6 +39,9 @@ class CodTextField extends StatefulWidget {
   /// Says how to fix the value; replaces [help] and turns the field red.
   final String? error;
   final String? prefix;
+
+  /// Icon in place of a text prefix (search fields).
+  final CodIcons? prefixIcon;
   final String? suffix;
   final bool multiline;
 
@@ -45,6 +51,9 @@ class CodTextField extends StatefulWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
+
+  /// Enter pressed on a single-line field.
+  final ValueChanged<String>? onSubmitted;
   final String? semanticLabel;
 
   @override
@@ -86,7 +95,7 @@ class _CodTextFieldState extends State<CodTextField> {
         ? CodShadows.focusRing(c, context.brightness)
         : (hasError ? [BoxShadow(color: c.danger, spreadRadius: 1)] : null);
     final textStyle = CodText.body.copyWith(color: widget.enabled ? c.text : c.textDisabled);
-    final hasAffix = widget.prefix != null || widget.suffix != null;
+    final hasAffix = widget.prefix != null || widget.prefixIcon != null || widget.suffix != null;
     final affixStyle = CodText.body.copyWith(color: c.textMuted, fontWeight: FontWeight.w600);
     final horizontal = hasAffix ? CodSpace.space3 : 14.0;
 
@@ -99,6 +108,7 @@ class _CodTextFieldState extends State<CodTextField> {
       maxLines: widget.multiline ? null : 1,
       minLines: widget.multiline ? 4 : 1,
       onChanged: widget.onChanged,
+      onSubmitted: widget.onSubmitted,
       style: textStyle,
       cursorColor: c.brandSecondary,
       decoration: InputDecoration(
@@ -123,6 +133,11 @@ class _CodTextFieldState extends State<CodTextField> {
       child: Row(
         crossAxisAlignment: widget.multiline ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
+          if (widget.prefixIcon != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: CodSpace.space3),
+              child: CodIcon(widget.prefixIcon!, color: c.textMuted),
+            ),
           if (widget.prefix != null)
             Padding(padding: const EdgeInsetsDirectional.only(start: CodSpace.space3), child: Text(widget.prefix!, style: affixStyle)),
           Expanded(child: field),

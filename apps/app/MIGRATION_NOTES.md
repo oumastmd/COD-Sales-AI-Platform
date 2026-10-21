@@ -40,6 +40,10 @@
 | Icônes du prototype | Neuf icônes absentes du design system, tracées dans la même grille (`assets/icons/extra/`) : soleil, sac (commandes), grille (Plus), lecture dans un cercle (démo), cadenas, pièce (coûts, payée), flèches circulaires (échange), document, moins | Le prototype gagne ; à proposer au design system |
 | Sens du texte | `dir="auto"` du prototype : `CodAutoText` donne au texte écrit par une cliente ou par l'IA le sens de son premier caractère fort ; les montants et pourcentages sont isolés en gauche-à-droite seulement en arabe (`context.ltr`) | Un texte français reste à gauche dans l'interface arabe ; « 129 DH » garde son ordre |
 | Chiffres du jour | Commandes = 14 + celles créées depuis le lancement (démo, saisie manuelle) ; chiffre du jour = 2 086 DH + leur total | Le prototype compte au plus une commande ajoutée (`id === 1049`) ; ici toutes |
+| Conversations | Desktop : liste (380 px) et conversation côte à côte, `/conversations` montre celle de Khadija (comme `convId` du prototype) ; mobile : la liste, puis la conversation comme écran à part (flèche de retour) ; ouvrir une conversation depuis la liste la remplace (pas de pile), depuis l'accueil elle s'empile | Comme `openConv()` |
+| Lecture | Afficher une conversation la marque lue (`markRead`), liste et compteurs se mettent à jour | Comme `openConv()` |
+| Fil de messages | Liste inversée : la conversation s'ouvre sur le dernier message et reste collée en bas ; bulles à 84 % (mobile) ou 62 % (bureau) de la largeur du fil, chacune se rétrécit à son texte | Comme `.body.rev` et `.msg` |
+| Photos | Dessins au trait du prototype (`CodJewelArt`) à la place des vraies photos, dans la couleur de la finition | À remplacer par les vraies photos (M5 suite) |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
 ## Composants : le prototype gagne sur le design system
@@ -87,6 +91,8 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 7 | Libellés de temps | Écrits à la main et pas toujours cohérents avec les heures : la question de Sanaa « il y a 2 h » pour un message de 19:41 (2 h 01), la demande de Meryem « il y a 3 h » pour 18:37 (3 h 05) | Libellés du prototype conservés (heures choisies en conséquence) |
 | 8 | Liste des conversations | La confirmation envoyée à la validation et la réponse relayée à une question ne font pas remonter la conversation ni changer son heure ; seuls les messages écrits dans la conversation et la prise de main le font | Reproduit ; question ci-dessous |
 | 9 | Annulation d'une validation | La confirmation est retirée de la conversation, mais ses 0,21 DH restent dans le coût du jour | Reproduit ; question ci-dessous |
+| 13 | Toast sur bureau | Il se pose en bas à droite et recouvre le bouton d'envoi du message pendant 3,8 s après « Prendre la main » | Comme le prototype |
+| 14 | Récapitulatif de commande | La mention « Vous pourrez ouvrir le colis avant de payer. » est toujours affichée, l'interrupteur « Ouverture du colis autorisée » des réglages ne la commande pas | Comme le prototype ; question ci-dessous |
 | 11 | Feuille du bas | La feuille du design system n'avait pas le bouton de fermeture que le prototype place à droite du titre | Ajouté à `CodSheet` (corrige l'étape 1) |
 | 12 | Toast | Hors d'un `Material`, son texte prenait le soulignement de débogage de Flutter dans l'application complète (invisible dans la galerie) | `Material` transparent autour du toast ; test de non-régression |
 | 10 | Livreur assigné automatiquement | Le prototype choisit Rapide Souss pour Agadir et Tiznit, Colis Atlas ailleurs (en dur) | Premier livreur qui dessert la ville, sinon le dernier : même résultat avec les données |
@@ -102,4 +108,5 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 2. Bac à sable : une demande d'échange doit-elle vraiment ajouter une entrée dans « À traiter par un humain » (le prototype l'annonce sans le faire) ?
 3. ~~Priorité~~ : la plateforme web (bureau) d'abord, puis le mobile (validé le 21/10) ; le code reste unique et adaptatif.
 4. Liste des conversations : une conversation doit-elle remonter en tête quand la confirmation de commande ou votre réponse à une question y est envoyée (le prototype la laisse à sa place) ?
-5. Annuler une validation dans les 5 secondes : la confirmation n'est pas partie ; faut-il retirer ses 0,21 DH du coût du jour (le prototype les garde) ?
+5. Réglages de l'IA > « Ouverture du colis autorisée » : doit-il retirer la mention « Vous pourrez ouvrir le colis avant de payer. » du récapitulatif (le prototype l'affiche toujours) ?
+6. Annuler une validation dans les 5 secondes : la confirmation n'est pas partie ; faut-il retirer ses 0,21 DH du coût du jour (le prototype les garde) ?

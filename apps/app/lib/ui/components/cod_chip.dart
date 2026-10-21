@@ -130,7 +130,9 @@ class CodTag extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[CodIcon(icon!, size: 12, color: fg), const SizedBox(width: CodSpace.space1)],
-          Text(label, style: CodText.labelSm.copyWith(letterSpacing: 0, color: fg)),
+          Flexible(
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: CodText.labelSm.copyWith(letterSpacing: 0, color: fg)),
+          ),
         ],
       ),
     );

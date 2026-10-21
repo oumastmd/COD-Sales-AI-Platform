@@ -956,4 +956,227 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeShortcutLock => 'Voir l’écran verrouillé';
+
+  @override
+  String get actionRetry => 'Réessayer';
+
+  @override
+  String get listErrorHint =>
+      'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.';
+
+  @override
+  String convCount(int count) {
+    return '$count au total';
+  }
+
+  @override
+  String get convSearchPlaceholder =>
+      'Rechercher une cliente, une ville, un bijou';
+
+  @override
+  String get convSearchLabel => 'Rechercher';
+
+  @override
+  String get convFilterAll => 'Toutes';
+
+  @override
+  String get convFilterUnread => 'Non lues';
+
+  @override
+  String get convFilterQuestions => 'Questions';
+
+  @override
+  String get convFilterToHandle => 'À traiter';
+
+  @override
+  String get convFilterWithOrder => 'Avec commande';
+
+  @override
+  String get convFilterSeller => 'Vous';
+
+  @override
+  String get convFilterAi => 'IA';
+
+  @override
+  String get modeSeller => 'Vous';
+
+  @override
+  String get modeWaiting => 'Question en attente';
+
+  @override
+  String get modeToHandle => 'À traiter';
+
+  @override
+  String get modeAiPaused => 'IA en pause';
+
+  @override
+  String get modeAi => 'IA';
+
+  @override
+  String previewAi(String text) {
+    return 'IA : $text';
+  }
+
+  @override
+  String previewSeller(String text) {
+    return 'Vous : $text';
+  }
+
+  @override
+  String previewVoice(String duration) {
+    return 'Vocal · $duration';
+  }
+
+  @override
+  String get previewPhoto => 'Photo envoyée';
+
+  @override
+  String get previewRecap => 'Récapitulatif de commande';
+
+  @override
+  String get convLoadError => 'Impossible de charger les conversations.';
+
+  @override
+  String get convEmptyTitle => 'Aucune conversation ici.';
+
+  @override
+  String get convEmptyHint => 'Changez de filtre ou de recherche.';
+
+  @override
+  String convOrderTag(int id, String status) {
+    return '#$id · $status';
+  }
+
+  @override
+  String convOrderTagTotal(int id, String status, String amount) {
+    return '#$id · $status · $amount';
+  }
+
+  @override
+  String get convAdArrival => 'Arrivée par une publicité';
+
+  @override
+  String convAdTitle(String name, String network, String format) {
+    return '« $name » · $network $format';
+  }
+
+  @override
+  String convAdProduct(String product, String date) {
+    return 'Produit reconnu : $product · $date';
+  }
+
+  @override
+  String convCostFree(String date, String amount) {
+    return 'Gratuit jusqu’au $date · $amount';
+  }
+
+  @override
+  String convCost(String amount) {
+    return 'Coût : $amount';
+  }
+
+  @override
+  String get whoAi => 'IA';
+
+  @override
+  String get whoAiTemplate => 'IA · confirmation automatique';
+
+  @override
+  String get whoSeller => 'Vous';
+
+  @override
+  String get whoSellerRelayed => 'Vous · reformulé par l’IA';
+
+  @override
+  String get convAiTyping => 'L’IA écrit…';
+
+  @override
+  String get voicePlay => 'Écouter le vocal';
+
+  @override
+  String get voicePause => 'Mettre en pause le vocal';
+
+  @override
+  String get transcriptShow => 'Lire la transcription';
+
+  @override
+  String get transcriptHide => 'Masquer la transcription';
+
+  @override
+  String get photoReal => 'Photo réelle';
+
+  @override
+  String get recapTitle => 'Récapitulatif de commande';
+
+  @override
+  String get recapTotal => 'Total';
+
+  @override
+  String get recapParcelOpening =>
+      'Vous pourrez ouvrir le colis avant de payer.';
+
+  @override
+  String get metaFree => 'Message gratuit';
+
+  @override
+  String get metaTemplate => 'Modèle WhatsApp';
+
+  @override
+  String get deliveryRead => 'Lu';
+
+  @override
+  String get deliveryDelivered => 'Livré';
+
+  @override
+  String get deliveryFailed => 'Échec';
+
+  @override
+  String get deliverySent => 'Envoyé';
+
+  @override
+  String get whyButton => 'Pourquoi cette réponse ?';
+
+  @override
+  String convComposePlaceholder(String name) {
+    return 'Écrire à $name…';
+  }
+
+  @override
+  String get convComposeLabel => 'Votre message';
+
+  @override
+  String get convSend => 'Envoyer';
+
+  @override
+  String get convSellerReplying =>
+      'Vous répondez. L’IA est en pause pour cette cliente.';
+
+  @override
+  String get convGiveBack => 'إرجاعها للمساعد';
+
+  @override
+  String get convTakeOver => 'تولّي المحادثة';
+
+  @override
+  String get convAiReplying => 'L’IA répond à cette cliente.';
+
+  @override
+  String get convAiPausedShop => 'L’IA est en pause pour toute la boutique.';
+
+  @override
+  String get convQuietNote =>
+      'Réponse prévue le matin : la cliente a été prévenue.';
+
+  @override
+  String get convWaiting => 'L’IA attend votre réponse pour continuer.';
+
+  @override
+  String get convToHandle => 'À traiter par un humain. L’IA ne promet rien.';
+
+  @override
+  String get toastTakenOver =>
+      'Vous avez la main. L’IA ne répond plus à cette cliente.';
+
+  @override
+  String get toastHandedBack => 'L’IA reprend la conversation.';
 }
