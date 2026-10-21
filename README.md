@@ -9,6 +9,7 @@ apps/api/      TypeScript backend (Fastify)
 apps/app/      Flutter app (web, Android, iOS)
 supabase/      Supabase config and SQL migrations
 evals/         Agent test scenarios and benchmark runner
+design-system/ Design system v1.0: brand book, tokens, components, screens
 docs/          Specification, analyses, architecture, tasks
 ```
 
@@ -41,6 +42,6 @@ flutter run -d chrome
 - [Architecture](docs/architecture.md) (FR)
 - [Technical requirements](docs/technical-requirements.md) (FR)
 - [Design system inputs](docs/design/) (FR): prompt and features/components
-- [Design system v1.0](docs/design/system/) (FR): brand book, tokens (CSS / JSON / Flutter), components, key screens
+- [Design system v1.0](design-system/) (FR): brand book, tokens (CSS / JSON / Flutter), components, key screens
 - [Tasks](docs/tasks.md) (FR)
 - [Changelog](CHANGELOG.md)
