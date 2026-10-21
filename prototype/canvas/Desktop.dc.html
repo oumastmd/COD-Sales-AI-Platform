@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>COD Agent — bureau</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Naskh+Arabic:wght@400..700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1280px; height: 800px; overflow: hidden; font-family: 'Instrument Sans', system-ui, sans-serif; color: #211d18; background: #fdf8f3">
+<dc-import name="Main" layout="desktop" theme="{{theme}}" langue="{{langue}}" heure="{{heure}}" etat="{{etat}}" depart="accueil" hint-size="1280px,800px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["clair","sombre"],"default":"clair"},"langue":{"editor":"enum","options":["français","arabe"],"default":"français"},"heure":{"editor":"enum","options":["soir","nuit"],"default":"soir"},"etat":{"editor":"enum","options":["normal","chargement","vide","erreur"],"default":"normal"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    return { theme: p.theme ?? 'clair', langue: p.langue ?? 'français', heure: p.heure ?? 'soir', etat: p.etat ?? 'normal' };
+  }
+}
+</script>
+</body>
+</html>

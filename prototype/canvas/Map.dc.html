@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte de navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1750px; height: 1240px; box-sizing: border-box; padding: 56px 64px; background: #fdf8f3; color: #211d18; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #625d56">COD Agent · prototype</span>
+      <h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 48px; line-height: 54px">Carte de navigation</h1>
+      <p style="margin: 0; color: #625d56; font-size: 16px; line-height: 24px; max-width: 760px">24 écrans, 5 entrées en barre du bas sur mobile, une barre latérale sur bureau. Chaque notification et chaque élément de l’accueil mènent à l’écran où l’on agit.</p>
+    </div>
+    <div style="display: flex; gap: 16px; font-size: 13px; color: #625d56">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #1a2f56"></span>Barre de navigation</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: #c6952c"></span>Écran ajouté</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid #8c8780"></span>Sous-écran</span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+    <sc-for list="{{cols}}" as="c" hint-placeholder-count="6">
+      <div style="display: flex; flex-direction: column; gap: 10px; background: #ffffff; border: 1px solid #e7e3dd; border-radius: 16px; padding: 16px">
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #625d56">{{c.group}}</div>
+        <sc-for list="{{c.items}}" as="s">
+          <div style="display: flex; flex-direction: column; gap: 6px; border-radius: 12px; padding: 10px 12px; background: {{s.bg}}; color: {{s.fg}}; border: 1.5px solid {{s.bc}}">
+            <span style="font-size: 14px; font-weight: 600; line-height: 18px">{{s.name}}</span>
+            <span style="font-size: 12px; line-height: 16px; opacity: .85">→ {{s.to}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px">
+    <h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Les 11 relations, telles qu’elles vivent dans le prototype</h2>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px">
+      <sc-for list="{{flows}}" as="f" hint-placeholder-count="6">
+        <div style="display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #e7e3dd; border-radius: 12px; padding: 10px 14px; flex-wrap: wrap">
+          <span style="font-size: 12px; font-weight: 700; color: #7f5d09; min-width: 22px">{{f.n}}</span>
+          <span style="font-size: 14px; font-weight: 600; min-width: 150px">{{f.name}}</span>
+          <sc-for list="{{f.steps}}" as="x">
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px"><span style="background: #f5f0eb; border-radius: 6px; padding: 3px 8px">{{x.t}}</span><span style="color: #8c8780">{{x.arrow}}</span></span>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1750,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const N = { bg: '#1a2f56', fg: '#ffffff', bc: '#1a2f56' };
+    const A = { bg: '#fff6e5', fg: '#5d4304', bc: '#c6952c' };
+    const S = { bg: '#ffffff', fg: '#211d18', bc: '#d5d1cb' };
+    const it = (name, to, k) => Object.assign({ name, to }, k);
+    const cols = [
+      { group: 'Entrées', items: [
+        it('Premier lancement', '3 écrans, puis Connexion', S), it('Connexion', 'Accueil', S),
+        it('Écran verrouillé', 'Questions de l’IA · Validation', A), it('Notification dans l’app', 'Conversation · Questions · Validation', A) ] },
+      { group: 'Accueil', items: [
+        it('Accueil', 'Questions · Validation · À traiter · Activité · Coûts · Statistiques', N),
+        it('Pouls de l’IA', 'Conversations filtrées « IA »', A), it('Centre de notifications', 'l’écran de chaque alerte', A),
+        it('Démo guidée', 'parcours de 3 min', A) ] },
+      { group: 'Conversations', items: [
+        it('Conversations', 'Conversation', N), it('Conversation', 'Commande · Questions de l’IA', S),
+        it('Questions de l’IA', 'Conversation · Appris · Villes · Règles', S), it('À traiter par un humain', 'Conversation · Commande', S) ] },
+      { group: 'Commandes', items: [
+        it('Commandes (statuts / Kanban)', 'Détail · Validation · Export', N), it('Validation des commandes', 'Commandes · Conversation', S),
+        it('Détail d’une commande', 'Conversation · statut · livreur', S), it('Livreurs et export', 'fichier CSV / Excel', S) ] },
+      { group: 'Catalogue', items: [
+        it('Catalogue', 'Fiche · Packs et offres', N), it('Fiche d’un bijou', 'variantes, photos, stock', S),
+        it('Packs et offres', 'feuille « Créer une offre »', S), it('Villes et livraison', 'feuille « Ajouter une ville »', S) ] },
+      { group: 'Plus', items: [
+        it('Plus', 'tous les écrans ci-dessous', N), it('Réglages de l’IA', 'Règles · Appris · Bac à sable', S),
+        it('Qualité et règles', 'À traiter par un humain', S), it('Ce que l’IA a appris', '—', S),
+        it('Bac à sable', 'Questions de l’IA (réponse bloquée)', S), it('Coûts', 'Conversation la plus coûteuse', S), it('Statistiques', '—', S) ] }
+    ];
+    const flow = (n, name, steps) => ({ n, name, steps: steps.map((t, i) => ({ t, arrow: i < steps.length - 1 ? '→' : '' })) });
+    const flows = [
+      flow(1, 'Question de l’IA', ['Notification', 'Questions de l’IA', 'Réponse', 'Conversation', 'Ce que l’IA a appris']),
+      flow(2, 'Nouvelle commande', ['Cliente confirme', 'À valider + compteur', 'Notification', 'Validation', 'Confirmée', 'Message dans la conversation']),
+      flow(3, 'Ville inconnue', ['Question « Ville inconnue »', 'Tarif et délai dans la carte', 'Villes et livraison']),
+      flow(4, 'Réponse bloquée', ['Bac à sable', 'Journal « Bloqué »', 'Question de l’IA', 'Qualité et règles']),
+      flow(5, 'Photo manquante', ['Catalogue (alerte)', 'Fiche du bijou', 'Ajouter la photo']),
+      flow(6, 'Prendre la main', ['Conversation', 'Vous répondez', 'Rendre la main à l’IA']),
+      flow(7, 'Pause globale', ['Accueil, barre latérale ou Réglages', 'Bandeau rouge partout', 'Réactiver']),
+      flow(8, 'Horaires calmes', ['Simuler la nuit', 'Bandeau nuit', 'Notifications gardées pour 08:00']),
+      flow(9, 'Échange ou réclamation', ['Conversation', 'À traiter par un humain', 'Marquer comme traité']),
+      flow(10, 'Coûts', ['Coût par conversation', 'Coût par commande', 'Écran Coûts · part gratuite']),
+      flow(11, 'Accueil', ['Chaque tuile', 'l’écran où l’on agit'])
+    ];
+    return { cols, flows };
+  }
+}
+</script>
+</body>
+</html>
