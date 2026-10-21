@@ -113,5 +113,323 @@
   },
   "@phonePrefix": {
     "description": "Fixed Moroccan prefix of phone fields."
-  }
+  },
+  "timeJustNow": "à l’instant",
+  "timeYesterday": "hier",
+  "timeToday": "Aujourd’hui",
+  "timeAgo": "il y a {duration}",
+  "@timeAgo": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes}",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationDays": "{days} j",
+  "@durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderStatusNew": "Nouvelle",
+  "orderStatusToValidate": "À valider",
+  "orderStatusConfirmed": "Confirmée",
+  "orderStatusPreparing": "En préparation",
+  "orderStatusShipped": "Expédiée",
+  "orderStatusDelivered": "Livrée",
+  "orderStatusPaid": "Payée",
+  "orderStatusUnreachable": "Injoignable",
+  "orderStatusPostponed": "Reportée",
+  "orderStatusCancelled": "Annulée",
+  "orderStatusReturned": "Refusée / Retournée",
+  "orderStatusDuplicate": "Doublon suspect",
+  "metalGold": "Doré",
+  "metalSilver": "Argenté",
+  "metalRose": "Or rose",
+  "metalGoldFeminine": "dorée",
+  "metalSilverFeminine": "argentée",
+  "metalRoseFeminine": "or rose",
+  "languageDarijaLatin": "Darija latine",
+  "languageDarijaArabic": "Darija arabe",
+  "languageFrench": "Français",
+  "escalationReasonUnknown": "Question inconnue",
+  "escalationReasonCity": "Ville inconnue",
+  "escalationReasonBlocked": "Réponse bloquée",
+  "escalationReasonComplaint": "Réclamation",
+  "humanKindComplaint": "Réclamation",
+  "humanKindExchange": "Échange",
+  "humanKindReturn": "Retour",
+  "adNetworkInstagram": "Instagram",
+  "adNetworkFacebook": "Facebook",
+  "adFormatStory": "Story",
+  "adFormatReel": "Reel",
+  "adFormatPost": "Publication",
+  "orderEventCreated": "L’IA a créé la commande après la confirmation de la cliente",
+  "orderEventValidated": "Vous avez validé la commande · confirmation envoyée",
+  "orderEventCourierPreparing": "Livreur assigné : {courier} · en préparation",
+  "@orderEventCourierPreparing": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventPickedUp": "Colis récupéré par {courier}",
+  "@orderEventPickedUp": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventDelivered": "Livrée à la cliente",
+  "orderEventPaid": "Paiement encaissé : {amount}",
+  "@orderEventPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventDuplicateCheck": "Contrôle : {note}",
+  "@orderEventDuplicateCheck": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventStatus": "Statut : {status}",
+  "@orderEventStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCourier": "Livreur assigné : {courier}",
+  "@orderEventCourier": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventManual": "Vous avez créé la commande manuellement",
+  "systemAdArrival": "Arrivée par la pub « {ad} » · {network}",
+  "@systemAdArrival": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      },
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "systemEscalated": "Question envoyée à la vendeuse · {reason}",
+  "@systemEscalated": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "systemAwaitingPhone": "L’IA attend le numéro de téléphone · commande #{id} « {status} »",
+  "@systemAwaitingPhone": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemIncompleteDetails": "Commande #{id} « {status} » · informations incomplètes",
+  "@systemIncompleteDetails": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemTakenOver": "Vous avez pris la main · l’IA est en pause pour cette cliente",
+  "systemHandedBack": "Vous avez rendu la main à l’IA",
+  "systemOrderCreated": "L’IA a créé la commande #{id} · {status}",
+  "@systemOrderCreated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemReplyBlocked": "Contrôle : réponse bloquée (« {word} ») · rien n’a été envoyé",
+  "@systemReplyBlocked": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "systemRoutedToHuman": "Envoyée dans « À traiter par un humain » · {kind}",
+  "@systemRoutedToHuman": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOrderAwaitingPhone": "L’IA a créé la commande #{id} · {customer} · en attente du téléphone",
+  "@activityOrderAwaitingPhone": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityAiAsked": "L’IA a répondu à {customer} puis vous a posé une question",
+  "@activityAiAsked": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOrderToValidate": "Commande #{id} confirmée par {customer} · {amount} à valider",
+  "@activityOrderToValidate": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReplyBlocked": "Contrôle : réponse bloquée (« {word} ») pour {customer}",
+  "@activityReplyBlocked": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityPhotoSent": "Photo {product} {metal} envoyée à {customer}",
+  "@activityPhotoSent": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "metal": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerAnswered": "Vous avez répondu à {customer}",
+  "@activitySellerAnswered": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerAnsweredRemembered": "Vous avez répondu à {customer} · retenu pour toutes",
+  "@activitySellerAnsweredRemembered": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerValidated": "Vous avez validé la commande #{id} · {customer}",
+  "@activitySellerValidated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "testCustomer": "une cliente test",
+  "learnedFrom": "Réponse à {customer}",
+  "@learnedFrom": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "offerDates": "Du {from} au {to}",
+  "@offerDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "packSold": "{count} {gender, select, masculine{vendus} other{vendues}} ce mois",
+  "@packSold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "packSoldNew": "Nouvelle"
 }

@@ -691,6 +691,444 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'+212'**
   String get phonePrefix;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'à l’instant'**
+  String get timeJustNow;
+
+  /// No description provided for @timeYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'hier'**
+  String get timeYesterday;
+
+  /// No description provided for @timeToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get timeToday;
+
+  /// No description provided for @timeAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {duration}'**
+  String timeAgo(String duration);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h {minutes}'**
+  String durationHoursMinutes(int hours, String minutes);
+
+  /// No description provided for @durationDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} j'**
+  String durationDays(int days);
+
+  /// No description provided for @orderStatusNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get orderStatusNew;
+
+  /// No description provided for @orderStatusToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get orderStatusToValidate;
+
+  /// No description provided for @orderStatusConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmée'**
+  String get orderStatusConfirmed;
+
+  /// No description provided for @orderStatusPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En préparation'**
+  String get orderStatusPreparing;
+
+  /// No description provided for @orderStatusShipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expédiée'**
+  String get orderStatusShipped;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée'**
+  String get orderStatusPaid;
+
+  /// No description provided for @orderStatusUnreachable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Injoignable'**
+  String get orderStatusUnreachable;
+
+  /// No description provided for @orderStatusPostponed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reportée'**
+  String get orderStatusPostponed;
+
+  /// No description provided for @orderStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get orderStatusCancelled;
+
+  /// No description provided for @orderStatusReturned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée / Retournée'**
+  String get orderStatusReturned;
+
+  /// No description provided for @orderStatusDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doublon suspect'**
+  String get orderStatusDuplicate;
+
+  /// No description provided for @metalGold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doré'**
+  String get metalGold;
+
+  /// No description provided for @metalSilver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argenté'**
+  String get metalSilver;
+
+  /// No description provided for @metalRose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Or rose'**
+  String get metalRose;
+
+  /// No description provided for @metalGoldFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'dorée'**
+  String get metalGoldFeminine;
+
+  /// No description provided for @metalSilverFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'argentée'**
+  String get metalSilverFeminine;
+
+  /// No description provided for @metalRoseFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'or rose'**
+  String get metalRoseFeminine;
+
+  /// No description provided for @languageDarijaLatin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Darija latine'**
+  String get languageDarijaLatin;
+
+  /// No description provided for @languageDarijaArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Darija arabe'**
+  String get languageDarijaArabic;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// No description provided for @escalationReasonUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question inconnue'**
+  String get escalationReasonUnknown;
+
+  /// No description provided for @escalationReasonCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville inconnue'**
+  String get escalationReasonCity;
+
+  /// No description provided for @escalationReasonBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse bloquée'**
+  String get escalationReasonBlocked;
+
+  /// No description provided for @escalationReasonComplaint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation'**
+  String get escalationReasonComplaint;
+
+  /// No description provided for @humanKindComplaint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation'**
+  String get humanKindComplaint;
+
+  /// No description provided for @humanKindExchange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échange'**
+  String get humanKindExchange;
+
+  /// No description provided for @humanKindReturn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get humanKindReturn;
+
+  /// No description provided for @adNetworkInstagram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instagram'**
+  String get adNetworkInstagram;
+
+  /// No description provided for @adNetworkFacebook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facebook'**
+  String get adNetworkFacebook;
+
+  /// No description provided for @adFormatStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Story'**
+  String get adFormatStory;
+
+  /// No description provided for @adFormatReel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reel'**
+  String get adFormatReel;
+
+  /// No description provided for @adFormatPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get adFormatPost;
+
+  /// No description provided for @orderEventCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande après la confirmation de la cliente'**
+  String get orderEventCreated;
+
+  /// No description provided for @orderEventValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez validé la commande · confirmation envoyée'**
+  String get orderEventValidated;
+
+  /// No description provided for @orderEventCourierPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : {courier} · en préparation'**
+  String orderEventCourierPreparing(String courier);
+
+  /// No description provided for @orderEventPickedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis récupéré par {courier}'**
+  String orderEventPickedUp(String courier);
+
+  /// No description provided for @orderEventDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée à la cliente'**
+  String get orderEventDelivered;
+
+  /// No description provided for @orderEventPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement encaissé : {amount}'**
+  String orderEventPaid(String amount);
+
+  /// No description provided for @orderEventDuplicateCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : {note}'**
+  String orderEventDuplicateCheck(String note);
+
+  /// No description provided for @orderEventStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut : {status}'**
+  String orderEventStatus(String status);
+
+  /// No description provided for @orderEventCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : {courier}'**
+  String orderEventCourier(String courier);
+
+  /// No description provided for @orderEventManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez créé la commande manuellement'**
+  String get orderEventManual;
+
+  /// No description provided for @systemAdArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée par la pub « {ad} » · {network}'**
+  String systemAdArrival(String ad, String network);
+
+  /// No description provided for @systemEscalated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question envoyée à la vendeuse · {reason}'**
+  String systemEscalated(String reason);
+
+  /// No description provided for @systemAwaitingPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA attend le numéro de téléphone · commande #{id} « {status} »'**
+  String systemAwaitingPhone(int id, String status);
+
+  /// No description provided for @systemIncompleteDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{id} « {status} » · informations incomplètes'**
+  String systemIncompleteDetails(int id, String status);
+
+  /// No description provided for @systemTakenOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez pris la main · l’IA est en pause pour cette cliente'**
+  String get systemTakenOver;
+
+  /// No description provided for @systemHandedBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez rendu la main à l’IA'**
+  String get systemHandedBack;
+
+  /// No description provided for @systemOrderCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande #{id} · {status}'**
+  String systemOrderCreated(int id, String status);
+
+  /// No description provided for @systemReplyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : réponse bloquée (« {word} ») · rien n’a été envoyé'**
+  String systemReplyBlocked(String word);
+
+  /// No description provided for @systemRoutedToHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée dans « À traiter par un humain » · {kind}'**
+  String systemRoutedToHuman(String kind);
+
+  /// No description provided for @activityOrderAwaitingPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande #{id} · {customer} · en attente du téléphone'**
+  String activityOrderAwaitingPhone(int id, String customer);
+
+  /// No description provided for @activityAiAsked.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a répondu à {customer} puis vous a posé une question'**
+  String activityAiAsked(String customer);
+
+  /// No description provided for @activityOrderToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{id} confirmée par {customer} · {amount} à valider'**
+  String activityOrderToValidate(int id, String customer, String amount);
+
+  /// No description provided for @activityReplyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : réponse bloquée (« {word} ») pour {customer}'**
+  String activityReplyBlocked(String word, String customer);
+
+  /// No description provided for @activityPhotoSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {product} {metal} envoyée à {customer}'**
+  String activityPhotoSent(String product, String metal, String customer);
+
+  /// No description provided for @activitySellerAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez répondu à {customer}'**
+  String activitySellerAnswered(String customer);
+
+  /// No description provided for @activitySellerAnsweredRemembered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez répondu à {customer} · retenu pour toutes'**
+  String activitySellerAnsweredRemembered(String customer);
+
+  /// No description provided for @activitySellerValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez validé la commande #{id} · {customer}'**
+  String activitySellerValidated(int id, String customer);
+
+  /// No description provided for @testCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'une cliente test'**
+  String get testCustomer;
+
+  /// No description provided for @learnedFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse à {customer}'**
+  String learnedFrom(String customer);
+
+  /// No description provided for @offerDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to}'**
+  String offerDates(String from, String to);
+
+  /// No description provided for @packSold.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} {gender, select, masculine{vendus} other{vendues}} ce mois'**
+  String packSold(int count, String gender);
+
+  /// No description provided for @packSoldNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get packSoldNew;
 }
 
 class _AppLocalizationsDelegate

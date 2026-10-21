@@ -314,4 +314,288 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get phonePrefix => '+212';
+
+  @override
+  String get timeJustNow => 'à l’instant';
+
+  @override
+  String get timeYesterday => 'hier';
+
+  @override
+  String get timeToday => 'Aujourd’hui';
+
+  @override
+  String timeAgo(String duration) {
+    return 'il y a $duration';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String durationHoursMinutes(int hours, String minutes) {
+    return '$hours h $minutes';
+  }
+
+  @override
+  String durationDays(int days) {
+    return '$days j';
+  }
+
+  @override
+  String get orderStatusNew => 'Nouvelle';
+
+  @override
+  String get orderStatusToValidate => 'À valider';
+
+  @override
+  String get orderStatusConfirmed => 'Confirmée';
+
+  @override
+  String get orderStatusPreparing => 'En préparation';
+
+  @override
+  String get orderStatusShipped => 'Expédiée';
+
+  @override
+  String get orderStatusDelivered => 'Livrée';
+
+  @override
+  String get orderStatusPaid => 'Payée';
+
+  @override
+  String get orderStatusUnreachable => 'Injoignable';
+
+  @override
+  String get orderStatusPostponed => 'Reportée';
+
+  @override
+  String get orderStatusCancelled => 'Annulée';
+
+  @override
+  String get orderStatusReturned => 'Refusée / Retournée';
+
+  @override
+  String get orderStatusDuplicate => 'Doublon suspect';
+
+  @override
+  String get metalGold => 'Doré';
+
+  @override
+  String get metalSilver => 'Argenté';
+
+  @override
+  String get metalRose => 'Or rose';
+
+  @override
+  String get metalGoldFeminine => 'dorée';
+
+  @override
+  String get metalSilverFeminine => 'argentée';
+
+  @override
+  String get metalRoseFeminine => 'or rose';
+
+  @override
+  String get languageDarijaLatin => 'Darija latine';
+
+  @override
+  String get languageDarijaArabic => 'Darija arabe';
+
+  @override
+  String get languageFrench => 'Français';
+
+  @override
+  String get escalationReasonUnknown => 'Question inconnue';
+
+  @override
+  String get escalationReasonCity => 'Ville inconnue';
+
+  @override
+  String get escalationReasonBlocked => 'Réponse bloquée';
+
+  @override
+  String get escalationReasonComplaint => 'Réclamation';
+
+  @override
+  String get humanKindComplaint => 'Réclamation';
+
+  @override
+  String get humanKindExchange => 'Échange';
+
+  @override
+  String get humanKindReturn => 'Retour';
+
+  @override
+  String get adNetworkInstagram => 'Instagram';
+
+  @override
+  String get adNetworkFacebook => 'Facebook';
+
+  @override
+  String get adFormatStory => 'Story';
+
+  @override
+  String get adFormatReel => 'Reel';
+
+  @override
+  String get adFormatPost => 'Publication';
+
+  @override
+  String get orderEventCreated =>
+      'L’IA a créé la commande après la confirmation de la cliente';
+
+  @override
+  String get orderEventValidated =>
+      'Vous avez validé la commande · confirmation envoyée';
+
+  @override
+  String orderEventCourierPreparing(String courier) {
+    return 'Livreur assigné : $courier · en préparation';
+  }
+
+  @override
+  String orderEventPickedUp(String courier) {
+    return 'Colis récupéré par $courier';
+  }
+
+  @override
+  String get orderEventDelivered => 'Livrée à la cliente';
+
+  @override
+  String orderEventPaid(String amount) {
+    return 'Paiement encaissé : $amount';
+  }
+
+  @override
+  String orderEventDuplicateCheck(String note) {
+    return 'Contrôle : $note';
+  }
+
+  @override
+  String orderEventStatus(String status) {
+    return 'Statut : $status';
+  }
+
+  @override
+  String orderEventCourier(String courier) {
+    return 'Livreur assigné : $courier';
+  }
+
+  @override
+  String get orderEventManual => 'Vous avez créé la commande manuellement';
+
+  @override
+  String systemAdArrival(String ad, String network) {
+    return 'Arrivée par la pub « $ad » · $network';
+  }
+
+  @override
+  String systemEscalated(String reason) {
+    return 'Question envoyée à la vendeuse · $reason';
+  }
+
+  @override
+  String systemAwaitingPhone(int id, String status) {
+    return 'L’IA attend le numéro de téléphone · commande #$id « $status »';
+  }
+
+  @override
+  String systemIncompleteDetails(int id, String status) {
+    return 'Commande #$id « $status » · informations incomplètes';
+  }
+
+  @override
+  String get systemTakenOver =>
+      'Vous avez pris la main · l’IA est en pause pour cette cliente';
+
+  @override
+  String get systemHandedBack => 'Vous avez rendu la main à l’IA';
+
+  @override
+  String systemOrderCreated(int id, String status) {
+    return 'L’IA a créé la commande #$id · $status';
+  }
+
+  @override
+  String systemReplyBlocked(String word) {
+    return 'Contrôle : réponse bloquée (« $word ») · rien n’a été envoyé';
+  }
+
+  @override
+  String systemRoutedToHuman(String kind) {
+    return 'Envoyée dans « À traiter par un humain » · $kind';
+  }
+
+  @override
+  String activityOrderAwaitingPhone(int id, String customer) {
+    return 'L’IA a créé la commande #$id · $customer · en attente du téléphone';
+  }
+
+  @override
+  String activityAiAsked(String customer) {
+    return 'L’IA a répondu à $customer puis vous a posé une question';
+  }
+
+  @override
+  String activityOrderToValidate(int id, String customer, String amount) {
+    return 'Commande #$id confirmée par $customer · $amount à valider';
+  }
+
+  @override
+  String activityReplyBlocked(String word, String customer) {
+    return 'Contrôle : réponse bloquée (« $word ») pour $customer';
+  }
+
+  @override
+  String activityPhotoSent(String product, String metal, String customer) {
+    return 'Photo $product $metal envoyée à $customer';
+  }
+
+  @override
+  String activitySellerAnswered(String customer) {
+    return 'Vous avez répondu à $customer';
+  }
+
+  @override
+  String activitySellerAnsweredRemembered(String customer) {
+    return 'Vous avez répondu à $customer · retenu pour toutes';
+  }
+
+  @override
+  String activitySellerValidated(int id, String customer) {
+    return 'Vous avez validé la commande #$id · $customer';
+  }
+
+  @override
+  String get testCustomer => 'une cliente test';
+
+  @override
+  String learnedFrom(String customer) {
+    return 'Réponse à $customer';
+  }
+
+  @override
+  String offerDates(String from, String to) {
+    return 'Du $from au $to';
+  }
+
+  @override
+  String packSold(int count, String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'masculine': 'vendus',
+      'other': 'vendues',
+    });
+    return '$count $_temp0 ce mois';
+  }
+
+  @override
+  String get packSoldNew => 'Nouvelle';
 }

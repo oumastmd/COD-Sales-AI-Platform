@@ -14,7 +14,6 @@
 | Thème au démarrage | Clair (`ThemeMode.light`) | Le prototype s'ouvre en clair ; la bascule viendra avec les états transverses (étape 7) |
 | Traduction | ARB `lib/l10n/app_fr.arb` (modèle) et `app_ar.arb` (partiel) ; fichiers générés dans `lib/l10n/` et commités | Français d'abord, structure prête pour l'arabe |
 | Web | Toujours construire avec `flutter build web --no-web-resources-cdn` | Sans cette option, CanvasKit est chargé depuis le CDN de Google : contraire à « aucun appel réseau ». Vérifié : 0 requête hors de l'application |
-
 | Tokens manquants | `lib/theme/cod_tokens.dart` : ombres, anneau de focus, tailles, mise en page, points de rupture et opacités transcrits de `tokens.json` (absents de `cod_theme.dart`), plus `CodProto` pour les dimensions du prototype hors échelle | Aucune valeur en dur dans les écrans |
 | Seuil mobile / bureau | **1024 px** (`CodBreakpoint.desktop`) | Largeur où le design system passe à la barre latérale (validé le 21/10) |
 | Focus | Anneau or pour le focus clavier seulement (`:focus-visible`) ; les champs le montrent à chaque focus, comme `.inp:focus` du prototype | Fidèle au prototype |
@@ -22,6 +21,14 @@
 | Illustrations | Recolorées en sombre à l'affichage (`ColorMapper` de flutter_svg : chaque couleur du fichier → son token) | Les fichiers n'existent qu'en couleurs claires |
 | Toasts | `codToastProvider` (Riverpod) : un seul à la fois, 3,8 s, 5 s avec la barre d'annulation ; `CodToastHost` au-dessus de l'application | Comme `toast()` du prototype |
 | Galerie | Page interne `/galerie` : chaque composant dans tous ses états, clair et sombre côte à côte sur bureau | Contrôle de l'étape 1 ; à masquer avant la production (M8) |
+| Données | 11 interfaces de dépôt (`lib/data/repositories/`) qui exposent des `Stream` ; une seule base en mémoire (`MockStore`) partagée par les implémentations `Mock…` ; injection par Riverpod (`lib/data/providers.dart`) | Les écrans ne connaissent que les interfaces ; Supabase et l'API les remplaceront sans toucher aux écrans |
+| Port des données | Tableaux du prototype recopiés à l'identique ; `rnd`, `buildProducts`, `mkOrder`, `buildConvs` et `COSTS` portés comme fonctions | Vérifié valeur par valeur : `tools/prototype-viewer/export-data.mjs` exporte l'état initial du prototype, `test/data/prototype_parity_test.dart` le compare aux données simulées |
+| Horloge | `clockProvider`, fixé au mercredi 21 octobre 2026 à 21:42 ; heures de la boutique stockées en UTC | Aucun décalage de fuseau ni d'heure d'été ; la démo avance l'horloge |
+| Âges et heures | Calculés depuis l'horloge (« il y a 2 h 40 », « hier », « 21:33 ») au lieu des libellés écrits à la main | Les questions de l'IA et les demandes « À traiter » reçoivent l'heure qui redonne exactement leur libellé (« il y a 2 h » : 19:42) |
+| Textes de l'application | Historique des commandes, lignes système des conversations, activité de l'accueil, statuts, métaux : **types** dans les données, phrases dans les ARB (`lib/ui/labels/`) | Traduisibles en arabe. Ce qu'écrivent la cliente, l'IA ou la vendeuse (messages, « pourquoi », résumés, fiches) reste une donnée |
+| Séparateur de milliers | **U+00A0** (espace insécable) au lieu de U+202F | U+202F manque dans les sous-ensembles de polices : Flutter web irait chercher une police de secours sur Internet. Écart visuel de quelques dixièmes de pixel sur « 1 500 DH » |
+| Espaces insécables | U+00A0 avant « : », dans « » et entre un nombre et son unité, dans les textes ARB | Typographie française ; le prototype met des espaces simples |
+| Identifiants créés | Compteurs (`L8`, `p9`, `o4`, `cr3`, `km1`) au lieu de `Date.now()` | Données déterministes, tests reproductibles |
 
 ## Composants : le prototype gagne sur le design system
 
@@ -49,7 +56,8 @@ Non implémentés, car aucun écran du prototype ne s'en sert : onglets soulign�
 
 | Étape | Sujet | Proposition |
 |---|---|---|
-| 2 (formats) | Les sous-ensembles de polices couvrent les 61 caractères non ASCII du prototype **sauf U+202F** (espace fine insécable, séparateur de milliers « 1 024 DH ») | Sans glyphe, Flutter web irait chercher une police de secours sur Internet. Options : espace insécable U+00A0 à la place, ou polices complètes de google/fonts |
+| 6 | Bac à sable : la simulation des réponses (`sbSend`) | Portée avec l'écran, à l'étape 6 |
+| 8 | Données de la démo (conversation de Rania `c0`, question `e0`, commande `#1049`) | Portées avec le scénario, à l'étape 8 |
 
 ## Écarts relevés dans les sources
 
@@ -62,6 +70,11 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 3 | Bac à sable | « Bghit nbeddel l'bague » affiche « Conversation placée dans « À traiter par un humain » », mais la file « À traiter par un humain » ne change pas (le compteur reste à 3) | Reproduire le prototype ; question ci-dessous |
 | 4 | Kanban, bureau | 7 colonnes dans le prototype (« Livrée · Payée » regroupées, « Exceptions »), 11 dans la fiche ScreenKanban du design system | Le prototype gagne |
 | 5 | Plan de développement / brief | Le plan prévoit `supabase_flutter`, l'authentification et le temps réel en M5 ; le brief les exclut (données simulées, aucun réseau) | Le brief s'applique sur cette branche |
+| 6 | Brief §6 | « 25 conversations » : le prototype en a **24** au départ ; la 25e (Rania, `k1`) n'existe que pendant la démo (« 24 au total » dans la liste) | Le prototype gagne : 24 |
+| 7 | Libellés de temps | Écrits à la main et pas toujours cohérents avec les heures : la question de Sanaa « il y a 2 h » pour un message de 19:41 (2 h 01), la demande de Meryem « il y a 3 h » pour 18:37 (3 h 05) | Libellés du prototype conservés (heures choisies en conséquence) |
+| 8 | Liste des conversations | La confirmation envoyée à la validation et la réponse relayée à une question ne font pas remonter la conversation ni changer son heure ; seuls les messages écrits dans la conversation et la prise de main le font | Reproduit ; question ci-dessous |
+| 9 | Annulation d'une validation | La confirmation est retirée de la conversation, mais ses 0,21 DH restent dans le coût du jour | Reproduit ; question ci-dessous |
+| 10 | Livreur assigné automatiquement | Le prototype choisit Rapide Souss pour Agadir et Tiznit, Colis Atlas ailleurs (en dur) | Premier livreur qui dessert la ville, sinon le dernier : même résultat avec les données |
 
 ## Sources (design system, prototype)
 
@@ -73,3 +86,5 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 1. Barre latérale : 268 px (prototype) retenu par défaut ; à confirmer.
 2. Bac à sable : une demande d'échange doit-elle vraiment ajouter une entrée dans « À traiter par un humain » (le prototype l'annonce sans le faire) ?
 3. ~~Priorité~~ : la plateforme web (bureau) d'abord, puis le mobile (validé le 21/10) ; le code reste unique et adaptatif.
+4. Liste des conversations : une conversation doit-elle remonter en tête quand la confirmation de commande ou votre réponse à une question y est envoyée (le prototype la laisse à sa place) ?
+5. Annuler une validation dans les 5 secondes : la confirmation n'est pas partie ; faut-il retirer ses 0,21 DH du coût du jour (le prototype les garde) ?

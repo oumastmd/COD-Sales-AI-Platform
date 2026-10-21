@@ -1,0 +1,4400 @@
+{
+ "now": 1302,
+ "rnd": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0.9216903898159217
+  ],
+  [
+   2,
+   0.05721816934965318
+  ],
+  [
+   3,
+   0.5582225885809748
+  ],
+  [
+   40,
+   0.5966541283705737
+  ],
+  [
+   90,
+   0.8154144727996027
+  ],
+  [
+   117,
+   0.9163757621208788
+  ],
+  [
+   9999,
+   0.14187936780945165
+  ]
+ ],
+ "formats": {
+  "fmtNum": [
+   [
+    0,
+    "0"
+   ],
+   [
+    7,
+    "7"
+   ],
+   [
+    19,
+    "19"
+   ],
+   [
+    129,
+    "129"
+   ],
+   [
+    1024,
+    "1 024"
+   ],
+   [
+    1500,
+    "1 500"
+   ],
+   [
+    2086,
+    "2 086"
+   ],
+   [
+    12345.5,
+    "12 345,50"
+   ],
+   [
+    1.35,
+    "1,35"
+   ],
+   [
+    0.21,
+    "0,21"
+   ],
+   [
+    -42,
+    "−42"
+   ],
+   [
+    1234567,
+    "1 234 567"
+   ]
+  ],
+  "dh": [
+   [
+    0,
+    "0 DH"
+   ],
+   [
+    7,
+    "7 DH"
+   ],
+   [
+    19,
+    "19 DH"
+   ],
+   [
+    129,
+    "129 DH"
+   ],
+   [
+    1024,
+    "1 024 DH"
+   ],
+   [
+    1500,
+    "1 500 DH"
+   ],
+   [
+    2086,
+    "2 086 DH"
+   ],
+   [
+    12345.5,
+    "12 345,50 DH"
+   ],
+   [
+    1.35,
+    "1,35 DH"
+   ],
+   [
+    0.21,
+    "0,21 DH"
+   ],
+   [
+    -42,
+    "−42 DH"
+   ],
+   [
+    1234567,
+    "1 234 567 DH"
+   ]
+  ],
+  "dh2": [
+   [
+    0,
+    "0,00 DH"
+   ],
+   [
+    1.35,
+    "1,35 DH"
+   ],
+   [
+    6.1,
+    "6,10 DH"
+   ],
+   [
+    24.3,
+    "24,30 DH"
+   ],
+   [
+    1234.5,
+    "1234,50 DH"
+   ]
+  ],
+  "hhmm": [
+   [
+    0,
+    "00:00"
+   ],
+   [
+    59,
+    "00:59"
+   ],
+   [
+    1302,
+    "21:42"
+   ],
+   [
+    1512,
+    "01:12"
+   ],
+   [
+    -1,
+    "23:59"
+   ]
+  ]
+ },
+ "products": [
+  {
+   "id": "p1",
+   "name": "Bague Soleil",
+   "cat": "bague",
+   "price": 129,
+   "best": true,
+   "desc": "Anneau fin surmonté d’un soleil ciselé. Se porte seul ou avec d’autres bagues.",
+   "alt": [
+    "khatem chams",
+    "bague soleil",
+    "خاتم الشمس",
+    "ring"
+   ],
+   "pts": [
+    "Acier inoxydable plaqué",
+    "Motif soleil ciselé",
+    "Tailles 52 à 58"
+   ],
+   "video": "0:14",
+   "metals": [
+    "gold",
+    "silver",
+    "rose"
+   ],
+   "sizes": [
+    "52",
+    "54",
+    "56",
+    "58"
+   ],
+   "stock": {
+    "gold": [
+     4,
+     6,
+     5,
+     2
+    ],
+    "silver": [
+     3,
+     4,
+     4,
+     1
+    ],
+    "rose": [
+     2,
+     3,
+     3,
+     0
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p1-gold-52",
+     "metal": "gold",
+     "size": "52",
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p1-gold-54",
+     "metal": "gold",
+     "size": "54",
+     "stock": 6,
+     "photo": true
+    },
+    {
+     "id": "p1-gold-56",
+     "metal": "gold",
+     "size": "56",
+     "stock": 5,
+     "photo": true
+    },
+    {
+     "id": "p1-gold-58",
+     "metal": "gold",
+     "size": "58",
+     "stock": 2,
+     "photo": true
+    },
+    {
+     "id": "p1-silver-52",
+     "metal": "silver",
+     "size": "52",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p1-silver-54",
+     "metal": "silver",
+     "size": "54",
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p1-silver-56",
+     "metal": "silver",
+     "size": "56",
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p1-silver-58",
+     "metal": "silver",
+     "size": "58",
+     "stock": 1,
+     "photo": true
+    },
+    {
+     "id": "p1-rose-52",
+     "metal": "rose",
+     "size": "52",
+     "stock": 2,
+     "photo": true
+    },
+    {
+     "id": "p1-rose-54",
+     "metal": "rose",
+     "size": "54",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p1-rose-56",
+     "metal": "rose",
+     "size": "56",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p1-rose-58",
+     "metal": "rose",
+     "size": "58",
+     "stock": 0,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Collier Étoile",
+   "cat": "collier",
+   "price": 159,
+   "desc": "Chaîne fine et pendentif étoile.",
+   "alt": [
+    "sansla",
+    "collier",
+    "3e9d",
+    "سلسلة"
+   ],
+   "pts": [
+    "Pendentif étoile",
+    "Fermoir mousqueton"
+   ],
+   "video": "0:11",
+   "metals": [
+    "gold",
+    "silver"
+   ],
+   "sizes": [
+    "40 cm",
+    "45 cm",
+    "50 cm"
+   ],
+   "stock": {
+    "gold": [
+     5,
+     8,
+     3
+    ],
+    "silver": [
+     2,
+     4,
+     2
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p2-gold-40 cm",
+     "metal": "gold",
+     "size": "40 cm",
+     "stock": 5,
+     "photo": true
+    },
+    {
+     "id": "p2-gold-45 cm",
+     "metal": "gold",
+     "size": "45 cm",
+     "stock": 8,
+     "photo": true
+    },
+    {
+     "id": "p2-gold-50 cm",
+     "metal": "gold",
+     "size": "50 cm",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p2-silver-40 cm",
+     "metal": "silver",
+     "size": "40 cm",
+     "stock": 2,
+     "photo": true
+    },
+    {
+     "id": "p2-silver-45 cm",
+     "metal": "silver",
+     "size": "45 cm",
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p2-silver-50 cm",
+     "metal": "silver",
+     "size": "50 cm",
+     "stock": 2,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Bracelet Chaîne Fine",
+   "cat": "bracelet",
+   "price": 99,
+   "desc": "Chaîne fine ajustable, très légère.",
+   "alt": [
+    "dmalij",
+    "bracelet",
+    "دمليج"
+   ],
+   "pts": [
+    "Ajustable",
+    "Très léger"
+   ],
+   "video": "0:09",
+   "metals": [
+    "gold",
+    "silver",
+    "rose"
+   ],
+   "sizes": [
+    null
+   ],
+   "stock": {
+    "gold": [
+     12
+    ],
+    "silver": [
+     7
+    ],
+    "rose": [
+     0
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p3-gold-u",
+     "metal": "gold",
+     "size": null,
+     "stock": 12,
+     "photo": true
+    },
+    {
+     "id": "p3-silver-u",
+     "metal": "silver",
+     "size": null,
+     "stock": 7,
+     "photo": true
+    },
+    {
+     "id": "p3-rose-u",
+     "metal": "rose",
+     "size": null,
+     "stock": 0,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Boucles d’oreilles Perle",
+   "cat": "boucles",
+   "price": 119,
+   "desc": "Petites créoles avec perle nacrée.",
+   "alt": [
+    "7l9at",
+    "boucles",
+    "حلقات"
+   ],
+   "pts": [
+    "Perle nacrée",
+    "Fermoir sûr"
+   ],
+   "video": "0:10",
+   "metals": [
+    "gold",
+    "silver"
+   ],
+   "sizes": [
+    null
+   ],
+   "stock": {
+    "gold": [
+     9
+    ],
+    "silver": [
+     5
+    ]
+   },
+   "missing": [
+    "silver"
+   ],
+   "variants": [
+    {
+     "id": "p4-gold-u",
+     "metal": "gold",
+     "size": null,
+     "stock": 9,
+     "photo": true
+    },
+    {
+     "id": "p4-silver-u",
+     "metal": "silver",
+     "size": null,
+     "stock": 5,
+     "photo": false
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "Parure Lune",
+   "cat": "parure",
+   "price": 199,
+   "desc": "Collier croissant de lune et boucles assorties.",
+   "alt": [
+    "parure",
+    "tqm",
+    "طقم"
+   ],
+   "pts": [
+    "Collier + boucles",
+    "Écrin offert"
+   ],
+   "video": "0:16",
+   "metals": [
+    "gold",
+    "silver"
+   ],
+   "sizes": [
+    null
+   ],
+   "stock": {
+    "gold": [
+     6
+    ],
+    "silver": [
+     3
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p5-gold-u",
+     "metal": "gold",
+     "size": null,
+     "stock": 6,
+     "photo": true
+    },
+    {
+     "id": "p5-silver-u",
+     "metal": "silver",
+     "size": null,
+     "stock": 3,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "Jonc Torsadé",
+   "cat": "jonc",
+   "price": 139,
+   "desc": "Bracelet rigide torsadé.",
+   "alt": [
+    "jonc",
+    "dmalij m9ad"
+   ],
+   "pts": [
+    "Rigide",
+    "Torsade fine"
+   ],
+   "video": "0:08",
+   "metals": [
+    "gold",
+    "rose"
+   ],
+   "sizes": [
+    null
+   ],
+   "stock": {
+    "gold": [
+     4
+    ],
+    "rose": [
+     2
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p6-gold-u",
+     "metal": "gold",
+     "size": null,
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p6-rose-u",
+     "metal": "rose",
+     "size": null,
+     "stock": 2,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "name": "Bague Fine Duo",
+   "cat": "bague",
+   "price": 79,
+   "desc": "Deux anneaux fins à porter ensemble.",
+   "alt": [
+    "duo",
+    "2 bagues",
+    "khwatem"
+   ],
+   "pts": [
+    "Lot de 2",
+    "Empilable"
+   ],
+   "video": "0:07",
+   "metals": [
+    "gold",
+    "silver"
+   ],
+   "sizes": [
+    "52",
+    "54",
+    "56",
+    "58"
+   ],
+   "stock": {
+    "gold": [
+     3,
+     5,
+     4,
+     2
+    ],
+    "silver": [
+     2,
+     3,
+     3,
+     1
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p7-gold-52",
+     "metal": "gold",
+     "size": "52",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p7-gold-54",
+     "metal": "gold",
+     "size": "54",
+     "stock": 5,
+     "photo": true
+    },
+    {
+     "id": "p7-gold-56",
+     "metal": "gold",
+     "size": "56",
+     "stock": 4,
+     "photo": true
+    },
+    {
+     "id": "p7-gold-58",
+     "metal": "gold",
+     "size": "58",
+     "stock": 2,
+     "photo": true
+    },
+    {
+     "id": "p7-silver-52",
+     "metal": "silver",
+     "size": "52",
+     "stock": 2,
+     "photo": true
+    },
+    {
+     "id": "p7-silver-54",
+     "metal": "silver",
+     "size": "54",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p7-silver-56",
+     "metal": "silver",
+     "size": "56",
+     "stock": 3,
+     "photo": true
+    },
+    {
+     "id": "p7-silver-58",
+     "metal": "silver",
+     "size": "58",
+     "stock": 1,
+     "photo": true
+    }
+   ]
+  },
+  {
+   "id": "p8",
+   "name": "Parure Reine",
+   "cat": "parure",
+   "price": 249,
+   "desc": "Collier, bracelet et boucles assortis pour les grandes occasions.",
+   "alt": [
+    "parure 3",
+    "tqm kamel"
+   ],
+   "pts": [
+    "3 pièces",
+    "Écrin offert"
+   ],
+   "video": "0:18",
+   "metals": [
+    "gold"
+   ],
+   "sizes": [
+    null
+   ],
+   "stock": {
+    "gold": [
+     2
+    ]
+   },
+   "missing": [],
+   "variants": [
+    {
+     "id": "p8-gold-u",
+     "metal": "gold",
+     "size": null,
+     "stock": 2,
+     "photo": true
+    }
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "name": "Agadir",
+   "alts": [
+    "agadir",
+    "gadir",
+    "أكادير"
+   ],
+   "fee": 19,
+   "delay": "24 h",
+   "on": true
+  },
+  {
+   "name": "Casablanca",
+   "alts": [
+    "casa",
+    "dar lbida",
+    "الدار البيضاء"
+   ],
+   "fee": 35,
+   "delay": "48 h",
+   "on": true
+  },
+  {
+   "name": "Marrakech",
+   "alts": [
+    "mraksh",
+    "marrakch",
+    "مراكش"
+   ],
+   "fee": 30,
+   "delay": "48 h",
+   "on": true
+  },
+  {
+   "name": "Rabat",
+   "alts": [
+    "rbat",
+    "الرباط"
+   ],
+   "fee": 35,
+   "delay": "48 h",
+   "on": true
+  },
+  {
+   "name": "Tanger",
+   "alts": [
+    "tanja",
+    "tangier",
+    "طنجة"
+   ],
+   "fee": 40,
+   "delay": "72 h",
+   "on": true
+  },
+  {
+   "name": "Fès",
+   "alts": [
+    "fes",
+    "fas",
+    "فاس"
+   ],
+   "fee": 35,
+   "delay": "72 h",
+   "on": true
+  }
+ ],
+ "customers": [
+  {
+   "id": "k1",
+   "name": "Rania El Idrissi",
+   "first": "Rania",
+   "short": "Rania I.",
+   "init": "RI",
+   "city": "Agadir",
+   "phone": "+212 661 23 45 67",
+   "fg": "var(--st-confirmed)",
+   "bg": "var(--st-confirmed-s)"
+  },
+  {
+   "id": "k2",
+   "name": "Khadija Elalami",
+   "first": "Khadija",
+   "short": "Khadija E.",
+   "init": "KE",
+   "city": "Agadir",
+   "phone": "+212 662 48 19 73",
+   "fg": "var(--st-shipped)",
+   "bg": "var(--st-shipped-s)"
+  },
+  {
+   "id": "k3",
+   "name": "Imane Rachidi",
+   "first": "Imane",
+   "short": "Imane R.",
+   "init": "IR",
+   "city": "Tiznit",
+   "phone": "+212 663 70 12 55",
+   "fg": "var(--st-paid)",
+   "bg": "var(--st-paid-s)"
+  },
+  {
+   "id": "k4",
+   "name": "Nora Amrani",
+   "first": "Nora",
+   "short": "Nora A.",
+   "init": "NA",
+   "city": "Marrakech",
+   "phone": "+212 664 31 08 92",
+   "fg": "var(--st-postponed)",
+   "bg": "var(--st-postponed-s)"
+  },
+  {
+   "id": "k5",
+   "name": "Hajar Mansouri",
+   "first": "Hajar",
+   "short": "Hajar M.",
+   "init": "HM",
+   "city": "Casablanca",
+   "phone": "+212 665 92 44 10",
+   "fg": "var(--st-duplicate)",
+   "bg": "var(--st-duplicate-s)"
+  },
+  {
+   "id": "k6",
+   "name": "Sanaa Tazi",
+   "first": "Sanaa",
+   "short": "Sanaa T.",
+   "init": "ST",
+   "city": "Rabat",
+   "phone": "+212 667 15 63 28",
+   "fg": "var(--st-preparing)",
+   "bg": "var(--st-preparing-s)"
+  },
+  {
+   "id": "k7",
+   "name": "Meryem Kettani",
+   "first": "Meryem",
+   "short": "Meryem K.",
+   "init": "MK",
+   "city": "Agadir",
+   "phone": "+212 668 40 77 31",
+   "fg": "var(--st-unreachable)",
+   "bg": "var(--st-unreachable-s)"
+  },
+  {
+   "id": "k8",
+   "name": "Yasmine Ouazzani",
+   "first": "Yasmine",
+   "short": "Yasmine O.",
+   "init": "YO",
+   "city": "Fès",
+   "phone": "+212 669 58 21 04",
+   "fg": "var(--st-confirmed)",
+   "bg": "var(--st-confirmed-s)"
+  },
+  {
+   "id": "k9",
+   "name": "Ghita Bennis",
+   "first": "Ghita",
+   "short": "Ghita B.",
+   "init": "GB",
+   "city": "Casablanca",
+   "phone": "+212 675 21 90 44",
+   "fg": "var(--st-shipped)",
+   "bg": "var(--st-shipped-s)"
+  },
+  {
+   "id": "k10",
+   "name": "Zineb Alaoui",
+   "first": "Zineb",
+   "short": "Zineb A.",
+   "init": "ZA",
+   "city": "Agadir",
+   "phone": "+212 676 33 18 62",
+   "fg": "var(--st-paid)",
+   "bg": "var(--st-paid-s)"
+  },
+  {
+   "id": "k11",
+   "name": "Oumaima Tahiri",
+   "first": "Oumaima",
+   "short": "Oumaima T.",
+   "init": "OT",
+   "city": "Tanger",
+   "phone": "+212 677 84 02 19",
+   "fg": "var(--st-postponed)",
+   "bg": "var(--st-postponed-s)"
+  },
+  {
+   "id": "k12",
+   "name": "Kenza Moussaoui",
+   "first": "Kenza",
+   "short": "Kenza M.",
+   "init": "KM",
+   "city": "Agadir",
+   "phone": "+212 678 26 55 83",
+   "fg": "var(--st-duplicate)",
+   "bg": "var(--st-duplicate-s)"
+  },
+  {
+   "id": "k13",
+   "name": "Fatima-Zahra Lahlou",
+   "first": "Fatima-Zahra",
+   "short": "Fatima-Zahra L.",
+   "init": "FL",
+   "city": "Marrakech",
+   "phone": "+212 679 61 37 40",
+   "fg": "var(--st-preparing)",
+   "bg": "var(--st-preparing-s)"
+  },
+  {
+   "id": "k14",
+   "name": "Siham Daoudi",
+   "first": "Siham",
+   "short": "Siham D.",
+   "init": "SD",
+   "city": "Rabat",
+   "phone": "+212 610 72 49 16",
+   "fg": "var(--st-unreachable)",
+   "bg": "var(--st-unreachable-s)"
+  },
+  {
+   "id": "k15",
+   "name": "Wiam Naciri",
+   "first": "Wiam",
+   "short": "Wiam N.",
+   "init": "WN",
+   "city": "Agadir",
+   "phone": "+212 611 05 83 27",
+   "fg": "var(--st-confirmed)",
+   "bg": "var(--st-confirmed-s)"
+  },
+  {
+   "id": "k16",
+   "name": "Amal Zerouali",
+   "first": "Amal",
+   "short": "Amal Z.",
+   "init": "AZ",
+   "city": "Fès",
+   "phone": "+212 612 47 20 68",
+   "fg": "var(--st-shipped)",
+   "bg": "var(--st-shipped-s)"
+  },
+  {
+   "id": "k17",
+   "name": "Chaimae Rami",
+   "first": "Chaimae",
+   "short": "Chaimae R.",
+   "init": "CR",
+   "city": "Casablanca",
+   "phone": "+212 613 88 14 39",
+   "fg": "var(--st-paid)",
+   "bg": "var(--st-paid-s)"
+  },
+  {
+   "id": "k18",
+   "name": "Hind Berrada",
+   "first": "Hind",
+   "short": "Hind B.",
+   "init": "HB",
+   "city": "Agadir",
+   "phone": "+212 614 29 66 05",
+   "fg": "var(--st-postponed)",
+   "bg": "var(--st-postponed-s)"
+  },
+  {
+   "id": "k19",
+   "name": "Ikram Lamrani",
+   "first": "Ikram",
+   "short": "Ikram L.",
+   "init": "IL",
+   "city": "Tanger",
+   "phone": "+212 615 53 91 72",
+   "fg": "var(--st-duplicate)",
+   "bg": "var(--st-duplicate-s)"
+  },
+  {
+   "id": "k20",
+   "name": "Btissam Kabbaj",
+   "first": "Btissam",
+   "short": "Btissam K.",
+   "init": "BK",
+   "city": "Agadir",
+   "phone": "+212 616 70 38 24",
+   "fg": "var(--st-preparing)",
+   "bg": "var(--st-preparing-s)"
+  },
+  {
+   "id": "k21",
+   "name": "Nadia Hamdouchi",
+   "first": "Nadia",
+   "short": "Nadia H.",
+   "init": "NH",
+   "city": "Rabat",
+   "phone": "+212 617 12 85 46",
+   "fg": "var(--st-unreachable)",
+   "bg": "var(--st-unreachable-s)"
+  },
+  {
+   "id": "k22",
+   "name": "Loubna Haddad",
+   "first": "Loubna",
+   "short": "Loubna H.",
+   "init": "LH",
+   "city": "Agadir",
+   "phone": "+212 618 94 27 13",
+   "fg": "var(--st-confirmed)",
+   "bg": "var(--st-confirmed-s)"
+  },
+  {
+   "id": "k23",
+   "name": "Asmae Fassi",
+   "first": "Asmae",
+   "short": "Asmae F.",
+   "init": "AF",
+   "city": "Marrakech",
+   "phone": "+212 619 36 50 81",
+   "fg": "var(--st-shipped)",
+   "bg": "var(--st-shipped-s)"
+  },
+  {
+   "id": "k24",
+   "name": "Houda Sebti",
+   "first": "Houda",
+   "short": "Houda S.",
+   "init": "HS",
+   "city": "Casablanca",
+   "phone": "+212 620 81 42 97",
+   "fg": "var(--st-paid)",
+   "bg": "var(--st-paid-s)"
+  },
+  {
+   "id": "k25",
+   "name": "Najat Bouzidi",
+   "first": "Najat",
+   "short": "Najat B.",
+   "init": "NB",
+   "city": "Agadir",
+   "phone": "+212 621 57 03 64",
+   "fg": "var(--st-postponed)",
+   "bg": "var(--st-postponed-s)"
+  }
+ ],
+ "ads": {
+  "ad1": {
+   "name": "Parure Lune",
+   "net": "Instagram",
+   "fmt": "Story",
+   "date": "18/10",
+   "pid": "p5",
+   "metal": "gold"
+  },
+  "ad2": {
+   "name": "Bague Soleil",
+   "net": "Facebook",
+   "fmt": "Reel",
+   "date": "15/10",
+   "pid": "p1",
+   "metal": "rose"
+  },
+  "ad3": {
+   "name": "Collier Étoile",
+   "net": "Instagram",
+   "fmt": "Publication",
+   "date": "12/10",
+   "pid": "p2",
+   "metal": "gold"
+  }
+ },
+ "couriers": [
+  {
+   "id": "cr1",
+   "name": "Rapide Souss",
+   "contact": "Youssef Amrani",
+   "phone": "+212 661 24 88 10",
+   "cities": [
+    "Agadir",
+    "Inezgane",
+    "Tiznit"
+   ],
+   "on": true
+  },
+  {
+   "id": "cr2",
+   "name": "Colis Atlas",
+   "contact": "Hamid Bennani",
+   "phone": "+212 670 55 31 92",
+   "cities": [
+    "Casablanca",
+    "Rabat",
+    "Marrakech",
+    "Tanger",
+    "Fès"
+   ],
+   "on": true
+  }
+ ],
+ "orders": [
+  {
+   "id": 1048,
+   "cid": "k13",
+   "items": [
+    {
+     "pid": "p4",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "new",
+   "age": "il y a 6 min",
+   "ageMin": 6,
+   "ad": null,
+   "courier": null,
+   "note": "",
+   "fee": 30,
+   "total": 149,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 21:36"
+    }
+   ],
+   "cost": 1.79
+  },
+  {
+   "id": 1047,
+   "cid": "k13",
+   "items": [
+    {
+     "pid": "p4",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "duplicate",
+   "age": "il y a 9 min",
+   "ageMin": 9,
+   "ad": null,
+   "courier": null,
+   "note": "Même numéro et même bijou que #1048",
+   "fee": 30,
+   "total": 149,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 21:33"
+    },
+    {
+     "who": "ai",
+     "text": "Contrôle : Même numéro et même bijou que #1048",
+     "t": "21/10 · 21:33"
+    }
+   ],
+   "cost": 1.6800000000000002
+  },
+  {
+   "id": 1046,
+   "cid": "k14",
+   "items": [
+    {
+     "pid": "p6",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "new",
+   "age": "il y a 18 min",
+   "ageMin": 18,
+   "ad": null,
+   "courier": null,
+   "note": "",
+   "fee": 35,
+   "total": 174,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 21:24"
+    }
+   ],
+   "cost": 1.57
+  },
+  {
+   "id": 1045,
+   "cid": "k2",
+   "items": [
+    {
+     "pid": "p5",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "validate",
+   "age": "il y a 23 min",
+   "ageMin": 23,
+   "ad": "ad1",
+   "courier": null,
+   "note": "",
+   "fee": 19,
+   "total": 218,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 21:19"
+    }
+   ],
+   "cost": 0.28
+  },
+  {
+   "id": 1044,
+   "cid": "k9",
+   "items": [
+    {
+     "pid": "p2",
+     "metal": "gold",
+     "size": "45 cm",
+     "qty": 1
+    }
+   ],
+   "status": "validate",
+   "age": "il y a 41 min",
+   "ageMin": 41,
+   "ad": "ad3",
+   "courier": null,
+   "note": "",
+   "fee": 35,
+   "total": 194,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 21:01"
+    }
+   ],
+   "cost": 0.48000000000000004
+  },
+  {
+   "id": 1043,
+   "cid": "k12",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "rose",
+     "size": "54",
+     "qty": 1
+    },
+    {
+     "pid": "p3",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "validate",
+   "age": "il y a 2 h 40",
+   "ageMin": 160,
+   "ad": "ad2",
+   "courier": null,
+   "note": "",
+   "fee": 0,
+   "total": 228,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 19:02"
+    }
+   ],
+   "cost": 0.43000000000000005
+  },
+  {
+   "id": 1042,
+   "cid": "k15",
+   "items": [
+    {
+     "pid": "p7",
+     "metal": "silver",
+     "size": "56",
+     "qty": 1
+    }
+   ],
+   "status": "confirmed",
+   "age": "il y a 3 h",
+   "ageMin": 180,
+   "ad": "ad2",
+   "courier": null,
+   "note": "",
+   "fee": 19,
+   "total": 98,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 18:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "21/10 · 18:48"
+    }
+   ],
+   "cost": 0.38
+  },
+  {
+   "id": 1041,
+   "cid": "k16",
+   "items": [
+    {
+     "pid": "p2",
+     "metal": "silver",
+     "size": "40 cm",
+     "qty": 1
+    }
+   ],
+   "status": "confirmed",
+   "age": "il y a 4 h",
+   "ageMin": 240,
+   "ad": "ad3",
+   "courier": null,
+   "note": "",
+   "fee": 35,
+   "total": 194,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 17:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "21/10 · 17:48"
+    }
+   ],
+   "cost": 0.33
+  },
+  {
+   "id": 1040,
+   "cid": "k17",
+   "items": [
+    {
+     "pid": "p8",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "confirmed",
+   "age": "il y a 5 h",
+   "ageMin": 300,
+   "ad": null,
+   "courier": null,
+   "note": "",
+   "fee": 35,
+   "total": 284,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "21/10 · 16:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "21/10 · 16:48"
+    }
+   ],
+   "cost": 1.57
+  },
+  {
+   "id": 1039,
+   "cid": "k18",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "gold",
+     "size": "52",
+     "qty": 1
+    }
+   ],
+   "status": "confirmed",
+   "age": "hier",
+   "ageMin": 1590,
+   "ad": "ad2",
+   "courier": null,
+   "note": "",
+   "fee": 19,
+   "total": 148,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "20/10 · 19:12"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "20/10 · 19:18"
+    }
+   ],
+   "cost": 0.48000000000000004
+  },
+  {
+   "id": 1038,
+   "cid": "k19",
+   "items": [
+    {
+     "pid": "p3",
+     "metal": "silver",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "preparing",
+   "age": "hier",
+   "ageMin": 1740,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 40,
+   "total": 139,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "20/10 · 16:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "20/10 · 16:48"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "21/10 · 06:42"
+    }
+   ],
+   "cost": 1.35
+  },
+  {
+   "id": 1037,
+   "cid": "k20",
+   "items": [
+    {
+     "pid": "p5",
+     "metal": "silver",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "preparing",
+   "age": "hier",
+   "ageMin": 1900,
+   "ad": "ad1",
+   "courier": "cr1",
+   "note": "",
+   "fee": 19,
+   "total": 218,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "20/10 · 14:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "20/10 · 14:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "21/10 · 04:02"
+    }
+   ],
+   "cost": 0.38
+  },
+  {
+   "id": 1036,
+   "cid": "k21",
+   "items": [
+    {
+     "pid": "p4",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "preparing",
+   "age": "hier",
+   "ageMin": 2050,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 154,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "20/10 · 11:32"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "20/10 · 11:38"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "21/10 · 01:32"
+    }
+   ],
+   "cost": 1.79
+  },
+  {
+   "id": 1035,
+   "cid": "k22",
+   "items": [
+    {
+     "pid": "p6",
+     "metal": "rose",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "shipped",
+   "age": "il y a 2 j",
+   "ageMin": 2900,
+   "ad": null,
+   "courier": "cr1",
+   "note": "",
+   "fee": 19,
+   "total": 158,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "19/10 · 21:22"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "19/10 · 21:28"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "20/10 · 11:22"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Rapide Souss",
+     "t": "20/10 · 15:22"
+    }
+   ],
+   "cost": 1.6800000000000002
+  },
+  {
+   "id": 1034,
+   "cid": "k23",
+   "items": [
+    {
+     "pid": "p2",
+     "metal": "gold",
+     "size": "50 cm",
+     "qty": 1
+    }
+   ],
+   "status": "shipped",
+   "age": "il y a 2 j",
+   "ageMin": 3000,
+   "ad": "ad3",
+   "courier": "cr2",
+   "note": "",
+   "fee": 30,
+   "total": 189,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "19/10 · 19:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "19/10 · 19:48"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "20/10 · 09:42"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "20/10 · 13:42"
+    }
+   ],
+   "cost": 0.48000000000000004
+  },
+  {
+   "id": 1033,
+   "cid": "k25",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "gold",
+     "size": "56",
+     "qty": 1
+    }
+   ],
+   "status": "unreachable",
+   "age": "il y a 2 j",
+   "ageMin": 3100,
+   "ad": "ad2",
+   "courier": "cr1",
+   "note": "2 appels du livreur sans réponse",
+   "fee": 19,
+   "total": 148,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "19/10 · 18:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "19/10 · 18:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "20/10 · 08:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Rapide Souss",
+     "t": "20/10 · 12:02"
+    },
+    {
+     "who": "courier",
+     "text": "2 appels du livreur sans réponse",
+     "t": "21/10 · 15:02"
+    }
+   ],
+   "cost": 0.43000000000000005
+  },
+  {
+   "id": 1032,
+   "cid": "k14",
+   "items": [
+    {
+     "pid": "p7",
+     "metal": "silver",
+     "size": "54",
+     "qty": 1
+    }
+   ],
+   "status": "unreachable",
+   "age": "il y a 3 j",
+   "ageMin": 4300,
+   "ad": null,
+   "courier": "cr2",
+   "note": "3 appels du livreur sans réponse",
+   "fee": 35,
+   "total": 114,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "18/10 · 22:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "18/10 · 22:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "19/10 · 12:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "19/10 · 16:02"
+    },
+    {
+     "who": "courier",
+     "text": "3 appels du livreur sans réponse",
+     "t": "20/10 · 19:02"
+    }
+   ],
+   "cost": 1.35
+  },
+  {
+   "id": 1031,
+   "cid": "k24",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "silver",
+     "size": "56",
+     "qty": 1
+    }
+   ],
+   "status": "shipped",
+   "age": "il y a 4 j",
+   "ageMin": 5800,
+   "ad": "ad2",
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 164,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "17/10 · 21:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "17/10 · 21:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "18/10 · 11:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "18/10 · 15:02"
+    }
+   ],
+   "cost": 0.33
+  },
+  {
+   "id": 1030,
+   "cid": "k16",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "rose",
+     "size": "52",
+     "qty": 1
+    }
+   ],
+   "status": "cancelled",
+   "age": "il y a 4 j",
+   "ageMin": 5850,
+   "ad": null,
+   "courier": null,
+   "note": "Annulée par la cliente avant expédition",
+   "fee": 35,
+   "total": 164,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "17/10 · 20:12"
+    },
+    {
+     "who": "me",
+     "text": "Annulée par la cliente avant expédition",
+     "t": "17/10 · 21:42"
+    }
+   ],
+   "cost": 1.79
+  },
+  {
+   "id": 1029,
+   "cid": "k17",
+   "items": [
+    {
+     "pid": "p5",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "postponed",
+   "age": "il y a 4 j",
+   "ageMin": 5900,
+   "ad": "ad1",
+   "courier": "cr2",
+   "note": "Cliente absente jusqu’au 24/10",
+   "fee": 35,
+   "total": 234,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "17/10 · 19:22"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "17/10 · 19:28"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "18/10 · 09:22"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "18/10 · 13:22"
+    },
+    {
+     "who": "courier",
+     "text": "Cliente absente jusqu’au 24/10",
+     "t": "19/10 · 16:22"
+    }
+   ],
+   "cost": 0.48000000000000004
+  },
+  {
+   "id": 1028,
+   "cid": "k11",
+   "items": [
+    {
+     "pid": "p4",
+     "metal": "silver",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "delivered",
+   "age": "il y a 4 j",
+   "ageMin": 5950,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 40,
+   "total": 159,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "17/10 · 18:32"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "17/10 · 18:38"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "18/10 · 08:32"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "18/10 · 12:32"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "19/10 · 14:32"
+    }
+   ],
+   "cost": 1.57
+  },
+  {
+   "id": 1027,
+   "cid": "k6",
+   "items": [
+    {
+     "pid": "p3",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "delivered",
+   "age": "il y a 5 j",
+   "ageMin": 7300,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 134,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "16/10 · 20:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "16/10 · 20:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "17/10 · 10:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "17/10 · 14:02"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "18/10 · 16:02"
+    }
+   ],
+   "cost": 1.4600000000000002
+  },
+  {
+   "id": 1026,
+   "cid": "k7",
+   "items": [
+    {
+     "pid": "p7",
+     "metal": "gold",
+     "size": "52",
+     "qty": 1
+    }
+   ],
+   "status": "delivered",
+   "age": "il y a 5 j",
+   "ageMin": 7400,
+   "ad": "ad2",
+   "courier": "cr1",
+   "note": "",
+   "fee": 19,
+   "total": 98,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "16/10 · 18:22"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "16/10 · 18:28"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "17/10 · 08:22"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Rapide Souss",
+     "t": "17/10 · 12:22"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "18/10 · 14:22"
+    }
+   ],
+   "cost": 0.33
+  },
+  {
+   "id": 1025,
+   "cid": "k5",
+   "items": [
+    {
+     "pid": "p1",
+     "metal": "gold",
+     "size": "54",
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 6 j",
+   "ageMin": 8700,
+   "ad": "ad2",
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 164,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "15/10 · 20:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "15/10 · 20:48"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "16/10 · 10:42"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "16/10 · 14:42"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "17/10 · 16:42"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 164 DH",
+     "t": "18/10 · 16:42"
+    }
+   ],
+   "cost": 0.28
+  },
+  {
+   "id": 1024,
+   "cid": "k19",
+   "items": [
+    {
+     "pid": "p8",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "returned",
+   "age": "il y a 6 j",
+   "ageMin": 8800,
+   "ad": null,
+   "courier": "cr2",
+   "note": "Refusée à la livraison",
+   "fee": 40,
+   "total": 289,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "15/10 · 19:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "15/10 · 19:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "16/10 · 09:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "16/10 · 13:02"
+    },
+    {
+     "who": "courier",
+     "text": "Refusée à la livraison",
+     "t": "17/10 · 16:02"
+    }
+   ],
+   "cost": 1.79
+  },
+  {
+   "id": 1023,
+   "cid": "k9",
+   "items": [
+    {
+     "pid": "p3",
+     "metal": "rose",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 7 j",
+   "ageMin": 10100,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 134,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "14/10 · 21:22"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "14/10 · 21:28"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "15/10 · 11:22"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "15/10 · 15:22"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "16/10 · 17:22"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 134 DH",
+     "t": "17/10 · 17:22"
+    }
+   ],
+   "cost": 1.6800000000000002
+  },
+  {
+   "id": 1022,
+   "cid": "k25",
+   "items": [
+    {
+     "pid": "p5",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 7 j",
+   "ageMin": 10200,
+   "ad": "ad1",
+   "courier": "cr1",
+   "note": "",
+   "fee": 19,
+   "total": 218,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "14/10 · 19:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "14/10 · 19:48"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "15/10 · 09:42"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Rapide Souss",
+     "t": "15/10 · 13:42"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "16/10 · 15:42"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 218 DH",
+     "t": "17/10 · 15:42"
+    }
+   ],
+   "cost": 0.38
+  },
+  {
+   "id": 1021,
+   "cid": "k24",
+   "items": [
+    {
+     "pid": "p4",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    },
+    {
+     "pid": "p1",
+     "metal": "gold",
+     "size": "56",
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 8 j",
+   "ageMin": 11600,
+   "ad": null,
+   "courier": "cr2",
+   "note": "",
+   "fee": 0,
+   "total": 248,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "13/10 · 20:22"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "13/10 · 20:28"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "14/10 · 10:22"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "14/10 · 14:22"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "15/10 · 16:22"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 248 DH",
+     "t": "16/10 · 16:22"
+    }
+   ],
+   "cost": 1.4600000000000002
+  },
+  {
+   "id": 1020,
+   "cid": "k2",
+   "items": [
+    {
+     "pid": "p6",
+     "metal": "gold",
+     "size": null,
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 9 j",
+   "ageMin": 13000,
+   "ad": null,
+   "courier": "cr1",
+   "note": "",
+   "fee": 19,
+   "total": 158,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "12/10 · 21:02"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "12/10 · 21:08"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Rapide Souss · en préparation",
+     "t": "13/10 · 11:02"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Rapide Souss",
+     "t": "13/10 · 15:02"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "14/10 · 17:02"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 158 DH",
+     "t": "15/10 · 17:02"
+    }
+   ],
+   "cost": 1.35
+  },
+  {
+   "id": 1019,
+   "cid": "k21",
+   "items": [
+    {
+     "pid": "p2",
+     "metal": "gold",
+     "size": "45 cm",
+     "qty": 1
+    }
+   ],
+   "status": "paid",
+   "age": "il y a 10 j",
+   "ageMin": 14400,
+   "ad": "ad3",
+   "courier": "cr2",
+   "note": "",
+   "fee": 35,
+   "total": 194,
+   "events": [
+    {
+     "who": "ai",
+     "text": "L’IA a créé la commande après la confirmation de la cliente",
+     "t": "11/10 · 21:42"
+    },
+    {
+     "who": "me",
+     "text": "Vous avez validé la commande · confirmation envoyée",
+     "t": "11/10 · 21:48"
+    },
+    {
+     "who": "me",
+     "text": "Livreur assigné : Colis Atlas · en préparation",
+     "t": "12/10 · 11:42"
+    },
+    {
+     "who": "courier",
+     "text": "Colis récupéré par Colis Atlas",
+     "t": "12/10 · 15:42"
+    },
+    {
+     "who": "courier",
+     "text": "Livrée à la cliente",
+     "t": "13/10 · 17:42"
+    },
+    {
+     "who": "courier",
+     "text": "Paiement encaissé : 194 DH",
+     "t": "14/10 · 17:42"
+    }
+   ],
+   "cost": 0.48000000000000004
+  }
+ ],
+ "conversations": [
+  {
+   "id": "c3",
+   "cid": "k4",
+   "mode": "waiting",
+   "unread": 1,
+   "ad": "ad2",
+   "t": "21:33",
+   "ago": 9,
+   "lang": "Français",
+   "order": null,
+   "cost": 0,
+   "free": "27/10",
+   "msgs": [
+    {
+     "id": "m1",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:30",
+     "text": "Arrivée par la pub « Bague Soleil » · Facebook",
+     "ic": "ad"
+    },
+    {
+     "id": "m2",
+     "from": "client",
+     "type": "text",
+     "t": "21:31",
+     "text": "Bonsoir, la bague Soleil existe en argenté ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m3",
+     "from": "ai",
+     "type": "text",
+     "t": "21:31",
+     "text": "Bonsoir ! Oui, la Bague Soleil existe en argenté, à 129 DH. Tailles 52 à 58.",
+     "tr": null,
+     "why": [
+      "Pub reconnue · Bague Soleil",
+      "Catalogue · argenté : 12 en stock",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m4",
+     "from": "ai",
+     "type": "image",
+     "t": "21:31",
+     "pid": "p1",
+     "metal": "silver",
+     "cap": "Photo réelle · Bague Soleil · Argenté",
+     "why": null,
+     "status": "read"
+    },
+    {
+     "id": "m5",
+     "from": "client",
+     "type": "text",
+     "t": "21:33",
+     "text": "Super. Vous pouvez graver un prénom sur la bague ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m6",
+     "from": "ai",
+     "type": "text",
+     "t": "21:33",
+     "text": "Je vérifie et je reviens vers vous très vite.",
+     "tr": null,
+     "why": [
+      "Aucune réponse connue pour « gravure »",
+      "Question envoyée à la vendeuse"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m7",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:33",
+     "text": "Question envoyée à la vendeuse · question inconnue",
+     "ic": "bell"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "cid": "k13",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "21:36",
+   "ago": 6,
+   "lang": "Darija latine",
+   "order": 1048,
+   "cost": 0.21,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m8",
+     "from": "client",
+     "type": "text",
+     "t": "21:34",
+     "text": "Salam, bghit l boucles perle doré, f Marrakech",
+     "tr": "Bonjour, je veux les boucles perle dorées, à Marrakech",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m9",
+     "from": "ai",
+     "type": "text",
+     "t": "21:34",
+     "text": "Salam ! Boucles Perle doré b 119 DH, tawsil l Marrakech 30 DH. 3tini smitek o l3onwan 3afak.",
+     "tr": null,
+     "why": [
+      "Catalogue · Boucles Perle",
+      "Villes · Marrakech 30 DH",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m10",
+     "from": "client",
+     "type": "text",
+     "t": "21:36",
+     "text": "Fatima-Zahra Lahlou, Gueliz, rue de Yougoslavie 22",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m11",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:36",
+     "text": "L’IA attend le numéro de téléphone · commande #1048 « Nouvelle »",
+     "ic": "bag"
+    }
+   ]
+  },
+  {
+   "id": "c9",
+   "cid": "k10",
+   "mode": "human",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "21:26",
+   "ago": 16,
+   "lang": "Darija latine",
+   "order": null,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m12",
+     "from": "client",
+     "type": "voice",
+     "t": "21:18",
+     "dur": "0:12",
+     "transcript": "Salam, bghit nchri 3 dyal l bagues l l3ers dyal khti, wach kayn chi remise ?",
+     "tr": "Je veux acheter 3 bagues pour le mariage de ma sœur, il y a une remise ?"
+    },
+    {
+     "id": "m13",
+     "from": "ai",
+     "type": "text",
+     "t": "21:19",
+     "text": "Ma kaynch tkhfid f l’unité, walakin kayn l’offre : 2 pièces = tawsil b blash.",
+     "tr": null,
+     "why": [
+      "Pas de négociation",
+      "Offre active · 2 pièces = livraison gratuite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m14",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:20",
+     "text": "Vous avez pris la main · l’IA est en pause pour cette cliente",
+     "ic": "hand"
+    },
+    {
+     "id": "m15",
+     "from": "me",
+     "type": "text",
+     "t": "21:22",
+     "text": "Salam Zineb, pour 3 bagues je vous offre la livraison et une pochette cadeau pour chacune.",
+     "tr": null,
+     "why": null,
+     "status": "read"
+    },
+    {
+     "id": "m16",
+     "from": "client",
+     "type": "text",
+     "t": "21:26",
+     "text": "Waaa mzyan, chokran bzzaf ! Ghadi nsifet lik les tailles.",
+     "tr": "Super, merci beaucoup ! Je vous envoie les tailles.",
+     "why": null,
+     "status": null
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "cid": "k2",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad1",
+   "t": "21:19",
+   "ago": 23,
+   "lang": "Darija latine",
+   "order": 1045,
+   "cost": 0,
+   "free": "25/10",
+   "msgs": [
+    {
+     "id": "m17",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:12",
+     "text": "Arrivée par la pub « Parure Lune » · Instagram",
+     "ic": "ad"
+    },
+    {
+     "id": "m18",
+     "from": "client",
+     "type": "text",
+     "t": "21:12",
+     "text": "Salam, bch7al hadi ?",
+     "tr": "Bonjour, c’est combien ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m19",
+     "from": "ai",
+     "type": "text",
+     "t": "21:12",
+     "text": "Wa alaykoum salam, merhba bik. Parure Lune (collier + boucles) b 199 DH. Kayna f doré o argenté. Bghiti nsiftlik tsawer ?",
+     "tr": null,
+     "why": [
+      "Pub reconnue · Parure Lune",
+      "Catalogue · 199 DH · doré, argenté",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m20",
+     "from": "client",
+     "type": "voice",
+     "t": "21:14",
+     "dur": "0:06",
+     "transcript": "Wach kayt7ell l’or ? Ma kaybdlch lloun ?",
+     "tr": "Est-ce que la dorure part ? La couleur ne change pas ?"
+    },
+    {
+     "id": "m21",
+     "from": "ai",
+     "type": "text",
+     "t": "21:14",
+     "text": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. Bach t3ich ktar, b3ediha 3la lma o l’parfum.",
+     "tr": null,
+     "why": [
+      "Vocal transcrit · confiance élevée",
+      "Source : fiche « Qualité et garantie »",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m22",
+     "from": "ai",
+     "type": "image",
+     "t": "21:14",
+     "pid": "p5",
+     "metal": "gold",
+     "cap": "Photo réelle · Parure Lune · Doré",
+     "why": [
+      "Variante doré · photo réelle disponible"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m23",
+     "from": "client",
+     "type": "text",
+     "t": "21:16",
+     "text": "Mzyan, bghit wa7da doré f Agadir.",
+     "tr": "Très bien, j’en veux une dorée à Agadir.",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m24",
+     "from": "ai",
+     "type": "text",
+     "t": "21:16",
+     "text": "Mzyan ! 3tini smitek kamla, l3onwan o nmra dyal tilifoun 3afak.",
+     "tr": null,
+     "why": [
+      "Ville reconnue · Agadir · 19 DH"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m25",
+     "from": "client",
+     "type": "text",
+     "t": "21:18",
+     "text": "Khadija Elalami, Hay Salam bloc C n° 14, 0662 48 19 73",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m26",
+     "from": "ai",
+     "type": "recap",
+     "t": "21:18",
+     "r": {
+      "lines": [
+       [
+        "Parure Lune · Doré",
+        "199 DH"
+       ],
+       [
+        "Livraison Agadir · 24 h",
+        "19 DH"
+       ]
+      ],
+      "total": "218 DH",
+      "addr": "Khadija Elalami · Hay Salam, bloc C, n° 14 · Agadir · +212 662 48 19 73",
+      "ask": "Wach nconfirmi lik ?"
+     },
+     "why": [
+      "Téléphone valide et normalisé",
+      "Montants vérifiés : catalogue et tableau des villes"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m27",
+     "from": "client",
+     "type": "text",
+     "t": "21:19",
+     "text": "Ah confirmi",
+     "tr": "Oui, confirmez",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m28",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:19",
+     "text": "L’IA a créé la commande #1045 · À valider",
+     "ic": "bag"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "cid": "k5",
+   "mode": "waiting",
+   "unread": 1,
+   "ad": "ad3",
+   "t": "21:05",
+   "ago": 37,
+   "lang": "Darija latine",
+   "order": null,
+   "cost": 0,
+   "free": "24/10",
+   "msgs": [
+    {
+     "id": "m29",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:02",
+     "text": "Arrivée par la pub « Collier Étoile » · Instagram",
+     "ic": "ad"
+    },
+    {
+     "id": "m30",
+     "from": "client",
+     "type": "text",
+     "t": "21:03",
+     "text": "Salam, chhal taman dyal had sansla ?",
+     "tr": "Bonjour, combien coûte ce collier ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m31",
+     "from": "ai",
+     "type": "text",
+     "t": "21:03",
+     "text": "Salam ! Collier Étoile b 159 DH, f doré o argenté. Kayn 40, 45 o 50 cm.",
+     "tr": null,
+     "why": [
+      "Pub reconnue · Collier Étoile",
+      "Catalogue · 159 DH",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m32",
+     "from": "client",
+     "type": "text",
+     "t": "21:05",
+     "text": "Wach l collier Étoile dhab bldi ?",
+     "tr": "Le collier Étoile, c’est de l’or véritable ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m33",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:05",
+     "text": "Contrôle : réponse bloquée (« or massif ») · rien n’a été envoyé",
+     "ic": "shield"
+    },
+    {
+     "id": "m34",
+     "from": "ai",
+     "type": "text",
+     "t": "21:05",
+     "text": "Ghadi nt2akkd lik o nrje3 lik daba.",
+     "tr": null,
+     "why": [
+      "Réponse préparée bloquée par le contrôle",
+      "Question envoyée à la vendeuse"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "cid": "k9",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad3",
+   "t": "21:01",
+   "ago": 41,
+   "lang": "Français",
+   "order": 1044,
+   "cost": 0,
+   "free": "24/10",
+   "msgs": [
+    {
+     "id": "m35",
+     "from": "sys",
+     "type": "sys",
+     "t": "20:56",
+     "text": "Arrivée par la pub « Collier Étoile » · Instagram",
+     "ic": "ad"
+    },
+    {
+     "id": "m36",
+     "from": "client",
+     "type": "text",
+     "t": "20:57",
+     "text": "Bonjour, le collier Étoile existe en 45 cm ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m37",
+     "from": "ai",
+     "type": "text",
+     "t": "20:57",
+     "text": "Bonjour ! Oui, le Collier Étoile existe en 45 cm, en doré et en argenté, à 159 DH.",
+     "tr": null,
+     "why": [
+      "Catalogue · 45 cm doré : 8 en stock",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m38",
+     "from": "client",
+     "type": "text",
+     "t": "20:59",
+     "text": "Parfait, en doré. Ghita Bennis, 27 rue Ibnou Mounir, Maarif, Casablanca. 0675 21 90 44",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m39",
+     "from": "ai",
+     "type": "recap",
+     "t": "20:59",
+     "r": {
+      "lines": [
+       [
+        "Collier Étoile · Doré · 45 cm",
+        "159 DH"
+       ],
+       [
+        "Livraison Casablanca · 48 h",
+        "35 DH"
+       ]
+      ],
+      "total": "194 DH",
+      "addr": "Ghita Bennis · 27 rue Ibnou Mounir, Maarif · Casablanca · +212 675 21 90 44",
+      "ask": "Je confirme la commande ?"
+     },
+     "why": [
+      "Montants vérifiés",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m40",
+     "from": "client",
+     "type": "text",
+     "t": "21:01",
+     "text": "Oui je confirme",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m41",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:01",
+     "text": "L’IA a créé la commande #1044 · À valider",
+     "ic": "bag"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "cid": "k8",
+   "mode": "ai",
+   "unread": 2,
+   "ad": null,
+   "t": "20:58",
+   "ago": 44,
+   "lang": "Darija arabe",
+   "order": null,
+   "cost": 0.18,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m42",
+     "from": "client",
+     "type": "voice",
+     "t": "20:55",
+     "dur": "0:09",
+     "transcript": "واش كاين الخاتم ف الفضي؟ وبشحال التوصيل لفاس؟",
+     "tr": "La bague existe en argenté ? Combien coûte la livraison à Fès ?"
+    },
+    {
+     "id": "m43",
+     "from": "ai",
+     "type": "text",
+     "t": "20:55",
+     "text": "مرحبا بيك. خاتم الشمس كاين ف الفضي ب 129 درهم. التوصيل لفاس 35 درهم ف 72 ساعة.",
+     "tr": null,
+     "why": [
+      "Vocal transcrit · darija arabe",
+      "Catalogue · Bague Soleil argenté",
+      "Villes · Fès 35 DH · 72 h",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m44",
+     "from": "ai",
+     "type": "image",
+     "t": "20:55",
+     "pid": "p1",
+     "metal": "silver",
+     "cap": "Photo réelle · Bague Soleil · Argenté",
+     "why": null,
+     "status": "read"
+    },
+    {
+     "id": "m45",
+     "from": "client",
+     "type": "text",
+     "t": "20:58",
+     "text": "شكرا، غادي نفكر ونرجع ليك",
+     "tr": "Merci, je vais réfléchir et je reviens vers vous.",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m46",
+     "from": "ai",
+     "type": "text",
+     "t": "20:58",
+     "text": "مرحبا، أنا هنا إلى احتجتي شي حاجة.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "cid": "k3",
+   "mode": "waiting",
+   "unread": 0,
+   "ad": null,
+   "t": "20:51",
+   "ago": 51,
+   "lang": "Darija latine",
+   "order": null,
+   "cost": 0.12,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m47",
+     "from": "client",
+     "type": "text",
+     "t": "20:49",
+     "text": "Salam, 3endkom l jonc li f story ?",
+     "tr": "Bonjour, vous avez le jonc de la story ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m48",
+     "from": "ai",
+     "type": "text",
+     "t": "20:49",
+     "text": "Salam ! Ah, Jonc Torsadé b 139 DH, f doré o or rose.",
+     "tr": null,
+     "why": [
+      "Catalogue · Jonc Torsadé",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m49",
+     "from": "client",
+     "type": "text",
+     "t": "20:51",
+     "text": "Wach kat siftou l Tiznit ?",
+     "tr": "Vous livrez à Tiznit ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m50",
+     "from": "ai",
+     "type": "text",
+     "t": "20:51",
+     "text": "Ghadi nt2akkd lik mn tawsil l Tiznit o nrje3 lik daba.",
+     "tr": null,
+     "why": [
+      "Tiznit absente du tableau des villes",
+      "Aucun tarif inventé",
+      "Question envoyée à la vendeuse"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m51",
+     "from": "sys",
+     "type": "sys",
+     "t": "20:51",
+     "text": "Question envoyée à la vendeuse · ville inconnue",
+     "ic": "bell"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "cid": "k14",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "21:24",
+   "ago": 18,
+   "lang": "Français",
+   "order": 1046,
+   "cost": 0.24,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m52",
+     "from": "client",
+     "type": "text",
+     "t": "21:22",
+     "text": "Bonsoir, je prends le jonc doré pour Rabat.",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m53",
+     "from": "ai",
+     "type": "text",
+     "t": "21:22",
+     "text": "Avec plaisir ! Jonc Torsadé doré, 139 DH, livraison Rabat 35 DH. Il me manque votre adresse et votre téléphone.",
+     "tr": null,
+     "why": [
+      "Catalogue · Jonc Torsadé doré : 4",
+      "Villes · Rabat 35 DH",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m54",
+     "from": "client",
+     "type": "text",
+     "t": "21:24",
+     "text": "Je vous les envoie demain matin.",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m55",
+     "from": "sys",
+     "type": "sys",
+     "t": "21:24",
+     "text": "Commande #1046 « Nouvelle » · informations incomplètes",
+     "ic": "bag"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "cid": "k12",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "19:02",
+   "ago": 160,
+   "lang": "Darija latine",
+   "order": 1043,
+   "cost": 0,
+   "free": "25/10",
+   "msgs": [
+    {
+     "id": "m56",
+     "from": "client",
+     "type": "text",
+     "t": "18:58",
+     "text": "Bghit l bague soleil or rose 54 o bracelet doré",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m57",
+     "from": "ai",
+     "type": "text",
+     "t": "18:58",
+     "text": "Mzyan ! B jouj d les pièces, tawsil b blash. Total 228 DH.",
+     "tr": null,
+     "why": [
+      "Offre · 2 pièces = livraison gratuite",
+      "Contrôle réussi · aucune phrase interdite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m58",
+     "from": "client",
+     "type": "text",
+     "t": "19:02",
+     "text": "Ah confirmi",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m59",
+     "from": "sys",
+     "type": "sys",
+     "t": "19:02",
+     "text": "L’IA a créé la commande #1043 · À valider",
+     "ic": "bag"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "cid": "k6",
+   "mode": "todo",
+   "unread": 0,
+   "ad": null,
+   "t": "19:41",
+   "ago": 120,
+   "lang": "Darija latine",
+   "order": 1027,
+   "cost": 0.31,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m60",
+     "from": "client",
+     "type": "text",
+     "t": "19:40",
+     "text": "Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.",
+     "tr": "Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m61",
+     "from": "ai",
+     "type": "text",
+     "t": "19:41",
+     "text": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak bach n7llo lmochkil.",
+     "tr": null,
+     "why": [
+      "Réclamation détectée",
+      "Aucune promesse faite",
+      "Envoyée à « À traiter par un humain »"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m62",
+     "from": "sys",
+     "type": "sys",
+     "t": "19:41",
+     "text": "Envoyée dans « À traiter par un humain » · réclamation",
+     "ic": "inbox"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "cid": "k7",
+   "mode": "todo",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "18:37",
+   "ago": 185,
+   "lang": "Darija latine",
+   "order": 1026,
+   "cost": 0,
+   "free": "23/10",
+   "msgs": [
+    {
+     "id": "m63",
+     "from": "client",
+     "type": "text",
+     "t": "18:35",
+     "text": "Salam, l bague jatni sghira, wach n9dr nbeddelha b 56 ?",
+     "tr": "La bague est trop petite, puis-je l’échanger contre une 56 ?",
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m64",
+     "from": "ai",
+     "type": "text",
+     "t": "18:37",
+     "text": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
+     "tr": null,
+     "why": [
+      "Échange détecté",
+      "Aucune promesse faite"
+     ],
+     "status": "read"
+    },
+    {
+     "id": "m65",
+     "from": "sys",
+     "type": "sys",
+     "t": "18:37",
+     "text": "Envoyée dans « À traiter par un humain » · échange",
+     "ic": "inbox"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "cid": "k15",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "18:40",
+   "ago": 182,
+   "lang": "Darija latine",
+   "order": 1042,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m66",
+     "from": "client",
+     "type": "text",
+     "t": "18:40",
+     "text": "Bch7al l bague fine duo ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m67",
+     "from": "ai",
+     "type": "text",
+     "t": "18:40",
+     "text": "Bague Fine Duo b 79 DH, jouj d les bagues. Kayna f doré o argenté.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "cid": "k11",
+   "mode": "todo",
+   "unread": 0,
+   "ad": null,
+   "t": "17:55",
+   "ago": 227,
+   "lang": "Darija latine",
+   "order": 1028,
+   "cost": 0.32,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m68",
+     "from": "client",
+     "type": "text",
+     "t": "17:55",
+     "text": "Bghit nrj3 l boucles, ma 3jbonich.",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m69",
+     "from": "ai",
+     "type": "text",
+     "t": "17:55",
+     "text": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "cid": "k16",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad3",
+   "t": "17:20",
+   "ago": 262,
+   "lang": "Darija latine",
+   "order": 1041,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m70",
+     "from": "client",
+     "type": "text",
+     "t": "17:20",
+     "text": "Wach wsel l colis dyali ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m71",
+     "from": "ai",
+     "type": "text",
+     "t": "17:20",
+     "text": "Commande #1041 confirmée. Ghadi tweslek f 72 sa3a.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "cid": "k17",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "16:05",
+   "ago": 337,
+   "lang": "Darija latine",
+   "order": 1040,
+   "cost": 0.24000000000000002,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m72",
+     "from": "client",
+     "type": "text",
+     "t": "16:05",
+     "text": "Merci, j’ai bien reçu la confirmation.",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m73",
+     "from": "ai",
+     "type": "text",
+     "t": "16:05",
+     "text": "Avec plaisir ! Le livreur vous appellera avant de passer.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "cid": "k18",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "14:12",
+   "ago": 450,
+   "lang": "Darija latine",
+   "order": 1039,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m74",
+     "from": "client",
+     "type": "text",
+     "t": "14:12",
+     "text": "Imta ghadi ywsel ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m75",
+     "from": "ai",
+     "type": "text",
+     "t": "14:12",
+     "text": "Ghadi ywslek ghda f Agadir, l livreur ghadi y3iyet lik 9bel.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "cid": "k19",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "12:30",
+   "ago": 552,
+   "lang": "Darija latine",
+   "order": 1038,
+   "cost": 0.44,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m76",
+     "from": "client",
+     "type": "text",
+     "t": "12:30",
+     "text": "Salam, l bracelet ba9i ma wsel ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m77",
+     "from": "ai",
+     "type": "text",
+     "t": "12:30",
+     "text": "Rah m3a l livreur Colis Atlas, ghadi ywslek f 24 sa3a.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "cid": "k20",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad1",
+   "t": "hier",
+   "ago": 1500,
+   "lang": "Darija latine",
+   "order": 1037,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m78",
+     "from": "client",
+     "type": "text",
+     "t": "hier",
+     "text": "Chokran, l parure zwina bzzaf !",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m79",
+     "from": "ai",
+     "type": "text",
+     "t": "hier",
+     "text": "Bsaha a Btissam ! Ila bghiti chi 7aja khra ana hna.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "cid": "k21",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "hier",
+   "ago": 1700,
+   "lang": "Darija latine",
+   "order": 1036,
+   "cost": 0.44,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m80",
+     "from": "client",
+     "type": "text",
+     "t": "hier",
+     "text": "Le livreur passe à quelle heure ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m81",
+     "from": "ai",
+     "type": "text",
+     "t": "hier",
+     "text": "Le livreur Colis Atlas vous appellera avant de passer, en général l’après-midi.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "cid": "k22",
+   "mode": "ai",
+   "unread": 0,
+   "ad": null,
+   "t": "hier",
+   "ago": 1800,
+   "lang": "Darija latine",
+   "order": 1035,
+   "cost": 0.24000000000000002,
+   "free": null,
+   "msgs": [
+    {
+     "id": "m82",
+     "from": "client",
+     "type": "text",
+     "t": "hier",
+     "text": "Salam",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m83",
+     "from": "ai",
+     "type": "text",
+     "t": "hier",
+     "text": "Salam Loubna ! L livreur 7awel y3iyet lik, wach n9dro n3awdo ghda ?",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "cid": "k23",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad3",
+   "t": "il y a 2 j",
+   "ago": 2950,
+   "lang": "Darija latine",
+   "order": 1034,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m84",
+     "from": "client",
+     "type": "text",
+     "t": "il y a 2 j",
+     "text": "Wach kayn 50 cm ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m85",
+     "from": "ai",
+     "type": "text",
+     "t": "il y a 2 j",
+     "text": "Ah, Collier Étoile 50 cm kayn f doré, 159 DH.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "cid": "k24",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "il y a 3 j",
+   "ago": 4200,
+   "lang": "Darija latine",
+   "order": 1031,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m86",
+     "from": "client",
+     "type": "text",
+     "t": "il y a 3 j",
+     "text": "Bonjour, ma commande arrive quand ?",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m87",
+     "from": "ai",
+     "type": "text",
+     "t": "il y a 3 j",
+     "text": "Votre colis est en route avec Colis Atlas.",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "cid": "k25",
+   "mode": "ai",
+   "unread": 0,
+   "ad": "ad2",
+   "t": "il y a 2 j",
+   "ago": 3050,
+   "lang": "Darija latine",
+   "order": 1033,
+   "cost": 0,
+   "free": "26/10",
+   "msgs": [
+    {
+     "id": "m88",
+     "from": "client",
+     "type": "text",
+     "t": "il y a 2 j",
+     "text": "…",
+     "tr": null,
+     "why": null,
+     "status": null
+    },
+    {
+     "id": "m89",
+     "from": "ai",
+     "type": "text",
+     "t": "il y a 2 j",
+     "text": "Salam Najat, l livreur ma l9akch. Imta n9dro n3awdo ?",
+     "tr": null,
+     "why": [
+      "Contrôle réussi"
+     ],
+     "status": "read"
+    }
+   ]
+  }
+ ],
+ "escalations": [
+  {
+   "id": "e4",
+   "convId": "c5",
+   "reason": "complaint",
+   "t": "il y a 2 h",
+   "q": "Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.",
+   "tr": "Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.",
+   "qFr": "Bracelet reçu cassé",
+   "summary": "Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.",
+   "sugg": [
+    {
+     "fr": "Je suis désolée. Envoyez-moi une photo du bracelet, je regarde et je reviens vers vous.",
+     "out": "Sm7ili bzzaf a Sanaa. Siftili tswira dyal l bracelet, nchoufha o nrje3 lik."
+    }
+   ],
+   "scope": "particular"
+  },
+  {
+   "id": "e2",
+   "convId": "c2",
+   "reason": "city",
+   "t": "il y a 51 min",
+   "city": "Tiznit",
+   "q": "Wach kat siftou l Tiznit ?",
+   "tr": "Vous livrez à Tiznit ?",
+   "qFr": "Vous livrez à Tiznit ?",
+   "summary": "Imane veut le Jonc Torsadé doré. Tiznit n’est pas dans votre tableau des villes : l’IA n’a donné aucun tarif.",
+   "sugg": [
+    {
+     "fr": "Oui, nous livrons à Tiznit en 48 h, pour 25 DH.",
+     "out": "Ah, kansiftou l Tiznit f 48 sa3a, tawsil b 25 DH."
+    }
+   ],
+   "scope": "general"
+  },
+  {
+   "id": "e3",
+   "convId": "c4",
+   "reason": "blocked",
+   "t": "il y a 37 min",
+   "q": "Wach l collier Étoile dhab bldi ?",
+   "tr": "Le collier Étoile, c’est de l’or véritable ?",
+   "qFr": "Le collier Étoile est en or véritable ?",
+   "summary": "Hajar hésite sur le Collier Étoile doré. Elle veut savoir si c’est de l’or.",
+   "draft": [
+    "Ah, l collier Étoile ",
+    "or massif",
+    ", ma kaytbeddelch lloun."
+   ],
+   "word": "or massif",
+   "sugg": [
+    {
+     "fr": "Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.",
+     "out": "La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour."
+    }
+   ],
+   "scope": "general"
+  },
+  {
+   "id": "e1",
+   "convId": "c3",
+   "reason": "unknown",
+   "t": "il y a 9 min",
+   "q": "Vous pouvez graver un prénom sur la bague ?",
+   "tr": null,
+   "qFr": "Vous pouvez graver un prénom sur la bague ?",
+   "summary": "Nora veut offrir la Bague Soleil argentée. Elle demande une gravure.",
+   "sugg": [
+    {
+     "fr": "Nous ne faisons pas de gravure pour le moment, désolée.",
+     "out": "Nous ne faisons pas de gravure pour le moment, désolée. La Bague Soleil reste un très joli cadeau."
+    },
+    {
+     "fr": "Pas de gravure, mais nous pouvons ajouter une petite carte avec le prénom.",
+     "out": "Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte."
+    }
+   ],
+   "scope": "general"
+  }
+ ],
+ "human": [
+  {
+   "id": "h1",
+   "convId": "c5",
+   "kind": "complaint",
+   "orderId": 1027,
+   "since": "il y a 2 h",
+   "summary": "Bracelet reçu cassé. Sanaa attend une solution.",
+   "aiSaid": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak.",
+   "done": false
+  },
+  {
+   "id": "h2",
+   "convId": "c6",
+   "kind": "exchange",
+   "orderId": 1026,
+   "since": "il y a 3 h",
+   "summary": "Bague Fine Duo trop petite (52). Elle voudrait une 56.",
+   "aiSaid": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
+   "done": false
+  },
+  {
+   "id": "h3",
+   "convId": "c10",
+   "kind": "return",
+   "orderId": 1028,
+   "since": "il y a 4 h",
+   "summary": "Boucles Perle argentées : elles ne lui plaisent pas, elle veut les renvoyer.",
+   "aiSaid": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
+   "done": false
+  }
+ ],
+ "learned": [
+  {
+   "id": "L1",
+   "q": "Vous livrez le dimanche ?",
+   "a": "Oui à Agadir, le dimanche aussi. Dans les autres villes, du lundi au samedi.",
+   "from": "Réponse à Hind B.",
+   "date": "02/10",
+   "uses": 14
+  },
+  {
+   "id": "L2",
+   "q": "Je peux payer par virement ou par carte ?",
+   "a": "Le paiement se fait uniquement à la livraison, en espèces.",
+   "from": "Réponse à Amal Z.",
+   "date": "28/09",
+   "uses": 22
+  },
+  {
+   "id": "L3",
+   "q": "La bague est réglable ?",
+   "a": "Non, chaque bague a sa taille, de 52 à 58. Nous vous aidons à trouver la vôtre.",
+   "from": "Réponse à Wiam N.",
+   "date": "05/10",
+   "uses": 9
+  },
+  {
+   "id": "L4",
+   "q": "Vous avez une boutique physique ?",
+   "a": "Nous vendons uniquement en ligne, avec livraison partout au Maroc.",
+   "from": "Réponse à Siham D.",
+   "date": "30/09",
+   "uses": 11
+  },
+  {
+   "id": "L5",
+   "q": "Je peux commander pour quelqu’un d’autre ?",
+   "a": "Oui. Donnez le nom, l’adresse et le téléphone de la personne qui reçoit.",
+   "from": "Réponse à Btissam K.",
+   "date": "09/10",
+   "uses": 6
+  },
+  {
+   "id": "L6",
+   "q": "Le bijou est livré dans une boîte ?",
+   "a": "Oui, chaque bijou est livré dans une pochette en velours.",
+   "from": "Réponse à Chaimae R.",
+   "date": "26/09",
+   "uses": 17
+  },
+  {
+   "id": "L7",
+   "q": "Je peux changer l’adresse après la commande ?",
+   "a": "Oui, tant que la commande n’est pas expédiée. Écrivez-nous ici.",
+   "from": "Réponse à Asmae F.",
+   "date": "14/10",
+   "uses": 3
+  }
+ ],
+ "quality": "Bijoux en acier inoxydable, plaqué or (doré et or rose) ou finition argentée. Couleur garantie 6 mois en usage normal. Conseils : éviter l’eau, le parfum et la crème ; ranger le bijou dans sa pochette. Ce ne sont pas des bijoux en or massif.",
+ "banned": [
+  "or massif",
+  "ne noircit jamais",
+  "garanti à vie",
+  "or 18 carats",
+  "100 % hypoallergénique"
+ ],
+ "policy": "Échange possible sous 7 jours si le bijou n’a pas été porté. Bijou abîmé à la réception : renvoi d’un neuf, sans frais, sur photo.",
+ "costs": [
+  {
+   "day": "22/09",
+   "ai": 12.69,
+   "wa": 32.35,
+   "host": 3,
+   "total": 48.04,
+   "conv": 112,
+   "orders": 33,
+   "free": 87,
+   "resp": 42,
+   "auto": 89
+  },
+  {
+   "day": "23/09",
+   "ai": 9.23,
+   "wa": 37.08,
+   "host": 3,
+   "total": 49.31,
+   "conv": 92,
+   "orders": 25,
+   "free": 89,
+   "resp": 35,
+   "auto": 82
+  },
+  {
+   "day": "24/09",
+   "ai": 11.23,
+   "wa": 30.34,
+   "host": 3,
+   "total": 44.57,
+   "conv": 104,
+   "orders": 30,
+   "free": 86,
+   "resp": 39,
+   "auto": 86
+  },
+  {
+   "day": "25/09",
+   "ai": 10.49,
+   "wa": 27.02,
+   "host": 3,
+   "total": 40.51,
+   "conv": 110,
+   "orders": 28,
+   "free": 84,
+   "resp": 41,
+   "auto": 85
+  },
+  {
+   "day": "26/09",
+   "ai": 10.81,
+   "wa": 33.73,
+   "host": 3,
+   "total": 47.54,
+   "conv": 111,
+   "orders": 29,
+   "free": 88,
+   "resp": 42,
+   "auto": 86
+  },
+  {
+   "day": "27/09",
+   "ai": 11.5,
+   "wa": 35.14,
+   "host": 3,
+   "total": 49.64,
+   "conv": 111,
+   "orders": 30,
+   "free": 88,
+   "resp": 42,
+   "auto": 87
+  },
+  {
+   "day": "28/09",
+   "ai": 9.66,
+   "wa": 27.96,
+   "host": 3,
+   "total": 40.62,
+   "conv": 116,
+   "orders": 26,
+   "free": 84,
+   "resp": 43,
+   "auto": 83
+  },
+  {
+   "day": "29/09",
+   "ai": 10.32,
+   "wa": 31.19,
+   "host": 3,
+   "total": 44.51,
+   "conv": 92,
+   "orders": 27,
+   "free": 86,
+   "resp": 35,
+   "auto": 85
+  },
+  {
+   "day": "30/09",
+   "ai": 11.16,
+   "wa": 26,
+   "host": 3,
+   "total": 40.16,
+   "conv": 90,
+   "orders": 29,
+   "free": 83,
+   "resp": 35,
+   "auto": 86
+  },
+  {
+   "day": "01/10",
+   "ai": 12.89,
+   "wa": 25.6,
+   "host": 3,
+   "total": 41.49,
+   "conv": 103,
+   "orders": 34,
+   "free": 83,
+   "resp": 39,
+   "auto": 90
+  },
+  {
+   "day": "02/10",
+   "ai": 12.28,
+   "wa": 28.23,
+   "host": 3,
+   "total": 43.51,
+   "conv": 96,
+   "orders": 32,
+   "free": 84,
+   "resp": 37,
+   "auto": 89
+  },
+  {
+   "day": "03/10",
+   "ai": 9.72,
+   "wa": 25.62,
+   "host": 3,
+   "total": 38.34,
+   "conv": 116,
+   "orders": 26,
+   "free": 83,
+   "resp": 43,
+   "auto": 83
+  },
+  {
+   "day": "04/10",
+   "ai": 12.98,
+   "wa": 35.37,
+   "host": 3,
+   "total": 51.35,
+   "conv": 90,
+   "orders": 34,
+   "free": 88,
+   "resp": 35,
+   "auto": 90
+  },
+  {
+   "day": "05/10",
+   "ai": 12.26,
+   "wa": 31.75,
+   "host": 3,
+   "total": 47.01,
+   "conv": 93,
+   "orders": 32,
+   "free": 86,
+   "resp": 36,
+   "auto": 89
+  },
+  {
+   "day": "06/10",
+   "ai": 10.77,
+   "wa": 29.67,
+   "host": 3,
+   "total": 43.44,
+   "conv": 103,
+   "orders": 28,
+   "free": 85,
+   "resp": 39,
+   "auto": 86
+  },
+  {
+   "day": "07/10",
+   "ai": 12.71,
+   "wa": 36.22,
+   "host": 3,
+   "total": 51.93,
+   "conv": 115,
+   "orders": 33,
+   "free": 89,
+   "resp": 43,
+   "auto": 89
+  },
+  {
+   "day": "08/10",
+   "ai": 10.74,
+   "wa": 30.65,
+   "host": 3,
+   "total": 44.39,
+   "conv": 98,
+   "orders": 28,
+   "free": 86,
+   "resp": 37,
+   "auto": 85
+  },
+  {
+   "day": "09/10",
+   "ai": 11.58,
+   "wa": 27.15,
+   "host": 3,
+   "total": 41.73,
+   "conv": 105,
+   "orders": 30,
+   "free": 84,
+   "resp": 40,
+   "auto": 87
+  },
+  {
+   "day": "10/10",
+   "ai": 10.29,
+   "wa": 28.33,
+   "host": 3,
+   "total": 41.62,
+   "conv": 110,
+   "orders": 27,
+   "free": 84,
+   "resp": 41,
+   "auto": 85
+  },
+  {
+   "day": "11/10",
+   "ai": 12.04,
+   "wa": 26.45,
+   "host": 3,
+   "total": 41.49,
+   "conv": 116,
+   "orders": 32,
+   "free": 83,
+   "resp": 43,
+   "auto": 88
+  },
+  {
+   "day": "12/10",
+   "ai": 11.22,
+   "wa": 26.38,
+   "host": 3,
+   "total": 40.6,
+   "conv": 94,
+   "orders": 30,
+   "free": 83,
+   "resp": 36,
+   "auto": 86
+  },
+  {
+   "day": "13/10",
+   "ai": 11.64,
+   "wa": 25.15,
+   "host": 3,
+   "total": 39.79,
+   "conv": 107,
+   "orders": 31,
+   "free": 83,
+   "resp": 40,
+   "auto": 87
+  },
+  {
+   "day": "14/10",
+   "ai": 10.68,
+   "wa": 35.35,
+   "host": 3,
+   "total": 49.03,
+   "conv": 89,
+   "orders": 28,
+   "free": 88,
+   "resp": 34,
+   "auto": 85
+  },
+  {
+   "day": "15/10",
+   "ai": 9.54,
+   "wa": 24.23,
+   "host": 3,
+   "total": 36.77,
+   "conv": 89,
+   "orders": 25,
+   "free": 82,
+   "resp": 34,
+   "auto": 83
+  },
+  {
+   "day": "16/10",
+   "ai": 10.32,
+   "wa": 25.23,
+   "host": 3,
+   "total": 38.55,
+   "conv": 103,
+   "orders": 27,
+   "free": 83,
+   "resp": 39,
+   "auto": 85
+  },
+  {
+   "day": "17/10",
+   "ai": 10.98,
+   "wa": 25.09,
+   "host": 3,
+   "total": 39.07,
+   "conv": 102,
+   "orders": 29,
+   "free": 83,
+   "resp": 39,
+   "auto": 86
+  },
+  {
+   "day": "18/10",
+   "ai": 9,
+   "wa": 32.37,
+   "host": 3,
+   "total": 44.37,
+   "conv": 102,
+   "orders": 24,
+   "free": 87,
+   "resp": 39,
+   "auto": 82
+  },
+  {
+   "day": "19/10",
+   "ai": 9.65,
+   "wa": 27.38,
+   "host": 3,
+   "total": 40.03,
+   "conv": 115,
+   "orders": 26,
+   "free": 84,
+   "resp": 43,
+   "auto": 83
+  },
+  {
+   "day": "20/10",
+   "ai": 10.68,
+   "wa": 29.43,
+   "host": 3,
+   "total": 43.11,
+   "conv": 100,
+   "orders": 28,
+   "free": 85,
+   "resp": 38,
+   "auto": 85
+  },
+  {
+   "day": "21/10",
+   "ai": 6.1,
+   "wa": 15.2,
+   "host": 3,
+   "total": 24.3,
+   "conv": 61,
+   "orders": 14,
+   "free": 85,
+   "resp": 44,
+   "auto": 90
+  }
+ ],
+ "packs": [
+  {
+   "name": "Parure Lune",
+   "comp": "Collier Étoile lune + Boucles Perle",
+   "price": 199,
+   "was": 278,
+   "sold": "14 vendues ce mois",
+   "art": "parure"
+  },
+  {
+   "name": "Parure Reine",
+   "comp": "Collier + Bracelet Chaîne Fine + Boucles",
+   "price": 249,
+   "was": 377,
+   "sold": "5 vendues ce mois",
+   "art": "parure"
+  },
+  {
+   "name": "Duo Soleil",
+   "comp": "2 Bagues Soleil (tailles au choix)",
+   "price": 219,
+   "was": 258,
+   "sold": "8 vendus ce mois",
+   "art": "bague"
+  }
+ ],
+ "offers": [
+  {
+   "id": "o1",
+   "name": "2 pièces = livraison gratuite",
+   "dates": "Du 01/10 au 31/10",
+   "on": true,
+   "kind": "ship"
+  },
+  {
+   "id": "o2",
+   "name": "La 2e pièce à −50 %",
+   "dates": "Du 01/11 au 15/11",
+   "on": true,
+   "kind": "half",
+   "future": true
+  },
+  {
+   "id": "o3",
+   "name": "Parure Lune à 179 DH",
+   "dates": "Du 20/09 au 30/09",
+   "on": false,
+   "kind": "price",
+   "past": true
+  }
+ ],
+ "settings": {
+  "shop": "COD Agent",
+  "tone": "mirror",
+  "emojis": false,
+  "quietOn": true,
+  "qs": "23:00",
+  "qe": "08:00",
+  "fallback": 15,
+  "open": true,
+  "nEsc": true,
+  "nOrd": true,
+  "nBudget": true,
+  "nRecap": false
+ },
+ "activity": [
+  {
+   "ic": "bag",
+   "text": "L’IA a créé la commande #1048 · Fatima-Zahra L. · en attente du téléphone",
+   "t": "21:36",
+   "go": {
+    "go": "conv",
+    "convId": "c12"
+   },
+   "k": "validate"
+  },
+  {
+   "ic": "bell",
+   "text": "L’IA a répondu à Nora A. puis vous a posé une question",
+   "t": "21:33",
+   "go": {
+    "go": "esc",
+    "escId": "e1"
+   },
+   "k": "ai"
+  },
+  {
+   "ic": "bag",
+   "text": "Commande #1045 confirmée par Khadija E. · 218 DH à valider",
+   "t": "21:19",
+   "go": {
+    "go": "order",
+    "orderId": 1045
+   },
+   "k": "validate"
+  },
+  {
+   "ic": "shield",
+   "text": "Contrôle : réponse bloquée (« or massif ») pour Hajar M.",
+   "t": "21:05",
+   "go": {
+    "go": "conv",
+    "convId": "c4"
+   },
+   "k": "danger"
+  },
+  {
+   "ic": "image",
+   "text": "Photo Bague Soleil argentée envoyée à Yasmine O.",
+   "t": "20:55",
+   "go": {
+    "go": "conv",
+    "convId": "c7"
+   },
+   "k": "ai"
+  }
+ ]
+}

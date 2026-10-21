@@ -27,6 +27,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-21 — `tools/prototype-viewer/`: local runtime replacing the Claude Design canvas (`support.js`), 127.0.0.1-only server, Playwright tests (render, 17 desktop screens, 11 flows, guided demo).
 - 2026-10-21 — M5 step 0 (`apps/app`): flutter_riverpod, go_router, flutter_svg, intl, flutter_localizations; `MaterialApp.router` on an empty page; `cod_theme.dart` copied unchanged; design-system icons, logos and illustrations; fonts converted to static TTF with OFL licenses; French ARB (Arabic partial); web title and manifest; `MIGRATION_NOTES.md`.
 - 2026-10-21 — M5 step 1 (`apps/app`): base components in `lib/ui/components/` (button, text field, chip, tag, badge, card, list, avatar, segmented control, switch, sheet, toast with controller, banner, skeleton, empty/error states, spinner, icons, logo, illustrations), extra tokens in `lib/theme/cod_tokens.dart`, internal gallery at `/galerie` (light and dark), widget tests.
+- 2026-10-21 — M5 step 2 (`apps/app`): data models, 11 repository interfaces exposing streams, in-memory `MockStore` with mock repositories injected by Riverpod, fixed clock (21/10/2026 21:42), faithful port of the prototype data and of `rnd`, simulated actions, number and time formats; `tools/prototype-viewer/export-data.mjs` exports the prototype state and a parity test compares it value by value.
 
 ### Changed
 - 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.

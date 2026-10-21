@@ -1,0 +1,9 @@
+import '../models/city.dart';
+
+/// « Villes et livraison »: the only source of delivery fees for the AI.
+abstract interface class CityRepository {
+  Stream<List<City>> watchCities();
+  Future<void> addCity(City city);
+  Future<void> setServed(String cityName, bool served);
+  Future<void> setFee(String cityName, int fee);
+}
