@@ -25,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-21 — `docs/development-plan.md`: technical roadmap (milestones M1–M8, working method, checks, risks, MVP definition).
 - 2026-10-21 — `CLAUDE.md`: entry points for the agent and the official Flutter hot-reload rule.
 - 2026-10-21 — `tools/prototype-viewer/`: local runtime replacing the Claude Design canvas (`support.js`), 127.0.0.1-only server, Playwright tests (render, 17 desktop screens, 11 flows, guided demo).
+- 2026-10-21 — M5 step 0 (`apps/app`): flutter_riverpod, go_router, flutter_svg, intl, flutter_localizations; `MaterialApp.router` on an empty page; `cod_theme.dart` copied unchanged; design-system icons, logos and illustrations; fonts converted to static TTF with OFL licenses; French ARB (Arabic partial); web title and manifest; `MIGRATION_NOTES.md`.
 
 ### Changed
 - 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.

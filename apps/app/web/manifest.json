@@ -1,11 +1,11 @@
 {
-    "name": "cod_sales_app",
-    "short_name": "cod_sales_app",
+    "name": "COD Agent",
+    "short_name": "COD Agent",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#fdf8f3",
+    "theme_color": "#1a2f56",
+    "description": "COD Agent : votre boutique répond toute seule, vous gardez la main.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

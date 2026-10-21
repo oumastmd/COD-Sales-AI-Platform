@@ -1,0 +1,7 @@
+{
+  "@@locale": "fr",
+  "appTitle": "COD Agent",
+  "@appTitle": {
+    "description": "Application name, shown in the browser tab and the task switcher."
+  }
+}

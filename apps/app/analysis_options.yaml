@@ -1,1 +1,9 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    # Generated from design-system/tokens.json; never edited by hand (see MIGRATION_NOTES.md).
+    - lib/theme/cod_theme.dart
 include: package:flutter_lints/flutter.yaml
