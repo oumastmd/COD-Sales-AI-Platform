@@ -23,6 +23,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-21 — `prototype/` tested locally (mobile and desktop flows, dark theme, Arabic RTL, quiet hours, guided demo); review fixes verified: two-pane order validation on desktop, neutral complaint reply, RTL number order, 7-column Kanban, smaller demo bar.
 - 2026-10-21 — `prototype/` merged into `main`; `main` pushed to GitHub.
 - 2026-10-21 — `docs/development-plan.md`: technical roadmap (milestones M1–M8, working method, checks, risks, MVP definition).
+- 2026-10-21 — `CLAUDE.md`: entry points for the agent and the official Flutter hot-reload rule.
+- 2026-10-21 — `tools/prototype-viewer/`: local runtime replacing the Claude Design canvas (`support.js`), 127.0.0.1-only server, Playwright tests (render, 17 desktop screens, 11 flows, guided demo).
 
 ### Changed
 - 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.

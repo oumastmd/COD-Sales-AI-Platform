@@ -42,6 +42,8 @@
 | 20/10/2026 | Supabase CLI relié | Projet `uwhbeibmodkjfjuswgbu` (Postgres 17, eu-west-1, ACTIVE_HEALTHY) |
 | 20/10/2026 | MCP Supabase | `.mcp.json` limité au projet de dev ; testé : base vide, extension `vector` disponible, 2 alertes sur `rls_auto_enable()` à corriger |
 | 20/10/2026 | Plugin Flutter officiel | `dart-flutter@dart-flutter` (skills et serveur MCP Dart) |
+| 21/10/2026 | Règle Flutter pour l'agent | `CLAUDE.md` : règle officielle de rechargement à chaud ([flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules)) |
+| 21/10/2026 | Visionneuse du prototype | [`tools/prototype-viewer/`](../tools/prototype-viewer/) : le prototype tourne dans Chrome sans le canvas Claude ; 15 tests Playwright au vert (17 écrans du bureau, 11 parcours, démo guidée) |
 
 ## ⏳ À faire
 

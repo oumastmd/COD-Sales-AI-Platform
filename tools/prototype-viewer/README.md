@@ -1,0 +1,31 @@
+# Visionneuse locale du prototype
+
+Fait tourner le prototype Claude Design (`prototype/canvas/*.dc.html`) dans Chrome, sans le canvas Claude, et le teste avec Playwright.
+
+- `support.js` remplace le moteur du canvas (absent du dépôt) : liaisons `{{a.b}}`, `<sc-if>`, `<sc-for>`, `<helmet>`, `<dc-import>`, `onClick` / `onChange`, classe `Component extends DCLogic`. Ce n'est **pas** le moteur officiel : il ne couvre que ce que le prototype utilise.
+- `server.mjs` sert `prototype/canvas/` et `prototype/screenshots/` en lecture seule, **uniquement sur 127.0.0.1**. `prototype/` n'est jamais modifié.
+
+## Lancer
+
+```bash
+cd tools/prototype-viewer
+npm install
+npm start          # http://127.0.0.1:4173/
+```
+
+| Adresse | Contenu |
+|---|---|
+| `/` | Mobile et bureau côte à côte, avec les réglages (thème, langue, soir/nuit, état des listes) |
+| `/canvas/Desktop.dc.html` | Plateforme web (bureau, 1280 × 800) |
+| `/canvas/Main.dc.html?depart=accueil` | Mobile (390 × 844) ; paramètres : `theme`, `langue`, `heure`, `etat`, `depart`, `layout` |
+| `/canvas/Map.dc.html`, `/canvas/Components.dc.html` | Carte de navigation, nouveaux composants |
+
+## Tester
+
+```bash
+npm test           # Playwright, avec le Chrome installé (canal « chrome »)
+```
+
+- `tests/smoke.spec.js` : rendu mobile et bureau sans erreur.
+- `tests/explore-desktop.spec.js` : les 17 écrans de la barre latérale, capture de chacun dans `test-results/shots/`.
+- `tests/flows-desktop.spec.js` : les 11 parcours du [brief M5](../../docs/prototype-to-flutter-migration.md#7-les-11-parcours-à-faire-fonctionner-critères-de-réussite) et la démo guidée, sur le bureau.
