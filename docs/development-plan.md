@@ -204,8 +204,8 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 | Branche | Rôle | Règles |
 |---|---|---|
-| `main` | **Versions stables** uniquement | Jamais de commit direct ; reçoit `develop` par pull request quand un jalon est terminé, testé et validé |
-| `develop` | **Développement** : le travail en cours, toujours en état de marche | Jamais de commit direct pour une étape ; reçoit les branches d'étape par pull request |
+| `main` | **Versions stables** uniquement | Reçoit `develop` (fusion locale puis push) quand un jalon est terminé, testé et validé |
+| `develop` | **Développement** : le travail en cours, toujours en état de marche | Reçoit les branches d'étape par fusion locale puis push |
 | `feat/<jalon>-<sujet>` | Une étape (ex. `feat/m1-database`, `feat/m2-whatsapp-webhook`) | Créée depuis `develop`, fusionnée dans `develop`, puis supprimée |
 | `fix/<sujet>` | Correction d'un défaut | Même circuit que `feat/` |
 | `hotfix/<sujet>` | Correction urgente en production | Créée depuis `main`, fusionnée dans `main` **et** dans `develop` |
@@ -219,13 +219,13 @@ fix/...  ─────────┘                                         
 
 | Sujet | Règle |
 |---|---|
-| Pull requests | Une par étape, relue avant la fusion ; description : ce qui change, comment le tester |
+| Pas de pull request | Aucune pull request ni merge request : n'importe qui (vendeur ou agent) commite et pousse directement sur la branche d'étape, puis fusionne et pousse `develop` |
 | Contrôles avant fusion dans `develop` | `npm run typecheck`, `npm test`, `npm run build`, `flutter analyze`, `flutter test` (selon ce qui change) ; scan des secrets |
 | Contrôles avant fusion dans `main` | Tout ce qui précède, plus : tests de RLS, alertes Supabase à zéro, scénarios critiques du banc d'essai à 100 %, validation du vendeur |
 | Versions | Un tag sur `main` à chaque version stable (`v0.1.0`, `v0.2.0`…), et la section correspondante du changelog |
 | Commits | En anglais, courts, un sujet par commit |
 | Secrets | Jamais dans git ; `.env` ignoré ; un scan avant chaque commit |
-| Documentation | `tasks.md` et `CHANGELOG.md` mis à jour dans la même pull request que le code |
+| Documentation | `tasks.md` et `CHANGELOG.md` mis à jour dans le même commit que le code |
 | Migrations de base | Commitées avec le code qui les utilise ; appliquées à la base de développement depuis `develop`, à la base de production seulement après la fusion dans `main` |
 
 ### 5.2 Base de données

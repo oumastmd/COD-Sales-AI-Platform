@@ -38,7 +38,7 @@ flutter run -d chrome
 ## Branches
 
 - `main` — stable versions only (merged from `develop` when a milestone is done and validated, then tagged)
-- `develop` — ongoing development; step branches (`feat/<milestone>-<topic>`) start from and merge back into it via pull request
+- `develop` — ongoing development; step branches (`feat/<milestone>-<topic>`) start from and are merged back into it directly (no pull requests: commit and push directly)
 - Details: [development plan](docs/development-plan.md#51-git)
 
 ## Docs
