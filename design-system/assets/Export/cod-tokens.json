@@ -1,0 +1,1998 @@
+{
+ "color": {
+  "sable": {
+   "50": {
+    "$type": "color",
+    "$value": "#fdf8f3",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-50",
+      "dark": "#fdf8f3"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 50. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#f5f0eb",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-100",
+      "dark": "#f5f0eb"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 100. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#e7e3dd",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-200",
+      "dark": "#e7e3dd"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 200. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#d5d1cb",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-300",
+      "dark": "#d5d1cb"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 300. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#b1aba4",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-400",
+      "dark": "#b1aba4"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 400. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#8c8780",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-500",
+      "dark": "#8c8780"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 500. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#706b64",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-600",
+      "dark": "#706b64"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 600. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#544f49",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-700",
+      "dark": "#544f49"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 700. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#39352f",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-800",
+      "dark": "#39352f"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 800. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#211d18",
+    "$extensions": {
+     "cod": {
+      "css": "--sable-900",
+      "dark": "#211d18"
+     }
+    },
+    "$description": "Neutre chaud « sable », niveau 900. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   }
+  },
+  "nuit": {
+   "50": {
+    "$type": "color",
+    "$value": "#f3f7ff",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-50",
+      "dark": "#f3f7ff"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 50. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#e2ecfd",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-100",
+      "dark": "#e2ecfd"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 100. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#c9d8f3",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-200",
+      "dark": "#c9d8f3"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 200. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#a6bbe2",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-300",
+      "dark": "#a6bbe2"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 300. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#7d99ca",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-400",
+      "dark": "#7d99ca"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 400. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#5677b2",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-500",
+      "dark": "#5677b2"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 500. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#395995",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-600",
+      "dark": "#395995"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 600. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#284273",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-700",
+      "dark": "#284273"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 700. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#1a2f56",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-800",
+      "dark": "#1a2f56"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 800. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#101f3d",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-900",
+      "dark": "#101f3d"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 900. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "950": {
+    "$type": "color",
+    "$value": "#071226",
+    "$extensions": {
+     "cod": {
+      "css": "--nuit-950",
+      "dark": "#071226"
+     }
+    },
+    "$description": "Bleu nuit de marque, niveau 950. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   }
+  },
+  "or": {
+   "50": {
+    "$type": "color",
+    "$value": "#fff6e5",
+    "$extensions": {
+     "cod": {
+      "css": "--or-50",
+      "dark": "#fff6e5"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 50. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "100": {
+    "$type": "color",
+    "$value": "#fce9c6",
+    "$extensions": {
+     "cod": {
+      "css": "--or-100",
+      "dark": "#fce9c6"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 100. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "200": {
+    "$type": "color",
+    "$value": "#f5d69e",
+    "$extensions": {
+     "cod": {
+      "css": "--or-200",
+      "dark": "#f5d69e"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 200. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "300": {
+    "$type": "color",
+    "$value": "#ebc070",
+    "$extensions": {
+     "cod": {
+      "css": "--or-300",
+      "dark": "#ebc070"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 300. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "400": {
+    "$type": "color",
+    "$value": "#dcac4d",
+    "$extensions": {
+     "cod": {
+      "css": "--or-400",
+      "dark": "#dcac4d"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 400. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "500": {
+    "$type": "color",
+    "$value": "#c6952c",
+    "$extensions": {
+     "cod": {
+      "css": "--or-500",
+      "dark": "#c6952c"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 500. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "600": {
+    "$type": "color",
+    "$value": "#a4780e",
+    "$extensions": {
+     "cod": {
+      "css": "--or-600",
+      "dark": "#a4780e"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 600. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "700": {
+    "$type": "color",
+    "$value": "#7f5d09",
+    "$extensions": {
+     "cod": {
+      "css": "--or-700",
+      "dark": "#7f5d09"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 700. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "800": {
+    "$type": "color",
+    "$value": "#5d4304",
+    "$extensions": {
+     "cod": {
+      "css": "--or-800",
+      "dark": "#5d4304"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 800. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   },
+   "900": {
+    "$type": "color",
+    "$value": "#3d2a02",
+    "$extensions": {
+     "cod": {
+      "css": "--or-900",
+      "dark": "#3d2a02"
+     }
+    },
+    "$description": "Or chaud (accent), niveau 900. Échelle brute : ne pas l'utiliser directement dans un composant, passer par un token sémantique."
+   }
+  },
+  "bg": {
+   "page": {
+    "$type": "color",
+    "$value": "#fdf8f3",
+    "$extensions": {
+     "cod": {
+      "css": "--bg",
+      "dark": "#0d111b"
+     }
+    },
+    "$description": "Fond de page (derrière les cartes). Mode sombre : bleu nuit presque noir."
+   },
+   "surface": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--surface",
+      "dark": "#131720"
+     }
+    },
+    "$description": "Cartes, listes, barres. Fond par défaut des composants."
+   },
+   "raised": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--surface-raised",
+      "dark": "#1b212a"
+     }
+    },
+    "$description": "Feuilles du bas, modales, menus : toujours avec une ombre (`shadow-3`)."
+   },
+   "sunken": {
+    "$type": "color",
+    "$value": "#f5f0eb",
+    "$extensions": {
+     "cod": {
+      "css": "--surface-sunken",
+      "dark": "#0b0e15"
+     }
+    },
+    "$description": "Zones en creux : champ de saisie du chat, colonnes Kanban, fond de tableau."
+   },
+   "hover": {
+    "$type": "color",
+    "$value": "rgba(33, 29, 24, 0.05)",
+    "$extensions": {
+     "cod": {
+      "css": "--surface-hover",
+      "dark": "rgba(242, 238, 232, 0.06)"
+     }
+    },
+    "$description": "Survol d'une ligne, d'un bouton discret (superposé à la surface)."
+   },
+   "pressed": {
+    "$type": "color",
+    "$value": "rgba(33, 29, 24, 0.09)",
+    "$extensions": {
+     "cod": {
+      "css": "--surface-pressed",
+      "dark": "rgba(242, 238, 232, 0.11)"
+     }
+    },
+    "$description": "État actif / appuyé (superposé à la surface)."
+   },
+   "scrim": {
+    "$type": "color",
+    "$value": "rgba(7, 18, 38, 0.48)",
+    "$extensions": {
+     "cod": {
+      "css": "--scrim",
+      "dark": "rgba(0, 0, 0, 0.62)"
+     }
+    },
+    "$description": "Voile derrière une feuille du bas ou une modale."
+   },
+   "inverse": {
+    "$type": "color",
+    "$value": "#211d18",
+    "$extensions": {
+     "cod": {
+      "css": "--surface-inverse",
+      "dark": "#f2eee8"
+     }
+    },
+    "$description": "Fond inversé : toast, infobulle."
+   }
+  },
+  "border": {
+   "default": {
+    "$type": "color",
+    "$value": "#e7e3dd",
+    "$extensions": {
+     "cod": {
+      "css": "--border",
+      "dark": "#282e38"
+     }
+    },
+    "$description": "Séparateurs et contours de cartes (décoratif, pas de contraste requis)."
+   },
+   "control": {
+    "$type": "color",
+    "$value": "#8c8780",
+    "$extensions": {
+     "cod": {
+      "css": "--border-strong",
+      "dark": "#60697b"
+     }
+    },
+    "$description": "Contour des champs, cases et interrupteurs : ≥ 3:1 sur `surface` et `bg`."
+   }
+  },
+  "text": {
+   "default": {
+    "$type": "color",
+    "$value": "#211d18",
+    "$extensions": {
+     "cod": {
+      "css": "--text",
+      "dark": "#f2eee8"
+     }
+    },
+    "$description": "Texte courant sur `bg`, `surface`, `surface-sunken` : ≥ 13:1 (AAA) dans les deux thèmes."
+   },
+   "muted": {
+    "$type": "color",
+    "$value": "#625d56",
+    "$extensions": {
+     "cod": {
+      "css": "--text-muted",
+      "dark": "#b2b8c1"
+     }
+    },
+    "$description": "Texte secondaire, métadonnées, placeholders sur `bg`, `surface`, `surface-sunken` : ≥ 5.5:1 (AA)."
+   },
+   "disabled": {
+    "$type": "color",
+    "$value": "#b1aba4",
+    "$extensions": {
+     "cod": {
+      "css": "--text-disabled",
+      "dark": "#4f5661"
+     }
+    },
+    "$description": "Texte et icônes désactivés uniquement (exemptés de contraste)."
+   },
+   "inverse": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--text-inverse",
+      "dark": "#211d18"
+     }
+    },
+    "$description": "Texte sur fond inversé (toast, infobulle)."
+   },
+   "link": {
+    "$type": "color",
+    "$value": "#395995",
+    "$extensions": {
+     "cod": {
+      "css": "--link",
+      "dark": "#a6bbe2"
+     }
+    },
+    "$description": "Liens et actions textuelles sur `bg` et `surface` : ≥ 6.5:1."
+   }
+  },
+  "brand": {
+   "primary": {
+    "$type": "color",
+    "$value": "#1a2f56",
+    "$extensions": {
+     "cod": {
+      "css": "--brand-primary",
+      "dark": "#a6bbe2"
+     }
+    },
+    "$description": "Couleur de structure : bouton principal, onglet actif, barre de navigation active. Texte dessus : `on-brand-primary`."
+   },
+   "primary-hover": {
+    "$type": "color",
+    "$value": "#284273",
+    "$extensions": {
+     "cod": {
+      "css": "--brand-primary-hover",
+      "dark": "#c9d8f3"
+     }
+    },
+    "$description": "Survol du bouton principal."
+   },
+   "primary-pressed": {
+    "$type": "color",
+    "$value": "#101f3d",
+    "$extensions": {
+     "cod": {
+      "css": "--brand-primary-pressed",
+      "dark": "#7d99ca"
+     }
+    },
+    "$description": "Bouton principal appuyé."
+   },
+   "on-primary": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--on-brand-primary",
+      "dark": "#071226"
+     }
+    },
+    "$description": "Texte et icônes sur `brand-primary` (≥ 9:1)."
+   },
+   "primary-soft": {
+    "$type": "color",
+    "$value": "#f3f7ff",
+    "$extensions": {
+     "cod": {
+      "css": "--brand-primary-soft",
+      "dark": "#1d2b44"
+     }
+    },
+    "$description": "Fond teinté : bulle du vendeur, ligne sélectionnée, chip actif. Texte dessus : `brand-secondary` ou `text`."
+   },
+   "secondary": {
+    "$type": "color",
+    "$value": "#395995",
+    "$extensions": {
+     "cod": {
+      "css": "--brand-secondary",
+      "dark": "#a6bbe2"
+     }
+    },
+    "$description": "Sélection, contour actif, icône active, texte de marque sur `brand-primary-soft` (≥ 5.5:1)."
+   }
+  },
+  "accent": {
+   "default": {
+    "$type": "color",
+    "$value": "#c6952c",
+    "$extensions": {
+     "cod": {
+      "css": "--accent",
+      "dark": "#dcac4d"
+     }
+    },
+    "$description": "Or : petites touches uniquement (gemme du logo, étoile « meilleure vente », filet actif). Jamais en grande surface, jamais pour du texte."
+   },
+   "ink": {
+    "$type": "color",
+    "$value": "#7f5d09",
+    "$extensions": {
+     "cod": {
+      "css": "--accent-ink",
+      "dark": "#ebc070"
+     }
+    },
+    "$description": "Texte or (prix d'offre, mention « Parure ») sur `surface`, `bg` et `accent-soft` : ≥ 5:1."
+   },
+   "soft": {
+    "$type": "color",
+    "$value": "#fff6e5",
+    "$extensions": {
+     "cod": {
+      "css": "--accent-soft",
+      "dark": "#30240e"
+     }
+    },
+    "$description": "Fond doré très léger : carte d'offre, mise en avant discrète."
+   },
+   "on": {
+    "$type": "color",
+    "$value": "#2b1d00",
+    "$extensions": {
+     "cod": {
+      "css": "--on-accent",
+      "dark": "#2b1d00"
+     }
+    },
+    "$description": "Texte sur un aplat `accent` (rare : badge « Nouveau »)."
+   }
+  },
+  "focus": {
+   "ring": {
+    "$type": "color",
+    "$value": "#a4780e",
+    "$extensions": {
+     "cod": {
+      "css": "--focus",
+      "dark": "#ebc070"
+     }
+    },
+    "$description": "Anneau de focus clavier : 2 px de couleur de page puis 2 px d'or plein. ≥ 3:1 sur toutes les surfaces."
+   }
+  },
+  "state": {
+   "success": {
+    "$type": "color",
+    "$value": "#24783f",
+    "$extensions": {
+     "cod": {
+      "css": "--success",
+      "dark": "#8dd19b"
+     }
+    },
+    "$description": "Succès : icône, texte et contour sur `surface`, `bg` et `success-soft` (≥ 5:1 clair, ≥ 7:1 sombre)."
+   },
+   "success-soft": {
+    "$type": "color",
+    "$value": "#e6fae9",
+    "$extensions": {
+     "cod": {
+      "css": "--success-soft",
+      "dark": "#17321e"
+     }
+    },
+    "$description": "Succès : fond de bandeau, de toast et de champ en erreur. Texte dessus : `success` ou `text`."
+   },
+   "warning": {
+    "$type": "color",
+    "$value": "#945b03",
+    "$extensions": {
+     "cod": {
+      "css": "--warning",
+      "dark": "#e9b174"
+     }
+    },
+    "$description": "Alerte : icône, texte et contour sur `surface`, `bg` et `warning-soft` (≥ 5:1 clair, ≥ 7:1 sombre)."
+   },
+   "warning-soft": {
+    "$type": "color",
+    "$value": "#fff1e2",
+    "$extensions": {
+     "cod": {
+      "css": "--warning-soft",
+      "dark": "#3c260d"
+     }
+    },
+    "$description": "Alerte : fond de bandeau, de toast et de champ en erreur. Texte dessus : `warning` ou `text`."
+   },
+   "danger": {
+    "$type": "color",
+    "$value": "#bc3832",
+    "$extensions": {
+     "cod": {
+      "css": "--danger",
+      "dark": "#fea197"
+     }
+    },
+    "$description": "Erreur : icône, texte et contour sur `surface`, `bg` et `danger-soft` (≥ 5:1 clair, ≥ 7:1 sombre)."
+   },
+   "danger-soft": {
+    "$type": "color",
+    "$value": "#ffefed",
+    "$extensions": {
+     "cod": {
+      "css": "--danger-soft",
+      "dark": "#41211e"
+     }
+    },
+    "$description": "Erreur : fond de bandeau, de toast et de champ en erreur. Texte dessus : `danger` ou `text`."
+   },
+   "info": {
+    "$type": "color",
+    "$value": "#256da3",
+    "$extensions": {
+     "cod": {
+      "css": "--info",
+      "dark": "#8ac4f6"
+     }
+    },
+    "$description": "Information : icône, texte et contour sur `surface`, `bg` et `info-soft` (≥ 5:1 clair, ≥ 7:1 sombre)."
+   },
+   "info-soft": {
+    "$type": "color",
+    "$value": "#eaf5ff",
+    "$extensions": {
+     "cod": {
+      "css": "--info-soft",
+      "dark": "#142e43"
+     }
+    },
+    "$description": "Information : fond de bandeau, de toast et de champ en erreur. Texte dessus : `info` ou `text`."
+   },
+   "on-danger": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--on-danger",
+      "dark": "#0d111b"
+     }
+    },
+    "$description": "Texte sur un aplat `danger` (bouton destructif)."
+   }
+  },
+  "channel": {
+   "whatsapp": {
+    "$type": "color",
+    "$value": "#25d366",
+    "$extensions": {
+     "cod": {
+      "css": "--whatsapp",
+      "dark": "#25d366"
+     }
+    },
+    "$description": "Couleur officielle WhatsApp : pastille de canal et icône seulement, jamais pour du texte (1.9:1 sur blanc)."
+   },
+   "whatsapp-ink": {
+    "$type": "color",
+    "$value": "#207f40",
+    "$extensions": {
+     "cod": {
+      "css": "--whatsapp-ink",
+      "dark": "#75df8f"
+     }
+    },
+    "$description": "Texte « WhatsApp », « Message gratuit » sur `surface` et `whatsapp-soft`."
+   },
+   "whatsapp-soft": {
+    "$type": "color",
+    "$value": "#e1fce6",
+    "$extensions": {
+     "cod": {
+      "css": "--whatsapp-soft",
+      "dark": "#15301b"
+     }
+    },
+    "$description": "Fond de l'étiquette « Message gratuit » et de la carte de pub d'origine."
+   }
+  },
+  "ai": {
+   "default": {
+    "$type": "color",
+    "$value": "#0f7075",
+    "$extensions": {
+     "cod": {
+      "css": "--ai",
+      "dark": "#83d4d8"
+     }
+    },
+    "$description": "Couleur de l'IA : avatar, pastille de mode « IA », journal d'actions, contour de bulle IA. Texte sur `surface` et `ai-soft`."
+   },
+   "soft": {
+    "$type": "color",
+    "$value": "#dff7f8",
+    "$extensions": {
+     "cod": {
+      "css": "--ai-soft",
+      "dark": "#0b2f31"
+     }
+    },
+    "$description": "Fond de la bulle de l'IA et des éléments « l'IA a fait… »."
+   },
+   "on": {
+    "$type": "color",
+    "$value": "#ffffff",
+    "$extensions": {
+     "cod": {
+      "css": "--on-ai",
+      "dark": "#0d111b"
+     }
+    },
+    "$description": "Texte et icône sur un aplat `ai` (avatar de l'IA)."
+   }
+  },
+  "status": {
+   "new": {
+    "$type": "color",
+    "$value": "#5c6b7a",
+    "$extensions": {
+     "cod": {
+      "css": "--status-new",
+      "dark": "#b9c6d3"
+     }
+    },
+    "$description": "Statut « Nouvelle » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-new-soft` et `surface`."
+   },
+   "new-soft": {
+    "$type": "color",
+    "$value": "#eaf1f9",
+    "$extensions": {
+     "cod": {
+      "css": "--status-new-soft",
+      "dark": "#282f35"
+     }
+    },
+    "$description": "Statut « Nouvelle » : fond de la pastille de statut."
+   },
+   "to-validate": {
+    "$type": "color",
+    "$value": "#925e04",
+    "$extensions": {
+     "cod": {
+      "css": "--status-to-validate",
+      "dark": "#eeb976"
+     }
+    },
+    "$description": "Statut « À valider » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-to-validate-soft` et `surface`."
+   },
+   "to-validate-soft": {
+    "$type": "color",
+    "$value": "#ffedd9",
+    "$extensions": {
+     "cod": {
+      "css": "--status-to-validate-soft",
+      "dark": "#402804"
+     }
+    },
+    "$description": "Statut « À valider » : fond de la pastille de statut."
+   },
+   "confirmed": {
+    "$type": "color",
+    "$value": "#2f6ab3",
+    "$extensions": {
+     "cod": {
+      "css": "--status-confirmed",
+      "dark": "#9dc7fe"
+     }
+    },
+    "$description": "Statut « Confirmée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-confirmed-soft` et `surface`."
+   },
+   "confirmed-soft": {
+    "$type": "color",
+    "$value": "#e7f1fe",
+    "$extensions": {
+     "cod": {
+      "css": "--status-confirmed-soft",
+      "dark": "#182e4b"
+     }
+    },
+    "$description": "Statut « Confirmée » : fond de la pastille de statut."
+   },
+   "preparing": {
+    "$type": "color",
+    "$value": "#047488",
+    "$extensions": {
+     "cod": {
+      "css": "--status-preparing",
+      "dark": "#85d2e5"
+     }
+    },
+    "$description": "Statut « En préparation » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-preparing-soft` et `surface`."
+   },
+   "preparing-soft": {
+    "$type": "color",
+    "$value": "#d7f7ff",
+    "$extensions": {
+     "cod": {
+      "css": "--status-preparing-soft",
+      "dark": "#05343d"
+     }
+    },
+    "$description": "Statut « En préparation » : fond de la pastille de statut."
+   },
+   "shipped": {
+    "$type": "color",
+    "$value": "#6f5e9e",
+    "$extensions": {
+     "cod": {
+      "css": "--status-shipped",
+      "dark": "#c7baf3"
+     }
+    },
+    "$description": "Statut « Expédiée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-shipped-soft` et `surface`."
+   },
+   "shipped-soft": {
+    "$type": "color",
+    "$value": "#f1edff",
+    "$extensions": {
+     "cod": {
+      "css": "--status-shipped-soft",
+      "dark": "#302844"
+     }
+    },
+    "$description": "Statut « Expédiée » : fond de la pastille de statut."
+   },
+   "delivered": {
+    "$type": "color",
+    "$value": "#2b7933",
+    "$extensions": {
+     "cod": {
+      "css": "--status-delivered",
+      "dark": "#99d69a"
+     }
+    },
+    "$description": "Statut « Livrée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-delivered-soft` et `surface`."
+   },
+   "delivered-soft": {
+    "$type": "color",
+    "$value": "#def9de",
+    "$extensions": {
+     "cod": {
+      "css": "--status-delivered-soft",
+      "dark": "#18361a"
+     }
+    },
+    "$description": "Statut « Livrée » : fond de la pastille de statut."
+   },
+   "paid": {
+    "$type": "color",
+    "$value": "#087864",
+    "$extensions": {
+     "cod": {
+      "css": "--status-paid",
+      "dark": "#8bd6c1"
+     }
+    },
+    "$description": "Statut « Payée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-paid-soft` et `surface`."
+   },
+   "paid-soft": {
+    "$type": "color",
+    "$value": "#d2fbee",
+    "$extensions": {
+     "cod": {
+      "css": "--status-paid-soft",
+      "dark": "#0a362c"
+     }
+    },
+    "$description": "Statut « Payée » : fond de la pastille de statut."
+   },
+   "unreachable": {
+    "$type": "color",
+    "$value": "#ac4c18",
+    "$extensions": {
+     "cod": {
+      "css": "--status-unreachable",
+      "dark": "#feae8a"
+     }
+    },
+    "$description": "Statut « Injoignable » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-unreachable-soft` et `surface`."
+   },
+   "unreachable-soft": {
+    "$type": "color",
+    "$value": "#feece4",
+    "$extensions": {
+     "cod": {
+      "css": "--status-unreachable-soft",
+      "dark": "#462312"
+     }
+    },
+    "$description": "Statut « Injoignable » : fond de la pastille de statut."
+   },
+   "postponed": {
+    "$type": "color",
+    "$value": "#756924",
+    "$extensions": {
+     "cod": {
+      "css": "--status-postponed",
+      "dark": "#cfc690"
+     }
+    },
+    "$description": "Statut « Reportée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-postponed-soft` et `surface`."
+   },
+   "postponed-soft": {
+    "$type": "color",
+    "$value": "#f6f1d3",
+    "$extensions": {
+     "cod": {
+      "css": "--status-postponed-soft",
+      "dark": "#332e12"
+     }
+    },
+    "$description": "Statut « Reportée » : fond de la pastille de statut."
+   },
+   "cancelled": {
+    "$type": "color",
+    "$value": "#6d6863",
+    "$extensions": {
+     "cod": {
+      "css": "--status-cancelled",
+      "dark": "#c7c3be"
+     }
+    },
+    "$description": "Statut « Annulée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-cancelled-soft` et `surface`."
+   },
+   "cancelled-soft": {
+    "$type": "color",
+    "$value": "#f2f0ec",
+    "$extensions": {
+     "cod": {
+      "css": "--status-cancelled-soft",
+      "dark": "#2f2d2b"
+     }
+    },
+    "$description": "Statut « Annulée » : fond de la pastille de statut."
+   },
+   "returned": {
+    "$type": "color",
+    "$value": "#bd3838",
+    "$extensions": {
+     "cod": {
+      "css": "--status-returned",
+      "dark": "#ffaba3"
+     }
+    },
+    "$description": "Statut « Refusée / Retournée » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-returned-soft` et `surface`."
+   },
+   "returned-soft": {
+    "$type": "color",
+    "$value": "#ffebe9",
+    "$extensions": {
+     "cod": {
+      "css": "--status-returned-soft",
+      "dark": "#47211e"
+     }
+    },
+    "$description": "Statut « Refusée / Retournée » : fond de la pastille de statut."
+   },
+   "duplicate": {
+    "$type": "color",
+    "$value": "#a04a7f",
+    "$extensions": {
+     "cod": {
+      "css": "--status-duplicate",
+      "dark": "#f5a9d4"
+     }
+    },
+    "$description": "Statut « Doublon suspect » : icône, point, filet de colonne Kanban et texte de la pastille sur `status-duplicate-soft` et `surface`."
+   },
+   "duplicate-soft": {
+    "$type": "color",
+    "$value": "#fee9f4",
+    "$extensions": {
+     "cod": {
+      "css": "--status-duplicate-soft",
+      "dark": "#432135"
+     }
+    },
+    "$description": "Statut « Doublon suspect » : fond de la pastille de statut."
+   }
+  },
+  "metal": {
+   "gold": {
+    "$type": "color",
+    "$value": "#cfa74a",
+    "$extensions": {
+     "cod": {
+      "css": "--metal-gold",
+      "dark": "#d8b25a"
+     }
+    },
+    "$description": "Pastille de variante « Doré ». Toujours avec le contour `metal-outline` et le mot."
+   },
+   "silver": {
+    "$type": "color",
+    "$value": "#c3c8cf",
+    "$extensions": {
+     "cod": {
+      "css": "--metal-silver",
+      "dark": "#c9ced6"
+     }
+    },
+    "$description": "Pastille de variante « Argenté »."
+   },
+   "rose-gold": {
+    "$type": "color",
+    "$value": "#d9a090",
+    "$extensions": {
+     "cod": {
+      "css": "--metal-rose-gold",
+      "dark": "#e0a998"
+     }
+    },
+    "$description": "Pastille de variante « Or rose »."
+   },
+   "outline": {
+    "$type": "color",
+    "$value": "rgba(33, 29, 24, 0.28)",
+    "$extensions": {
+     "cod": {
+      "css": "--metal-outline",
+      "dark": "rgba(242, 238, 232, 0.36)"
+     }
+    },
+    "$description": "Contour des pastilles de métal (rend l'argenté visible sur blanc)."
+   }
+  },
+  "chart": {
+   "1": {
+    "$type": "color",
+    "$value": "#0072b2",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-1",
+      "dark": "#56a8e0"
+     }
+    },
+    "$description": "Graphiques, série 1 (Bleu). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   },
+   "2": {
+    "$type": "color",
+    "$value": "#bb7f0b",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-2",
+      "dark": "#f0b429"
+     }
+    },
+    "$description": "Graphiques, série 2 (Orange). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   },
+   "3": {
+    "$type": "color",
+    "$value": "#009e73",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-3",
+      "dark": "#2fc495"
+     }
+    },
+    "$description": "Graphiques, série 3 (Vert bleuté). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   },
+   "4": {
+    "$type": "color",
+    "$value": "#c2689b",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-4",
+      "dark": "#e29cc4"
+     }
+    },
+    "$description": "Graphiques, série 4 (Rose pourpre). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   },
+   "5": {
+    "$type": "color",
+    "$value": "#6b7785",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-5",
+      "dark": "#a9b4c2"
+     }
+    },
+    "$description": "Graphiques, série 5 (Ardoise). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   },
+   "6": {
+    "$type": "color",
+    "$value": "#d55e00",
+    "$extensions": {
+     "cod": {
+      "css": "--chart-6",
+      "dark": "#f08a3c"
+     }
+    },
+    "$description": "Graphiques, série 6 (Vermillon). Palette Okabe & Ito, sûre pour les daltoniens ; toujours avec légende directe."
+   }
+  }
+ },
+ "space": {
+  "0": {
+   "$value": "0px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-0"
+    }
+   },
+   "$description": "Aucun espace."
+  },
+  "1": {
+   "$value": "4px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-1"
+    }
+   },
+   "$description": "Icône ↔ libellé dans une chip ; écart dans une pastille."
+  },
+  "2": {
+   "$value": "8px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-2"
+    }
+   },
+   "$description": "Écart entre éléments d'une ligne, padding vertical d'une chip."
+  },
+  "3": {
+   "$value": "12px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-3"
+    }
+   },
+   "$description": "Padding interne des champs et des bulles ; gouttière mobile."
+  },
+  "4": {
+   "$value": "16px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-4"
+    }
+   },
+   "$description": "Marge latérale mobile, padding des cartes."
+  },
+  "5": {
+   "$value": "20px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-5"
+    }
+   },
+   "$description": "Padding des feuilles du bas."
+  },
+  "6": {
+   "$value": "24px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-6"
+    }
+   },
+   "$description": "Écart entre sections sur mobile ; gouttière bureau ; padding des modales."
+  },
+  "8": {
+   "$value": "32px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-8"
+    }
+   },
+   "$description": "Marge latérale bureau ; écart entre sections sur bureau."
+  },
+  "10": {
+   "$value": "40px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-10"
+    }
+   },
+   "$description": "Espace autour d'un état vide."
+  },
+  "12": {
+   "$value": "48px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-12"
+    }
+   },
+   "$description": "Haut de page bureau."
+  },
+  "16": {
+   "$value": "64px",
+   "$extensions": {
+    "cod": {
+     "css": "--space-16"
+    }
+   },
+   "$description": "Grands blocs d'illustration."
+  }
+ },
+ "radius": {
+  "sm": {
+   "$value": "6px",
+   "$extensions": {
+    "cod": {
+     "css": "--radius-sm"
+    }
+   },
+   "$description": "Chips, pastilles de statut, badges, cases à cocher, infobulles."
+  },
+  "md": {
+   "$value": "10px",
+   "$extensions": {
+    "cod": {
+     "css": "--radius-md"
+    }
+   },
+   "$description": "Boutons, champs, lignes sélectionnées, miniatures, bulles de message (coins)."
+  },
+  "lg": {
+   "$value": "16px",
+   "$extensions": {
+    "cod": {
+     "css": "--radius-lg"
+    }
+   },
+   "$description": "Cartes, colonnes Kanban, feuilles du bas (coins du haut), modales, icône d'application (au 1/4)."
+  },
+  "full": {
+   "$value": "999px",
+   "$extensions": {
+    "cod": {
+     "css": "--radius-full"
+    }
+   },
+   "$description": "Avatars, interrupteurs, points de statut, compteurs."
+  }
+ },
+ "size": {
+  "touch-target": {
+   "$value": "44px",
+   "$extensions": {
+    "cod": {
+     "css": "--touch-target"
+    }
+   },
+   "$description": "Zone tactile minimale de tout élément interactif (même si le visuel est plus petit)."
+  },
+  "control-h": {
+   "$value": "44px",
+   "$extensions": {
+    "cod": {
+     "css": "--control-h"
+    }
+   },
+   "$description": "Hauteur des boutons et champs sur mobile."
+  },
+  "control-h-dense": {
+   "$value": "36px",
+   "$extensions": {
+    "cod": {
+     "css": "--control-h-dense"
+    }
+   },
+   "$description": "Hauteur des boutons et champs sur bureau (zone cliquable ≥ 36 px, pointeur)."
+  },
+  "icon-sm": {
+   "$value": "16px",
+   "$extensions": {
+    "cod": {
+     "css": "--icon-sm"
+    }
+   },
+   "$description": "Icône dans une chip ou une pastille."
+  },
+  "icon-md": {
+   "$value": "20px",
+   "$extensions": {
+    "cod": {
+     "css": "--icon-md"
+    }
+   },
+   "$description": "Icône standard (boutons, lignes de liste, barre du bas)."
+  },
+  "icon-lg": {
+   "$value": "24px",
+   "$extensions": {
+    "cod": {
+     "css": "--icon-lg"
+    }
+   },
+   "$description": "Icône de barre d'application, état vide compact."
+  },
+  "avatar-sm": {
+   "$value": "28px",
+   "$extensions": {
+    "cod": {
+     "css": "--avatar-sm"
+    }
+   },
+   "$description": "Avatar dans une bulle, une carte Kanban."
+  },
+  "avatar-md": {
+   "$value": "40px",
+   "$extensions": {
+    "cod": {
+     "css": "--avatar-md"
+    }
+   },
+   "$description": "Avatar dans une ligne de conversation."
+  },
+  "thumb": {
+   "$value": "48px",
+   "$extensions": {
+    "cod": {
+     "css": "--thumb"
+    }
+   },
+   "$description": "Miniature produit dans une carte de commande."
+  }
+ },
+ "layout": {
+  "grid-columns-mobile": {
+   "$value": "4",
+   "$extensions": {
+    "cod": {
+     "css": "--grid-columns-mobile"
+    }
+   },
+   "$description": "Colonnes sous 600 px."
+  },
+  "grid-columns-tablet": {
+   "$value": "8",
+   "$extensions": {
+    "cod": {
+     "css": "--grid-columns-tablet"
+    }
+   },
+   "$description": "Colonnes de 600 à 1023 px."
+  },
+  "grid-columns-desktop": {
+   "$value": "12",
+   "$extensions": {
+    "cod": {
+     "css": "--grid-columns-desktop"
+    }
+   },
+   "$description": "Colonnes à partir de 1024 px."
+  },
+  "margin-mobile": {
+   "$value": "16px",
+   "$extensions": {
+    "cod": {
+     "css": "--margin-mobile"
+    }
+   },
+   "$description": "Marge latérale mobile."
+  },
+  "margin-tablet": {
+   "$value": "24px",
+   "$extensions": {
+    "cod": {
+     "css": "--margin-tablet"
+    }
+   },
+   "$description": "Marge latérale tablette."
+  },
+  "margin-desktop": {
+   "$value": "32px",
+   "$extensions": {
+    "cod": {
+     "css": "--margin-desktop"
+    }
+   },
+   "$description": "Marge latérale bureau (dans la zone de contenu)."
+  },
+  "gutter-mobile": {
+   "$value": "12px",
+   "$extensions": {
+    "cod": {
+     "css": "--gutter-mobile"
+    }
+   },
+   "$description": "Gouttière mobile."
+  },
+  "gutter-tablet": {
+   "$value": "16px",
+   "$extensions": {
+    "cod": {
+     "css": "--gutter-tablet"
+    }
+   },
+   "$description": "Gouttière tablette."
+  },
+  "gutter-desktop": {
+   "$value": "24px",
+   "$extensions": {
+    "cod": {
+     "css": "--gutter-desktop"
+    }
+   },
+   "$description": "Gouttière bureau."
+  },
+  "appbar-h": {
+   "$value": "56px",
+   "$extensions": {
+    "cod": {
+     "css": "--appbar-h"
+    }
+   },
+   "$description": "Barre d'application mobile."
+  },
+  "bottomnav-h": {
+   "$value": "64px",
+   "$extensions": {
+    "cod": {
+     "css": "--bottomnav-h"
+    }
+   },
+   "$description": "Barre du bas (hors zone de sécurité)."
+  },
+  "sidebar-w": {
+   "$value": "248px",
+   "$extensions": {
+    "cod": {
+     "css": "--sidebar-w"
+    }
+   },
+   "$description": "Barre latérale bureau."
+  },
+  "content-max": {
+   "$value": "1440px",
+   "$extensions": {
+    "cod": {
+     "css": "--content-max"
+    }
+   },
+   "$description": "Largeur max du contenu bureau."
+  }
+ },
+ "breakpoint": {
+  "tablet": {
+   "$value": "600px",
+   "$extensions": {
+    "cod": {
+     "css": "--bp-tablet"
+    }
+   },
+   "$description": "Passage à 8 colonnes, la barre du bas reste."
+  },
+  "desktop": {
+   "$value": "1024px",
+   "$extensions": {
+    "cod": {
+     "css": "--bp-desktop"
+    }
+   },
+   "$description": "Barre latérale, 12 colonnes, vues à deux volets."
+  },
+  "wide": {
+   "$value": "1440px",
+   "$extensions": {
+    "cod": {
+     "css": "--bp-wide"
+    }
+   },
+   "$description": "Trois volets (liste + conversation + fiche commande)."
+  }
+ },
+ "zIndex": {
+  "sticky": {
+   "$value": "10",
+   "$extensions": {
+    "cod": {
+     "css": "--z-sticky"
+    }
+   },
+   "$description": "En-têtes collants, barre de filtres."
+  },
+  "nav": {
+   "$value": "20",
+   "$extensions": {
+    "cod": {
+     "css": "--z-nav"
+    }
+   },
+   "$description": "Barre du bas, barre latérale."
+  },
+  "overlay": {
+   "$value": "40",
+   "$extensions": {
+    "cod": {
+     "css": "--z-overlay"
+    }
+   },
+   "$description": "Voile + feuille du bas, modale."
+  },
+  "toast": {
+   "$value": "60",
+   "$extensions": {
+    "cod": {
+     "css": "--z-toast"
+    }
+   },
+   "$description": "Toasts, bandeau hors ligne."
+  }
+ },
+ "duration": {
+  "instant": {
+   "$value": "80ms",
+   "$extensions": {
+    "cod": {
+     "css": "--duration-instant"
+    }
+   },
+   "$description": "Retour de pression (couleur, échelle 0.98)."
+  },
+  "fast": {
+   "$value": "140ms",
+   "$extensions": {
+    "cod": {
+     "css": "--duration-fast"
+    }
+   },
+   "$description": "Survol, focus, interrupteur, case."
+  },
+  "base": {
+   "$value": "220ms",
+   "$extensions": {
+    "cod": {
+     "css": "--duration-base"
+    }
+   },
+   "$description": "Arrivée d'un message, toast, apparition de carte."
+  },
+  "slow": {
+   "$value": "320ms",
+   "$extensions": {
+    "cod": {
+     "css": "--duration-slow"
+    }
+   },
+   "$description": "Feuille du bas, modale, validation de commande."
+  },
+  "deliberate": {
+   "$value": "480ms",
+   "$extensions": {
+    "cod": {
+     "css": "--duration-deliberate"
+    }
+   },
+   "$description": "Mise en place d'une carte déposée dans une colonne."
+  }
+ },
+ "easing": {
+  "standard": {
+   "$value": "cubic-bezier(0.2, 0, 0, 1)",
+   "$extensions": {
+    "cod": {
+     "css": "--ease-standard"
+    }
+   },
+   "$description": "Déplacements dans l'écran."
+  },
+  "enter": {
+   "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+   "$extensions": {
+    "cod": {
+     "css": "--ease-enter"
+    }
+   },
+   "$description": "Éléments qui entrent (message, feuille, toast)."
+  },
+  "exit": {
+   "$value": "cubic-bezier(0.3, 0, 1, 1)",
+   "$extensions": {
+    "cod": {
+     "css": "--ease-exit"
+    }
+   },
+   "$description": "Éléments qui sortent."
+  },
+  "spring": {
+   "$value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+   "$extensions": {
+    "cod": {
+     "css": "--ease-spring"
+    }
+   },
+   "$description": "Coche de validation uniquement (léger rebond)."
+  }
+ },
+ "opacity": {
+  "disabled": {
+   "$value": "0.48",
+   "$extensions": {
+    "cod": {
+     "css": "--opacity-disabled"
+    }
+   },
+   "$description": "Composant désactivé (en plus de `text-disabled`)."
+  },
+  "drag-ghost": {
+   "$value": "0.4",
+   "$extensions": {
+    "cod": {
+     "css": "--opacity-drag-ghost"
+    }
+   },
+   "$description": "Emplacement d'origine d'une carte en cours de déplacement."
+  }
+ },
+ "shadow": {
+  "1": {
+   "$type": "shadow",
+   "$value": "0 1px 2px rgba(33, 29, 24, 0.06), 0 1px 1px rgba(33, 29, 24, 0.04)",
+   "$extensions": {
+    "cod": {
+     "css": "--shadow-1",
+     "dark": "0 1px 2px rgba(0, 0, 0, 0.5)"
+    }
+   },
+   "$description": "Niveau 1 : cartes cliquables, carte de commande Kanban au repos."
+  },
+  "2": {
+   "$type": "shadow",
+   "$value": "0 2px 4px rgba(33, 29, 24, 0.06), 0 8px 20px rgba(33, 29, 24, 0.10)",
+   "$extensions": {
+    "cod": {
+     "css": "--shadow-2",
+     "dark": "0 8px 20px rgba(0, 0, 0, 0.55)"
+    }
+   },
+   "$description": "Niveau 2 : menus, carte en cours de glisser-déposer, toast, notification."
+  },
+  "3": {
+   "$type": "shadow",
+   "$value": "0 8px 16px rgba(33, 29, 24, 0.08), 0 24px 56px rgba(7, 18, 38, 0.18)",
+   "$extensions": {
+    "cod": {
+     "css": "--shadow-3",
+     "dark": "0 24px 56px rgba(0, 0, 0, 0.7)"
+    }
+   },
+   "$description": "Niveau 3 : feuille du bas, modale, tiroir."
+  },
+  "focus-ring": {
+   "$type": "shadow",
+   "$value": "0 0 0 2px #ffffff, 0 0 0 4px #a4780e",
+   "$extensions": {
+    "cod": {
+     "css": "--focus-ring",
+     "dark": "0 0 0 2px #0d111b, 0 0 0 4px #ebc070"
+    }
+   },
+   "$description": "Focus clavier : 2 px de fond puis 2 px d'or plein (`focus`). Appliqué en box-shadow pour suivre le rayon."
+  }
+ },
+ "font": {
+  "display-lg": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "display",
+    "fontSize": "40px",
+    "lineHeight": "46px",
+    "fontWeight": 500,
+    "letterSpacing": "-0.01em"
+   },
+   "$description": "Accueil du tableau de bord (bureau)."
+  },
+  "title-lg": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "display",
+    "fontSize": "28px",
+    "lineHeight": "34px",
+    "fontWeight": 500,
+    "letterSpacing": "-0.005em"
+   },
+   "$description": "Titre de page (bureau)."
+  },
+  "display-sm": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "display",
+    "fontSize": "28px",
+    "lineHeight": "32px",
+    "fontWeight": 500,
+    "letterSpacing": "-0.01em"
+   },
+   "$description": "Accueil du tableau de bord (mobile)."
+  },
+  "title-sm": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "display",
+    "fontSize": "22px",
+    "lineHeight": "28px",
+    "fontWeight": 500,
+    "letterSpacing": "0"
+   },
+   "$description": "Titre de page dans la barre d'application (mobile) et titre d'état vide."
+  },
+  "heading": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "18px",
+    "lineHeight": "24px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Titre de section, titre de feuille du bas."
+  },
+  "subheading": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "16px",
+    "lineHeight": "22px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Titre de carte, nom du client."
+  },
+  "body-lg": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+   },
+   "$description": "Texte des bulles de message (mobile) : lisible le soir."
+  },
+  "body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "15px",
+    "lineHeight": "22px",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+   },
+   "$description": "Texte courant par défaut."
+  },
+  "body-sm": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "13px",
+    "lineHeight": "18px",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+   },
+   "$description": "Métadonnées, sous-titres de ligne, aides de champ."
+  },
+  "label": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "14px",
+    "lineHeight": "20px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Boutons, onglets, en-têtes de tableau."
+  },
+  "label-sm": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 600,
+    "letterSpacing": "0.01em"
+   },
+   "$description": "Chips, pastilles de statut, badges."
+  },
+  "caption": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "12px",
+    "lineHeight": "16px",
+    "fontWeight": 500,
+    "letterSpacing": "0"
+   },
+   "$description": "Horodatage, légendes, compteurs de caractères."
+  },
+  "overline": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "11px",
+    "lineHeight": "14px",
+    "fontWeight": 600,
+    "letterSpacing": "0.06em"
+   },
+   "$description": "Petit intitulé au-dessus d'une valeur (tuile de KPI). Toujours en capitales via text-transform."
+  },
+  "kpi": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "28px",
+    "lineHeight": "32px",
+    "fontWeight": 600,
+    "letterSpacing": "-0.01em"
+   },
+   "$description": "Valeur principale d'une tuile de KPI."
+  },
+  "price-lg": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "22px",
+    "lineHeight": "28px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Total d'une commande, prix sur la fiche produit."
+  },
+  "price": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "sans",
+    "fontSize": "15px",
+    "lineHeight": "22px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Prix dans une ligne, une carte produit, un récapitulatif."
+  },
+  "ar-title": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "arabic-display",
+    "fontSize": "24px",
+    "lineHeight": "36px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Titre de page en arabe."
+  },
+  "ar-body": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "arabic",
+    "fontSize": "16px",
+    "lineHeight": "26px",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+   },
+   "$description": "Texte courant et bulles en arabe."
+  },
+  "ar-label": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "arabic",
+    "fontSize": "14px",
+    "lineHeight": "22px",
+    "fontWeight": 600,
+    "letterSpacing": "0"
+   },
+   "$description": "Boutons et onglets en arabe."
+  },
+  "code": {
+   "$type": "typography",
+   "$value": {
+    "fontFamily": "mono",
+    "fontSize": "13px",
+    "lineHeight": "18px",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+   },
+   "$description": "Journal d'actions de l'IA : nom d'outil et paramètres."
+  },
+  "family": {
+   "sans": {
+    "$value": "\"Instrument Sans\", \"IBM Plex Sans Arabic\", system-ui, sans-serif"
+   },
+   "display": {
+    "$value": "Newsreader, \"Noto Naskh Arabic\", Georgia, serif"
+   },
+   "arabic": {
+    "$value": "\"IBM Plex Sans Arabic\", \"Instrument Sans\", system-ui, sans-serif"
+   },
+   "arabic-display": {
+    "$value": "\"Noto Naskh Arabic\", Newsreader, serif"
+   },
+   "mono": {
+    "$value": "\"IBM Plex Mono\", ui-monospace, monospace"
+   }
+  }
+ }
+}

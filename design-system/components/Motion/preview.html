@@ -1,0 +1,27 @@
+<!-- @dsCard group="Fondations" height=560 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Motion</title><style>.mo-stage{height:180px}
+.mo-msg{animation:mo-in 2.4s var(--ease-enter) infinite}
+@keyframes mo-in{0%{opacity:0;transform:translateY(8px) scale(.98)}9%,100%{opacity:1;transform:none}}
+.mo-pop{animation:mo-pop 2.4s var(--ease-spring) infinite}
+@keyframes mo-pop{0%{transform:scale(.4);opacity:0}13%,100%{transform:scale(1);opacity:1}}
+.mo-bar{animation:cod-countdown 2.4s linear infinite}
+.mo-drag{animation:mo-drag 3s var(--ease-standard) infinite}
+@keyframes mo-drag{0%,10%{transform:none;box-shadow:var(--shadow-1)}20%,55%{transform:translate(18px,24px) rotate(-2deg) scale(1.02);box-shadow:var(--shadow-2)}75%,100%{transform:translate(0,40px);box-shadow:var(--shadow-1)}}
+.mo-sheet{animation:mo-sheet 2.6s var(--ease-enter) infinite}
+@keyframes mo-sheet{0%{transform:translateY(100%)}13%,85%{transform:none}100%{transform:translateY(100%)}}
+.mo-scrim{animation:mo-scrim 2.6s linear infinite}
+@keyframes mo-scrim{0%{opacity:0}13%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.mo-msg,.mo-pop,.mo-bar,.mo-drag,.mo-sheet,.mo-scrim{animation:none!important}}</style></head>
+<body>
+<div class="dspv dspv--grid" style="--_min:260px">
+<div class="dspv__item" style=""><span class="dspv__label">1 · Arrivée d’un message — 220 ms, ease-enter</span><div class="dspv__stage mo-stage"><div class="cod-thread" style="height:100%;justify-content:flex-end"><div class="cod-msg cod-msg--client mo-msg"><div class="cod-msg__bubble">Chhal taman ?<div class="cod-msg__meta">21:38</div></div></div></div></div></div>
+<div class="dspv__item" style=""><span class="dspv__label">2 · Validation d’une commande — 320 ms, ease-spring</span><div class="dspv__stage mo-stage" style="display:grid;place-items:center;padding:16px"><button class="cod-validate is-done mo-val"><span class="cod-validate__check mo-pop"><svg class="cod-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Commande validée<span class="cod-validate__bar mo-bar"></span></button></div></div>
+<div class="dspv__item" style=""><span class="dspv__label">3 · Glisser-déposer Kanban — soulever 140 ms, poser 480 ms</span><div class="dspv__stage mo-stage" style="background:var(--surface-sunken);padding:16px"><div class="cod-ocard mo-drag"><div class="cod-ocard__top"><span class="cod-ocard__name">Salma Benali</span><span class="cod-ocard__age">12 min</span></div><div class="cod-ocard__bottom"><span class="cod-ocard__city">Agadir</span><span class="cod-price">148 DH</span></div></div></div></div>
+<div class="dspv__item" style=""><span class="dspv__label">4 · Ouverture d’une feuille du bas — 320 ms, ease-enter</span><div class="dspv__stage mo-stage"><div class="cod-scrim mo-scrim"></div><div class="cod-sheet mo-sheet" style="padding-bottom:16px"><div class="cod-sheet__grab"></div><b>Changer le statut</b></div></div></div>
+<div class="dspv__item" style=""><span class="dspv__label">5 · « L’IA écrit » — boucle 1,2 s</span><div class="dspv__stage mo-stage" style="display:grid;place-items:center"><div class="cod-typing"><span class="cod-typing__dots"><i></i><i></i><i></i></span>L’IA écrit…</div></div></div>
+<div class="dspv__item" style=""><span class="dspv__label">Réduire les animations</span><div class="cod-card" style="font-size:14px;line-height:20px">Tout passe à 1 ms sauf les fondus courts ; les points de « l’IA écrit » restent fixes ; le squelette ne scintille plus ; la barre d’annulation reste (elle informe).</div></div>
+</div>
+</body>
+</html>
