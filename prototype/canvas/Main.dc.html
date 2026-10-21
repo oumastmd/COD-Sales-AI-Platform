@@ -22,6 +22,22 @@ body{margin:0}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .ic.s16{width:16px;height:16px}.ic.s24{width:24px;height:24px}.ic.s12{width:12px;height:12px}
 [dir=rtl] .dir{transform:scaleX(-1)}
+[dir=rtl] .kpi,[dir=rtl] .price,[dir=rtl] .num,[dir=rtl] .ltr{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .kpi{text-align:right}
+.vgrid{display:block}
+.desk .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1040px;margin:0 auto;align-items:start}
+.desk .wrap.vfoot{max-width:1040px}
+.vconv{display:none}
+.desk .vconv{display:flex;flex-direction:column;height:560px;overflow:hidden;margin-top:8px}
+.kc{padding:10px;gap:6px}
+.rail .side{width:76px;padding:16px 12px;align-items:center}
+.rail .side .nav{font-size:0;justify-content:center;padding:0;width:48px;min-height:44px;position:relative;gap:0}
+.rail .side .nav .grow{display:none}
+.rail .side .nav .badge{position:absolute;top:2px;right:-2px;min-width:16px;height:16px;font-size:10px;padding:0 4px}
+.rail .side .navh{font-size:0;padding:0;margin:8px 0;border-top:1px solid var(--border);width:40px}
+.rail .side .sidehead{padding:4px 0 14px!important}
+.rail .side .sidehead .col,.rail .side .sidepause .lbl,.rail .side .sidepause .sw{display:none}
+.rail .side .sidepause{justify-content:center;padding:14px!important;width:48px}
 .shell{display:flex;height:100%;width:100%}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;height:100%}
 .view{flex:1;min-height:0;position:relative}
@@ -163,8 +179,8 @@ button.li:hover{background:var(--hover)}
 .toast{position:absolute;left:16px;right:16px;bottom:92px;z-index:50;background:var(--inv);color:var(--on-inv);border-radius:14px;box-shadow:var(--sh3);padding:8px 8px 8px 16px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;animation:toastIn 320ms cubic-bezier(.34,1.4,.64,1);overflow:hidden;min-height:52px}
 .desk .toast{left:auto;right:32px;bottom:32px;width:420px}
 .demo-on .toast{bottom:150px}
-.mob.demo-on .foot{padding-bottom:140px}
-.mob.demo-on .body{padding-bottom:150px}
+.mob.demo-on .foot{padding-bottom:128px}
+.mob.demo-on .body{padding-bottom:132px}
 .desk.demo-on .foot{padding-bottom:110px}
 .desk.demo-on .toast{bottom:120px}
 .tbtn{color:var(--on-inv);font-weight:700;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:underline;flex:none}
@@ -172,7 +188,9 @@ button.li:hover{background:var(--hover)}
 .push{position:absolute;top:10px;left:10px;right:10px;z-index:60;background:var(--raised);border:1px solid var(--border);border-radius:18px;box-shadow:var(--sh3);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;animation:pushIn 420ms cubic-bezier(.34,1.4,.64,1);text-align:start}
 .desk .push{left:auto;right:24px;top:20px;width:380px}
 .demo{position:absolute;left:10px;right:10px;bottom:10px;z-index:70;background:var(--inv);color:var(--on-inv);border-radius:16px;padding:12px 8px 12px 16px;box-shadow:var(--sh3);animation:toastIn 320ms}
-.desk .demo{left:50%;right:auto;width:640px;transform:translateX(-50%);animation:none}
+.desk .demo{left:auto;right:24px;bottom:20px;width:400px}
+.mob .demo{padding:10px 6px 10px 14px}
+.mob .demo p{font-size:14px!important;line-height:19px!important;min-height:38px!important}
 .prog{display:flex;gap:4px;margin-top:10px}
 .prog i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.25;display:block}
 .prog i.f{opacity:1;background:var(--accent)}
@@ -199,8 +217,8 @@ button.li:hover{background:var(--hover)}
 .crow:hover{background:var(--hover)}
 .crow.sel{background:var(--primary-soft)}
 .rev{display:flex;flex-direction:column-reverse}
-.kan{display:flex;gap:12px;overflow-x:auto;flex:1;min-height:0;padding:4px 32px 24px;align-items:flex-start}
-.kcol{width:248px;flex:none;background:var(--sunken);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:100%;overflow-y:auto}
+.kan{display:flex;gap:10px;overflow-x:auto;flex:1;min-height:0;padding:4px 24px 24px;align-items:flex-start}
+.kcol{flex:1 1 0;min-width:0;background:var(--sunken);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:100%;overflow-y:auto}
 .ocard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;width:100%;text-align:start;box-shadow:var(--sh1)}
 .ocard:hover{box-shadow:var(--sh2)}
 .quote{background:var(--sunken);border-radius:12px;padding:12px 14px}
@@ -323,22 +341,22 @@ button.li:hover{background:var(--hover)}
 <div class="shell">
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
 <nav class="side" aria-label="Navigation principale">
-  <div class="row g8" style="padding: 4px 8px 14px">
+  <div class="row g8 sidehead" style="padding: 4px 8px 14px">
     <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 3h18a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H14l-6 5v-5H7a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" style="fill: var(--primary)"></path><path d="M10.5 15.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0" style="fill: none; stroke: var(--on-primary); stroke-width: 2.2"></path><path d="M13.6 6.5h4.8l1.6 2.2-4 3.2-4-3.2z" style="fill: var(--accent)"></path></svg>
     <div class="col"><span class="sub ell">{{shop}}</span><span class="cap muted">propulsé par COD Agent</span></div>
   </div>
-  <button class="row g8 card" style="padding: 10px 12px; margin-bottom: 8px; box-shadow: none; text-align: start; min-height: 44px" onClick="{{togglePause}}" role="switch" aria-checked="{{aiOn}}">
+  <button class="row g8 card sidepause" style="padding: 10px 12px; margin-bottom: 8px; box-shadow: none; text-align: start; min-height: 44px" onClick="{{togglePause}}" role="switch" aria-checked="{{aiOn}}">
     <span class="pulse"></span><span class="lbl grow">{{aiLabel}}</span><span class="sw {{aiSw}}" aria-hidden="true"></span>
   </button>
   <sc-for list="{{sideNav}}" as="n" hint-placeholder-count="8">
     <sc-if value="{{n.head}}"><div class="navh">{{n.label}}</div></sc-if>
-    <sc-if value="{{n.item}}"><button class="nav {{n.on}}" onClick="{{n.go}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{n.ic}}"></path></svg><span class="grow ell">{{n.label}}</span><sc-if value="{{n.hasBadge}}"><span class="badge {{n.bcls}}">{{n.badge}}</span></sc-if></button></sc-if>
+    <sc-if value="{{n.item}}"><button class="nav {{n.on}}" title="{{n.label}}" aria-label="{{n.label}}" onClick="{{n.go}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{n.ic}}"></path></svg><span class="grow ell">{{n.label}}</span><sc-if value="{{n.hasBadge}}"><span class="badge {{n.bcls}}">{{n.badge}}</span></sc-if></button></sc-if>
   </sc-for>
   <div class="grow" style="min-height: 16px"></div>
-  <button class="nav" onClick="{{startDemo}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.playc}}"></path></svg>{{T.demo}}</button>
-  <button class="nav" onClick="{{toggleTheme}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{themeIc}}"></path></svg>{{themeLabel}}</button>
-  <button class="nav" onClick="{{toggleLang}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.globe}}"></path></svg>{{langLabel}}</button>
-  <button class="nav" onClick="{{toggleNight}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.moon}}"></path></svg>{{nightLabel}}</button>
+  <button class="nav" title="{{T.demo}}" onClick="{{startDemo}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.playc}}"></path></svg>{{T.demo}}</button>
+  <button class="nav" title="{{themeLabel}}" onClick="{{toggleTheme}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{themeIc}}"></path></svg>{{themeLabel}}</button>
+  <button class="nav" title="{{langLabel}}" onClick="{{toggleLang}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.globe}}"></path></svg>{{langLabel}}</button>
+  <button class="nav" title="{{nightLabel}}" onClick="{{toggleNight}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.moon}}"></path></svg>{{nightLabel}}</button>
 </nav>
 </sc-if>
 <div class="main">
@@ -359,7 +377,7 @@ button.li:hover{background:var(--hover)}
       <div class="card row g12" style="padding: 12px 12px 12px 14px; background: var(--ai-soft); border-color: transparent; box-shadow: none">
         <button class="row g12 grow" style="text-align: start; min-height: 44px" onClick="{{H.pulseGo}}">
           <span class="av av-ai" style="width: 40px; height: 40px"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.ai}}"></path></svg></span>
-          <span class="col grow"><span class="row g8"><span class="pulse"></span><span class="lbl">{{H.pulseTitle}}</span></span><span class="sm muted">{{H.pulseSub}}</span></span>
+          <span class="col grow"><span class="row g8"><span class="pulse"></span><span class="lbl">{{H.pulseTitle}}</span></span><span class="sm muted" dir="auto">{{H.pulseSub}}</span></span>
         </button>
         <button class="btn btn-sm btn-s" onClick="{{togglePause}}"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{H.pauseIc}}"></path></svg>{{H.pauseLabel}}</button>
       </div>
@@ -374,14 +392,14 @@ button.li:hover{background:var(--hover)}
         <div class="g2">
           <button class="tile {{H.escHl}}" onClick="{{H.goEsc}}">
             <span class="row g8"><span class="av" style="width: 32px; height: 32px; background: var(--warning-soft); color: var(--warning)"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{ic.bell}}"></path></svg></span><span class="grow"></span><svg class="ic s16 dir muted" viewBox="0 0 24 24"><path d="{{ic.chev}}"></path></svg></span>
-            <span class="kpi">{{H.escN}}</span><span class="lbl">{{T.esc}}</span><span class="cap muted">{{H.escSub}}</span>
+            <span class="kpi">{{H.escN}}</span><span class="lbl">{{T.esc}}</span><span class="cap muted" dir="auto">{{H.escSub}}</span>
           </button>
           <button class="tile {{H.valHl}}" onClick="{{H.goVal}}">
             <span class="row g8"><span class="av" style="width: 32px; height: 32px; background: var(--st-validate-s); color: var(--st-validate)"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{ic.clock}}"></path></svg></span><span class="grow"></span><svg class="ic s16 dir muted" viewBox="0 0 24 24"><path d="{{ic.chev}}"></path></svg></span>
-            <span class="kpi">{{H.valN}}</span><span class="lbl">Commandes à valider</span><span class="cap muted">{{H.valSub}}</span>
+            <span class="kpi">{{H.valN}}</span><span class="lbl">Commandes à valider</span><span class="cap muted" dir="auto">{{H.valSub}}</span>
           </button>
         </div>
-        <sc-if value="{{H.hasHuman}}"><button class="li card" style="margin-top: 12px" onClick="{{H.goHuman}}"><span class="av" style="width: 32px; height: 32px; background: var(--danger-soft); color: var(--danger)"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{ic.inbox}}"></path></svg></span><span class="col grow"><span class="lbl">{{H.humanTitle}}</span><span class="cap muted">{{H.humanSub}}</span></span><svg class="ic s16 dir muted" viewBox="0 0 24 24"><path d="{{ic.chev}}"></path></svg></button></sc-if>
+        <sc-if value="{{H.hasHuman}}"><button class="li card" style="margin-top: 12px" onClick="{{H.goHuman}}"><span class="av" style="width: 32px; height: 32px; background: var(--danger-soft); color: var(--danger)"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{ic.inbox}}"></path></svg></span><span class="col grow"><span class="lbl">{{H.humanTitle}}</span><span class="cap muted" dir="auto">{{H.humanSub}}</span></span><svg class="ic s16 dir muted" viewBox="0 0 24 24"><path d="{{ic.chev}}"></path></svg></button></sc-if>
         <sc-if value="{{H.hasNext}}">
           <div class="card pad col g12" style="margin-top: 12px">
             <div class="row g8"><span class="over grow">Question la plus ancienne</span><span class="cap muted">{{H.next.t}}</span></div>
@@ -394,7 +412,7 @@ button.li:hover{background:var(--hover)}
       <div class="sech"><h2 class="h">Ce que l’IA vient de faire</h2><button class="btn btn-g btn-sm" onClick="{{H.goConvs}}">Tout voir</button></div>
       <div class="list">
         <sc-for list="{{H.activity}}" as="a" hint-placeholder-count="4">
-          <button class="li" onClick="{{a.open}}"><span class="av" style="width: 32px; height: 32px; color: {{a.fg}}; background: {{a.bg}}"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{a.ic}}"></path></svg></span><span class="sm grow">{{a.text}}</span><span class="cap muted num">{{a.t}}</span></button>
+          <button class="li" onClick="{{a.open}}"><span class="av" style="width: 32px; height: 32px; color: {{a.fg}}; background: {{a.bg}}"><svg class="ic s16" viewBox="0 0 24 24"><path d="{{a.ic}}"></path></svg></span><span class="sm grow" dir="auto">{{a.text}}</span><span class="cap muted num">{{a.t}}</span></button>
         </sc-for>
       </div>
     </div>
@@ -404,12 +422,12 @@ button.li:hover{background:var(--hover)}
         <sc-for list="{{H.kpis}}" as="k" hint-placeholder-count="4">
           <button class="tile" onClick="{{H.goStats}}">
             <span class="over">{{k.label}}</span><span class="kpi">{{k.value}}</span>
-            <span class="row g8"><span class="cap" style="color: {{k.dc}}">{{k.delta}}</span><span class="grow"></span><svg viewBox="0 0 100 28" width="64" height="20" aria-hidden="true" class="lc" preserveAspectRatio="none"><polyline points="{{k.spark}}" style="stroke: var(--c1)"></polyline></svg></span>
+            <span class="row g8"><span class="cap ltr" style="color: {{k.dc}}">{{k.delta}}</span><span class="grow"></span><svg viewBox="0 0 100 28" width="64" height="20" aria-hidden="true" class="lc" preserveAspectRatio="none"><polyline points="{{k.spark}}" style="stroke: var(--c1)"></polyline></svg></span>
           </button>
         </sc-for>
       </div>
       <button class="tile" style="margin-top: 12px; gap: 10px" onClick="{{H.goCosts}}">
-        <span class="row sb"><span class="over">{{T.dayCost}}</span><span class="tag t-wa">{{H.freeShare}} gratuites</span></span>
+        <span class="row sb"><span class="over">{{T.dayCost}}</span><span class="tag t-wa"><span class="ltr">{{H.freeShare}}</span> gratuites</span></span>
         <span class="row g8" style="align-items: baseline"><span class="kpi">{{H.dayCost}}</span><span class="sm muted">{{H.perOrder}} par commande</span></span>
         <span class="gauge"><i style="width: {{H.budgetPct}}%; background: {{H.budgetC}}"></i><b style="inset-inline-start: 80%"></b></span>
         <span class="row sb cap muted"><span>Ce mois : {{H.month}} sur {{H.budget}}</span><span>Alerte à 80 %</span></span>
@@ -673,11 +691,13 @@ button.li:hover{background:var(--hover)}
           <div class="cap muted" style="padding: 0 4px">{{k.sum}}</div>
           <div style="height: 3px; border-radius: 2px; background: {{k.fg}}"></div>
           <sc-for list="{{k.cards}}" as="o">
-            <button class="ocard {{o.hl}}" onClick="{{o.open}}" draggable="true" onDragStart="{{o.drag}}">
-              <span class="row g8"><span class="cap muted num grow">{{o.idLabel}}</span><span class="cap muted">{{o.age}}</span></span>
-              <span class="row g8"><span class="lbl grow ell">{{o.name}}</span><span class="price sm">{{o.totalLabel}}</span></span>
-              <span class="row g6"><sc-for list="{{o.thumbs}}" as="t"><span class="ph" style="width: 26px; height: 26px; border-radius: 6px"><svg viewBox="0 0 48 48" width="20" height="20"><path d="{{t.art}}" style="stroke: {{t.c}}"></path></svg></span></sc-for><span class="cap muted grow ell">{{o.city}}</span></span>
-              <sc-if value="{{o.stuck}}"><span class="tag t-dng" style="align-self: flex-start">{{o.stuckLabel}}</span></sc-if>
+            <button class="ocard kc {{o.hl}}" onClick="{{o.open}}" draggable="true" onDragStart="{{o.drag}}">
+              <span class="row g6"><span class="cap muted num grow">{{o.idLabel}}</span><span class="cap muted ell">{{o.ageShort}}</span></span>
+              <span class="lbl ell">{{o.name}}</span>
+              <span class="row g6"><sc-for list="{{o.thumbs}}" as="t"><span class="ph" style="width: 22px; height: 22px; border-radius: 6px"><svg viewBox="0 0 48 48" width="17" height="17"><path d="{{t.art}}" style="stroke: {{t.c}}"></path></svg></span></sc-for><span class="price sm grow" style="text-align: end">{{o.totalLabel}}</span></span>
+              <span class="cap muted ell">{{o.city}}</span>
+              <sc-if value="{{o.showPill}}"><span class="pill" style="color: {{o.fg}}; background: {{o.bg}}; height: 20px; font-size: 11px; align-self: flex-start; max-width: 100%"><svg class="ic s12" viewBox="0 0 24 24"><path d="{{o.stIc}}"></path></svg><span class="ell">{{o.stLabel}}</span></span></sc-if>
+              <sc-if value="{{o.stuck}}"><span class="tag t-dng ell" style="align-self: flex-start; max-width: 100%">{{o.stuckLabel}}</span></sc-if>
             </button>
           </sc-for>
           <sc-if value="{{k.empty}}"><div class="cap muted" style="text-align: center; padding: 16px 4px; border: 1px dashed var(--border-strong); border-radius: 10px">Déposez une commande ici</div></sc-if>
@@ -736,7 +756,7 @@ button.li:hover{background:var(--hover)}
 <sc-if value="{{S.validate}}" hint-placeholder-val="{{ false }}">
 <div class="screen">
   <header class="appbar"><button class="ibtn" aria-label="Fermer" onClick="{{back}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.x}}"></path></svg></button><h1 class="title grow">{{T.validate}}</h1><sc-if value="{{V.has}}"><span class="tag t-warn num">{{V.left}}</span></sc-if></header>
-  <div class="body"><div class="wrap c">
+  <div class="body"><div class="vgrid"><div>
     <sc-if value="{{V.done}}">
       <div class="empty" style="padding-top: 80px">
         <span class="av" style="width: 72px; height: 72px; background: var(--success-soft); color: var(--success)"><svg class="ic" viewBox="0 0 24 24" style="width: 36px; height: 36px"><path d="{{ic.check}}"></path></svg></span>
@@ -760,9 +780,21 @@ button.li:hover{background:var(--hover)}
         </div>
       </div>
     </sc-if>
+  </div>
+  <sc-if value="{{V.has}}">
+    <div class="card vconv">
+      <div class="row g8" style="padding: 12px 16px; border-bottom: 1px solid var(--border)"><span class="av" style="width: 32px; height: 32px; font-size: 12px; color: {{V.o.cfg}}; background: {{V.o.cbg}}">{{V.o.init}}</span><div class="col grow"><span class="lbl">Conversation avec {{V.o.first}}</span><span class="cap muted">{{V.convSub}}</span></div><button class="btn btn-g btn-sm" onClick="{{V.openConv}}">Ouvrir</button></div>
+      <div class="body rev" style="padding: 0"><div class="thread" style="padding: 12px 16px">
+        <sc-for list="{{V.msgs}}" as="m">
+          <sc-if value="{{m.isSys}}"><div class="ev">{{m.text}}</div></sc-if>
+          <sc-if value="{{m.isBub}}"><div class="{{m.cls}}" style="max-width: 88%; animation: none"><div class="bub" style="font-size: 14px; line-height: 20px" dir="auto">{{m.text}}</div><div class="meta">{{m.who}}<span class="num">{{m.t}}</span></div></div></sc-if>
+        </sc-for>
+      </div></div>
+    </div>
+  </sc-if>
   </div></div>
   <sc-if value="{{V.has}}">
-    <div class="foot"><div class="wrap c col g8">
+    <div class="foot"><div class="wrap c vfoot col g8">
       <button class="btn btn-p btn-lg" style="min-height: 60px" onClick="{{V.validate}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{ic.check}}"></path></svg>{{T.validateCta}}</button>
       <div class="row g8"><button class="btn btn-s grow" onClick="{{V.later}}">Plus tard</button><button class="btn btn-d grow" onClick="{{V.cancel}}">Annuler la commande</button></div>
     </div></div>
@@ -1065,7 +1097,7 @@ button.li:hover{background:var(--hover)}
         <div class="over">Ce mois · octobre</div>
         <div class="row g8" style="align-items: baseline"><span class="kpi">{{CS.month}}</span><span class="sm muted">sur un budget de {{CS.budget}}</span></div>
         <div class="gauge"><i style="width: {{CS.pct}}%; background: {{CS.gc}}"></i><b style="inset-inline-start: 80%"></b></div>
-        <div class="row sb cap muted"><span>{{CS.pctLabel}} du budget</span><span>Alerte à 80 %</span></div>
+        <div class="row sb cap muted"><span><span class="ltr">{{CS.pctLabel}}</span> du budget</span><span>Alerte à 80 %</span></div>
         <div class="sm">{{CS.proj}}</div>
       </div>
       <div class="g2">
@@ -1089,7 +1121,7 @@ button.li:hover{background:var(--hover)}
       <div class="card pad col g12">
         <h2 class="lbl">Conversations gratuites</h2>
         <div style="display: flex; height: 14px; border-radius: 999px; overflow: hidden"><i style="display: block; width: {{CS.free}}%; background: var(--wa)"></i><i style="display: block; flex: 1; background: var(--c5)"></i></div>
-        <div class="row sb sm"><span style="color: var(--wa-ink); font-weight: 600">{{CS.free}} % gratuites</span><span class="muted">{{CS.paid}} % payantes</span></div>
+        <div class="row sb sm"><span style="color: var(--wa-ink); font-weight: 600"><span class="ltr">{{CS.free}} %</span> gratuites</span><span class="muted"><span class="ltr">{{CS.paid}} %</span> payantes</span></div>
         <p class="sm muted">Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.</p>
       </div>
       <div class="card pad col g12">
@@ -1113,7 +1145,7 @@ button.li:hover{background:var(--hover)}
     <div class="seg" style="margin-bottom: 14px; max-width: 320px"><button class="{{STA.p7}}" onClick="{{STA.set7}}">7 jours</button><button class="{{STA.p30}}" onClick="{{STA.set30}}">30 jours</button></div>
     <div class="g2 g4c">
       <sc-for list="{{STA.kpis}}" as="k" hint-placeholder-count="6">
-        <div class="tile" style="box-shadow: none"><span class="over">{{k.label}}</span><span class="kpi">{{k.value}}</span><span class="row g8"><span class="cap" style="color: {{k.dc}}">{{k.delta}}</span><span class="grow"></span><svg viewBox="0 0 100 28" width="72" height="22" class="lc" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{k.spark}}" style="stroke: {{k.c}}"></polyline></svg></span></div>
+        <div class="tile" style="box-shadow: none"><span class="over">{{k.label}}</span><span class="kpi">{{k.value}}</span><span class="row g8"><span class="cap ltr" style="color: {{k.dc}}">{{k.delta}}</span><span class="grow"></span><svg viewBox="0 0 100 28" width="72" height="22" class="lc" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{k.spark}}" style="stroke: {{k.c}}"></polyline></svg></span></div>
       </sc-for>
     </div>
     <div class="card pad col g12" style="margin-top: 12px">
@@ -1245,7 +1277,7 @@ button.li:hover{background:var(--hover)}
 
 <sc-if value="{{hasDemo}}" hint-placeholder-val="{{ false }}">
 <div class="demo" role="region" aria-label="Démo guidée">
-  <div class="row g8"><span class="over" style="color: var(--accent)">Démo · {{DM.chLabel}}</span><span class="grow"></span><span class="cap num" style="opacity: .8">{{DM.pos}}</span></div>
+  <div class="row g8"><span class="over" style="color: var(--accent)">Démo · {{DM.chLabel}}</span><span class="grow"></span><span class="cap num ltr" style="opacity: .8">{{DM.pos}}</span></div>
   <div class="row g8" style="align-items: flex-start; margin-top: 4px"><p class="grow" style="font-size: 15px; line-height: 21px; min-height: 42px">{{DM.cap}}</p>
     <button class="ibtn" style="color: var(--on-inv)" aria-label="{{DM.pauseLabel}}" onClick="{{DM.pause}}"><svg class="ic" viewBox="0 0 24 24"><path d="{{DM.pauseIc}}"></path></svg></button>
     <button class="ibtn" style="color: var(--on-inv)" aria-label="Étape suivante" onClick="{{DM.next}}"><svg class="ic dir" viewBox="0 0 24 24"><path d="{{ic.skip}}"></path></svg></button>
@@ -1528,7 +1560,7 @@ function buildConvs(){
  return list;
 }
 const ESCS0 = [
- {id:'e4', convId:'c5', reason:'complaint', t:'il y a 2 h', q:'Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.', tr:'Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.', qFr:'Bracelet reçu cassé', summary:'Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.', sugg:[{fr:'Je suis désolée. Envoyez-moi une photo, je vous envoie un nouveau bracelet sans frais.', out:'Sm7ili bzzaf a Sanaa. Siftili tswira dyalo o nsiftlik wa7ed jdid b blash.'}], scope:'particular'},
+ {id:'e4', convId:'c5', reason:'complaint', t:'il y a 2 h', q:'Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.', tr:'Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.', qFr:'Bracelet reçu cassé', summary:'Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.', sugg:[{fr:'Je suis désolée. Envoyez-moi une photo du bracelet, je regarde et je reviens vers vous.', out:'Sm7ili bzzaf a Sanaa. Siftili tswira dyal l bracelet, nchoufha o nrje3 lik.'}], scope:'particular'},
  {id:'e2', convId:'c2', reason:'city', t:'il y a 51 min', city:'Tiznit', q:'Wach kat siftou l Tiznit ?', tr:'Vous livrez à Tiznit ?', qFr:'Vous livrez à Tiznit ?', summary:'Imane veut le Jonc Torsadé doré. Tiznit n’est pas dans votre tableau des villes : l’IA n’a donné aucun tarif.', sugg:[{fr:'Oui, nous livrons à Tiznit en 48 h, pour 25 DH.', out:'Ah, kansiftou l Tiznit f 48 sa3a, tawsil b 25 DH.'}], scope:'general'},
  {id:'e3', convId:'c4', reason:'blocked', t:'il y a 37 min', q:'Wach l collier Étoile dhab bldi ?', tr:'Le collier Étoile, c’est de l’or véritable ?', qFr:'Le collier Étoile est en or véritable ?', summary:'Hajar hésite sur le Collier Étoile doré. Elle veut savoir si c’est de l’or.', draft:['Ah, l collier Étoile ','or massif',', ma kaytbeddelch lloun.'], word:'or massif', sugg:[{fr:'Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.', out:'La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour.'}], scope:'general'},
  {id:'e1', convId:'c3', reason:'unknown', t:'il y a 9 min', q:'Vous pouvez graver un prénom sur la bague ?', tr:null, qFr:'Vous pouvez graver un prénom sur la bague ?', summary:'Nora veut offrir la Bague Soleil argentée. Elle demande une gravure.', sugg:[{fr:'Nous ne faisons pas de gravure pour le moment, désolée.', out:'Nous ne faisons pas de gravure pour le moment, désolée. La Bague Soleil reste un très joli cadeau.'},{fr:'Pas de gravure, mais nous pouvons ajouter une petite carte avec le prénom.', out:'Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte.'}], scope:'general'}
@@ -1783,7 +1815,7 @@ class Component extends DCLogic {
   const PUK = { esc:{ ic:IC.bell, fg:'var(--warning)', bg:'var(--warning-soft)', cta:'Répondre' }, order:{ ic:IC.clock, fg:'var(--st-validate)', bg:'var(--st-validate-s)', cta:'Valider' }, msg:{ ic:IC.chat, fg:'var(--ai)', bg:'var(--ai-soft)', cta:'Ouvrir' } };
   const PU = pu ? Object.assign({ title:pu.title, body:pu.body }, PUK[pu.kind] || PUK.msg) : { title:'', body:'', ic:'', fg:'', bg:'', cta:'' };
   const out = {
-   rootCls:[theme === 'dark' ? 'dark' : '', desk ? 'desk' : 'mob', lang === 'ar' ? 'ar' : '', s.paused ? 'paused' : '', s.demo ? 'demo-on' : ''].join(' '),
+   rootCls:[theme === 'dark' ? 'dark' : '', desk ? 'desk' : 'mob', lang === 'ar' ? 'ar' : '', s.paused ? 'paused' : '', s.demo ? 'demo-on' : '', desk && scr === 'orders' ? 'rail' : ''].join(' '),
    dir:lang === 'ar' ? 'rtl' : 'ltr', langAttr:lang, appW:desk ? 1280 : 390, appH:desk ? 800 : 844,
    S:S, T:T, ic:IC, isDesk:desk, isMob:!desk, inApp:['intro','login','lock'].indexOf(scr) < 0,
    showTabbar:!desk && ['home','convs','orders','catalog','more'].indexOf(scr) >= 0 && !s.demo,
@@ -1959,7 +1991,7 @@ class Component extends DCLogic {
   const stuckLabel = o.status === 'validate' ? 'En attente depuis ' + o.age.replace('il y a ', '') : (o.status === 'shipped' ? 'Expédiée depuis 4 j' : (o.status === 'duplicate' ? 'À vérifier' : 'Bloquée'));
   const n = RAILN[o.status];
   return {
-   id:o.id, idLabel:'#' + o.id, name:cu.short, city:cu.city, totalLabel:dh(o.total), age:o.age, fg:stl.fg, bg:stl.bg, stLabel:ST[o.status].label, stIc:IC[ST[o.status].ic],
+   id:o.id, idLabel:'#' + o.id, ageShort:o.age.replace('il y a ', ''), showPill:false, name:cu.short, city:cu.city, totalLabel:dh(o.total), age:o.age, fg:stl.fg, bg:stl.bg, stLabel:ST[o.status].label, stIc:IC[ST[o.status].ic],
    thumbs:o.items.map(it => ({ art:ART[PBY[it.pid].cat], c:METAL[it.metal].c })), itemsText:o.items.map(it => PBY[it.pid].name).join(' + '),
    pinIc:IC.pin, chevIc:IC.chev, hasAd:!!o.ad, stuck:stuck, stuckLabel:stuckLabel,
    rail:[0,1,2,3,4,5].map(i => ({ c:i < n ? stl.fg : 'var(--border)' })),
@@ -1981,7 +2013,8 @@ class Component extends DCLogic {
    tabs:tabsDef.map(t => ({ label:t[1], c:t[2], n:s.orders.filter(t[3]).length, on:s.ofilter === t[0] ? 'on' : '', sel:s.ofilter === t[0], pick:() => this.upd({ ofilter:t[0] }) })),
    ls:c.lst(list.length), items:list.map(o => this.decoOrder(o))
   };
-  const KB = ST_ORDER.map(k => { const cards = s.orders.filter(o => o.status === k).sort((a, b) => a.ageMin - b.ageMin); const stl = stStyle(k); return { label:ST[k].label, ic:IC[ST[k].ic], fg:stl.fg, n:cards.length, sum:dh(cards.reduce((a, o) => a + o.total, 0)), empty:cards.length === 0, cards:cards.map(o => this.decoOrder(o)), over:ev => ev.preventDefault(), drop:ev => { ev.preventDefault(); if (this.dragId) this.setStatus(this.dragId, k); this.dragId = null; } }; });
+  const GROUPS = [['new',['new'],ST.new.label,IC.inbox,'var(--st-new)'],['validate',['validate'],ST.validate.label,IC.clock,'var(--st-validate)'],['confirmed',['confirmed'],ST.confirmed.label,IC.check,'var(--st-confirmed)'],['preparing',['preparing'],ST.preparing.label,IC.box,'var(--st-preparing)'],['shipped',['shipped'],ST.shipped.label,IC.truck,'var(--st-shipped)'],['done',['delivered','paid'],'Livrée · Payée',IC.pin,'var(--st-delivered)'],['exc',['unreachable','postponed','cancelled','returned','duplicate'],'Exceptions',IC.alert,'var(--danger)']];
+  const KB = GROUPS.map(g => { const cards = s.orders.filter(o => g[1].indexOf(o.status) >= 0).sort((a, b) => a.ageMin - b.ageMin); return { label:g[2], ic:g[3], fg:g[4], n:cards.length, sum:dh(cards.reduce((a, o) => a + o.total, 0)), empty:cards.length === 0, cards:cards.map(o => Object.assign(this.decoOrder(o), { showPill:g[1].length > 1 })), over:ev => ev.preventDefault(), drop:ev => { ev.preventDefault(); const id = this.dragId; this.dragId = null; if (!id) return; if (g[0] === 'exc') this.upd({ sheet:{ type:'status' }, sheetOrder:id }); else this.setStatus(id, g[1][0]); } }; });
   // detail
   const o = s.orders.find(x => x.id === s.orderId) || s.orders[0]; const cu = CU[o.cid]; const stl = stStyle(o.status); const city = s.cities.find(x => x.name === cu.city);
   const pIdx = PATH.indexOf(o.status); const prevCount = s.orders.filter(x => x.cid === o.cid && x.id !== o.id).length; const deliv = s.orders.filter(x => x.cid === o.cid && (x.status === 'delivered' || x.status === 'paid')).length;
@@ -2022,12 +2055,14 @@ class Component extends DCLogic {
    if (!s.orders.some(x => x.cid === top.cid && x.id !== top.id)) checks.push({ text:'Première commande de cette cliente', ic:IC.user, c:'var(--info)' });
    Object.assign(V, {
     cls:s.flying === top.id ? 'fly' : '',
-    o:{ idLabel:'#' + top.id, age:top.age, init:tc.init, cfg:tc.fg, cbg:tc.bg, name:tc.name, city:tc.city, totalLabel:dh(top.total), checks:checks, address:(top.id === 1049 ? 'Hay Dakhla, rue 12, n° 8' : 'Adresse complète dans le récapitulatif') + ' · ' + tc.city,
+    o:{ idLabel:'#' + top.id, age:top.age, first:tc.first, init:tc.init, cfg:tc.fg, cbg:tc.bg, name:tc.name, city:tc.city, totalLabel:dh(top.total), checks:checks, address:(top.id === 1049 ? 'Hay Dakhla, rue 12, n° 8' : 'Adresse complète dans le récapitulatif') + ' · ' + tc.city,
      items:top.items.map(it => ({ art:ART[PBY[it.pid].cat], c:METAL[it.metal].c, name:PBY[it.pid].name, variant:METAL[it.metal].label + (it.size ? ' · ' + it.size : ''), price:dh(PBY[it.pid].price * it.qty) })) },
     validate:() => this.validateOrder(top.id), later:() => this.upd({ vskip:skip.filter(x => x !== top.id).concat([top.id]), vfocus:null }),
-    cancel:() => { this.setStatus(top.id, 'cancelled'); }, openConv:() => tconv && this.openConv(tconv.id)
+    cancel:() => { this.setStatus(top.id, 'cancelled'); }, openConv:() => tconv && this.openConv(tconv.id),
+    convSub:tconv ? (tconv.ad ? 'Venue de la pub « ' + ADS[tconv.ad].name + ' » · ' : '') + tconv.lang : 'Commande créée hors WhatsApp',
+    msgs:tconv ? tconv.msgs.slice(-9).map(m => { const txt = m.type === 'voice' ? 'Vocal ' + m.dur + ' : « ' + m.transcript + ' »' : (m.type === 'image' ? 'Photo envoyée · ' + m.cap : (m.type === 'recap' ? 'Récapitulatif · total ' + m.r.total + ' · ' + m.r.addr : m.text)); return { isSys:m.from === 'sys', isBub:m.from !== 'sys', text:txt, t:m.t, who:m.from === 'client' ? 'Cliente · ' : (m.from === 'ai' ? 'IA · ' : 'Vous · '), cls:'msg ' + (m.from === 'client' ? 'in' : (m.from === 'ai' ? 'out ai' : 'out me')) }; }) : []
    });
-  } else V.o = { checks:[], items:[] };
+  } else { V.o = { checks:[], items:[] }; V.msgs = []; }
   // human
   const HF = [['all','Toutes'],['complaint','Réclamations'],['exchange','Échanges'],['return','Retours']];
   const hl = c.humanOpen.filter(h => s.hfilter === 'all' || h.kind === s.hfilter);
