@@ -35,6 +35,12 @@ flutter pub get
 flutter run -d chrome
 ```
 
+## Branches
+
+- `main` — stable versions only (merged from `develop` when a milestone is done and validated, then tagged)
+- `develop` — ongoing development; step branches (`feat/<milestone>-<topic>`) start from and merge back into it via pull request
+- Details: [development plan](docs/development-plan.md#51-git)
+
 ## Docs
 
 - [Project specification](docs/project-specification.md) (FR)

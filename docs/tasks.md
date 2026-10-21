@@ -26,6 +26,7 @@
 | 21/10/2026 | Prototype interactif | [`prototype/`](../prototype/) : mobile et bureau, 24 écrans reliés, données simulées, démo guidée de 3 minutes, thème sombre, arabe RTL, carte de navigation, 13 nouveaux composants |
 | 21/10/2026 | Test du prototype en local | Parcours vérifiés : question de l'IA, commande et validation, réponse bloquée (« or massif »), coûts, statistiques, thème sombre, arabe RTL, nuit |
 | 21/10/2026 | Corrections de la revue | Validation à deux volets sur bureau, réponse neutre à la réclamation, ordre des chiffres en arabe, Kanban sur 7 colonnes, barre de démo réduite (vérifiées) |
+| 21/10/2026 | Branche `develop` | Créée depuis `main` et poussée ; workflow : `main` = versions stables, `develop` = développement ([development-plan.md §5.1](development-plan.md)) |
 | 21/10/2026 | Plan de développement | [development-plan.md](development-plan.md) : jalons M1 à M8, méthode, contrôles, risques, définition du MVP |
 
 ### Mise en place technique

@@ -26,3 +26,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.
+- 2026-10-21 — Git workflow: `main` = stable versions, `develop` = development (created from `main`); step branches start from `develop`. Documented in `docs/development-plan.md` and `README.md`.
