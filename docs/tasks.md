@@ -25,13 +25,15 @@
 | 20/10/2026 | Supabase CLI relié | `supabase login` puis `supabase link` : projet `uwhbeibmodkjfjuswgbu` (Postgres 17, eu-west-1, ACTIVE_HEALTHY) |
 | 20/10/2026 | MCP Supabase | Installé (`.mcp.json`, limité au projet de dev), authentifié et testé : base vide, extension `vector` disponible, 2 alertes sur `rls_auto_enable()` à corriger |
 | 20/10/2026 | Fichiers pour le system design | [features-and-components.md](design/features-and-components.md) et [design-system-prompt.md](design/design-system-prompt.md) |
+| 21/10/2026 | Design system « COD Agent » | Ajouté dans [`design-system/`](../design-system/) (PR #1) |
+| 21/10/2026 | Prompt du prototype et de la démo | [prototype-prompt.md](design/prototype-prompt.md) |
 | 20/10/2026 | Plugin Flutter officiel | `dart-flutter@dart-flutter` installé (skills + serveur MCP Dart) |
 
 ## ⏳ À faire (prochaines étapes proposées)
 
 | # | Tâche | Dépend de |
 |---|---|---|
-| 0 | **Générer le system design avec Claude Design**, puis le prototype et la démo | Prompt et fichier prêts |
+| 0 | **Générer le prototype et la démo avec Claude Design** | Prompt prêt, design system disponible |
 | 2 | Première migration : schéma (`shop_id`, RLS, Agadir 19 DH) | 1 |
 | 3 | Créer l'application Meta et récupérer le numéro de test WhatsApp | Compte Meta |
 | 5 | Rédiger le jeu de 60 à 80 scénarios | — |
