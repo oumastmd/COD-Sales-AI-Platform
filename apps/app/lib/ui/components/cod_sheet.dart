@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import 'cod_button.dart';
+import 'cod_icon.dart';
 
 /// Opens [CodSheet]: a bottom sheet on mobile, a centred 520 px modal on desktop.
 Future<T?> showCodSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder}) {
@@ -71,8 +74,19 @@ class CodSheet extends StatelessWidget {
                     decoration: BoxDecoration(color: c.border, borderRadius: BorderRadius.circular(2)),
                   ),
                 ),
-              Semantics(header: true, child: Text(title, style: CodText.heading.copyWith(color: c.text))),
-              const SizedBox(height: CodSpace.space4),
+              // Title and close button on one row, 12 px above the content (`h2.h` + `ibtn`).
+              Row(
+                children: [
+                  Expanded(child: Semantics(header: true, child: Text(title, style: CodText.heading.copyWith(color: c.text)))),
+                  const SizedBox(width: CodSpace.space2),
+                  CodIconButton(
+                    icon: CodIcons.close,
+                    semanticLabel: AppLocalizations.of(context).navClose,
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: CodSpace.space3),
               child,
             ],
           ),

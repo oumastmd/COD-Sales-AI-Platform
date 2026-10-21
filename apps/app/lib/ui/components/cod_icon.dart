@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../theme/cod_tokens.dart';
 
-/// The 73 icons of design-system/assets/Icones (24 px grid, 1.75 stroke).
+/// The 73 icons of design-system/assets/Icones (24 px grid, 1.75 stroke), plus [sun].
 enum CodIcons {
   ai('ai'),
   alert('alert'),
@@ -77,7 +77,10 @@ enum CodIcons {
   video('video'),
   voice('voice'),
   wifiOff('wifi-off'),
-  xCircle('x-circle');
+  xCircle('x-circle'),
+
+  /// Not in the design system: drawn from the prototype (`IC.sun`, theme switch), same grid and stroke.
+  sun('extra/sun');
 
   const CodIcons(this.file, {this.directional = false});
 

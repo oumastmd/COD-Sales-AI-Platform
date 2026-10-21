@@ -598,4 +598,187 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get packSoldNew => 'Nouvelle';
+
+  @override
+  String get navMain => 'Navigation principale';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navConversations => 'Conversations';
+
+  @override
+  String get navConversation => 'Conversation';
+
+  @override
+  String get navOrders => 'Commandes';
+
+  @override
+  String get navOrder => 'Commande';
+
+  @override
+  String get navCatalog => 'Catalogue';
+
+  @override
+  String get navProduct => 'Fiche bijou';
+
+  @override
+  String get navMore => 'Plus';
+
+  @override
+  String get navQuestions => 'Questions de l’IA';
+
+  @override
+  String get navHuman => 'À traiter par un humain';
+
+  @override
+  String get navValidation => 'Validation';
+
+  @override
+  String get navPacks => 'Packs et offres';
+
+  @override
+  String get navCities => 'Villes et livraison';
+
+  @override
+  String get navCouriers => 'Livreurs et export';
+
+  @override
+  String get navSettings => 'Réglages de l’IA';
+
+  @override
+  String get navRules => 'Qualité et règles';
+
+  @override
+  String get navLearned => 'Ce que l’IA a appris';
+
+  @override
+  String get navSandbox => 'Bac à sable';
+
+  @override
+  String get navCosts => 'Coûts';
+
+  @override
+  String get navStats => 'Statistiques';
+
+  @override
+  String get navNotifications => 'Notifications';
+
+  @override
+  String get navIntro => 'Bienvenue';
+
+  @override
+  String get navLogin => 'Connexion';
+
+  @override
+  String get navLock => 'Écran verrouillé';
+
+  @override
+  String get navSectionShop => 'Boutique';
+
+  @override
+  String get navSectionAi => 'L’IA';
+
+  @override
+  String get navSectionTracking => 'Suivi';
+
+  @override
+  String get navBack => 'Retour';
+
+  @override
+  String get navClose => 'Fermer';
+
+  @override
+  String get sidebarPoweredBy => 'propulsé par COD Agent';
+
+  @override
+  String get aiActive => 'IA active';
+
+  @override
+  String get aiPaused => 'IA en pause';
+
+  @override
+  String get demoGuided => 'Démo guidée';
+
+  @override
+  String get demoComingSoon => 'La démo guidée arrive bientôt.';
+
+  @override
+  String get themeDark => 'Thème sombre';
+
+  @override
+  String get themeLight => 'Thème clair';
+
+  @override
+  String get languageToArabic => 'العربية · RTL';
+
+  @override
+  String get languageToFrench => 'Interface en français';
+
+  @override
+  String get nightSimulate => 'Simuler la nuit (01:12)';
+
+  @override
+  String get nightBack => 'Revenir au soir (21:42)';
+
+  @override
+  String get bannerPaused =>
+      'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.';
+
+  @override
+  String get bannerResume => 'Réactiver';
+
+  @override
+  String bannerQuiet(String time) {
+    return 'Horaires calmes · notifications suspendues jusqu’à $time. Les clientes sont prévenues d’une réponse le matin.';
+  }
+
+  @override
+  String get bannerOffline =>
+      'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.';
+
+  @override
+  String get pauseSheetTitle => 'Mettre l’IA en pause ?';
+
+  @override
+  String get pauseSheetText =>
+      'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.';
+
+  @override
+  String get pauseSheetHint =>
+      'Les messages arrivent toujours dans Conversations. Vous répondez vous-même jusqu’à la réactivation.';
+
+  @override
+  String get pauseConfirm => 'Mettre l’IA en pause';
+
+  @override
+  String get pauseCancel => 'Laisser l’IA répondre';
+
+  @override
+  String get toastPaused => 'L’IA est en pause. Vous répondez vous-même.';
+
+  @override
+  String get toastResumed => 'L’IA est réactivée. Elle répond de nouveau.';
+
+  @override
+  String get moreDemoSubtitle => '3 minutes : de la pub à la commande validée';
+
+  @override
+  String get moreDisplay => 'Affichage';
+
+  @override
+  String get moreArabic => 'Interface en arabe (droite à gauche)';
+
+  @override
+  String get moreNightSubtitle => 'Pour voir les horaires calmes';
+
+  @override
+  String get moreLogout => 'Se déconnecter';
+
+  @override
+  String get screenComingSoon => 'Écran à venir.';
+
+  @override
+  String get enterApp => 'Ouvrir COD Agent';
 }

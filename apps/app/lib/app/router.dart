@@ -3,14 +3,60 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/gallery/gallery_screen.dart';
+import '../features/more/more_screen.dart';
+import '../features/placeholder/placeholder_screen.dart';
+import '../theme/cod_theme.dart';
+import 'screens.dart';
+import 'shell/app_shell.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
+  // Screens opened with push() also get their own address and browser history entry on the web.
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   final router = GoRouter(
+    initialLocation: AppScreen.home.path,
     routes: [
-      GoRoute(path: '/', builder: (context, state) => const Scaffold()),
+      ShellRoute(
+        builder: (context, state, child) => AppShell(child: child),
+        routes: [
+          for (final screen in AppScreen.values.where((s) => !s.outsideShell))
+            GoRoute(name: screen.name, path: screen.path, pageBuilder: (context, state) => _page(state, _screen(screen))),
+        ],
+      ),
+      for (final screen in AppScreen.values.where((s) => s.outsideShell))
+        GoRoute(
+          name: screen.name,
+          path: screen.path,
+          pageBuilder: (context, state) => _page(state, OutsidePlaceholderScreen(screen: screen)),
+        ),
       GoRoute(path: '/galerie', builder: (context, state) => const GalleryScreen()),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
+
+Widget _screen(AppScreen screen) => switch (screen) {
+  AppScreen.more => const MoreScreen(),
+  _ => PlaceholderScreen(screen: screen),
+};
+
+/// Screens come in like `.screen` of the prototype: fade and rise by 8 px, 220 ms; nothing when animations are reduced.
+Page<void> _page(GoRouterState state, Widget child) => CustomTransitionPage<void>(
+  key: state.pageKey,
+  name: state.name,
+  child: child,
+  transitionDuration: CodMotion.durationBase,
+  reverseTransitionDuration: Duration.zero,
+  transitionsBuilder: (context, animation, secondaryAnimation, child) {
+    if (MediaQuery.of(context).disableAnimations) return child;
+    final t = CurvedAnimation(parent: animation, curve: CodMotion.easeEnter);
+    return FadeTransition(
+      opacity: t,
+      child: AnimatedBuilder(
+        animation: t,
+        builder: (context, child) => Transform.translate(offset: Offset(0, 8 * (1 - t.value)), child: child),
+        child: child,
+      ),
+    );
+  },
+);

@@ -7,13 +7,16 @@ enum CodBadgeVariant { danger, neutral, warning, brand }
 
 /// Counter for what waits for the seller; the parent provides the accessible label.
 class CodBadge extends StatelessWidget {
-  const CodBadge({super.key, required this.count, this.variant = CodBadgeVariant.danger, this.small = false});
+  const CodBadge({super.key, required this.count, this.variant = CodBadgeVariant.danger, this.small = false, this.tiny = false});
 
   final int count;
   final CodBadgeVariant variant;
 
   /// 18 px version used on icon buttons and the bottom bar.
   final bool small;
+
+  /// 16 px version of the collapsed sidebar (`.rail .side .nav .badge`).
+  final bool tiny;
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +27,17 @@ class CodBadge extends StatelessWidget {
       CodBadgeVariant.warning => (c.warningSoft, c.warning),
       CodBadgeVariant.brand => (c.brandPrimary, c.onBrandPrimary),
     };
-    final h = small ? CodProto.badgeSmallH : 20.0;
+    final h = tiny ? CodProto.badgeTinyH : (small ? CodProto.badgeSmallH : 20.0);
     return Container(
       constraints: BoxConstraints(minWidth: h),
       height: h,
-      padding: EdgeInsets.symmetric(horizontal: small ? 5 : 6),
+      padding: EdgeInsets.symmetric(horizontal: tiny ? 4 : (small ? 5 : 6)),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(CodSpace.radiusFull)),
       child: Center(
         widthFactor: 1,
         child: Text(
           count > 99 ? '99+' : '$count',
-          style: CodText.labelSm.copyWith(fontSize: small ? 11 : 12, height: 1, letterSpacing: 0, color: fg, fontFeatures: const [FontFeature.tabularFigures()]),
+          style: CodText.labelSm.copyWith(fontSize: tiny ? 10 : (small ? 11 : 12), height: 1, letterSpacing: 0, color: fg, fontFeatures: const [FontFeature.tabularFigures()]),
         ),
       ),
     );

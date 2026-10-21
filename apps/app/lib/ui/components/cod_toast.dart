@@ -73,24 +73,28 @@ class CodToastHost extends ConsumerWidget {
           end: desktop ? CodSpace.space8 : CodSpace.space4,
           bottom: desktop ? CodSpace.space8 : _mobileBottom,
           width: desktop ? CodProto.toastDesktopW : null,
-          child: AnimatedSwitcher(
-            duration: CodMotion.of(context, CodMotion.durationSlow),
-            switchInCurve: CodMotion.easeSpring,
-            switchOutCurve: CodMotion.easeExit,
-            transitionBuilder: (child, animation) => FadeTransition(
-              opacity: animation,
-              child: SlideTransition(
-                position: Tween(begin: const Offset(0, 0.25), end: Offset.zero).animate(animation),
-                child: child,
+          // The host sits above the navigator, outside any Material: without it, text gets the debug underline.
+          child: Material(
+            type: MaterialType.transparency,
+            child: AnimatedSwitcher(
+              duration: CodMotion.of(context, CodMotion.durationSlow),
+              switchInCurve: CodMotion.easeSpring,
+              switchOutCurve: CodMotion.easeExit,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween(begin: const Offset(0, 0.25), end: Offset.zero).animate(animation),
+                  child: child,
+                ),
               ),
+              child: toast == null
+                  ? const SizedBox.shrink()
+                  : CodToast(
+                      key: ObjectKey(toast),
+                      data: toast,
+                      onAction: ref.read(codToastProvider.notifier).runAction,
+                    ),
             ),
-            child: toast == null
-                ? const SizedBox.shrink()
-                : CodToast(
-                    key: ObjectKey(toast),
-                    data: toast,
-                    onAction: ref.read(codToastProvider.notifier).runAction,
-                  ),
           ),
         ),
       ],

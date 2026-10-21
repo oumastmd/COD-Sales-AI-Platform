@@ -29,6 +29,15 @@
 | Séparateur de milliers | **U+00A0** (espace insécable) au lieu de U+202F | U+202F manque dans les sous-ensembles de polices : Flutter web irait chercher une police de secours sur Internet. Écart visuel de quelques dixièmes de pixel sur « 1 500 DH » |
 | Espaces insécables | U+00A0 avant « : », dans « » et entre un nombre et son unité, dans les textes ARB | Typographie française ; le prototype met des espaces simples |
 | Identifiants créés | Compteurs (`L8`, `p9`, `o4`, `cr3`, `km1`) au lieu de `Date.now()` | Données déterministes, tests reproductibles |
+| Adresses | 24 écrans, une adresse chacun en français (`/commandes/1045`, `/catalogue/p1`, `/a-traiter`…) ; `AppScreen` (`lib/app/screens.dart`) les liste avec leur icône, leur libellé et leur entrée de barre | Retour du navigateur sur le web, liens directs |
+| Aller / empiler | Barre latérale et barre du bas : `go` (nouvel historique, comme `tab()`) ; écrans ouverts depuis un autre (liste « Plus » sur mobile, « Tout voir »…) : `push`, avec la flèche de retour (comme `go()` et `canBack`) | Le retour ramène à l'écran précédent, y compris dans l'historique du navigateur (`optionURLReflectsImperativeAPIs`) |
+| Barre latérale | 268 px ; 76 px (icônes seules, badges de 16 px, infobulle) sur « Commandes » comme `.rail` du prototype ; le pied (démo, thème, langue, nuit) reste en bas et la barre défile quand la fenêtre est basse | Fidèle au prototype ; carte « IA active » de 44 px (mesurée sur le prototype, un peu moins que son CSS) |
+| Badges | `navBadgesProvider` : questions, à valider, conversations non lues, demandes « À traiter », alertes du catalogue (rupture ou photo manquante), réponses apprises ; calculés depuis les flux, donc à jour partout | Comme `renderVals()` ; rouge pour ce qui attend la vendeuse, gris sinon (`nb`) |
+| Bandeaux globaux | `GlobalBanners` au-dessus de chaque écran : pause (avec « Réactiver »), horaires calmes (jusqu'à l'heure des réglages, 08:00), hors ligne (état « erreur » des listes) | Comme le prototype |
+| Pause de l'IA | Réactiver : immédiat ; mettre en pause : feuille de confirmation puis bandeau et toast | Comme `togglePause()` |
+| Préférences d'affichage | Thème, langue (arabe = tout l'interface en droite à gauche), nuit simulée et état des listes dans des fournisseurs (`app_state.dart`) | Sortent de la barre latérale et de « Plus » ; le thème et la langue s'appliquent à toute l'application |
+| Icône « soleil » | Absente des 73 icônes du design system mais utilisée par le prototype (bascule de thème) : dessinée dans la même grille, rangée dans `assets/icons/extra/` | À proposer au design system |
+| Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
 ## Composants : le prototype gagne sur le design system
 
@@ -58,6 +67,7 @@ Non implémentés, car aucun écran du prototype ne s'en sert : onglets soulign�
 |---|---|---|
 | 6 | Bac à sable : la simulation des réponses (`sbSend`) | Portée avec l'écran, à l'étape 6 |
 | 8 | Données de la démo (conversation de Rania `c0`, question `e0`, commande `#1049`) | Portées avec le scénario, à l'étape 8 |
+| 3 | Écrans d'accueil (bienvenue, connexion, verrouillage) | Hors du cadre de l'application (ni barre latérale ni barre du bas) ; pour l'instant un bouton « Ouvrir COD Agent » | Contenu aux étapes 4 et 7 |
 
 ## Écarts relevés dans les sources
 
@@ -74,6 +84,8 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 7 | Libellés de temps | Écrits à la main et pas toujours cohérents avec les heures : la question de Sanaa « il y a 2 h » pour un message de 19:41 (2 h 01), la demande de Meryem « il y a 3 h » pour 18:37 (3 h 05) | Libellés du prototype conservés (heures choisies en conséquence) |
 | 8 | Liste des conversations | La confirmation envoyée à la validation et la réponse relayée à une question ne font pas remonter la conversation ni changer son heure ; seuls les messages écrits dans la conversation et la prise de main le font | Reproduit ; question ci-dessous |
 | 9 | Annulation d'une validation | La confirmation est retirée de la conversation, mais ses 0,21 DH restent dans le coût du jour | Reproduit ; question ci-dessous |
+| 11 | Feuille du bas | La feuille du design system n'avait pas le bouton de fermeture que le prototype place à droite du titre | Ajouté à `CodSheet` (corrige l'étape 1) |
+| 12 | Toast | Hors d'un `Material`, son texte prenait le soulignement de débogage de Flutter dans l'application complète (invisible dans la galerie) | `Material` transparent autour du toast ; test de non-régression |
 | 10 | Livreur assigné automatiquement | Le prototype choisit Rapide Souss pour Agadir et Tiznit, Colis Atlas ailleurs (en dur) | Premier livreur qui dessert la ville, sinon le dernier : même résultat avec les données |
 
 ## Sources (design system, prototype)

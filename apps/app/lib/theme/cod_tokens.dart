@@ -63,9 +63,17 @@ abstract final class CodProto {
   static const double switchH = 32;
   static const double switchKnob = 21;
   static const double badgeSmallH = 18;
+  static const double badgeTinyH = 16;
   static const double listItemMinH = 56;
   static const double sheetDesktopW = 520;
   static const double toastDesktopW = 420;
+  static const double appbarMinH = 60;
+  static const double sidebarRailW = 76;
+  static const double sideNavItemH = 40;
+  static const double tabIconW = 56;
+  static const double tabIconH = 30;
+  static const double tabMinH = 52;
+  static const double tabBarBottom = 20;
 }
 
 /// Elevations (shadow-1..3) and the keyboard focus ring, per theme brightness.

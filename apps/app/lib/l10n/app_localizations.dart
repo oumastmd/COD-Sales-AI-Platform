@@ -1129,6 +1129,360 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Nouvelle'**
   String get packSoldNew;
+
+  /// No description provided for @navMain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Navigation principale'**
+  String get navMain;
+
+  /// No description provided for @navHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navConversations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations'**
+  String get navConversations;
+
+  /// No description provided for @navConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation'**
+  String get navConversation;
+
+  /// No description provided for @navOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get navOrders;
+
+  /// No description provided for @navOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande'**
+  String get navOrder;
+
+  /// No description provided for @navCatalog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue'**
+  String get navCatalog;
+
+  /// No description provided for @navProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche bijou'**
+  String get navProduct;
+
+  /// No description provided for @navMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get navMore;
+
+  /// No description provided for @navQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions de l’IA'**
+  String get navQuestions;
+
+  /// No description provided for @navHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter par un humain'**
+  String get navHuman;
+
+  /// No description provided for @navValidation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation'**
+  String get navValidation;
+
+  /// No description provided for @navPacks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Packs et offres'**
+  String get navPacks;
+
+  /// No description provided for @navCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Villes et livraison'**
+  String get navCities;
+
+  /// No description provided for @navCouriers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreurs et export'**
+  String get navCouriers;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages de l’IA'**
+  String get navSettings;
+
+  /// No description provided for @navRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité et règles'**
+  String get navRules;
+
+  /// No description provided for @navLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA a appris'**
+  String get navLearned;
+
+  /// No description provided for @navSandbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bac à sable'**
+  String get navSandbox;
+
+  /// No description provided for @navCosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coûts'**
+  String get navCosts;
+
+  /// No description provided for @navStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get navStats;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get navNotifications;
+
+  /// No description provided for @navIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get navIntro;
+
+  /// No description provided for @navLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get navLogin;
+
+  /// No description provided for @navLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écran verrouillé'**
+  String get navLock;
+
+  /// No description provided for @navSectionShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique'**
+  String get navSectionShop;
+
+  /// No description provided for @navSectionAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA'**
+  String get navSectionAi;
+
+  /// No description provided for @navSectionTracking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi'**
+  String get navSectionTracking;
+
+  /// No description provided for @navBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get navBack;
+
+  /// No description provided for @navClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get navClose;
+
+  /// No description provided for @sidebarPoweredBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'propulsé par COD Agent'**
+  String get sidebarPoweredBy;
+
+  /// No description provided for @aiActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA active'**
+  String get aiActive;
+
+  /// No description provided for @aiPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA en pause'**
+  String get aiPaused;
+
+  /// No description provided for @demoGuided.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démo guidée'**
+  String get demoGuided;
+
+  /// No description provided for @demoComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'La démo guidée arrive bientôt.'**
+  String get demoComingSoon;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème sombre'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème clair'**
+  String get themeLight;
+
+  /// No description provided for @languageToArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'العربية · RTL'**
+  String get languageToArabic;
+
+  /// No description provided for @languageToFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interface en français'**
+  String get languageToFrench;
+
+  /// No description provided for @nightSimulate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simuler la nuit (01:12)'**
+  String get nightSimulate;
+
+  /// No description provided for @nightBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir au soir (21:42)'**
+  String get nightBack;
+
+  /// No description provided for @bannerPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get bannerPaused;
+
+  /// No description provided for @bannerResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get bannerResume;
+
+  /// No description provided for @bannerQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes · notifications suspendues jusqu’à {time}. Les clientes sont prévenues d’une réponse le matin.'**
+  String bannerQuiet(String time);
+
+  /// No description provided for @bannerOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.'**
+  String get bannerOffline;
+
+  /// No description provided for @pauseSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause ?'**
+  String get pauseSheetTitle;
+
+  /// No description provided for @pauseSheetText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get pauseSheetText;
+
+  /// No description provided for @pauseSheetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages arrivent toujours dans Conversations. Vous répondez vous-même jusqu’à la réactivation.'**
+  String get pauseSheetHint;
+
+  /// No description provided for @pauseConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause'**
+  String get pauseConfirm;
+
+  /// No description provided for @pauseCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisser l’IA répondre'**
+  String get pauseCancel;
+
+  /// No description provided for @toastPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Vous répondez vous-même.'**
+  String get toastPaused;
+
+  /// No description provided for @toastResumed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est réactivée. Elle répond de nouveau.'**
+  String get toastResumed;
+
+  /// No description provided for @moreDemoSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 minutes : de la pub à la commande validée'**
+  String get moreDemoSubtitle;
+
+  /// No description provided for @moreDisplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage'**
+  String get moreDisplay;
+
+  /// No description provided for @moreArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interface en arabe (droite à gauche)'**
+  String get moreArabic;
+
+  /// No description provided for @moreNightSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour voir les horaires calmes'**
+  String get moreNightSubtitle;
+
+  /// No description provided for @moreLogout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get moreLogout;
+
+  /// No description provided for @screenComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écran à venir.'**
+  String get screenComingSoon;
+
+  /// No description provided for @enterApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir COD Agent'**
+  String get enterApp;
 }
 
 class _AppLocalizationsDelegate

@@ -27,6 +27,7 @@ flutter:
 
   assets:
     - assets/icons/
+    - assets/icons/extra/
     - assets/logos/
     - assets/illustrations/
     - assets/fonts/licenses/
