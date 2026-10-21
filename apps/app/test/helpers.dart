@@ -1,3 +1,6 @@
+import 'package:cod_sales_app/app/app.dart';
+import 'package:cod_sales_app/app/router.dart';
+import 'package:cod_sales_app/app/shell/app_shell.dart';
 import 'package:cod_sales_app/l10n/app_localizations.dart';
 import 'package:cod_sales_app/theme/cod_theme.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +25,10 @@ Future<void> pumpCod(
         locale: const Locale('fr'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: Directionality(textDirection: direction, child: Scaffold(body: child)),
+        home: Directionality(
+          textDirection: direction,
+          child: Scaffold(body: child),
+        ),
       ),
     ),
   );
@@ -33,4 +39,29 @@ Future<void> pumpCod(
 Future<void> settle(WidgetTester tester) async {
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 600));
+}
+
+const desktopSize = Size(1280, 800);
+const mobileSize = Size(390, 844);
+
+/// Starts the whole app (router, shell, mock data) at [size]; returns its provider container.
+Future<ProviderContainer> pumpCodApp(WidgetTester tester, {Size size = desktopSize}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(const ProviderScope(child: CodApp()));
+  await settle(tester);
+  return ProviderScope.containerOf(tester.element(find.byType(AppShell)));
+}
+
+/// Path of the screen on top.
+String routeLocation(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(CodApp))).read(routerProvider).routeInformationProvider.value.uri.path;
+
+/// Scrolls [finder] into view, taps it and lets the screen settle.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await settle(tester);
+  await tester.tap(finder);
+  await settle(tester);
 }

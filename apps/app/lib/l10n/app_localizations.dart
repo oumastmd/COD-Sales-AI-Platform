@@ -1483,6 +1483,270 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrir COD Agent'**
   String get enterApp;
+
+  /// No description provided for @valueSeconds.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} s'**
+  String valueSeconds(String value);
+
+  /// No description provided for @valuePercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} %'**
+  String valuePercent(String value);
+
+  /// No description provided for @valuePoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} pts'**
+  String valuePoints(String value);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir Salma'**
+  String get homeGreeting;
+
+  /// No description provided for @homeDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · {time}'**
+  String homeDate(String date, String time);
+
+  /// No description provided for @homeDemoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer la démo guidée'**
+  String get homeDemoLabel;
+
+  /// No description provided for @homePulseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond en ce moment'**
+  String get homePulseTitle;
+
+  /// No description provided for @homePulseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s'**
+  String homePulseSub(int count, int seconds);
+
+  /// No description provided for @homePulsePausedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause'**
+  String get homePulsePausedTitle;
+
+  /// No description provided for @homePulsePausedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse automatique. Vous répondez vous-même.'**
+  String get homePulsePausedSub;
+
+  /// No description provided for @homePulseQuietTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond, vous dormez'**
+  String get homePulseQuietTitle;
+
+  /// No description provided for @homePulseQuietSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions gardées pour {time} · clientes prévenues'**
+  String homePulseQuietSub(String time);
+
+  /// No description provided for @homePause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get homePause;
+
+  /// No description provided for @homeTodoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire maintenant'**
+  String get homeTodoTitle;
+
+  /// No description provided for @homeTodoNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien en attente'**
+  String get homeTodoNothing;
+
+  /// No description provided for @homeTodoCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} éléments'**
+  String homeTodoCount(int count);
+
+  /// No description provided for @homeAllClearTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est à jour.'**
+  String get homeAllClearTitle;
+
+  /// No description provided for @homeAllClearText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune question en attente. L’IA gère tout.'**
+  String get homeAllClearText;
+
+  /// No description provided for @homeOldestQuestionSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'La plus ancienne : {ago}'**
+  String homeOldestQuestionSub(String ago);
+
+  /// No description provided for @homeNoQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune en attente'**
+  String get homeNoQuestion;
+
+  /// No description provided for @homeToValidateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes à valider'**
+  String get homeToValidateTitle;
+
+  /// No description provided for @homeToValidateSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} · {age}'**
+  String homeToValidateSub(String amount, String age);
+
+  /// No description provided for @homeAllValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est validé'**
+  String get homeAllValidated;
+
+  /// No description provided for @homeHumanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}'**
+  String homeHumanTitle(int count);
+
+  /// No description provided for @homeOldestQuestionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question la plus ancienne'**
+  String get homeOldestQuestionTitle;
+
+  /// No description provided for @homeAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get homeAnswer;
+
+  /// No description provided for @homeSandboxWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bac à sable'**
+  String get homeSandboxWho;
+
+  /// No description provided for @homeActivityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA vient de faire'**
+  String get homeActivityTitle;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get homeToday;
+
+  /// No description provided for @homeStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get homeStats;
+
+  /// No description provided for @homeKpiOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get homeKpiOrders;
+
+  /// No description provided for @homeKpiRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre du jour'**
+  String get homeKpiRevenue;
+
+  /// No description provided for @homeKpiFirstReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'1re réponse'**
+  String get homeKpiFirstReply;
+
+  /// No description provided for @homeKpiAiHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérées par l’IA'**
+  String get homeKpiAiHandled;
+
+  /// No description provided for @homeDeltaVsYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} vs hier'**
+  String homeDeltaVsYesterday(String value);
+
+  /// No description provided for @homeDayCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût du jour'**
+  String get homeDayCost;
+
+  /// No description provided for @homePerOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par commande'**
+  String homePerOrder(String amount);
+
+  /// No description provided for @homeFreeShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} gratuites'**
+  String homeFreeShare(String percent);
+
+  /// No description provided for @homeMonthSoFar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois : {amount} sur {budget}'**
+  String homeMonthSoFar(String amount, String budget);
+
+  /// No description provided for @homeBudgetAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte à {percent} %'**
+  String homeBudgetAlert(int percent);
+
+  /// No description provided for @homeShortcuts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourcis'**
+  String get homeShortcuts;
+
+  /// No description provided for @homeShortcutSandbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tester l’IA dans le bac à sable'**
+  String get homeShortcutSandbox;
+
+  /// No description provided for @homeShortcutLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l’écran verrouillé'**
+  String get homeShortcutLock;
 }
 
 class _AppLocalizationsDelegate

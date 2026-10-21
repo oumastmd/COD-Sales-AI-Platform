@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/models/activity.dart';
 import 'screens.dart';
 
 extension AppNavigation on BuildContext {
@@ -13,3 +14,10 @@ extension AppNavigation on BuildContext {
 
 /// The screen on top, including the ones pushed with [AppNavigation.openScreen].
 AppScreen currentScreen(GoRouter router) => AppScreen.values.asNameMap()[router.state.topRoute?.name] ?? AppScreen.home;
+
+/// Opens what a line of activity, a notification or a toast action points to (`follow()` in the prototype).
+void followTarget(BuildContext context, NavTarget target) => switch (target) {
+  ConversationTarget(:final conversationId) => context.openScreen(AppScreen.conversation, conversationId),
+  EscalationTarget() => context.openScreen(AppScreen.questions),
+  OrderTarget(:final orderId) => context.openScreen(AppScreen.order, orderId),
+};

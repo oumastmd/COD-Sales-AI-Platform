@@ -781,4 +781,179 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enterApp => 'Ouvrir COD Agent';
+
+  @override
+  String valueSeconds(String value) {
+    return '$value s';
+  }
+
+  @override
+  String valuePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String valuePoints(String value) {
+    return '$value pts';
+  }
+
+  @override
+  String get homeGreeting => 'مساء الخير سلمى';
+
+  @override
+  String homeDate(String date, String time) {
+    return '$date · $time';
+  }
+
+  @override
+  String get homeDemoLabel => 'Lancer la démo guidée';
+
+  @override
+  String get homePulseTitle => 'L’IA répond en ce moment';
+
+  @override
+  String homePulseSub(int count, int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conversations en cours',
+      one: '1 conversation en cours',
+    );
+    return '$_temp0 · dernière réponse il y a $seconds s';
+  }
+
+  @override
+  String get homePulsePausedTitle => 'L’IA est en pause';
+
+  @override
+  String get homePulsePausedSub =>
+      'Aucune réponse automatique. Vous répondez vous-même.';
+
+  @override
+  String get homePulseQuietTitle => 'L’IA répond, vous dormez';
+
+  @override
+  String homePulseQuietSub(String time) {
+    return 'Questions gardées pour $time · clientes prévenues';
+  }
+
+  @override
+  String get homePause => 'Pause';
+
+  @override
+  String get homeTodoTitle => 'المطلوب الآن';
+
+  @override
+  String get homeTodoNothing => 'Rien en attente';
+
+  @override
+  String homeTodoCount(int count) {
+    return '$count éléments';
+  }
+
+  @override
+  String get homeAllClearTitle => 'Tout est à jour.';
+
+  @override
+  String get homeAllClearText => 'Aucune question en attente. L’IA gère tout.';
+
+  @override
+  String homeOldestQuestionSub(String ago) {
+    return 'La plus ancienne : $ago';
+  }
+
+  @override
+  String get homeNoQuestion => 'Aucune en attente';
+
+  @override
+  String get homeToValidateTitle => 'Commandes à valider';
+
+  @override
+  String homeToValidateSub(String amount, String age) {
+    return '$amount · $age';
+  }
+
+  @override
+  String get homeAllValidated => 'Tout est validé';
+
+  @override
+  String homeHumanTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count demandes à traiter par un humain',
+      one: '1 demande à traiter par un humain',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOldestQuestionTitle => 'Question la plus ancienne';
+
+  @override
+  String get homeAnswer => 'Répondre';
+
+  @override
+  String get homeSandboxWho => 'Bac à sable';
+
+  @override
+  String get homeActivityTitle => 'Ce que l’IA vient de faire';
+
+  @override
+  String get homeSeeAll => 'Tout voir';
+
+  @override
+  String get homeToday => 'اليوم';
+
+  @override
+  String get homeStats => 'Statistiques';
+
+  @override
+  String get homeKpiOrders => 'Commandes';
+
+  @override
+  String get homeKpiRevenue => 'Chiffre du jour';
+
+  @override
+  String get homeKpiFirstReply => '1re réponse';
+
+  @override
+  String get homeKpiAiHandled => 'Gérées par l’IA';
+
+  @override
+  String homeDeltaVsYesterday(String value) {
+    return '$value vs hier';
+  }
+
+  @override
+  String get homeDayCost => 'تكلفة اليوم';
+
+  @override
+  String homePerOrder(String amount) {
+    return '$amount par commande';
+  }
+
+  @override
+  String homeFreeShare(String percent) {
+    return '$percent gratuites';
+  }
+
+  @override
+  String homeMonthSoFar(String amount, String budget) {
+    return 'Ce mois : $amount sur $budget';
+  }
+
+  @override
+  String homeBudgetAlert(int percent) {
+    return 'Alerte à $percent %';
+  }
+
+  @override
+  String get homeShortcuts => 'Raccourcis';
+
+  @override
+  String get homeShortcutSandbox => 'Tester l’IA dans le bac à sable';
+
+  @override
+  String get homeShortcutLock => 'Voir l’écran verrouillé';
 }

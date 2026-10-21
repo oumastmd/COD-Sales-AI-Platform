@@ -139,7 +139,7 @@ class _DemoTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            CodIcon(CodIcons.play, size: CodSize.iconLg, color: c.onBrandPrimary),
+            CodIcon(CodIcons.playCircle, size: CodSize.iconLg, color: c.onBrandPrimary),
             const SizedBox(width: CodSpace.space3),
             Expanded(
               child: Column(

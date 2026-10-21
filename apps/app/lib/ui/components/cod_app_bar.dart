@@ -53,31 +53,50 @@ class CodAppBar extends StatelessWidget {
   }
 }
 
-/// A screen of the app: [CodAppBar] over a scrolling body with the prototype's margins (`body`).
-class CodScreen extends StatelessWidget {
-  const CodScreen({super.key, required this.title, this.leading, this.actions = const [], required this.body});
+/// Scrolling content of a screen (`body`): the prototype's side margins, and a readable maximum width on wide windows.
+class CodBody extends StatelessWidget {
+  const CodBody({super.key, required this.child, this.padded = true});
 
-  final String title;
+  final Widget child;
+
+  /// Without the side margins, for content that draws edge to edge (message threads, boards).
+  final bool padded;
+
+  @override
+  Widget build(BuildContext context) {
+    final desktop = context.isDesktop;
+    final padding = !padded
+        ? EdgeInsets.zero
+        : desktop
+        ? const EdgeInsets.fromLTRB(CodSpace.space8, 0, CodSpace.space8, CodSpace.space8)
+        : const EdgeInsets.fromLTRB(CodSpace.space4, 0, CodSpace.space4, CodSpace.space6);
+    return SingleChildScrollView(
+      padding: padding,
+      child: Align(
+        alignment: AlignmentDirectional.topStart,
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: CodLayout.contentMax), child: child),
+      ),
+    );
+  }
+}
+
+/// A screen of the app: [CodAppBar] over a scrolling [CodBody].
+class CodScreen extends StatelessWidget {
+  const CodScreen({super.key, this.title, this.header, this.leading, this.actions = const [], required this.body});
+
+  /// Plain title in the app bar; use [header] for a custom one (home).
+  final String? title;
+  final Widget? header;
   final Widget? leading;
   final List<Widget> actions;
   final Widget body;
 
   @override
-  Widget build(BuildContext context) {
-    final desktop = context.isDesktop;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        CodAppBar(title: title, leading: leading, actions: actions),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: desktop
-                ? const EdgeInsets.fromLTRB(CodSpace.space8, 0, CodSpace.space8, CodSpace.space8)
-                : const EdgeInsets.fromLTRB(CodSpace.space4, 0, CodSpace.space4, CodSpace.space6),
-            child: body,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      header ?? CodAppBar(title: title!, leading: leading, actions: actions),
+      Expanded(child: CodBody(child: body)),
+    ],
+  );
 }

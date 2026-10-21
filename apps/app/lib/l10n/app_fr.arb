@@ -497,5 +497,166 @@
   "moreNightSubtitle": "Pour voir les horaires calmes",
   "moreLogout": "Se déconnecter",
   "screenComingSoon": "Écran à venir.",
-  "enterApp": "Ouvrir COD Agent"
+  "enterApp": "Ouvrir COD Agent",
+  "valueSeconds": "{value} s",
+  "@valueSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePercent": "{value} %",
+  "@valuePercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePoints": "{value} pts",
+  "@valuePoints": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Bonsoir Salma",
+  "homeDate": "{date} · {time}",
+  "@homeDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDemoLabel": "Lancer la démo guidée",
+  "homePulseTitle": "L’IA répond en ce moment",
+  "homePulseSub": "{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s",
+  "@homePulseSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "homePulsePausedTitle": "L’IA est en pause",
+  "homePulsePausedSub": "Aucune réponse automatique. Vous répondez vous-même.",
+  "homePulseQuietTitle": "L’IA répond, vous dormez",
+  "homePulseQuietSub": "Questions gardées pour {time} · clientes prévenues",
+  "@homePulseQuietSub": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homePause": "Pause",
+  "homeTodoTitle": "À faire maintenant",
+  "homeTodoNothing": "Rien en attente",
+  "homeTodoCount": "{count} éléments",
+  "@homeTodoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllClearTitle": "Tout est à jour.",
+  "homeAllClearText": "Aucune question en attente. L’IA gère tout.",
+  "homeOldestQuestionSub": "La plus ancienne : {ago}",
+  "@homeOldestQuestionSub": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoQuestion": "Aucune en attente",
+  "homeToValidateTitle": "Commandes à valider",
+  "homeToValidateSub": "{amount} · {age}",
+  "@homeToValidateSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAllValidated": "Tout est validé",
+  "homeHumanTitle": "{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}",
+  "@homeHumanTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOldestQuestionTitle": "Question la plus ancienne",
+  "homeAnswer": "Répondre",
+  "homeSandboxWho": "Bac à sable",
+  "homeActivityTitle": "Ce que l’IA vient de faire",
+  "homeSeeAll": "Tout voir",
+  "homeToday": "Aujourd’hui",
+  "homeStats": "Statistiques",
+  "homeKpiOrders": "Commandes",
+  "homeKpiRevenue": "Chiffre du jour",
+  "homeKpiFirstReply": "1re réponse",
+  "homeKpiAiHandled": "Gérées par l’IA",
+  "homeDeltaVsYesterday": "{value} vs hier",
+  "@homeDeltaVsYesterday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDayCost": "Coût du jour",
+  "homePerOrder": "{amount} par commande",
+  "@homePerOrder": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFreeShare": "{percent} gratuites",
+  "@homeFreeShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMonthSoFar": "Ce mois : {amount} sur {budget}",
+  "@homeMonthSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetAlert": "Alerte à {percent} %",
+  "@homeBudgetAlert": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShortcuts": "Raccourcis",
+  "homeShortcutSandbox": "Tester l’IA dans le bac à sable",
+  "homeShortcutLock": "Voir l’écran verrouillé"
 }

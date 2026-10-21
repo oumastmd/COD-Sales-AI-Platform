@@ -37,6 +37,9 @@
 | Pause de l'IA | Réactiver : immédiat ; mettre en pause : feuille de confirmation puis bandeau et toast | Comme `togglePause()` |
 | Préférences d'affichage | Thème, langue (arabe = tout l'interface en droite à gauche), nuit simulée et état des listes dans des fournisseurs (`app_state.dart`) | Sortent de la barre latérale et de « Plus » ; le thème et la langue s'appliquent à toute l'application |
 | Icône « soleil » | Absente des 73 icônes du design system mais utilisée par le prototype (bascule de thème) : dessinée dans la même grille, rangée dans `assets/icons/extra/` | À proposer au design system |
+| Icônes du prototype | Neuf icônes absentes du design system, tracées dans la même grille (`assets/icons/extra/`) : soleil, sac (commandes), grille (Plus), lecture dans un cercle (démo), cadenas, pièce (coûts, payée), flèches circulaires (échange), document, moins | Le prototype gagne ; à proposer au design system |
+| Sens du texte | `dir="auto"` du prototype : `CodAutoText` donne au texte écrit par une cliente ou par l'IA le sens de son premier caractère fort ; les montants et pourcentages sont isolés en gauche-à-droite seulement en arabe (`context.ltr`) | Un texte français reste à gauche dans l'interface arabe ; « 129 DH » garde son ordre |
+| Chiffres du jour | Commandes = 14 + celles créées depuis le lancement (démo, saisie manuelle) ; chiffre du jour = 2 086 DH + leur total | Le prototype compte au plus une commande ajoutée (`id === 1049`) ; ici toutes |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
 ## Composants : le prototype gagne sur le design system

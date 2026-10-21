@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/gallery/gallery_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../theme/cod_theme.dart';
@@ -36,6 +37,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 });
 
 Widget _screen(AppScreen screen) => switch (screen) {
+  AppScreen.home => const HomeScreen(),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),
 };

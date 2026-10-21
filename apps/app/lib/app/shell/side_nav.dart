@@ -61,7 +61,7 @@ class SideNav extends ConsumerWidget {
     ];
     final footer = [
       _NavItem(
-        icon: CodIcons.play,
+        icon: CodIcons.playCircle,
         label: l.demoGuided,
         rail: rail,
         onTap: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon)),

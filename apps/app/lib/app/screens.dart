@@ -8,8 +8,8 @@ enum AppScreen {
   conversation('/conversations/:id', CodIcons.conversation),
   questions('/questions', CodIcons.bell),
   human('/a-traiter', CodIcons.inbox),
-  orders('/commandes', CodIcons.order),
-  order('/commandes/:id', CodIcons.order),
+  orders('/commandes', CodIcons.bag),
+  order('/commandes/:id', CodIcons.bag),
   validation('/validation', CodIcons.clock),
   catalog('/catalogue', CodIcons.ring),
   product('/catalogue/:id', CodIcons.ring),
@@ -20,13 +20,13 @@ enum AppScreen {
   rules('/regles', CodIcons.shield),
   learned('/appris', CodIcons.book),
   sandbox('/bac-a-sable', CodIcons.flask),
-  costs('/couts', CodIcons.cost),
+  costs('/couts', CodIcons.coin),
   stats('/statistiques', CodIcons.chart),
   notifications('/notifications', CodIcons.bell),
-  more('/plus', CodIcons.more),
+  more('/plus', CodIcons.grid),
   intro('/bienvenue', CodIcons.home),
   login('/connexion', CodIcons.user),
-  lock('/verrouillage', CodIcons.bell);
+  lock('/verrouillage', CodIcons.lock);
 
   const AppScreen(this.path, this.icon);
 

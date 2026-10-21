@@ -50,6 +50,7 @@ abstract final class CodProto {
   static const double inputH = 48;
   static const double chipH = 36;
   static const double tagH = 22;
+  static const double pillH = 24;
   static const double buttonLgH = 56;
   static const double buttonLgRadius = 14;
   static const double sheetRadius = 20;

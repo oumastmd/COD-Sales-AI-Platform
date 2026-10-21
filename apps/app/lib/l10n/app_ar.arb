@@ -27,5 +27,9 @@
   "navSectionTracking": "المتابعة",
   "aiActive": "المساعد نشط",
   "aiPaused": "المساعد متوقف",
-  "demoGuided": "عرض توضيحي"
+  "demoGuided": "عرض توضيحي",
+  "homeGreeting": "مساء الخير سلمى",
+  "homeTodoTitle": "المطلوب الآن",
+  "homeToday": "اليوم",
+  "homeDayCost": "تكلفة اليوم"
 }

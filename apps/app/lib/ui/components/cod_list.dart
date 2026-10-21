@@ -116,3 +116,42 @@ class CodListItem extends StatelessWidget {
     );
   }
 }
+
+/// Free-form list row (`li`): leading, any content, trailing; 56 px minimum, hover and press like [CodListItem].
+class CodListRow extends StatelessWidget {
+  const CodListRow({super.key, required this.child, this.leading, this.trailing, this.onTap, this.selected = false, this.semanticLabel});
+
+  final Widget child;
+  final Widget? leading;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool selected;
+
+  /// Replaces the merged text of the row for screen readers.
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    Widget row(bool hovered) => Container(
+          constraints: const BoxConstraints(minHeight: CodProto.listItemMinH),
+          padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+          color: selected ? c.brandPrimarySoft : (hovered ? c.surfaceHover : null),
+          child: Row(
+            children: [
+              if (leading != null) ...[leading!, const SizedBox(width: CodSpace.space3)],
+              Expanded(child: child),
+              if (trailing != null) ...[const SizedBox(width: CodSpace.space3), trailing!],
+            ],
+          ),
+        );
+    if (onTap == null) return row(false);
+    return CodPressable(
+      onTap: onTap,
+      selected: selected,
+      semanticLabel: semanticLabel,
+      scaleOnPress: false,
+      builder: (context, state) => semanticLabel == null ? row(state.hovered) : ExcludeSemantics(child: row(state.hovered)),
+    );
+  }
+}
