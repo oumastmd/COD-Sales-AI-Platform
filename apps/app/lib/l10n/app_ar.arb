@@ -1,4 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "COD Agent"
+  "appTitle": "COD Agent",
+  "unitDh": "درهم",
+  "phonePrefix": "+212"
 }

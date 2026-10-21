@@ -103,6 +103,594 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'COD Agent'**
   String get appTitle;
+
+  /// Internal page showing every component in all its states, light and dark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie des composants'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryThemeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get galleryThemeLight;
+
+  /// No description provided for @galleryThemeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get galleryThemeDark;
+
+  /// No description provided for @gallerySectionButtons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutons'**
+  String get gallerySectionButtons;
+
+  /// No description provided for @gallerySectionFields.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champs'**
+  String get gallerySectionFields;
+
+  /// No description provided for @gallerySectionChips.
+  ///
+  /// In fr, this message translates to:
+  /// **'Puces et étiquettes'**
+  String get gallerySectionChips;
+
+  /// No description provided for @gallerySectionBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badges'**
+  String get gallerySectionBadges;
+
+  /// No description provided for @gallerySectionCards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cartes'**
+  String get gallerySectionCards;
+
+  /// No description provided for @gallerySectionLists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes'**
+  String get gallerySectionLists;
+
+  /// No description provided for @gallerySectionAvatars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avatars'**
+  String get gallerySectionAvatars;
+
+  /// No description provided for @gallerySectionChoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle segmenté et interrupteurs'**
+  String get gallerySectionChoices;
+
+  /// No description provided for @gallerySectionSheet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Feuille du bas'**
+  String get gallerySectionSheet;
+
+  /// No description provided for @gallerySectionToasts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toasts'**
+  String get gallerySectionToasts;
+
+  /// No description provided for @gallerySectionBanners.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bandeaux'**
+  String get gallerySectionBanners;
+
+  /// No description provided for @gallerySectionStates.
+  ///
+  /// In fr, this message translates to:
+  /// **'États'**
+  String get gallerySectionStates;
+
+  /// No description provided for @gallerySectionIcons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Icônes'**
+  String get gallerySectionIcons;
+
+  /// No description provided for @gallerySectionLogo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logo'**
+  String get gallerySectionLogo;
+
+  /// No description provided for @gallerySectionIllustrations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Illustrations'**
+  String get gallerySectionIllustrations;
+
+  /// No description provided for @galleryStateDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get galleryStateDisabled;
+
+  /// No description provided for @galleryStateLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement'**
+  String get galleryStateLoading;
+
+  /// No description provided for @sampleValidateOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la commande'**
+  String get sampleValidateOrder;
+
+  /// No description provided for @sampleEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get sampleEdit;
+
+  /// No description provided for @sampleExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get sampleExport;
+
+  /// No description provided for @sampleSeeConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la conversation'**
+  String get sampleSeeConversation;
+
+  /// No description provided for @sampleDeleteCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la ville'**
+  String get sampleDeleteCity;
+
+  /// No description provided for @sampleCancelOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la commande'**
+  String get sampleCancelOrder;
+
+  /// No description provided for @sampleRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get sampleRetry;
+
+  /// No description provided for @sampleSendToCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à la cliente'**
+  String get sampleSendToCustomer;
+
+  /// No description provided for @samplePauseAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause'**
+  String get samplePauseAi;
+
+  /// No description provided for @sampleTakeOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre la main'**
+  String get sampleTakeOver;
+
+  /// No description provided for @sampleLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get sampleLater;
+
+  /// No description provided for @sampleNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications, 7 nouvelles'**
+  String get sampleNotifications;
+
+  /// No description provided for @sampleBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get sampleBack;
+
+  /// No description provided for @sampleSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get sampleSearch;
+
+  /// No description provided for @sampleEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get sampleEmail;
+
+  /// No description provided for @sampleEmailValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'salma@boutique.ma'**
+  String get sampleEmailValue;
+
+  /// No description provided for @samplePhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get samplePhone;
+
+  /// No description provided for @samplePhoneHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'10 chiffres, en commençant par 6 ou 7.'**
+  String get samplePhoneHelp;
+
+  /// No description provided for @samplePhoneError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone invalide : 10 chiffres commençant par 06 ou 07.'**
+  String get samplePhoneError;
+
+  /// No description provided for @sampleFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get sampleFee;
+
+  /// No description provided for @sampleShopName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la boutique'**
+  String get sampleShopName;
+
+  /// No description provided for @sampleQuality.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche qualité'**
+  String get sampleQuality;
+
+  /// No description provided for @sampleQualityPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA a le droit de dire sur la qualité et la garantie.'**
+  String get sampleQualityPlaceholder;
+
+  /// No description provided for @sampleComposePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire comme une cliente…'**
+  String get sampleComposePlaceholder;
+
+  /// No description provided for @sampleChipAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get sampleChipAll;
+
+  /// No description provided for @sampleChipUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lues'**
+  String get sampleChipUnread;
+
+  /// No description provided for @sampleChipQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions'**
+  String get sampleChipQuestions;
+
+  /// No description provided for @sampleChipTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get sampleChipTodo;
+
+  /// No description provided for @sampleChipWithOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec commande'**
+  String get sampleChipWithOrder;
+
+  /// No description provided for @sampleChipCasa.
+  ///
+  /// In fr, this message translates to:
+  /// **'casa'**
+  String get sampleChipCasa;
+
+  /// No description provided for @sampleChipRemoveCasa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer casa'**
+  String get sampleChipRemoveCasa;
+
+  /// No description provided for @sampleTagYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get sampleTagYou;
+
+  /// No description provided for @sampleTagAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get sampleTagAi;
+
+  /// No description provided for @sampleTagFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message gratuit'**
+  String get sampleTagFree;
+
+  /// No description provided for @sampleTagWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question en attente'**
+  String get sampleTagWaiting;
+
+  /// No description provided for @sampleTagOutOfStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rupture'**
+  String get sampleTagOutOfStock;
+
+  /// No description provided for @sampleTagReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt pour l’IA'**
+  String get sampleTagReady;
+
+  /// No description provided for @sampleTagUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question inconnue'**
+  String get sampleTagUnknown;
+
+  /// No description provided for @sampleTagBestSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleure vente'**
+  String get sampleTagBestSeller;
+
+  /// No description provided for @sampleTagNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get sampleTagNew;
+
+  /// No description provided for @sampleCardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes à valider'**
+  String get sampleCardTitle;
+
+  /// No description provided for @sampleCardText.
+  ///
+  /// In fr, this message translates to:
+  /// **'640 DH · il y a 2 h 40'**
+  String get sampleCardText;
+
+  /// No description provided for @sampleCardInteractive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions de l’IA'**
+  String get sampleCardInteractive;
+
+  /// No description provided for @sampleCardInteractiveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'La plus ancienne : il y a 2 h'**
+  String get sampleCardInteractiveText;
+
+  /// No description provided for @sampleCardSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte sélectionnée'**
+  String get sampleCardSelected;
+
+  /// No description provided for @sampleRowNora.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nora A. · Marrakech'**
+  String get sampleRowNora;
+
+  /// No description provided for @sampleRowNoraText.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA : Je vérifie et je reviens vers vous très vite.'**
+  String get sampleRowNoraText;
+
+  /// No description provided for @sampleRowHajar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hajar M. · Casablanca'**
+  String get sampleRowHajar;
+
+  /// No description provided for @sampleRowHajarText.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA : Ghadi nt2akkd lik o nrje3 lik daba.'**
+  String get sampleRowHajarText;
+
+  /// No description provided for @sampleRowKhadija.
+  ///
+  /// In fr, this message translates to:
+  /// **'Khadija E. · Agadir'**
+  String get sampleRowKhadija;
+
+  /// No description provided for @sampleRowKhadijaText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ah confirmi'**
+  String get sampleRowKhadijaText;
+
+  /// No description provided for @sampleRemember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenir pour toutes les clientes'**
+  String get sampleRemember;
+
+  /// No description provided for @sampleParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cas particulier'**
+  String get sampleParticular;
+
+  /// No description provided for @sample7Days.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 jours'**
+  String get sample7Days;
+
+  /// No description provided for @sample30Days.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
+  String get sample30Days;
+
+  /// No description provided for @sampleQuietHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes'**
+  String get sampleQuietHours;
+
+  /// No description provided for @sampleAgadirServed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agadir desservie'**
+  String get sampleAgadirServed;
+
+  /// No description provided for @sampleEveningRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif du soir'**
+  String get sampleEveningRecap;
+
+  /// No description provided for @sampleAddCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une ville'**
+  String get sampleAddCity;
+
+  /// No description provided for @sampleCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get sampleCity;
+
+  /// No description provided for @sampleAddCityConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la ville'**
+  String get sampleAddCityConfirm;
+
+  /// No description provided for @sampleShowToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher un toast'**
+  String get sampleShowToast;
+
+  /// No description provided for @sampleToastSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à la cliente.'**
+  String get sampleToastSent;
+
+  /// No description provided for @sampleToastValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée. La cliente a été prévenue.'**
+  String get sampleToastValidated;
+
+  /// No description provided for @sampleUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get sampleUndo;
+
+  /// No description provided for @sampleToastPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo ajoutée. L’IA peut maintenant l’envoyer.'**
+  String get sampleToastPhoto;
+
+  /// The 08:00 time is part of the sample text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes · notifications suspendues jusqu’à 08:00. Les clientes sont prévenues d’une réponse le matin.'**
+  String get sampleBannerQuiet;
+
+  /// No description provided for @sampleBannerPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get sampleBannerPaused;
+
+  /// No description provided for @sampleResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get sampleResume;
+
+  /// No description provided for @sampleBannerOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.'**
+  String get sampleBannerOffline;
+
+  /// No description provided for @sampleEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation ici.'**
+  String get sampleEmptyTitle;
+
+  /// No description provided for @sampleEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changez de filtre ou de recherche.'**
+  String get sampleEmptyText;
+
+  /// No description provided for @sampleEmptyEscTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune escalade en attente.'**
+  String get sampleEmptyEscTitle;
+
+  /// No description provided for @sampleEmptyEscText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA gère tout. Vous serez prévenue dès qu’elle a une question.'**
+  String get sampleEmptyEscText;
+
+  /// No description provided for @sampleErrorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les conversations.'**
+  String get sampleErrorTitle;
+
+  /// No description provided for @sampleErrorText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.'**
+  String get sampleErrorText;
+
+  /// Currency after an amount; « درهم » in Arabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'DH'**
+  String get unitDh;
+
+  /// Fixed Moroccan prefix of phone fields.
+  ///
+  /// In fr, this message translates to:
+  /// **'+212'**
+  String get phonePrefix;
 }
 
 class _AppLocalizationsDelegate

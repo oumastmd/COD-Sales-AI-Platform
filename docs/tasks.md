@@ -7,7 +7,7 @@
 
 **La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
 
-En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étape 0 terminée** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
+En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 et 1 terminées** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
 
 ## ✅ Terminé
 
@@ -47,6 +47,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 21/10/2026 | Règle Flutter pour l'agent | `CLAUDE.md` : règle officielle de rechargement à chaud ([flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules)) |
 | 21/10/2026 | Visionneuse du prototype | [`tools/prototype-viewer/`](../tools/prototype-viewer/) : le prototype tourne dans Chrome sans le canvas Claude ; 15 tests Playwright au vert (17 écrans du bureau, 11 parcours, démo guidée) |
 | 21/10/2026 | M5 · étape 0 (mise en place) | `apps/app` : Riverpod, go_router, flutter_svg, intl ; thème `cod_theme.dart` copié ; 73 icônes, 10 logos, 6 illustrations ; polices converties en `.ttf` + licences OFL ; français (ARB) et arabe partiel ; `flutter analyze` à zéro, test et `flutter build web` OK ; Flutter 3.47.7 |
+| 21/10/2026 | M5 · étape 1 (fondations) | 17 composants de base (`lib/ui/components/`) : bouton, champ, puce, étiquette, badge, carte, liste, avatar, contrôle segmenté, interrupteur, feuille du bas, toast, bandeau, squelette, états vide et erreur, icônes, logo, illustrations ; galerie `/galerie` en clair et en sombre ; 14 tests au vert |
 
 ## ⏳ À faire
 
@@ -67,7 +68,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | **M2** | Backend WhatsApp | Webhook (signature, idempotence), file pg-boss, enregistrement, médias, envoi, statuts avec coût réel |
 | **M3** | Agent IA | Couche IA, contexte en cache, outils, contrôle avant envoi, regroupement, transcription, bac à sable |
 | **M4** | Banc d'essai | 60 à 80 scénarios relus par le vendeur, lanceur, benchmark, choix du modèle |
-| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étape 0 faite, prochaine : étape 1 (composants de base et galerie) |
+| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 et 1 faites, prochaine : étape 2 (modèles, données simulées, port de `rnd`) |
 | **M6** | Escalade et apprentissage | Escalade, notification, secours WhatsApp, horaires calmes, retenir pour toutes, base de connaissances |
 | **M7** | Commandes et livraison | Cycle de vie, validation, stock, doublons, livreurs, export, intégration du livreur |
 | **M8** | Production | Vérification Meta, numéro dédié, templates, Supabase Pro, Railway, Sentry, revue de sécurité, lancement progressif |

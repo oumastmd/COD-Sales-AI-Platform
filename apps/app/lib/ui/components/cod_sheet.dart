@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+
+import '../../theme/cod_theme.dart';
+import '../../theme/cod_tokens.dart';
+
+/// Opens [CodSheet]: a bottom sheet on mobile, a centred 520 px modal on desktop.
+Future<T?> showCodSheet<T>(BuildContext context, {required String title, required WidgetBuilder builder}) {
+  final c = context.cod;
+  if (context.isDesktop) {
+    return showDialog<T>(
+      context: context,
+      barrierColor: c.scrim,
+      builder: (context) => Center(child: CodSheet(title: title, desktop: true, child: builder(context))),
+    );
+  }
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    barrierColor: c.scrim,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
+    sheetAnimationStyle: AnimationStyle(
+      duration: CodMotion.of(context, CodMotion.durationSlow),
+      reverseDuration: CodMotion.of(context, CodMotion.durationBase),
+      curve: CodMotion.easeEnter,
+      reverseCurve: CodMotion.easeExit,
+    ),
+    builder: (context) => CodSheet(title: title, desktop: false, child: builder(context)),
+  );
+}
+
+/// Sheet surface (`sheet`): grab handle and 20 px top corners on mobile, modal card on desktop.
+class CodSheet extends StatelessWidget {
+  const CodSheet({super.key, required this.title, required this.child, this.desktop = false});
+
+  final String title;
+  final Widget child;
+  final bool desktop;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    final radius = desktop
+        ? BorderRadius.circular(CodSpace.radiusLg)
+        : const BorderRadius.vertical(top: Radius.circular(CodProto.sheetRadius));
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        width: desktop ? CodProto.sheetDesktopW : double.infinity,
+        padding: desktop
+            ? const EdgeInsets.fromLTRB(CodSpace.space6, CodSpace.space5, CodSpace.space6, CodSpace.space6)
+            : const EdgeInsets.fromLTRB(CodSpace.space4, CodSpace.space2, CodSpace.space4, 28),
+        decoration: BoxDecoration(
+          color: c.surfaceRaised,
+          borderRadius: radius,
+          boxShadow: CodShadows.level3(context.brightness),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (!desktop)
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    margin: const EdgeInsets.only(bottom: CodSpace.space3),
+                    decoration: BoxDecoration(color: c.border, borderRadius: BorderRadius.circular(2)),
+                  ),
+                ),
+              Semantics(header: true, child: Text(title, style: CodText.heading.copyWith(color: c.text))),
+              const SizedBox(height: CodSpace.space4),
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

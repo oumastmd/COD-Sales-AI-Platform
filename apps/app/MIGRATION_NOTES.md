@@ -15,12 +15,41 @@
 | Traduction | ARB `lib/l10n/app_fr.arb` (modèle) et `app_ar.arb` (partiel) ; fichiers générés dans `lib/l10n/` et commités | Français d'abord, structure prête pour l'arabe |
 | Web | Toujours construire avec `flutter build web --no-web-resources-cdn` | Sans cette option, CanvasKit est chargé depuis le CDN de Google : contraire à « aucun appel réseau ». Vérifié : 0 requête hors de l'application |
 
+| Tokens manquants | `lib/theme/cod_tokens.dart` : ombres, anneau de focus, tailles, mise en page, points de rupture et opacités transcrits de `tokens.json` (absents de `cod_theme.dart`), plus `CodProto` pour les dimensions du prototype hors échelle | Aucune valeur en dur dans les écrans |
+| Seuil mobile / bureau | **1024 px** (`CodBreakpoint.desktop`) | Largeur où le design system passe à la barre latérale (validé le 21/10) |
+| Focus | Anneau or pour le focus clavier seulement (`:focus-visible`) ; les champs le montrent à chaque focus, comme `.inp:focus` du prototype | Fidèle au prototype |
+| Chargement | `CodSpinner` (anneau 18 px, un quart ouvert, 700 ms, fixe si « réduire les animations ») plutôt que l'indicateur Material | Rendu du design system |
+| Illustrations | Recolorées en sombre à l'affichage (`ColorMapper` de flutter_svg : chaque couleur du fichier → son token) | Les fichiers n'existent qu'en couleurs claires |
+| Toasts | `codToastProvider` (Riverpod) : un seul à la fois, 3,8 s, 5 s avec la barre d'annulation ; `CodToastHost` au-dessus de l'application | Comme `toast()` du prototype |
+| Galerie | Page interne `/galerie` : chaque composant dans tous ses états, clair et sombre côte à côte sur bureau | Contrôle de l'étape 1 ; à masquer avant la production (M8) |
+
+## Composants : le prototype gagne sur le design system
+
+Les composants portent les noms et les variantes du design system, mais reprennent les dimensions du prototype quand elles diffèrent de `bundle.css` (la parité de l'étape 9 se mesure sur le prototype).
+
+| Composant | Prototype (appliqué) | Design system |
+|---|---|---|
+| Champ | 48 px, marge 14, anneau or au focus, libellé 14/600 | 44 px, marge 12, contour `brand-secondary`, libellé 13/600 |
+| Puce | 36 px, contour `border`, compteur en texte (opacité 0,75), pas de survol | 32 px, contour `border-strong`, compteur en pastille |
+| Bouton `small` | 44 px (texte 13, marge 12) | 32 px |
+| Bouton `large` | 56 px, rayon 14, pleine largeur | 52 px, rayon 10 |
+| Bouton `outline` (`btn-s`) | Survol `surface-sunken` | Voile `surface-hover` |
+| Feuille du bas | Rayon 20, marges 8 / 16 / 28 ; sur bureau, modale de 520 px | Rayon 16 |
+| Toast | Rayon 14, ombre 3, icône coche, action blanche soulignée | Rayon 10, ombre 2, icône d'état colorée, action or |
+| Contrôle segmenté | Rayon 12, marge 4, boutons de 40 px | Rayon 10, marge 3, 38 px |
+| Badge | Graisse 600 | 700 |
+| Avatar | Texte 14 ; 7 teintes (une par cliente, comme les données du prototype) | 15 ; 5 teintes |
+| Bandeau « pause » | `danger-soft` / `danger` | `warning-soft` + contour `warning` |
+| États vide et erreur | Icône de 24 px (atténuée, `danger` pour l'erreur) ; l'illustration reste possible | Illustration |
+| Carte | Ombre 1 même statique | Sans ombre si statique |
+
+Non implémentés, car aucun écran du prototype ne s'en sert : onglets soulignés (Tabs), indicateur de connexion (States), tiroir latéral.
+
 ## À décider plus tard
 
 | Étape | Sujet | Proposition |
 |---|---|---|
 | 2 (formats) | Les sous-ensembles de polices couvrent les 61 caractères non ASCII du prototype **sauf U+202F** (espace fine insécable, séparateur de milliers « 1 024 DH ») | Sans glyphe, Flutter web irait chercher une police de secours sur Internet. Options : espace insécable U+00A0 à la place, ou polices complètes de google/fonts |
-| 3 (navigation) | Seuil unique mobile / bureau (brief : « par exemple 900 px ») | **1024 px**, la largeur où le design system passe à la barre latérale |
 
 ## Écarts relevés dans les sources
 
@@ -41,6 +70,6 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 
 ## Questions pour le vendeur
 
-1. Barre latérale : 268 px (prototype) ou 248 px (design system) ?
+1. Barre latérale : 268 px (prototype) retenu par défaut ; à confirmer.
 2. Bac à sable : une demande d'échange doit-elle vraiment ajouter une entrée dans « À traiter par un humain » (le prototype l'annonce sans le faire) ?
-3. Priorité : la plateforme web (bureau) d'abord, puis le mobile ? Le code reste unique et adaptatif dans les deux cas.
+3. ~~Priorité~~ : la plateforme web (bureau) d'abord, puis le mobile (validé le 21/10) ; le code reste unique et adaptatif.
