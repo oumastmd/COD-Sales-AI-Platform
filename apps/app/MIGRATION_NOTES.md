@@ -37,7 +37,7 @@
 | Pause de l'IA | Réactiver : immédiat ; mettre en pause : feuille de confirmation puis bandeau et toast | Comme `togglePause()` |
 | Préférences d'affichage | Thème, langue (arabe = tout l'interface en droite à gauche), nuit simulée et état des listes dans des fournisseurs (`app_state.dart`) | Sortent de la barre latérale et de « Plus » ; le thème et la langue s'appliquent à toute l'application |
 | Icône « soleil » | Absente des 73 icônes du design system mais utilisée par le prototype (bascule de thème) : dessinée dans la même grille, rangée dans `assets/icons/extra/` | À proposer au design system |
-| Icônes du prototype | Neuf icônes absentes du design system, tracées dans la même grille (`assets/icons/extra/`) : soleil, sac (commandes), grille (Plus), lecture dans un cercle (démo), cadenas, pièce (coûts, payée), flèches circulaires (échange), document, moins | Le prototype gagne ; à proposer au design system |
+| Icônes du prototype | `assets/icons/extra/` : neuf icônes absentes du design system (soleil, sac, grille, lecture dans un cercle, cadenas, pièce, flèches circulaires, document, moins), onze que le prototype dessine autrement (conversation, boîte, IA, double coche, étiquette, curseurs, graphique, mégaphone, téléphone barré, image, livre) et quatre pour plus tard (suivant, cadeau, tendance, WhatsApp), tracées dans la même grille | Le prototype gagne ; à signaler au design system |
 | Sens du texte | `dir="auto"` du prototype : `CodAutoText` donne au texte écrit par une cliente ou par l'IA le sens de son premier caractère fort ; les montants et pourcentages sont isolés en gauche-à-droite seulement en arabe (`context.ltr`) | Un texte français reste à gauche dans l'interface arabe ; « 129 DH » garde son ordre |
 | Chiffres du jour | Commandes = 14 + celles créées depuis le lancement (démo, saisie manuelle) ; chiffre du jour = 2 086 DH + leur total | Le prototype compte au plus une commande ajoutée (`id === 1049`) ; ici toutes |
 | Conversations | Desktop : liste (380 px) et conversation côte à côte, `/conversations` montre celle de Khadija (comme `convId` du prototype) ; mobile : la liste, puis la conversation comme écran à part (flèche de retour) ; ouvrir une conversation depuis la liste la remplace (pas de pile), depuis l'accueil elle s'empile | Comme `openConv()` |
@@ -55,6 +55,8 @@
 | Puces | 44 px de hauteur de mise en page (36 visibles et 4 px de zone tactile de chaque côté) ; les bandes d'une seule rangée enlèvent 4 px à leurs marges et `CodChipWrap` rapproche les rangées de 2 px | Le prototype ajoute la zone tactile par un pseudo-élément hors mise en page, ce que Flutter ne permet pas |
 | Feuilles | Sur mobile, par-dessus la barre du bas (navigateur racine) ; sur bureau, 88 % de la hauteur au plus ; les marges défilent avec le contenu | Comme `.sheet` |
 | Logo de la barre latérale | Le dessin du prototype (bulle pleine, anneau, gemme) au lieu du symbole du design système (contour) ; `CodAppMark` | Le prototype gagne |
+| Catalogue | Filtres Tous, Ruptures, Photos manquantes, types (Bracelets = bracelets + joncs) avec compteurs ; grille de 2 colonnes (mobile) ou 4 (bureau) à 12 px d'écart, les tuiles d'une rangée prennent la hauteur de la plus haute ; « Packs et offres » compte les parures du catalogue et les offres actives non terminées | Comme `rvShop` ; états chargement (4 squelettes de 230 px), vide, erreur |
+| Fiche bijou | Chaque modification (nom, type, prix, description, noms alternatifs, stock) est enregistrée aussitôt, « Enregistrer » ne fait que confirmer ; un prix vide vaut 0 DH ; les lignes de variantes passent à la ligne comme le `flex-wrap` du prototype (largeur du texte mesurée) | Comme `updProduct` ; le prototype enregistre à la sortie du champ, ici à chaque frappe |
 | Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
@@ -111,6 +113,10 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 15 | Kanban | Déposer une commande « Payée » sur la colonne « Livrée · Payée » la repasse en « Livrée » (le prototype applique le premier statut du groupe) | Sans effet ici : une commande déjà dans la colonne y reste |
 | 16 | Cartes du Kanban | `.kc` (marge 10, espacement 6) est écrasé par `.ocard`, déclaré plus bas : les cartes ont 12 et 8 comme celles de la liste | Reproduit ce qui s'affiche |
 | 17 | Titres en Newsreader | Le navigateur applique la taille optique du texte (axe `opsz`), pas nos instances statiques : « Commandes » est 3 % plus large | À traiter à l'étape 9 (instances à 22 et 28 px) |
+| 18 | Catalogue | « 2 parures · 2 offres actives » : le prototype écrit « 2 parures » en dur et met « offres actives » toujours au pluriel | Calculé (parures du catalogue, offres actives non terminées) avec le pluriel correct |
+| 19 | Icônes | Onze glyphes du prototype diffèrent de ceux du design système (conversation, boîte, IA, double coche, étiquette, curseurs, graphique, mégaphone, téléphone barré, image, livre) | Le prototype gagne ; à signaler au design système |
+| 20 | États d'erreur | Chaque liste du prototype a son état d'erreur : titre et « Réessayer » seulement, sauf les conversations (icône, aide, bouton avec icône) et les questions (icône) | `CodListStateView` prend ces options liste par liste |
+| 21 | Barre latérale dépliée | Les titres de section font 42 px (la ligne de 22 px du texte hérité s'ajoute à 14 + 6 px de marge) | Reproduit ; corrige l'étape 3 |
 
 ## Sources (design system, prototype)
 

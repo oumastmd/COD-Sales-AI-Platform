@@ -1570,4 +1570,243 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get actionOpen => 'Ouvrir';
+
+  @override
+  String get catalogAdd => 'Ajouter';
+
+  @override
+  String get catalogFilterAll => 'Tous';
+
+  @override
+  String get catalogFilterOut => 'Ruptures';
+
+  @override
+  String get catalogFilterPhoto => 'Photos manquantes';
+
+  @override
+  String get catalogFilterRings => 'Bagues';
+
+  @override
+  String get catalogFilterNecklaces => 'Colliers';
+
+  @override
+  String get catalogFilterBracelets => 'Bracelets';
+
+  @override
+  String get catalogFilterEarrings => 'Boucles';
+
+  @override
+  String get catalogFilterSets => 'Parures';
+
+  @override
+  String catalogSetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parures',
+      one: '1 parure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogActiveOffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offres actives',
+      one: '1 offre active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogAlertOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count variantes en rupture',
+      one: '1 variante en rupture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogAlertPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos manquantes (l’IA ne peut pas l’envoyer)',
+      one: '1 photo manquante (l’IA ne peut pas l’envoyer)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogEmptyTitle => 'Aucun bijou ici.';
+
+  @override
+  String get catalogEmptyHint =>
+      'Ajoutez votre premier bijou avec une photo réelle par variante.';
+
+  @override
+  String get catalogLoadError => 'Impossible de charger le catalogue.';
+
+  @override
+  String get catalogBestSeller => 'Meilleure vente';
+
+  @override
+  String catalogStockLine(int stock, String variants) {
+    return '$stock en stock · $variants';
+  }
+
+  @override
+  String catalogOutBadge(int count) {
+    return '$count en rupture';
+  }
+
+  @override
+  String get catalogMissingPhoto => 'Photo manquante';
+
+  @override
+  String get catalogReady => 'Prêt pour l’IA';
+
+  @override
+  String variantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count variantes',
+      one: '1 variante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pieceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pièces',
+      one: '1 pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryRing => 'Bague';
+
+  @override
+  String get categoryNecklace => 'Collier';
+
+  @override
+  String get categoryBracelet => 'Bracelet';
+
+  @override
+  String get categoryBangle => 'Jonc';
+
+  @override
+  String get categoryEarrings => 'Boucles';
+
+  @override
+  String get categorySet => 'Parure';
+
+  @override
+  String get productSave => 'Enregistrer';
+
+  @override
+  String get productPhotoNote =>
+      'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.';
+
+  @override
+  String productMetalPhoto(String metal) {
+    return '$metal · photo réelle';
+  }
+
+  @override
+  String get productName => 'Nom';
+
+  @override
+  String get productType => 'Type de bijou';
+
+  @override
+  String get productPrice => 'Prix';
+
+  @override
+  String get productDescription => 'Description';
+
+  @override
+  String get productAltNames => 'Noms alternatifs';
+
+  @override
+  String get productAltHint =>
+      'Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.';
+
+  @override
+  String get productAltPlaceholder => 'Ex. khatem, خاتم';
+
+  @override
+  String get productAltFieldLabel => 'Nouveau nom alternatif';
+
+  @override
+  String get productAltAdd => 'Ajouter';
+
+  @override
+  String productAltRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get productPoints => 'Points forts';
+
+  @override
+  String get productVariants => 'Variantes et stock';
+
+  @override
+  String get productVariantOut => 'Rupture · l’IA propose une autre variante';
+
+  @override
+  String get productVariantLow => 'Stock faible';
+
+  @override
+  String get productStockLess => 'Retirer une pièce';
+
+  @override
+  String get productStockMore => 'Ajouter une pièce';
+
+  @override
+  String get productAddPhoto => 'Ajouter la photo';
+
+  @override
+  String get productRealPhoto => 'Photo réelle';
+
+  @override
+  String get productAddVariant => 'Ajouter une variante :';
+
+  @override
+  String get productMissingWarning =>
+      'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.';
+
+  @override
+  String get productNewName => 'Nouveau bijou';
+
+  @override
+  String get productNewPoint => 'Acier inoxydable plaqué';
+
+  @override
+  String get toastProductSaved =>
+      'Bijou enregistré. L’IA utilise déjà ces informations.';
+
+  @override
+  String get toastProductCreated =>
+      'Bijou créé. Ajoutez la photo réelle de chaque variante.';
+
+  @override
+  String get toastPhotoAdded =>
+      'Photo ajoutée. L’IA peut maintenant l’envoyer.';
+
+  @override
+  String toastVariantAdded(String metal) {
+    return 'Variante $metal ajoutée. Photo réelle obligatoire avant la mise en ligne.';
+  }
 }

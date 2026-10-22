@@ -28,9 +28,6 @@ Future<void> showNewOrderSheet(BuildContext context) {
   return showCodSheet<void>(context, title: l.newOrderTitle, builder: (_) => NewOrderForm(screenContext: context));
 }
 
-/// 12 px between fields, of which the last row's 4 px of touch area.
-const _afterChips = 8.0;
-
 class NewOrderForm extends ConsumerStatefulWidget {
   const NewOrderForm({super.key, required this.screenContext});
 
@@ -117,15 +114,15 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           ],
         ),
         const SizedBox(height: CodSpace.space3),
-        _ChoiceField(
+        CodChoiceField(
           label: l.newOrderCity,
           chips: [
             for (final city in allCities.where((city) => city.served))
               CodChip(label: city.name, selected: city.name == _city, onTap: () => setState(() => _city = city.name)),
           ],
         ),
-        const SizedBox(height: _afterChips),
-        _ChoiceField(
+        const SizedBox(height: CodChoiceField.gapAfter),
+        CodChoiceField(
           label: l.newOrderJewel,
           chips: [
             for (final p in products)
@@ -139,15 +136,15 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
               ),
           ],
         ),
-        const SizedBox(height: _afterChips),
-        _ChoiceField(
+        const SizedBox(height: CodChoiceField.gapAfter),
+        CodChoiceField(
           label: l.newOrderColor,
           chips: [
             for (final metal in product.metals)
               CodChip(label: metal.label(l), leading: CodMetalDot(metal), selected: metal == _metal, onTap: () => setState(() => _metal = metal)),
           ],
         ),
-        const SizedBox(height: _afterChips),
+        const SizedBox(height: CodChoiceField.gapAfter),
         Container(
           padding: const EdgeInsets.all(CodSpace.space3),
           decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
@@ -168,23 +165,4 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
       ],
     );
   }
-}
-
-/// A label over a row of choice chips (`field` + `row g6 wrapr`).
-class _ChoiceField extends StatelessWidget {
-  const _ChoiceField({required this.label, required this.chips});
-
-  final String label;
-  final List<Widget> chips;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: CodText.label.copyWith(color: context.cod.text)),
-      // 6 px under the label, of which the first row's 4 px of touch area.
-      const SizedBox(height: 2),
-      CodChipWrap(children: chips),
-    ],
-  );
 }

@@ -1136,5 +1136,143 @@
       }
     }
   },
-  "actionOpen": "Ouvrir"
+  "actionOpen": "Ouvrir",
+  "catalogAdd": "Ajouter",
+  "catalogFilterAll": "Tous",
+  "catalogFilterOut": "Ruptures",
+  "catalogFilterPhoto": "Photos manquantes",
+  "catalogFilterRings": "Bagues",
+  "catalogFilterNecklaces": "Colliers",
+  "catalogFilterBracelets": "Bracelets",
+  "catalogFilterEarrings": "Boucles",
+  "catalogFilterSets": "Parures",
+  "catalogSetsCount": "{count, plural, =1{1 parure} other{{count} parures}}",
+  "@catalogSetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogActiveOffers": "{count, plural, =1{1 offre active} other{{count} offres actives}}",
+  "@catalogActiveOffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogAlertOut": "{count, plural, =1{1 variante en rupture} other{{count} variantes en rupture}}",
+  "@catalogAlertOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogAlertPhoto": "{count, plural, =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}",
+  "@catalogAlertPhoto": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogEmptyTitle": "Aucun bijou ici.",
+  "catalogEmptyHint": "Ajoutez votre premier bijou avec une photo réelle par variante.",
+  "catalogLoadError": "Impossible de charger le catalogue.",
+  "catalogBestSeller": "Meilleure vente",
+  "catalogStockLine": "{stock} en stock · {variants}",
+  "@catalogStockLine": {
+    "placeholders": {
+      "stock": {
+        "type": "int"
+      },
+      "variants": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogOutBadge": "{count} en rupture",
+  "@catalogOutBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogMissingPhoto": "Photo manquante",
+  "catalogReady": "Prêt pour l’IA",
+  "variantCount": "{count, plural, =1{1 variante} other{{count} variantes}}",
+  "@variantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pieceCount": "{count, plural, =1{1 pièce} other{{count} pièces}}",
+  "@pieceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryRing": "Bague",
+  "categoryNecklace": "Collier",
+  "categoryBracelet": "Bracelet",
+  "categoryBangle": "Jonc",
+  "categoryEarrings": "Boucles",
+  "categorySet": "Parure",
+  "productSave": "Enregistrer",
+  "productPhotoNote": "Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.",
+  "productMetalPhoto": "{metal} · photo réelle",
+  "@productMetalPhoto": {
+    "placeholders": {
+      "metal": {
+        "type": "String"
+      }
+    }
+  },
+  "productName": "Nom",
+  "productType": "Type de bijou",
+  "productPrice": "Prix",
+  "productDescription": "Description",
+  "productAltNames": "Noms alternatifs",
+  "productAltHint": "Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.",
+  "productAltPlaceholder": "Ex. khatem, خاتم",
+  "productAltFieldLabel": "Nouveau nom alternatif",
+  "productAltAdd": "Ajouter",
+  "productAltRemove": "Retirer {name}",
+  "@productAltRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productPoints": "Points forts",
+  "productVariants": "Variantes et stock",
+  "productVariantOut": "Rupture · l’IA propose une autre variante",
+  "productVariantLow": "Stock faible",
+  "productStockLess": "Retirer une pièce",
+  "productStockMore": "Ajouter une pièce",
+  "productAddPhoto": "Ajouter la photo",
+  "productRealPhoto": "Photo réelle",
+  "productAddVariant": "Ajouter une variante :",
+  "productMissingWarning": "Photo manquante pour une variante. L’IA ne peut pas l’envoyer.",
+  "productNewName": "Nouveau bijou",
+  "productNewPoint": "Acier inoxydable plaqué",
+  "toastProductSaved": "Bijou enregistré. L’IA utilise déjà ces informations.",
+  "toastProductCreated": "Bijou créé. Ajoutez la photo réelle de chaque variante.",
+  "toastPhotoAdded": "Photo ajoutée. L’IA peut maintenant l’envoyer.",
+  "toastVariantAdded": "Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.",
+  "@toastVariantAdded": {
+    "placeholders": {
+      "metal": {
+        "type": "String"
+      }
+    }
+  }
 }

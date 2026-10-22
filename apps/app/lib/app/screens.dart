@@ -13,7 +13,7 @@ enum AppScreen {
   validation('/validation', CodIcons.clock),
   catalog('/catalogue', CodIcons.ring),
   product('/catalogue/:id', CodIcons.ring),
-  packs('/packs', CodIcons.tagOffer),
+  packs('/packs', CodIcons.tag),
   cities('/villes', CodIcons.city),
   couriers('/livreurs', CodIcons.truck),
   settings('/reglages', CodIcons.sliders),

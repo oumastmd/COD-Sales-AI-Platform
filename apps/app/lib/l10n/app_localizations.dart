@@ -2761,6 +2761,354 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ouvrir'**
   String get actionOpen;
+
+  /// No description provided for @catalogAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get catalogAdd;
+
+  /// No description provided for @catalogFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get catalogFilterAll;
+
+  /// No description provided for @catalogFilterOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ruptures'**
+  String get catalogFilterOut;
+
+  /// No description provided for @catalogFilterPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos manquantes'**
+  String get catalogFilterPhoto;
+
+  /// No description provided for @catalogFilterRings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bagues'**
+  String get catalogFilterRings;
+
+  /// No description provided for @catalogFilterNecklaces.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colliers'**
+  String get catalogFilterNecklaces;
+
+  /// No description provided for @catalogFilterBracelets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bracelets'**
+  String get catalogFilterBracelets;
+
+  /// No description provided for @catalogFilterEarrings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boucles'**
+  String get catalogFilterEarrings;
+
+  /// No description provided for @catalogFilterSets.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parures'**
+  String get catalogFilterSets;
+
+  /// No description provided for @catalogSetsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 parure} other{{count} parures}}'**
+  String catalogSetsCount(int count);
+
+  /// No description provided for @catalogActiveOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 offre active} other{{count} offres actives}}'**
+  String catalogActiveOffers(int count);
+
+  /// No description provided for @catalogAlertOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 variante en rupture} other{{count} variantes en rupture}}'**
+  String catalogAlertOut(int count);
+
+  /// No description provided for @catalogAlertPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}'**
+  String catalogAlertPhoto(int count);
+
+  /// No description provided for @catalogEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun bijou ici.'**
+  String get catalogEmptyTitle;
+
+  /// No description provided for @catalogEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez votre premier bijou avec une photo réelle par variante.'**
+  String get catalogEmptyHint;
+
+  /// No description provided for @catalogLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger le catalogue.'**
+  String get catalogLoadError;
+
+  /// No description provided for @catalogBestSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleure vente'**
+  String get catalogBestSeller;
+
+  /// No description provided for @catalogStockLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{stock} en stock · {variants}'**
+  String catalogStockLine(int stock, String variants);
+
+  /// No description provided for @catalogOutBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} en rupture'**
+  String catalogOutBadge(int count);
+
+  /// No description provided for @catalogMissingPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo manquante'**
+  String get catalogMissingPhoto;
+
+  /// No description provided for @catalogReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt pour l’IA'**
+  String get catalogReady;
+
+  /// No description provided for @variantCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 variante} other{{count} variantes}}'**
+  String variantCount(int count);
+
+  /// No description provided for @pieceCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 pièce} other{{count} pièces}}'**
+  String pieceCount(int count);
+
+  /// No description provided for @categoryRing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bague'**
+  String get categoryRing;
+
+  /// No description provided for @categoryNecklace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Collier'**
+  String get categoryNecklace;
+
+  /// No description provided for @categoryBracelet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bracelet'**
+  String get categoryBracelet;
+
+  /// No description provided for @categoryBangle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jonc'**
+  String get categoryBangle;
+
+  /// No description provided for @categoryEarrings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boucles'**
+  String get categoryEarrings;
+
+  /// No description provided for @categorySet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parure'**
+  String get categorySet;
+
+  /// No description provided for @productSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get productSave;
+
+  /// No description provided for @productPhotoNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.'**
+  String get productPhotoNote;
+
+  /// No description provided for @productMetalPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'{metal} · photo réelle'**
+  String productMetalPhoto(String metal);
+
+  /// No description provided for @productName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get productName;
+
+  /// No description provided for @productType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de bijou'**
+  String get productType;
+
+  /// No description provided for @productPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix'**
+  String get productPrice;
+
+  /// No description provided for @productDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get productDescription;
+
+  /// No description provided for @productAltNames.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noms alternatifs'**
+  String get productAltNames;
+
+  /// No description provided for @productAltHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.'**
+  String get productAltHint;
+
+  /// No description provided for @productAltPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. khatem, خاتم'**
+  String get productAltPlaceholder;
+
+  /// No description provided for @productAltFieldLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau nom alternatif'**
+  String get productAltFieldLabel;
+
+  /// No description provided for @productAltAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get productAltAdd;
+
+  /// No description provided for @productAltRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {name}'**
+  String productAltRemove(String name);
+
+  /// No description provided for @productPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'Points forts'**
+  String get productPoints;
+
+  /// No description provided for @productVariants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes et stock'**
+  String get productVariants;
+
+  /// No description provided for @productVariantOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rupture · l’IA propose une autre variante'**
+  String get productVariantOut;
+
+  /// No description provided for @productVariantLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock faible'**
+  String get productVariantLow;
+
+  /// No description provided for @productStockLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer une pièce'**
+  String get productStockLess;
+
+  /// No description provided for @productStockMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une pièce'**
+  String get productStockMore;
+
+  /// No description provided for @productAddPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la photo'**
+  String get productAddPhoto;
+
+  /// No description provided for @productRealPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo réelle'**
+  String get productRealPhoto;
+
+  /// No description provided for @productAddVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une variante :'**
+  String get productAddVariant;
+
+  /// No description provided for @productMissingWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.'**
+  String get productMissingWarning;
+
+  /// No description provided for @productNewName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau bijou'**
+  String get productNewName;
+
+  /// No description provided for @productNewPoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acier inoxydable plaqué'**
+  String get productNewPoint;
+
+  /// No description provided for @toastProductSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bijou enregistré. L’IA utilise déjà ces informations.'**
+  String get toastProductSaved;
+
+  /// No description provided for @toastProductCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bijou créé. Ajoutez la photo réelle de chaque variante.'**
+  String get toastProductCreated;
+
+  /// No description provided for @toastPhotoAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo ajoutée. L’IA peut maintenant l’envoyer.'**
+  String get toastPhotoAdded;
+
+  /// No description provided for @toastVariantAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.'**
+  String toastVariantAdded(String metal);
 }
 
 class _AppLocalizationsDelegate

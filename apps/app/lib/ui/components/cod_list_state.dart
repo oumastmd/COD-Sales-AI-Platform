@@ -20,6 +20,9 @@ class CodListStateView extends StatelessWidget {
     required this.emptyTitle,
     this.emptyMessage,
     required this.errorTitle,
+    this.errorIcon,
+    this.errorMessage,
+    this.retryIcon,
     required this.onRetry,
     required this.child,
   });
@@ -33,6 +36,12 @@ class CodListStateView extends StatelessWidget {
   final String emptyTitle;
   final String? emptyMessage;
   final String errorTitle;
+
+  /// The prototype's error states differ per list: most are a title and « Réessayer »; the conversations add an icon,
+  /// a hint and an icon on the button.
+  final CodIcons? errorIcon;
+  final String? errorMessage;
+  final CodIcons? retryIcon;
   final VoidCallback onRetry;
   final Widget child;
 
@@ -43,11 +52,11 @@ class CodListStateView extends StatelessWidget {
       ListDisplay.loading => skeleton,
       ListDisplay.error => SingleChildScrollView(
         child: CodEmptyState(
-          icon: CodIcons.alert,
+          icon: errorIcon,
           error: true,
           title: errorTitle,
-          message: l.listErrorHint,
-          action: CodButton(label: l.actionRetry, icon: CodIcons.reset, variant: CodButtonVariant.outline, onPressed: onRetry),
+          message: errorMessage,
+          action: CodButton(label: l.actionRetry, icon: retryIcon, variant: CodButtonVariant.outline, onPressed: onRetry),
         ),
       ),
       ListDisplay.empty => SingleChildScrollView(

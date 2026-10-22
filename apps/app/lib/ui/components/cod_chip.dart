@@ -44,10 +44,12 @@ class CodChip extends StatelessWidget {
       builder: (context, state) => Padding(
         padding: const EdgeInsets.symmetric(vertical: (CodSize.touchTarget - CodProto.chipH) / 2),
         child: Opacity(
-          opacity: onTap == null ? CodOpacity.disabled : 1,
+          // A chip that only holds a remove button (the alternative names) is not disabled.
+          opacity: onTap == null && onRemove == null ? CodOpacity.disabled : 1,
           child: Container(
             height: CodProto.chipH,
-            padding: EdgeInsetsDirectional.only(start: CodSpace.space3, end: onRemove == null ? CodSpace.space3 : CodSpace.space1),
+            // With a remove button the prototype's `margin-inline-end: -6px` leaves 6 px after it.
+            padding: EdgeInsetsDirectional.only(start: CodSpace.space3, end: onRemove == null ? CodSpace.space3 : 6),
             decoration: BoxDecoration(
               color: selected ? c.brandPrimary : c.surface,
               border: Border.all(color: selected ? c.brandPrimary : c.border),
@@ -67,14 +69,32 @@ class CodChip extends StatelessWidget {
                   ),
                 ],
                 if (onRemove != null) ...[
-                  const SizedBox(width: CodSpace.space1),
-                  _RemoveButton(onTap: onRemove!, label: removeLabel!, color: c.textMuted),
+                  const SizedBox(width: 6),
+                  _RemoveButton(onTap: onRemove!, label: removeLabel!, color: fg),
                 ],
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The scrolling strip of filter chips under a title (`chips`): 16 px margins on mobile, 32 on desktop, 8 px between chips.
+/// The prototype pads it 6 px above and 10 below around 36 px chips; ours are 44 px high (4 px of touch area on each side).
+class CodChipStrip extends StatelessWidget {
+  const CodChipStrip({super.key, required this.chips});
+
+  final List<Widget> chips;
+
+  @override
+  Widget build(BuildContext context) {
+    final margin = context.isDesktop ? CodSpace.space8 : CodSpace.space4;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: EdgeInsets.fromLTRB(margin, 2, margin, 6),
+      child: Row(spacing: CodSpace.space2, children: chips),
     );
   }
 }
@@ -88,6 +108,29 @@ class CodChipWrap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(spacing: 6, runSpacing: -2, children: children);
+}
+
+/// A label over a group of choice chips (`field` + `row g6 wrapr`). The group takes 4 px less than its chips' touch areas
+/// would give it, so what follows it keeps the prototype's distance: leave 8 px after it instead of 12.
+class CodChoiceField extends StatelessWidget {
+  const CodChoiceField({super.key, required this.label, required this.chips});
+
+  /// Space to leave after the group in place of the usual 12 px.
+  static const gapAfter = 8.0;
+
+  final String label;
+  final List<Widget> chips;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(label, style: CodText.label.copyWith(color: context.cod.text)),
+      // 6 px under the label, of which the first row's 4 px of touch area.
+      const SizedBox(height: 2),
+      CodChipWrap(children: chips),
+    ],
+  );
 }
 
 class _RemoveButton extends StatelessWidget {

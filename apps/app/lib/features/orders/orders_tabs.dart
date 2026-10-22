@@ -31,25 +31,17 @@ class OrderTabs extends ConsumerWidget {
     final selected = ref.watch(orderTabProvider);
     final orders = ref.watch(ordersProvider).value ?? const <Order>[];
     final now = ref.watch(clockProvider);
-    final margin = context.isDesktop ? CodSpace.space8 : CodSpace.space4;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      // 6 / 10 px around 36 px chips; ours are 44 px high with 4 px of touch area on each side.
-      padding: EdgeInsets.fromLTRB(margin, 2, margin, 6),
-      child: Row(
-        children: [
-          for (final tab in OrderTab.all) ...[
-            CodChip(
-              label: tab.label(l),
-              count: orders.where((o) => tab.matches(o, now)).length,
-              selected: tab == selected,
-              leading: CodDot(color: tab.dotColor(c)),
-              onTap: () => ref.read(orderTabProvider.notifier).set(tab),
-            ),
-            const SizedBox(width: CodSpace.space2),
-          ],
-        ],
-      ),
+    return CodChipStrip(
+      chips: [
+        for (final tab in OrderTab.all)
+          CodChip(
+            label: tab.label(l),
+            count: orders.where((o) => tab.matches(o, now)).length,
+            selected: tab == selected,
+            leading: CodDot(color: tab.dotColor(c)),
+            onTap: () => ref.read(orderTabProvider.notifier).set(tab),
+          ),
+      ],
     );
   }
 }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/catalog/catalog_screen.dart';
+import '../features/catalog/product_screen.dart';
 import '../features/conversations/conversations_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
@@ -47,6 +49,8 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.conversations => const ConversationsScreen(),
   AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
   AppScreen.orders => const OrdersScreen(),
+  AppScreen.catalog => const CatalogScreen(),
+  AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),
 };

@@ -135,7 +135,7 @@ class _MessageView extends ConsumerWidget {
       child: switch (m) {
         TextMessage() => _TextBody(text: m.text, translation: m.translation),
         VoiceMessage() => CodVoicePlayer(
-          durationLabel: '${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}',
+          durationLabel: mmss(m.duration),
           seed: int.tryParse(m.id.replaceAll(RegExp(r'\D'), '')) ?? 3,
           playing: ui.playing == m.id,
           onTogglePlay: () => notifier.update((s) => s.togglePlaying(m.id)),

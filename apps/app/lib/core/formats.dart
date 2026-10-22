@@ -31,6 +31,9 @@ String deliveryLabel(int hours) => '$hours${nbsp}h';
 /// Amount in dirhams with two decimals and no grouping: `1,35 DH`.
 String dh2(num n) => '${n.toStringAsFixed(2).replaceAll('.', ',')}${nbsp}DH';
 
+/// `0:14`, the length of a voice note or of a video.
+String mmss(Duration d) => '${d.inMinutes}:${pad2(d.inSeconds % 60)}';
+
 /// `21:42`.
 String hhmm(DateTime t) => '${pad2(t.hour)}:${pad2(t.minute)}';
 

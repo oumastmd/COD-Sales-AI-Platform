@@ -3,31 +3,31 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../theme/cod_tokens.dart';
 
-/// The 73 icons of design-system/assets/Icones (24 px grid, 1.75 stroke), plus the few the prototype draws itself.
+/// The icons of the app: the design system's (design-system/assets/Icones, 24 px grid, 1.75 stroke) and the prototype's own.
 enum CodIcons {
-  ai('ai'),
+  ai('extra/ai'),
   alert('alert'),
   alertCircle('alert-circle'),
   arrowLeft('arrow-left', directional: true),
   ban('ban'),
   banknote('banknote'),
   bell('bell'),
-  book('book'),
-  boxOpen('box-open'),
+  book('extra/book'),
+  box('extra/box'),
   calendar('calendar'),
   calendarClock('calendar-clock'),
   catalog('catalog'),
-  chart('chart'),
+  chart('extra/chart'),
   check('check'),
   checkCircle('check-circle'),
-  checkDouble('check-double'),
+  checkDouble('extra/dcheck'),
   chevronDown('chevron-down'),
   chevronLeft('chevron-left', directional: true),
   chevronRight('chevron-right', directional: true),
   city('city'),
   clock('clock'),
   close('close'),
-  conversation('conversation'),
+  conversation('extra/chat'),
   copy('copy'),
   cost('cost'),
   download('download'),
@@ -47,7 +47,7 @@ enum CodIcons {
   link('link'),
   logout('logout'),
   map('map'),
-  megaphone('megaphone'),
+  megaphone('extra/ad'),
   menu('menu'),
   moon('moon'),
   more('more'),
@@ -57,8 +57,8 @@ enum CodIcons {
   pause('pause'),
   pencil('pencil'),
   phone('phone'),
-  phoneMissed('phone-missed'),
-  photo('photo'),
+  phoneMissed('extra/phone-off'),
+  photo('extra/image'),
   play('play'),
   plus('plus'),
   parcelReturn('return', directional: true),
@@ -67,9 +67,9 @@ enum CodIcons {
   send('send', directional: true),
   set('set'),
   shield('shield'),
-  sliders('sliders'),
+  sliders('extra/sliders'),
   star('star'),
-  tagOffer('tag-offer'),
+  tag('extra/tag'),
   trash('trash'),
   truck('truck'),
   undo('undo', directional: true),
@@ -79,7 +79,9 @@ enum CodIcons {
   wifiOff('wifi-off'),
   xCircle('x-circle'),
 
-  // Not in the design system: drawn from the prototype (`IC` in Main.dc.html), same grid and stroke.
+  // From the prototype's own set (`IC` in Main.dc.html), same grid and stroke: either absent from the design system, or drawn
+  // differently (the prototype wins), as for `ai`, `book`, `box`, `chart`, `checkDouble`, `conversation`, `megaphone`,
+  // `phoneMissed`, `photo`, `sliders` and `tag` above.
   sun('extra/sun'),
   bag('extra/bag'),
   grid('extra/grid'),
@@ -88,7 +90,11 @@ enum CodIcons {
   coin('extra/coin'),
   reset('extra/reset'),
   doc('extra/doc'),
-  minus('extra/minus');
+  minus('extra/minus'),
+  skip('extra/skip'),
+  gift('extra/gift'),
+  trend('extra/trend'),
+  whatsapp('extra/wa');
 
   const CodIcons(this.file, {this.directional = false});
 

@@ -122,7 +122,7 @@ class _Line extends StatelessWidget {
     final m = message;
     final text = switch (m) {
       TextMessage() => m.text,
-      VoiceMessage() => l.validationVoiceText('${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}', m.transcript),
+      VoiceMessage() => l.validationVoiceText(mmss(m.duration), m.transcript),
       ImageMessage() => l.validationPhotoText(m.caption),
       RecapMessage() => l.validationRecapText(m.total, m.address),
       SystemMessage() => systemMessageText(l, m, ads),

@@ -106,7 +106,8 @@ class _CodTextFieldState extends State<CodTextField> {
       obscureText: widget.obscureText,
       keyboardType: widget.multiline ? TextInputType.multiline : widget.keyboardType,
       maxLines: widget.multiline ? null : 1,
-      minLines: widget.multiline ? 4 : 1,
+      // 96 px high in all (`.ta`): the box has that minimum, three lines fill it.
+      minLines: widget.multiline ? 3 : 1,
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmitted,
       style: textStyle,

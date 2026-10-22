@@ -40,7 +40,7 @@ String conversationPreview(AppLocalizations l, Conversation c) {
     _ => text,
   };
   return switch (m) {
-    VoiceMessage() => prefixed(l.previewVoice('${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}')),
+    VoiceMessage() => prefixed(l.previewVoice(mmss(m.duration))),
     ImageMessage() => prefixed(l.previewPhoto),
     RecapMessage() => prefixed(l.previewRecap),
     TextMessage() => prefixed(m.text),

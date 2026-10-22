@@ -237,7 +237,8 @@ class _SectionHeader extends StatelessWidget {
       padding: const EdgeInsetsDirectional.fromSTEB(CodSpace.space3, 14, CodSpace.space3, 6),
       child: Semantics(
         header: true,
-        child: Text(label.toUpperCase(), style: CodText.overline.copyWith(color: c.textMuted, letterSpacing: 0.88)),
+        // The text keeps the page's 22 px line height (`.navh` sets only the font size): the header is 42 px high.
+        child: Text(label.toUpperCase(), style: CodText.overline.copyWith(color: c.textMuted, letterSpacing: 0.88, height: 22 / 11)),
       ),
     );
   }

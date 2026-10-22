@@ -61,7 +61,6 @@ class ConversationListPane extends ConsumerWidget {
                     conversationSearchText(l, conversation, customers[conversation.customerId]!, ads).contains(query))))
           conversation,
     ];
-    final margin = desktop ? CodSpace.space8 : CodSpace.space4;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -81,23 +80,16 @@ class ConversationListPane extends ConsumerWidget {
             onChanged: ref.read(conversationSearchProvider.notifier).set,
           ),
         ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          // 6 / 10 px around 36 px chips; ours are 44 px high with 4 px of touch area on each side.
-          padding: EdgeInsets.fromLTRB(margin, 2, margin, 6),
-          child: Row(
-            children: [
-              for (final f in ConversationFilter.values) ...[
-                CodChip(
-                  label: f.label(l),
-                  count: conversations.where(f.matches).length,
-                  selected: filter == f,
-                  onTap: () => ref.read(conversationFilterProvider.notifier).set(f),
-                ),
-                const SizedBox(width: CodSpace.space2),
-              ],
-            ],
-          ),
+        CodChipStrip(
+          chips: [
+            for (final f in ConversationFilter.values)
+              CodChip(
+                label: f.label(l),
+                count: conversations.where(f.matches).length,
+                selected: filter == f,
+                onTap: () => ref.read(conversationFilterProvider.notifier).set(f),
+              ),
+          ],
         ),
         Expanded(
           child: CodListStateView(
@@ -108,6 +100,9 @@ class ConversationListPane extends ConsumerWidget {
             emptyTitle: l.convEmptyTitle,
             emptyMessage: l.convEmptyHint,
             errorTitle: l.convLoadError,
+            errorIcon: CodIcons.alert,
+            errorMessage: l.listErrorHint,
+            retryIcon: CodIcons.reset,
             onRetry: () => ref.read(listDisplayProvider.notifier).set(ListDisplay.normal),
             child: ListView.builder(
               itemCount: visible.length,

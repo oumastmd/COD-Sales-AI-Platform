@@ -75,3 +75,15 @@ extension AdLabels on Ad {
     AdFormat.post => l.adFormatPost,
   };
 }
+
+extension ProductCategoryLabel on ProductCategory {
+  /// `Bague`
+  String label(AppLocalizations l) => switch (this) {
+    ProductCategory.ring => l.categoryRing,
+    ProductCategory.necklace => l.categoryNecklace,
+    ProductCategory.bracelet => l.categoryBracelet,
+    ProductCategory.bangle => l.categoryBangle,
+    ProductCategory.earrings => l.categoryEarrings,
+    ProductCategory.jewelrySet => l.categorySet,
+  };
+}
