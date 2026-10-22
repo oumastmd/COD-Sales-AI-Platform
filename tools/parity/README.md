@@ -1,6 +1,6 @@
 # Parité prototype ↔ application Flutter
 
-Compare, écran par écran, le prototype (`prototype/`, servi par `tools/prototype-viewer`) et l'application Flutter (build web). Pour chaque écran, chaque disposition (mobile 390 × 844, bureau 1280 × 800) et chaque variante (clair, sombre, arabe) :
+Compare, écran par écran, le prototype (`prototype/`, servi par `tools/prototype-viewer`) et l'application Flutter (build web). Pour chaque écran, chaque disposition (mobile 390 × 844, bureau 1280 × 800) et chaque variante (clair, sombre, arabe, nuit simulée, listes en chargement, vides, en erreur) :
 
 1. les deux pages sont amenées au même écran (le prototype par son composant `window.__dc`, Flutter par son adresse `#/…`) ;
 2. des captures sont prises et comparées pixel à pixel (`pixelmatch`) : le pourcentage de pixels différents doit rester sous le seuil ;
@@ -13,7 +13,7 @@ Compare, écran par écran, le prototype (`prototype/`, servi par `tools/prototy
 cd apps/app && flutter build web --release --no-web-resources-cdn   # le build à comparer
 cd ../../tools/parity && npm install
 npx playwright test                                   # clair, deux dispositions
-VARIANTS=light,dark,arabic npx playwright test        # toutes les variantes
+VARIANTS=light,dark,arabic,night,loading,empty,error npx playwright test   # toutes les variantes (les trois états de liste ne portent que sur les écrans à liste)
 ONLY=home,orders npx playwright test -g "mobile"       # quelques écrans
 node report.mjs                                        # pires écarts d'abord
 node report.mjs --moved                                # textes déplacés de plus de 2 px
@@ -22,7 +22,7 @@ node crop.mjs mobile-light-conv 0 440 390 300 2        # zoom prototype | Flutte
 
 Les serveurs (prototype sur 4173, Flutter sur 4280, tous deux en 127.0.0.1) démarrent seuls. Les résultats sont dans `test-results/parity/` : `<clé>.proto.png`, `<clé>.flutter.png`, `<clé>.diff.png` et `<clé>.cmp.png` (prototype | Flutter | différence).
 
-Seuils de pixels différents : 3 % en clair et en sombre, 6 % en arabe (`MAX_PIXELS` pour les changer).
+Flutter lit les mêmes propriétés que le prototype dans l'adresse (`?theme=sombre&langue=arabe&heure=nuit&etat=vide`). Seuils de pixels différents : 3 % partout, 6 % en arabe (`MAX_PIXELS` pour les changer).
 
 ## Écarts connus et acceptés
 

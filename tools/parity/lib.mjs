@@ -27,8 +27,9 @@ export async function showPrototype(page, state) {
 }
 
 /** Opens the Flutter app and turns its accessibility tree on (the page itself is a canvas). */
-export async function openFlutter(page, route = '/') {
-  await page.goto(`http://127.0.0.1:4280/#${route}`);
+export async function openFlutter(page, route = '/', query = {}) {
+  const q = new URLSearchParams(query).toString();
+  await page.goto(`http://127.0.0.1:4280/${q ? `?${q}` : ''}#${route}`);
   await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 30_000 });
   await page.waitForTimeout(1500);
   await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
