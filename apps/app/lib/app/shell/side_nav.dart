@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/streams.dart';
+import '../../features/demo/demo_host.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
@@ -11,7 +12,6 @@ import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_pulse.dart';
 import '../../ui/components/cod_switch.dart';
-import '../../ui/components/cod_toast.dart';
 import '../app_state.dart';
 import '../navigation.dart';
 import '../screens.dart';
@@ -64,7 +64,7 @@ class SideNav extends ConsumerWidget {
         icon: CodIcons.playCircle,
         label: l.demoGuided,
         rail: rail,
-        onTap: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon)),
+        onTap: () => startDemo(ref),
       ),
       _NavItem(
         icon: dark ? CodIcons.sun : CodIcons.moon,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
+import '../features/demo/demo_host.dart';
 import '../theme/cod_theme.dart';
 import '../ui/components/cod_toast.dart';
 import 'app_state.dart';
@@ -23,7 +24,7 @@ class CodApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => CodToastHost(child: CodPushHost(child: child!)),
+      builder: (context, child) => CodToastHost(child: CodPushHost(child: DemoHost(child: child!))),
       debugShowCheckedModeBanner: false,
     );
   }

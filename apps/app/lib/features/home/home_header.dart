@@ -8,12 +8,12 @@ import '../../app/screens.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
+import '../demo/demo_host.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_section_header.dart';
-import '../../ui/components/cod_toast.dart';
 
 /// Greeting with the date, the demo shortcut and the notification bell.
 class HomeHeader extends ConsumerWidget {
@@ -58,7 +58,7 @@ class HomeHeader extends ConsumerWidget {
           CodIconButton(
             icon: CodIcons.playCircle,
             semanticLabel: l.homeDemoLabel,
-            onPressed: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon)),
+            onPressed: () => startDemo(ref),
           ),
           CodIconButton(
             icon: CodIcons.bell,

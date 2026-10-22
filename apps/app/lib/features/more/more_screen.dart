@@ -7,6 +7,7 @@ import '../../app/screens.dart';
 import '../../app/shell/nav_badges.dart';
 import '../../app/shell/nav_entry.dart';
 import '../../l10n/app_localizations.dart';
+import '../demo/demo_host.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_bar.dart';
@@ -15,7 +16,6 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_list.dart';
 import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_switch.dart';
-import '../../ui/components/cod_toast.dart';
 
 /// « Plus » (mobile): the demo, every screen outside the tab bar, display switches, sign-out.
 class MoreScreen extends ConsumerWidget {
@@ -53,7 +53,7 @@ class MoreScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _DemoTile(onTap: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon))),
+          _DemoTile(onTap: () => startDemo(ref)),
           for (final MapEntry(key: section, value: screens) in moreSections.entries) ...[
             over(section.label(l)),
             CodList(

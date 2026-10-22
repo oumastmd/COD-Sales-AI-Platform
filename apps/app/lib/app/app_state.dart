@@ -17,6 +17,9 @@ final simulatedNightProvider = valueProvider(false);
 /// How lists are shown, to review the loading, empty and error states (`etat` in the prototype).
 final listDisplayProvider = valueProvider(ListDisplay.normal);
 
+/// The guided demo bar is on screen: the tab bar leaves, toasts rise and screens leave room for it (`demo-on`).
+final demoBarVisibleProvider = valueProvider(false);
+
 /// Quiet hours are on: night is simulated and the setting is enabled.
 final quietHoursActiveProvider = Provider<bool>((ref) {
   final night = ref.watch(simulatedNightProvider);

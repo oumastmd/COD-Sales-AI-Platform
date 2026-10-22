@@ -702,7 +702,157 @@ class AppLocalizationsAr extends AppLocalizations {
   String get demoGuided => 'عرض توضيحي';
 
   @override
-  String get demoComingSoon => 'La démo guidée arrive bientôt.';
+  String get demoStarting => 'La démo commence.';
+
+  @override
+  String get demoChapter1 => 'La cliente arrive';
+
+  @override
+  String get demoChapter2 => 'Une question pour vous';
+
+  @override
+  String get demoChapter3 => 'Commande validée';
+
+  @override
+  String get demoChapter4 => 'Le suivi';
+
+  @override
+  String get demoChapter5 => 'Sous contrôle';
+
+  @override
+  String demoBarTitle(String chapter) {
+    return 'Démo · $chapter';
+  }
+
+  @override
+  String get demoPause => 'Mettre la démo en pause';
+
+  @override
+  String get demoResume => 'Reprendre la démo';
+
+  @override
+  String get demoNext => 'Étape suivante';
+
+  @override
+  String get demoQuit => 'Quitter la démo';
+
+  @override
+  String get demoEndLabel => 'Fin de la démo';
+
+  @override
+  String get demoEndTitle =>
+      'Votre boutique répond toute seule, vous gardez la main.';
+
+  @override
+  String demoEndText(String sale, String whatsapp) {
+    return 'Une vente de $sale, une question apprise pour toujours, $whatsapp de WhatsApp.';
+  }
+
+  @override
+  String get demoReplay => 'Rejouer';
+
+  @override
+  String get demoExplore => 'Explorer librement';
+
+  @override
+  String get demoPushConversationTitle => 'Nouvelle conversation';
+
+  @override
+  String get demoPushConversationBody =>
+      'Rania E. · via la pub « Bague Soleil »';
+
+  @override
+  String get demoPushQuestionBody => 'Rania E. : une carte avec un prénom ?';
+
+  @override
+  String get demoPushOrderTitle => 'Commande à valider';
+
+  @override
+  String get demoPushOrderBody => '#1049 · Rania E. · 148 DH';
+
+  @override
+  String get demoCapArrives =>
+      'Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».';
+
+  @override
+  String get demoCapOpens =>
+      'La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.';
+
+  @override
+  String get demoCapVoice =>
+      'Elle envoie un vocal en darija. L’IA le transcrit.';
+
+  @override
+  String get demoCapAiAnswers =>
+      'L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.';
+
+  @override
+  String get demoCapUnknown =>
+      'La cliente pose une question que l’IA ne connaît pas.';
+
+  @override
+  String get demoCapEscalates =>
+      'Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.';
+
+  @override
+  String get demoCapNotifyQuestion => 'Notification. Un geste pour répondre.';
+
+  @override
+  String get demoCapAnswerFrench =>
+      'Vous répondez en français. L’IA l’adapte en darija pour la cliente.';
+
+  @override
+  String get demoCapRemember =>
+      '« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.';
+
+  @override
+  String get demoCapLearned =>
+      'La réponse est déjà dans « Ce que l’IA a appris ».';
+
+  @override
+  String get demoCapInfo => 'La cliente donne ses informations.';
+
+  @override
+  String get demoCapRecap =>
+      'Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.';
+
+  @override
+  String get demoCapToValidate =>
+      'La commande passe « À valider ». Notification.';
+
+  @override
+  String get demoCapValidate => 'Validation en un geste.';
+
+  @override
+  String get demoCapConfirmation =>
+      'La cliente reçoit sa confirmation, aussitôt.';
+
+  @override
+  String get demoCapTracking =>
+      'La commande avance dans le suivi des commandes.';
+
+  @override
+  String get demoCapPreparing =>
+      'Livreur assigné : elle passe « En préparation ».';
+
+  @override
+  String get demoCapShipped => 'Puis « Expédiée ».';
+
+  @override
+  String get demoCapTrace =>
+      'Chaque étape est tracée : qui a fait quoi, et quand.';
+
+  @override
+  String get demoCapHome =>
+      'L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.';
+
+  @override
+  String get demoCapCosts =>
+      'Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.';
+
+  @override
+  String get demoCapEnd =>
+      'Votre boutique répond toute seule, vous gardez la main.';
 
   @override
   String get themeDark => 'Thème sombre';

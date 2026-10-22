@@ -157,6 +157,7 @@ class CodIconButton extends StatelessWidget {
     required this.onPressed,
     this.badge = 0,
     this.color,
+    this.mirror = false,
   });
 
   final CodIcons icon;
@@ -164,6 +165,9 @@ class CodIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final int badge;
   final Color? color;
+
+  /// Flips the icon in right-to-left layouts (`class="dir"`), for a glyph that points the way (« Étape suivante »).
+  final bool mirror;
 
   @override
   Widget build(BuildContext context) {
@@ -187,7 +191,7 @@ class CodIconButton extends StatelessWidget {
             clipBehavior: Clip.none,
             alignment: Alignment.center,
             children: [
-              CodIcon(icon, color: color ?? c.text),
+              CodIcon(icon, color: color ?? c.text, mirror: mirror),
               if (badge > 0)
                 PositionedDirectional(top: 3, end: 1, child: CodBadge(count: badge, small: true)),
             ],

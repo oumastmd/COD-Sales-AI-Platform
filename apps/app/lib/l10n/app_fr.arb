@@ -466,7 +466,66 @@
   "aiActive": "IA active",
   "aiPaused": "IA en pause",
   "demoGuided": "Démo guidée",
-  "demoComingSoon": "La démo guidée arrive bientôt.",
+  "demoStarting": "La démo commence.",
+  "demoChapter1": "La cliente arrive",
+  "demoChapter2": "Une question pour vous",
+  "demoChapter3": "Commande validée",
+  "demoChapter4": "Le suivi",
+  "demoChapter5": "Sous contrôle",
+  "demoBarTitle": "Démo · {chapter}",
+  "@demoBarTitle": {
+    "placeholders": {
+      "chapter": {
+        "type": "String"
+      }
+    }
+  },
+  "demoPause": "Mettre la démo en pause",
+  "demoResume": "Reprendre la démo",
+  "demoNext": "Étape suivante",
+  "demoQuit": "Quitter la démo",
+  "demoEndLabel": "Fin de la démo",
+  "demoEndTitle": "Votre boutique répond toute seule, vous gardez la main.",
+  "demoEndText": "Une vente de {sale}, une question apprise pour toujours, {whatsapp} de WhatsApp.",
+  "@demoEndText": {
+    "placeholders": {
+      "sale": {
+        "type": "String"
+      },
+      "whatsapp": {
+        "type": "String"
+      }
+    }
+  },
+  "demoReplay": "Rejouer",
+  "demoExplore": "Explorer librement",
+  "demoPushConversationTitle": "Nouvelle conversation",
+  "demoPushConversationBody": "Rania E. · via la pub « Bague Soleil »",
+  "demoPushQuestionBody": "Rania E. : une carte avec un prénom ?",
+  "demoPushOrderTitle": "Commande à valider",
+  "demoPushOrderBody": "#1049 · Rania E. · 148 DH",
+  "demoCapArrives": "Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».",
+  "demoCapOpens": "La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.",
+  "demoCapVoice": "Elle envoie un vocal en darija. L’IA le transcrit.",
+  "demoCapAiAnswers": "L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.",
+  "demoCapUnknown": "La cliente pose une question que l’IA ne connaît pas.",
+  "demoCapEscalates": "Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.",
+  "demoCapNotifyQuestion": "Notification. Un geste pour répondre.",
+  "demoCapAnswerFrench": "Vous répondez en français. L’IA l’adapte en darija pour la cliente.",
+  "demoCapRemember": "« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.",
+  "demoCapLearned": "La réponse est déjà dans « Ce que l’IA a appris ».",
+  "demoCapInfo": "La cliente donne ses informations.",
+  "demoCapRecap": "Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.",
+  "demoCapToValidate": "La commande passe « À valider ». Notification.",
+  "demoCapValidate": "Validation en un geste.",
+  "demoCapConfirmation": "La cliente reçoit sa confirmation, aussitôt.",
+  "demoCapTracking": "La commande avance dans le suivi des commandes.",
+  "demoCapPreparing": "Livreur assigné : elle passe « En préparation ».",
+  "demoCapShipped": "Puis « Expédiée ».",
+  "demoCapTrace": "Chaque étape est tracée : qui a fait quoi, et quand.",
+  "demoCapHome": "L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.",
+  "demoCapCosts": "Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.",
+  "demoCapEnd": "Votre boutique répond toute seule, vous gardez la main.",
   "themeDark": "Thème sombre",
   "themeLight": "Thème clair",
   "languageToArabic": "العربية · RTL",

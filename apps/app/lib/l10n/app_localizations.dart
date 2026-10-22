@@ -1334,11 +1334,263 @@ abstract class AppLocalizations {
   /// **'Démo guidée'**
   String get demoGuided;
 
-  /// No description provided for @demoComingSoon.
+  /// No description provided for @demoStarting.
   ///
   /// In fr, this message translates to:
-  /// **'La démo guidée arrive bientôt.'**
-  String get demoComingSoon;
+  /// **'La démo commence.'**
+  String get demoStarting;
+
+  /// No description provided for @demoChapter1.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente arrive'**
+  String get demoChapter1;
+
+  /// No description provided for @demoChapter2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question pour vous'**
+  String get demoChapter2;
+
+  /// No description provided for @demoChapter3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée'**
+  String get demoChapter3;
+
+  /// No description provided for @demoChapter4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le suivi'**
+  String get demoChapter4;
+
+  /// No description provided for @demoChapter5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous contrôle'**
+  String get demoChapter5;
+
+  /// No description provided for @demoBarTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démo · {chapter}'**
+  String demoBarTitle(String chapter);
+
+  /// No description provided for @demoPause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre la démo en pause'**
+  String get demoPause;
+
+  /// No description provided for @demoResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre la démo'**
+  String get demoResume;
+
+  /// No description provided for @demoNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape suivante'**
+  String get demoNext;
+
+  /// No description provided for @demoQuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter la démo'**
+  String get demoQuit;
+
+  /// No description provided for @demoEndLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin de la démo'**
+  String get demoEndLabel;
+
+  /// No description provided for @demoEndTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre boutique répond toute seule, vous gardez la main.'**
+  String get demoEndTitle;
+
+  /// No description provided for @demoEndText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une vente de {sale}, une question apprise pour toujours, {whatsapp} de WhatsApp.'**
+  String demoEndText(String sale, String whatsapp);
+
+  /// No description provided for @demoReplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejouer'**
+  String get demoReplay;
+
+  /// No description provided for @demoExplore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer librement'**
+  String get demoExplore;
+
+  /// No description provided for @demoPushConversationTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle conversation'**
+  String get demoPushConversationTitle;
+
+  /// No description provided for @demoPushConversationBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rania E. · via la pub « Bague Soleil »'**
+  String get demoPushConversationBody;
+
+  /// No description provided for @demoPushQuestionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rania E. : une carte avec un prénom ?'**
+  String get demoPushQuestionBody;
+
+  /// No description provided for @demoPushOrderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande à valider'**
+  String get demoPushOrderTitle;
+
+  /// No description provided for @demoPushOrderBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'#1049 · Rania E. · 148 DH'**
+  String get demoPushOrderBody;
+
+  /// No description provided for @demoCapArrives.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».'**
+  String get demoCapArrives;
+
+  /// No description provided for @demoCapOpens.
+  ///
+  /// In fr, this message translates to:
+  /// **'La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.'**
+  String get demoCapOpens;
+
+  /// No description provided for @demoCapVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle envoie un vocal en darija. L’IA le transcrit.'**
+  String get demoCapVoice;
+
+  /// No description provided for @demoCapAiAnswers.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.'**
+  String get demoCapAiAnswers;
+
+  /// No description provided for @demoCapUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente pose une question que l’IA ne connaît pas.'**
+  String get demoCapUnknown;
+
+  /// No description provided for @demoCapEscalates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.'**
+  String get demoCapEscalates;
+
+  /// No description provided for @demoCapNotifyQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification. Un geste pour répondre.'**
+  String get demoCapNotifyQuestion;
+
+  /// No description provided for @demoCapAnswerFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous répondez en français. L’IA l’adapte en darija pour la cliente.'**
+  String get demoCapAnswerFrench;
+
+  /// No description provided for @demoCapRemember.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.'**
+  String get demoCapRemember;
+
+  /// No description provided for @demoCapLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réponse est déjà dans « Ce que l’IA a appris ».'**
+  String get demoCapLearned;
+
+  /// No description provided for @demoCapInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente donne ses informations.'**
+  String get demoCapInfo;
+
+  /// No description provided for @demoCapRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.'**
+  String get demoCapRecap;
+
+  /// No description provided for @demoCapToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'La commande passe « À valider ». Notification.'**
+  String get demoCapToValidate;
+
+  /// No description provided for @demoCapValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation en un geste.'**
+  String get demoCapValidate;
+
+  /// No description provided for @demoCapConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente reçoit sa confirmation, aussitôt.'**
+  String get demoCapConfirmation;
+
+  /// No description provided for @demoCapTracking.
+  ///
+  /// In fr, this message translates to:
+  /// **'La commande avance dans le suivi des commandes.'**
+  String get demoCapTracking;
+
+  /// No description provided for @demoCapPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : elle passe « En préparation ».'**
+  String get demoCapPreparing;
+
+  /// No description provided for @demoCapShipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Puis « Expédiée ».'**
+  String get demoCapShipped;
+
+  /// No description provided for @demoCapTrace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque étape est tracée : qui a fait quoi, et quand.'**
+  String get demoCapTrace;
+
+  /// No description provided for @demoCapHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.'**
+  String get demoCapHome;
+
+  /// No description provided for @demoCapCosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.'**
+  String get demoCapCosts;
+
+  /// No description provided for @demoCapEnd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre boutique répond toute seule, vous gardez la main.'**
+  String get demoCapEnd;
 
   /// No description provided for @themeDark.
   ///
