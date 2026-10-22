@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../data/models/activity.dart';
 import '../../data/models/city.dart';
@@ -154,7 +155,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 child: Text(l.newOrderSummary(product.name, _metal.label(l), _city), style: CodText.bodySm.copyWith(color: c.text)),
               ),
               const SizedBox(width: CodSpace.space2),
-              Text(dh(product.price + fee), style: CodText.price.copyWith(color: c.text)),
+              Text(context.ltr(dh(product.price + fee)), style: CodText.price.copyWith(color: c.text)),
             ],
           ),
         ),

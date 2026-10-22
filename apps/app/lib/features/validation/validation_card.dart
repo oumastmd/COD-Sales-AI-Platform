@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/city.dart';
@@ -62,7 +63,7 @@ class ValidationCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.validationConfirmedBy(order.id, timeAgo(l, order.createdAt, ref.watch(clockProvider))),
+            context.ltr(l.validationConfirmedBy(order.id, timeAgo(l, order.createdAt, ref.watch(clockProvider)))),
             style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
           ),
           const SizedBox(height: CodSpace.space4),
@@ -164,7 +165,7 @@ class _Who extends StatelessWidget {
           ),
         ),
         Text(
-          dh(total),
+          context.ltr(dh(total)),
           style: CodText.priceLg.copyWith(color: c.text, height: 28 / 22),
         ),
       ],
@@ -197,7 +198,7 @@ class _Item extends StatelessWidget {
           ),
         ),
         Text(
-          dh((product?.price ?? 0) * item.quantity),
+          context.ltr(dh((product?.price ?? 0) * item.quantity)),
           style: CodText.price.copyWith(color: c.text, fontSize: 13, height: 18 / 13),
         ),
       ],

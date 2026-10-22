@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../data/models/courier.dart';
 import '../../data/models/order.dart';
 import '../../data/providers.dart';
@@ -114,7 +115,7 @@ class _CourierCard extends ConsumerWidget {
                   children: [
                     Text(courier.name, style: CodText.label.copyWith(color: c.text)),
                     Text(
-                      '${courier.contact} · ${courier.phone}',
+                      context.ltr('${courier.contact} · ${courier.phone}'),
                       style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
                     ),
                   ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../data/models/courier.dart';
 import '../../data/models/customer.dart';
@@ -154,7 +155,7 @@ class OrderCustomerCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(customer.name, style: CodText.label.copyWith(color: c.text)),
-                    Text(l.orderPhoneValid(customer.phone), style: _tabular(CodText.caption.copyWith(color: c.textMuted))),
+                    Text(context.ltr(l.orderPhoneValid(customer.phone)), style: _tabular(CodText.caption.copyWith(color: c.textMuted))),
                   ],
                 ),
               ),
@@ -219,7 +220,7 @@ class OrderRecapCard extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Flexible(child: Text(l.orderDeliveryLine(city, delay), style: CodText.bodySm.copyWith(color: c.textMuted))),
-              Text(order.fee > 0 ? dh(order.fee) : l.orderFeeFree, style: smallPrice),
+              Text(context.ltr(order.fee > 0 ? dh(order.fee) : l.orderFeeFree), style: smallPrice),
             ],
           ),
           if (order.fee == 0)
@@ -228,7 +229,7 @@ class OrderRecapCard extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Flexible(child: Text(l.orderOfferLine, style: CodText.bodySm.copyWith(color: c.accentInk))),
-                Text(l.orderOfferApplied, style: smallPrice.copyWith(color: c.accentInk)),
+                Text(context.ltr(l.orderOfferApplied), style: smallPrice.copyWith(color: c.accentInk)),
               ],
             ),
           Container(
@@ -239,7 +240,7 @@ class OrderRecapCard extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Flexible(child: Text(l.orderTotal, style: CodText.label.copyWith(color: c.text))),
-                Text(dh(order.total), style: price.copyWith(fontSize: 22, height: 28 / 22)),
+                Text(context.ltr(dh(order.total)), style: price.copyWith(fontSize: 22, height: 28 / 22)),
               ],
             ),
           ),
@@ -281,7 +282,7 @@ class _Item extends StatelessWidget {
             ],
           ),
         ),
-        Text(dh((product?.price ?? 0) * item.quantity), style: price),
+        Text(context.ltr(dh((product?.price ?? 0) * item.quantity)), style: price),
       ],
     );
   }

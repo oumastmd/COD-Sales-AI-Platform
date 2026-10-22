@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
@@ -221,7 +222,7 @@ class _CodTextFieldState extends State<CodTextField> {
                 const Spacer(),
               if (widget.maxLength != null)
                 Text(
-                  '${fmtNum(_controller.text.characters.length)} / ${fmtNum(widget.maxLength!)}',
+                  context.ltr('${fmtNum(_controller.text.characters.length)} / ${fmtNum(widget.maxLength!)}'),
                   style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
             ],

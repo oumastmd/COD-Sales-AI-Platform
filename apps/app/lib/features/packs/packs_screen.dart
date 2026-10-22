@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/offer.dart';
@@ -120,7 +121,7 @@ class _PackCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text(dh(pack.price), style: CodText.price.copyWith(color: c.accentInk)),
+                  Text(context.ltr(dh(pack.price)), style: CodText.price.copyWith(color: c.accentInk)),
                   Text(
                     dh(pack.separatePrice),
                     style: CodText.caption.copyWith(color: c.textMuted, decoration: TextDecoration.lineThrough, decorationColor: c.textMuted),

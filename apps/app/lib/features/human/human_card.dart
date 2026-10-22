@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../data/models/customer.dart';
 import '../../data/models/escalation.dart';
@@ -66,7 +67,7 @@ class HumanCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(customer!.name, style: CodText.label.copyWith(color: c.text)),
-                      Text('${customer!.city} · ${customer!.phone}', style: tabular),
+                      Text(context.ltr('${customer!.city} · ${customer!.phone}'), style: tabular),
                     ],
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/ad.dart';
@@ -254,7 +255,7 @@ class _Meta extends StatelessWidget {
           dot(),
         ],
         if (template) ...[Text(l.metaTemplate, style: style), dot()],
-        Text(time, style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+        Text(context.ltr(time), style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
         if (status != null) ...[
           CodIcon(
             status == DeliveryStatus.sent ? CodIcons.check : CodIcons.checkDouble,

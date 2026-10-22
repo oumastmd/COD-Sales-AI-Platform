@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../app/navigation.dart';
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/stats.dart';
@@ -109,7 +110,7 @@ class _MonthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
-    final month = DateFormat.MMMM(Localizations.localeOf(context).toString()).format(today);
+    final month = DateFormat.MMMM(textLocale).format(today);
     return CodCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -121,7 +122,7 @@ class _MonthCard extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             spacing: CodSpace.space2,
             children: [
-              Text(dh(summary.month.round()), style: CodText.kpi.copyWith(color: c.text)),
+              Text(context.ltr(dh(summary.month.round())), style: CodText.kpi.copyWith(color: c.text)),
               Flexible(child: Text(l.costsBudget(dh(summary.budget)), style: CodText.bodySm.copyWith(color: c.textMuted))),
             ],
           ),
@@ -130,7 +131,9 @@ class _MonthCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             spacing: CodSpace.space3,
             children: [
-              Flexible(child: Text(l.costsOfBudget('${summary.percent}'), style: CodText.caption.copyWith(color: c.textMuted))),
+              Flexible(
+                child: Text(context.ltrIn(l.costsOfBudget('${summary.percent}'), '${summary.percent}$nbsp%'), style: CodText.caption.copyWith(color: c.textMuted)),
+              ),
               Flexible(child: Text(l.costsAlertAt('${summary.alertPercent}'), style: CodText.caption.copyWith(color: c.textMuted))),
             ],
           ),
@@ -163,7 +166,7 @@ class _Tile extends StatelessWidget {
         spacing: CodSpace.space1,
         children: [
           CodOverline(label),
-          Text(value, style: CodText.kpi.copyWith(color: c.text)),
+          Text(context.ltr(value), style: CodText.kpi.copyWith(color: c.text)),
           Text(note, style: CodText.caption.copyWith(color: c.textMuted)),
         ],
       ),
@@ -248,7 +251,7 @@ class _ChartCard extends ConsumerWidget {
             child: Row(
               spacing: CodSpace.space3,
               children: [
-                Text(dayMonth(day.date), style: CodText.label.copyWith(color: c.text, fontFeatures: const [FontFeature.tabularFigures()])),
+                Text(context.ltr(dayMonth(day.date)), style: CodText.label.copyWith(color: c.text, fontFeatures: const [FontFeature.tabularFigures()])),
                 Expanded(
                   child: Text(
                     l.costsDayDetail(day.orders, day.conversations, day.freePercent),
@@ -256,7 +259,7 @@ class _ChartCard extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  dh2(day.total),
+                  context.ltr(dh2(day.total)),
                   style: CodText.body.copyWith(fontWeight: FontWeight.w600, color: c.text, fontFeatures: const [FontFeature.tabularFigures()]),
                 ),
               ],
@@ -296,7 +299,10 @@ class _SplitCard extends StatelessWidget {
                 spacing: CodSpace.space3,
                 children: [
                   Flexible(child: Text(label, style: CodText.bodySm.copyWith(color: c.text))),
-                  Text(dh(amount.round()), style: CodText.bodySm.copyWith(fontWeight: FontWeight.w600, color: c.text, fontFeatures: const [FontFeature.tabularFigures()])),
+                  Text(
+                    context.ltr(dh(amount.round())),
+                    style: CodText.bodySm.copyWith(fontWeight: FontWeight.w600, color: c.text, fontFeatures: const [FontFeature.tabularFigures()]),
+                  ),
                 ],
               ),
               CodGauge(value: summary.share(amount) / 100, color: color, marker: null, height: 8),
@@ -337,8 +343,18 @@ class _FreeCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           spacing: CodSpace.space3,
           children: [
-            Flexible(child: Text(l.costsFreeShare(freePercent), style: CodText.bodySm.copyWith(color: c.whatsappInk, fontWeight: FontWeight.w600))),
-            Flexible(child: Text(l.costsPaidShare(100 - freePercent), style: CodText.bodySm.copyWith(color: c.textMuted))),
+            Flexible(
+              child: Text(
+                context.ltrIn(l.costsFreeShare(freePercent), '$freePercent$nbsp%'),
+                style: CodText.bodySm.copyWith(color: c.whatsappInk, fontWeight: FontWeight.w600),
+              ),
+            ),
+            Flexible(
+              child: Text(
+                context.ltrIn(l.costsPaidShare(100 - freePercent), '${100 - freePercent}$nbsp%'),
+                style: CodText.bodySm.copyWith(color: c.textMuted),
+              ),
+            ),
           ],
         ),
         Text(l.costsFreeExplain, style: CodText.bodySm.copyWith(color: c.textMuted)),
@@ -416,7 +432,7 @@ class _TopCard extends ConsumerWidget {
                       // At its natural width unless the row is very narrow: then it shortens, the name keeps room.
                       ConstrainedBox(constraints: const BoxConstraints(maxWidth: 150), child: CodTag(label: l.costsOutsideFree)),
                       Text(
-                        dh2(conv.cost),
+                        context.ltr(dh2(conv.cost)),
                         style: CodText.bodySm.copyWith(fontWeight: FontWeight.w600, color: c.text, fontFeatures: const [FontFeature.tabularFigures()]),
                       ),
                     ],

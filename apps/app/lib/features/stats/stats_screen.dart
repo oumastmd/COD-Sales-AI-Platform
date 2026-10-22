@@ -210,7 +210,7 @@ class StatsScreen extends ConsumerWidget {
                             children: [
                               CodIconAvatar(icon: icon, fg: fg, bg: bg, size: 32),
                               Expanded(child: Text(label, style: CodText.bodySm.copyWith(color: c.text))),
-                              Text(value, style: CodText.label.copyWith(color: c.text, fontFeatures: const [FontFeature.tabularFigures()])),
+                              Text(context.ltr(value), style: CodText.label.copyWith(color: c.text, fontFeatures: const [FontFeature.tabularFigures()])),
                             ],
                           ),
                       ],
@@ -259,7 +259,7 @@ class _FigureTile extends StatelessWidget {
         spacing: CodSpace.space1,
         children: [
           CodOverline(figure.label),
-          Text(figure.value, style: CodText.kpi.copyWith(color: c.text)),
+          Text(context.ltr(figure.value), style: CodText.kpi.copyWith(color: c.text)),
           Row(
             spacing: CodSpace.space2,
             children: [

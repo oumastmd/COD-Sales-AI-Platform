@@ -14,4 +14,11 @@ String isolateLtr(String value) => '\u2066$value\u2069';
 extension BidiContext on BuildContext {
   /// [isolateLtr] in a right-to-left interface only, so left-to-right text carries no invisible marks.
   String ltr(String value) => Directionality.of(this) == TextDirection.rtl ? isolateLtr(value) : value;
+
+  /// [ltr] for the first [part] of a longer [text] (`<span class="ltr">86 %</span> gratuites`): the sentence keeps its place,
+  /// only the figure keeps its order. [text] comes back as it is when it has no such part.
+  String ltrIn(String text, String part) {
+    final at = Directionality.of(this) == TextDirection.rtl && part.isNotEmpty ? text.indexOf(part) : -1;
+    return at < 0 ? text : '${text.substring(0, at)}${isolateLtr(part)}${text.substring(at + part.length)}';
+  }
 }

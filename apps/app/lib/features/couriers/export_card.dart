@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/order.dart';
@@ -35,10 +36,11 @@ class ExportCard extends ConsumerWidget {
     final rows = [
       for (final order in ready.take(4))
         [
-          '#${order.id}',
+          // `td.num` in the prototype: the order number and the total; the name and the city carry no class.
+          context.ltr('#${order.id}'),
           customers[order.customerId]?.name ?? '',
           customers[order.customerId]?.city ?? '',
-          dh(order.total),
+          context.ltr(dh(order.total)),
         ],
     ];
 
@@ -50,7 +52,7 @@ class ExportCard extends ConsumerWidget {
           Row(
             spacing: CodSpace.space3,
             children: [
-              Text('${ready.length}', style: CodText.kpi.copyWith(color: c.text)),
+              Text(context.ltr('${ready.length}'), style: CodText.kpi.copyWith(color: c.text)),
               Expanded(child: Text(l.exportReady(ready.length), style: CodText.bodySm.copyWith(color: c.textMuted))),
             ],
           ),

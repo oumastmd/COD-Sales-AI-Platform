@@ -27,10 +27,9 @@ class HomeHeader extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final desktop = context.isDesktop;
     final night = ref.watch(simulatedNightProvider);
-    final locale = Localizations.localeOf(context).toString();
     // Simulated night is Thursday 22 October, 01:12; the app clock stays on the evening.
     final moment = night ? DateTime.utc(referenceNow.year, referenceNow.month, referenceNow.day + 1, 1, 12) : ref.watch(clockProvider);
-    final date = DateFormat.MMMMEEEEd(locale).format(moment);
+    final date = DateFormat.MMMMEEEEd(textLocale).format(moment);
     final label = l.homeDate('${date.substring(0, 1).toUpperCase()}${date.substring(1)}', hhmm(moment));
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(

@@ -305,7 +305,7 @@ class _LogCard extends StatelessWidget {
               ],
             ),
             Text(entry.result, style: CodText.bodySm.copyWith(color: c.text)),
-            Text(entry.time, style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()])),
+            Text(context.ltr(entry.time), style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()])),
           ],
         ),
       ),

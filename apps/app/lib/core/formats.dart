@@ -7,6 +7,10 @@ library;
 /// The prototype groups thousands with U+202F, a glyph missing from the embedded font
 /// subsets (Flutter web would then download a fallback font), so U+00A0 is used instead.
 const nbsp = '\u00A0';
+
+/// Dates are written into French sentences, which stay French in the Arabic interface (as in the prototype), so they
+/// are formatted in French whatever the interface language.
+const textLocale = 'fr';
 const _minus = '\u2212';
 final _thousands = RegExp(r'\B(?=(\d{3})+(?!\d))');
 

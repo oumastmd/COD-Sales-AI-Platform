@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../data/models/product.dart';
 import '../../l10n/app_localizations.dart';
@@ -137,7 +138,7 @@ class _VideoThumb extends StatelessWidget {
         children: [
           CodIcon(CodIcons.video, color: c.textMuted),
           Text(
-            video == null ? '—' : mmss(video!),
+            context.ltr(video == null ? '—' : mmss(video!)),
             style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ],

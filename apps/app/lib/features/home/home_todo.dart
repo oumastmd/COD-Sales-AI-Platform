@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
@@ -121,7 +122,7 @@ class _Tile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: CodSpace.space1),
-            Text('$count', style: CodText.kpi.copyWith(color: c.text)),
+            Text(context.ltr('$count'), style: CodText.kpi.copyWith(color: c.text)),
             const SizedBox(height: CodSpace.space1),
             Text(label, style: CodText.label.copyWith(color: c.text)),
             const SizedBox(height: CodSpace.space1),

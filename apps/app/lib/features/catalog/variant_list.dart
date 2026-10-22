@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../data/models/product.dart';
 import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
@@ -95,7 +96,7 @@ class _VariantRow extends StatelessWidget {
         _StepButton(icon: CodIcons.minus, label: l.productStockLess, onTap: onLess),
         SizedBox(
           width: 28,
-          child: Text('${variant.stock}', textAlign: TextAlign.center, style: labelStyle.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+          child: Text(context.ltr('${variant.stock}'), textAlign: TextAlign.center, style: labelStyle.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
         ),
         _StepButton(icon: CodIcons.plus, label: l.productStockMore, onTap: onMore),
       ],

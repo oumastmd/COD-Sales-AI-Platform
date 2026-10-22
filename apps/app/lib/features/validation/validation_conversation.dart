@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/ad.dart';
@@ -146,7 +147,7 @@ class _Line extends StatelessWidget {
           text: who,
           children: [
             TextSpan(
-              text: clockOrDay(l, m.at, now),
+              text: context.ltr(clockOrDay(l, m.at, now)),
               style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
             ),
           ],

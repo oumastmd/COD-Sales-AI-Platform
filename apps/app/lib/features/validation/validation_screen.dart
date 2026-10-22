@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/order.dart';
 import '../../data/streams.dart';
@@ -70,7 +71,7 @@ class _ValidationScreenState extends ConsumerState<ValidationScreen> {
         CodAppBar(
           title: l.navValidation,
           leading: CodIconButton(icon: CodIcons.close, semanticLabel: l.navClose, onPressed: context.goBack),
-          actions: [if (queue.isNotEmpty) CodTag(label: l.validationLeft(queue.length), tone: CodTagTone.warning)],
+          actions: [if (queue.isNotEmpty) CodTag(label: context.ltr(l.validationLeft(queue.length)), tone: CodTagTone.warning)],
         ),
         Expanded(
           child: CodBody(
