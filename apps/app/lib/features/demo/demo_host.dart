@@ -5,6 +5,7 @@ import '../../core/bidi.dart';
 import '../../core/value_controller.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_button.dart';
@@ -195,7 +196,7 @@ class _DemoEnd extends StatelessWidget {
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(l.demoEndTitle, textAlign: TextAlign.center, style: CodText.displaySm.copyWith(color: c.text)),
+                child: Text(l.demoEndTitle, textAlign: TextAlign.center, style: context.display(CodText.displaySm).copyWith(color: c.text)),
               ),
               const SizedBox(height: 16),
               Padding(

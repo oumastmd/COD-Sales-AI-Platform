@@ -131,7 +131,8 @@ class _DemoTile extends StatelessWidget {
       borderRadius: radius,
       semanticLabel: l.demoGuided,
       builder: (context, state) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: 14),
+        // 1 px transparent border + 16 / 14 px padding, and `.tile` sets the gap to 4 px.
+        padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4 + 1, vertical: 15),
         decoration: BoxDecoration(
           color: c.brandPrimary,
           borderRadius: radius,
@@ -140,7 +141,7 @@ class _DemoTile extends StatelessWidget {
         child: Row(
           children: [
             CodIcon(CodIcons.playCircle, size: CodSize.iconLg, color: c.onBrandPrimary),
-            const SizedBox(width: CodSpace.space3),
+            const SizedBox(width: CodSpace.space1),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import 'cod_icon.dart';
 import 'cod_illustration.dart';
@@ -108,7 +109,7 @@ class CodEmptyState extends StatelessWidget {
           if (illustration != null) CodIllustration(illustration!),
           if (illustration == null && icon != null) CodIcon(icon!, size: CodSize.iconLg, color: iconColor ?? (error ? c.danger : c.textMuted)),
           const SizedBox(height: 10),
-          Text(title, textAlign: TextAlign.center, style: CodText.titleSm.copyWith(color: c.text)),
+          Text(title, textAlign: TextAlign.center, style: context.display(CodText.titleSm).copyWith(color: c.text)),
           if (message != null) ...[
             const SizedBox(height: 10),
             ConstrainedBox(

@@ -11,6 +11,7 @@ import '../../data/models/order.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_button.dart';
@@ -247,6 +248,7 @@ class _Actions extends ConsumerWidget {
           label: l.validationCta,
           icon: CodIcons.check,
           size: CodButtonSize.large,
+          minHeight: 60,
           onPressed: () => validateOrder(context, ref, order.id),
         ),
         const SizedBox(height: CodSpace.space2),
@@ -299,7 +301,7 @@ class _AllDone extends StatelessWidget {
             Text(
               l.validationDoneTitle,
               textAlign: TextAlign.center,
-              style: CodText.titleSm.copyWith(color: c.text),
+              style: context.display(CodText.titleSm).copyWith(color: c.text),
             ),
             const SizedBox(height: 10),
             Text(

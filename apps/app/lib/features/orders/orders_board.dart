@@ -72,10 +72,8 @@ class _BoardColumnView extends ConsumerWidget {
         onAcceptWithDetails: (details) => dropOnColumn(context, ref, column, details.data),
         builder: (context, candidates, rejected) => DecoratedBox(
           decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: BorderRadius.circular(CodSpace.radiusLg)),
-          child: SingleChildScrollView(
-            primary: false,
-            padding: const EdgeInsets.all(10),
-            child: Column(
+          child: _ShrinkingColumn(
+            builder: (bar) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Padding(
@@ -99,7 +97,7 @@ class _BoardColumnView extends ConsumerWidget {
                 ),
                 const SizedBox(height: CodSpace.space2),
                 Container(
-                  height: 3,
+                  height: bar,
                   decoration: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(2)),
                 ),
                 for (final order in orders) ...[
@@ -115,6 +113,45 @@ class _BoardColumnView extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Scrollable body of a column. Its colour bar is a flex item that shrinks first (`flex-shrink` in the prototype): a column
+/// whose content does not fit loses the 3 px bar, and its cards come up by 3 px.
+class _ShrinkingColumn extends StatefulWidget {
+  const _ShrinkingColumn({required this.builder});
+
+  /// Builds the content for a bar of the given height.
+  final Widget Function(double bar) builder;
+
+  @override
+  State<_ShrinkingColumn> createState() => _ShrinkingColumnState();
+}
+
+class _ShrinkingColumnState extends State<_ShrinkingColumn> {
+  static const _bar = 3.0;
+  static const _padding = 10.0;
+  final _content = GlobalKey();
+  bool _collapsed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          final box = _content.currentContext?.findRenderObject() as RenderBox?;
+          if (!mounted || box == null || !box.hasSize) return;
+          final natural = box.size.height + (_collapsed ? _bar : 0) + 2 * _padding;
+          final overflows = natural > constraints.maxHeight + 0.5;
+          if (overflows != _collapsed) setState(() => _collapsed = overflows);
+        });
+        return SingleChildScrollView(
+          primary: false,
+          padding: const EdgeInsets.all(_padding),
+          child: KeyedSubtree(key: _content, child: widget.builder(_collapsed ? 0 : _bar)),
+        );
+      },
     );
   }
 }

@@ -5,6 +5,7 @@ import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_button.dart';
@@ -85,7 +86,7 @@ class IntroScreen extends ConsumerWidget {
                             CodOverline(kicker),
                             Semantics(
                               header: true,
-                              child: Text(title, style: (desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
+                              child: Text(title, style: context.display(desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
                             ),
                             Text(body, style: CodText.bodyLg.copyWith(color: c.textMuted)),
                           ],

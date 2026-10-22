@@ -5,6 +5,7 @@ import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_button.dart';
@@ -65,7 +66,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             Semantics(
                               header: true,
-                              child: Text(l.loginTitle, style: (desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
+                              child: Text(l.loginTitle, style: context.display(desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
                             ),
                             Text(l.loginSubtitle, style: CodText.body.copyWith(color: c.textMuted)),
                           ],

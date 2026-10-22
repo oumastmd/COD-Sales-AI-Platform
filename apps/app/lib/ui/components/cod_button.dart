@@ -158,6 +158,7 @@ class CodIconButton extends StatelessWidget {
     this.badge = 0,
     this.color,
     this.mirror = false,
+    this.dimWhenDisabled = true,
   });
 
   final CodIcons icon;
@@ -165,6 +166,9 @@ class CodIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final int badge;
   final Color? color;
+
+  /// A disabled button of the prototype keeps its look (`disabled` without a style): the arrows of « Questions de l'IA ».
+  final bool dimWhenDisabled;
 
   /// Flips the icon in right-to-left layouts (`class="dir"`), for a glyph that points the way (« Étape suivante »).
   final bool mirror;
@@ -178,7 +182,7 @@ class CodIconButton extends StatelessWidget {
       borderRadius: radius,
       semanticLabel: semanticLabel,
       builder: (context, state) => Opacity(
-        opacity: onPressed == null ? CodOpacity.disabled : 1,
+        opacity: onPressed == null && dimWhenDisabled ? CodOpacity.disabled : 1,
         child: AnimatedContainer(
           duration: CodMotion.of(context, CodMotion.durationFast),
           width: CodSize.touchTarget,

@@ -173,7 +173,8 @@ class StatsScreen extends ConsumerWidget {
                           alignment: WrapAlignment.spaceBetween,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           spacing: CodSpace.space3,
-                          runSpacing: CodSpace.space1,
+                          // `gap: 12px` of `.row` also separates the wrapped lines.
+                          runSpacing: CodSpace.space3,
                           children: [
                             Text(l.statsChartTitle, style: CodText.label.copyWith(color: c.text)),
                             Row(
@@ -266,8 +267,6 @@ class _FigureTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   context.ltr(figure.delta),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: CodText.caption.copyWith(color: figure.good ? c.success : c.danger),
                 ),
               ),

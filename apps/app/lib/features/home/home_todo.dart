@@ -8,6 +8,7 @@ import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_card.dart';
@@ -238,7 +239,7 @@ class _AllClear extends StatelessWidget {
         children: [
           const CodRingBubble(),
           const SizedBox(height: 10),
-          Text(l.homeAllClearTitle, textAlign: TextAlign.center, style: CodText.titleSm.copyWith(color: c.text)),
+          Text(l.homeAllClearTitle, textAlign: TextAlign.center, style: context.display(CodText.titleSm).copyWith(color: c.text)),
           const SizedBox(height: 10),
           Text(l.homeAllClearText, textAlign: TextAlign.center, style: CodText.bodySm.copyWith(color: c.textMuted)),
         ],

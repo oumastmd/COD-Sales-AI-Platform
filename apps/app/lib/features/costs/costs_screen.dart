@@ -122,7 +122,7 @@ class _MonthCard extends StatelessWidget {
             textBaseline: TextBaseline.alphabetic,
             spacing: CodSpace.space2,
             children: [
-              Text(context.ltr(dh(summary.month.round())), style: CodText.kpi.copyWith(color: c.text)),
+              Text(context.ltr(dh(summary.month.round())), softWrap: false, style: CodText.kpi.copyWith(color: c.text)),
               Flexible(child: Text(l.costsBudget(dh(summary.budget)), style: CodText.bodySm.copyWith(color: c.textMuted))),
             ],
           ),

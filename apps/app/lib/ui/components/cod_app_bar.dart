@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import 'cod_button.dart';
 import 'cod_icon.dart';
@@ -42,7 +43,7 @@ class CodAppBar extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: (desktop ? CodText.titleLg : CodText.titleSm).copyWith(color: c.text, letterSpacing: desktop ? -0.28 : -0.22),
+                style: context.display(desktop ? CodText.titleLg : CodText.titleSm).copyWith(color: c.text, letterSpacing: desktop ? -0.28 : -0.22),
               ),
             ),
           ),

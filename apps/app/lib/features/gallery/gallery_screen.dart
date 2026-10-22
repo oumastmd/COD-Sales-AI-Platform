@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_avatar.dart';
 import '../../ui/components/cod_badge.dart';
@@ -82,7 +83,7 @@ class _ThemedPane extends StatelessWidget {
                 children: [
                   Text(
                     '${l.galleryTitle} · ${brightness == Brightness.light ? l.galleryThemeLight : l.galleryThemeDark}',
-                    style: CodText.titleLg.copyWith(color: c.text),
+                    style: context.display(CodText.titleLg).copyWith(color: c.text),
                   ),
                   if (header != null) ...[const SizedBox(height: CodSpace.space4), header!],
                   ..._sections(context, l),

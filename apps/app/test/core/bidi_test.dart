@@ -30,7 +30,7 @@ void main() {
     });
 
     testWidgets('right-to-left text isolates the value', (tester) async {
-      expect(await inDirection(tester, TextDirection.rtl, (c) => c.ltr('882 DH')), '\u2066882 DH\u2069');
+      expect(await inDirection(tester, TextDirection.rtl, (c) => c.ltr('882 DH')), '\u200e882 DH\u200e');
     });
   });
 

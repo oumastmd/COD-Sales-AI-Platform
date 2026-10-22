@@ -113,8 +113,9 @@ class _CodTextFieldState extends State<CodTextField> {
       obscureText: widget.obscureText,
       keyboardType: widget.multiline ? TextInputType.multiline : widget.keyboardType,
       maxLines: widget.multiline ? null : 1,
-      // 96 px high in all (`.ta`): the box has that minimum, three lines fill it.
-      minLines: widget.multiline ? 3 : 1,
+      // A textarea keeps its height (96 px, `.ta`) and scrolls inside: a browser textarea does not grow with its text.
+      minLines: widget.multiline ? null : 1,
+      expands: widget.multiline,
       // The strut that Flutter forces by default sets the text 1 px lower than a browser does in a 22 px line.
       strutStyle: StrutStyle.disabled,
       inputFormatters: widget.maxLength == null ? null : [LengthLimitingTextInputFormatter(widget.maxLength)],
@@ -134,6 +135,7 @@ class _CodTextFieldState extends State<CodTextField> {
           ? EdgeInsets.symmetric(horizontal: horizontal, vertical: CodSpace.space3)
           : EdgeInsets.fromLTRB(horizontal, 2, horizontal, 0),
       child: Stack(
+        fit: widget.multiline ? StackFit.expand : StackFit.loose,
         children: [
           if (placeholder != null)
             PositionedDirectional(
@@ -163,7 +165,8 @@ class _CodTextFieldState extends State<CodTextField> {
 
     final box = AnimatedContainer(
       duration: CodMotion.of(context, CodMotion.durationFast),
-      constraints: BoxConstraints(minHeight: widget.height ?? (widget.multiline ? 96 : CodProto.inputH)),
+      height: widget.multiline ? (widget.height ?? 96) : null,
+      constraints: widget.multiline ? null : BoxConstraints(minHeight: widget.height ?? CodProto.inputH),
       decoration: BoxDecoration(
         color: widget.enabled ? c.surface : c.surfaceSunken,
         border: Border.all(color: borderColor),

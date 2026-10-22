@@ -40,11 +40,13 @@ class QuestionStack extends ConsumerWidget {
               CodIconButton(
                 icon: CodIcons.chevronLeft,
                 semanticLabel: l.questionPrev,
+                dimWhenDisabled: false,
                 onPressed: index == 0 ? null : () => controller.open(index - 1),
               ),
               CodIconButton(
                 icon: CodIcons.chevronRight,
                 semanticLabel: l.questionNext,
+                dimWhenDisabled: false,
                 onPressed: index >= questions.length - 1 ? null : () => controller.open(index + 1),
               ),
             ],

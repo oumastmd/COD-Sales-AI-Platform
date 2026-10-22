@@ -51,16 +51,19 @@ class ConversationThread extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final m in conversation.messages) ...[
+          // 10 px between two items (`gap` of `.thread`), none after the last one.
+          for (final (i, m) in conversation.messages.indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
             _MessageView(key: ValueKey(m.id), message: m, conversation: conversation, l: l, ads: ads, products: products, now: now, ui: ui),
-            const SizedBox(height: 10),
           ],
-          if (typing)
+          if (typing) ...[
+            const SizedBox(height: 10),
             CodMessageBubble(
               side: CodMessageSide.ai,
               who: l.convAiTyping,
               child: CodTypingDots(semanticLabel: l.convAiTyping),
             ),
+          ],
         ],
       ),
     );
@@ -240,7 +243,8 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    final style = CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400);
+    // `.meta` lines are 22 px high (line-height 22 on a 12 px text).
+    final style = CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400, height: 22 / 12);
     Widget dot() => Text('·', style: style);
     final read = status == DeliveryStatus.read;
     return Wrap(

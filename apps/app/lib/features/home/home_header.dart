@@ -10,6 +10,7 @@ import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
 import '../demo/demo_host.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_icon.dart';
@@ -50,7 +51,7 @@ class HomeHeader extends ConsumerWidget {
                 const SizedBox(height: CodSpace.space1),
                 Semantics(
                   header: true,
-                  child: Text(l.homeGreeting, style: (desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
+                  child: Text(l.homeGreeting, style: context.display(desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
                 ),
               ],
             ),

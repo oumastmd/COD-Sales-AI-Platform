@@ -130,7 +130,7 @@ void main() {
     container.read(localeProvider.notifier).set(const Locale('ar'));
     await goTo(tester, container, '/couts');
     expect(find.text('CE MOIS · OCTOBRE'), findsOneWidget);
-    expect(find.text('\u2066${fr('882 DH')}\u2069'), findsOneWidget, reason: 'the kpi is isolated left to right');
+    expect(find.text('\u200e${fr('882 DH')}\u200e'), findsOneWidget, reason: 'the kpi is isolated left to right');
     expect(find.text('\u2066${fr('59 %')}\u2069 du budget'), findsOneWidget, reason: 'only the figure of the sentence is');
     expect(find.text(fr('Alerte à 80 %')), findsOneWidget, reason: 'the prototype does not mark this one');
     expect(find.text(fr('Projection fin octobre : environ 1 302 DH, sous le budget.')), findsOneWidget);
