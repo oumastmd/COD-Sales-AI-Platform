@@ -13,6 +13,7 @@ import '../../ui/components/cod_avatar.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_pressable.dart';
+import '../../ui/components/cod_auto_text.dart';
 import '../../ui/components/cod_pulse.dart';
 import '../conversations/conversation_filter.dart';
 import 'home_state.dart';
@@ -73,7 +74,7 @@ class HomePulseCard extends ConsumerWidget {
                                 ),
                               ],
                             ),
-                            Text(subtitle, style: CodText.bodySm.copyWith(color: c.textMuted)),
+                            CodAutoText(subtitle, style: CodText.bodySm.copyWith(color: c.textMuted)),
                           ],
                         ),
                       ),

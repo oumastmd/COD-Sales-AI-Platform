@@ -176,7 +176,7 @@ class _SendButton extends StatelessWidget {
         width: CodProto.inputH,
         height: CodProto.inputH,
         decoration: BoxDecoration(color: state.hovered ? c.brandPrimaryHover : c.brandPrimary, shape: BoxShape.circle),
-        child: Center(child: CodIcon(CodIcons.send, color: c.onBrandPrimary)),
+        child: Center(child: CodIcon(CodIcons.send, color: c.onBrandPrimary, mirror: true)),
       ),
     );
   }

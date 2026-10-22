@@ -22,6 +22,7 @@ class CodButton extends StatelessWidget {
     this.size = CodButtonSize.medium,
     this.icon,
     this.trailingIcon,
+    this.mirrorIcon = false,
     this.block = false,
     this.loading = false,
     this.horizontalPadding,
@@ -38,6 +39,9 @@ class CodButton extends StatelessWidget {
 
   /// Icon after the label (« Passer à … › »); directional icons flip in right-to-left.
   final CodIcons? trailingIcon;
+
+  /// Mirrors the leading icon in right-to-left layouts (the send plane of a question's answer).
+  final bool mirrorIcon;
   final bool block;
   final bool loading;
 
@@ -84,7 +88,7 @@ class CodButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              CodIcon(icon!, size: iconSize ?? (large ? CodSize.iconMd : CodSize.iconSm), color: colors.fg),
+              CodIcon(icon!, size: iconSize ?? (large ? CodSize.iconMd : CodSize.iconSm), color: colors.fg, mirror: mirrorIcon),
               if (showLabel) const SizedBox(width: CodSpace.space2),
             ],
             if (showLabel)

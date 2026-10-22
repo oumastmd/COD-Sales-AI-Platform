@@ -177,7 +177,11 @@ class OrderCard extends ConsumerWidget {
                       child: Text(customer.city, maxLines: 1, overflow: TextOverflow.ellipsis, style: CodText.bodySm.copyWith(color: c.textMuted)),
                     ),
                     if (order.adId != null) ...[const SizedBox(width: 6), CodTag(label: l.orderAdTag, tone: CodTagTone.whatsapp)],
-                    if (stuck) ...[const SizedBox(width: 6), Flexible(child: CodTag(label: stuckLabel(l, order, now), tone: CodTagTone.danger))],
+                    // At its natural width unless the row is very narrow: the city shortens first (`grow ell`).
+                    if (stuck) ...[
+                      const SizedBox(width: 6),
+                      ConstrainedBox(constraints: const BoxConstraints(maxWidth: 190), child: CodTag(label: stuckLabel(l, order, now), tone: CodTagTone.danger)),
+                    ],
                   ],
                 ),
                 const SizedBox(height: CodSpace.space2),

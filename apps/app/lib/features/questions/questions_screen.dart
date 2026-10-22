@@ -126,6 +126,7 @@ class _SendButton extends ConsumerWidget {
     return CodButton(
       label: addCity ? l.questionSendAddCity(question.city!) : l.questionSend,
       icon: CodIcons.send,
+      mirrorIcon: true,
       size: CodButtonSize.large,
       onPressed: () => sendAnswer(context, ref, question),
     );

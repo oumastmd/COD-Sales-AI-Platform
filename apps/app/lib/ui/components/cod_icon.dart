@@ -61,10 +61,10 @@ enum CodIcons {
   photo('extra/image'),
   play('extra/play'),
   plus('plus'),
-  parcelReturn('return', directional: true),
+  parcelReturn('return'),
   ring('extra/ring'),
   search('extra/search'),
-  send('extra/send', directional: true),
+  send('extra/send'),
   set('set'),
   shield('extra/shield'),
   sliders('extra/sliders'),
@@ -72,7 +72,7 @@ enum CodIcons {
   tag('extra/tag'),
   trash('extra/trash'),
   truck('extra/truck'),
-  undo('extra/undo', directional: true),
+  undo('extra/undo'),
   user('extra/user'),
   video('extra/video'),
   voice('voice'),
@@ -100,7 +100,8 @@ enum CodIcons {
 
   final String file;
 
-  /// Mirrored in right-to-left layouts (chevrons, arrows, send, return, undo).
+  /// Mirrored in right-to-left layouts (chevrons, arrows). The prototype flips a few other glyphs on some screens only
+  /// (the send plane of a compose field): those sites ask for it with `mirror`.
   final bool directional;
 
   String get asset => 'assets/icons/$file.svg';
@@ -108,12 +109,15 @@ enum CodIcons {
 
 /// Draws a design-system icon in the current text colour (or [color]); the SVG files use a fixed ink.
 class CodIcon extends StatelessWidget {
-  const CodIcon(this.icon, {super.key, this.size = CodSize.iconMd, this.color, this.semanticLabel});
+  const CodIcon(this.icon, {super.key, this.size = CodSize.iconMd, this.color, this.semanticLabel, this.mirror = false});
 
   final CodIcons icon;
   final double size;
   final Color? color;
   final String? semanticLabel;
+
+  /// Mirrored in right-to-left layouts even when the glyph is not directional by itself (`class="dir"` in the prototype).
+  final bool mirror;
 
   @override
   Widget build(BuildContext context) {
@@ -126,7 +130,7 @@ class CodIcon extends StatelessWidget {
       semanticsLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
     );
-    if (icon.directional && Directionality.of(context) == TextDirection.rtl) {
+    if ((icon.directional || mirror) && Directionality.of(context) == TextDirection.rtl) {
       svg = Transform.flip(flipX: true, child: svg);
     }
     return svg;

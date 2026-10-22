@@ -136,6 +136,21 @@ void main() {
     expect(find.text(fr('Projection fin octobre : environ 1 302 DH, sous le budget.')), findsOneWidget);
   });
 
+  testWidgets('parcours 10: the cost of a conversation, the cost of an order, then the costs with the free share', (tester) async {
+    final container = await pumpCodApp(tester);
+    await goTo(tester, container, '/conversations/c12');
+    expect(find.text(fr('Coût : 0,21 DH')), findsOneWidget, reason: 'the cost ticket of the conversation');
+
+    await goTo(tester, container, '/commandes/1048');
+    expect(find.text(fr('Coût de cette commande : 1,79 DH')), findsOneWidget, reason: 'the cost of the order, AI and WhatsApp');
+
+    await goTo(tester, container, '/couts');
+    expect(find.text('PAR COMMANDE'), findsOneWidget);
+    expect(find.text('PAR CONVERSATION'), findsOneWidget);
+    expect(find.text(fr('86 % gratuites')), findsOneWidget, reason: 'the share of WhatsApp messages that cost nothing');
+    expect(find.text(fr('14 % payantes')), findsOneWidget);
+  });
+
   testWidgets('a costly conversation opens', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/couts');

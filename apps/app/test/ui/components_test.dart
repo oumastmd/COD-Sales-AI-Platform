@@ -212,6 +212,16 @@ void main() {
     expect(find.descendant(of: find.byType(CodIcon).last, matching: find.byType(Transform)), findsNothing);
   });
 
+  testWidgets('the send plane is mirrored only where the prototype mirrors it', (tester) async {
+    await pumpCod(
+      tester,
+      const Row(children: [CodIcon(CodIcons.send), CodIcon(CodIcons.send, mirror: true)]),
+      direction: TextDirection.rtl,
+    );
+    expect(find.descendant(of: find.byType(CodIcon).first, matching: find.byType(Transform)), findsNothing);
+    expect(find.descendant(of: find.byType(CodIcon).last, matching: find.byType(Transform)), findsOneWidget);
+  });
+
   group('CodToastController', () {
     test('keeps one toast, closes it after its duration and runs the action once', () async {
       final container = ProviderContainer();

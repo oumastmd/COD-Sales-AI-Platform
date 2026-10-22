@@ -160,7 +160,7 @@ class _SellerFooterState extends ConsumerState<_SellerFooter> {
                   width: CodProto.inputH,
                   height: CodProto.inputH,
                   decoration: BoxDecoration(color: c.brandPrimary, shape: BoxShape.circle),
-                  child: Center(child: CodIcon(CodIcons.send, color: c.onBrandPrimary)),
+                  child: Center(child: CodIcon(CodIcons.send, color: c.onBrandPrimary, mirror: true)),
                 ),
               ),
             ),
