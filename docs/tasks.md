@@ -7,7 +7,7 @@
 
 **La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
 
-En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 3 terminées, étape 4 en cours (Accueil, Conversations, Questions de l'IA faits)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
+En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 3 terminées, étape 4 en cours (Accueil, Conversations, Questions de l'IA, Validation faits)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
 
 ## ✅ Terminé
 
@@ -53,6 +53,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 21/10/2026 | M5 · étape 4a (Accueil) | Écran d'accueil complet : salutation et date, carte « L’IA répond » avec pause, « À faire maintenant » (questions, commandes à valider, demandes à traiter, question la plus ancienne), activité récente, chiffres du jour avec courbes, coût du jour et jauge de budget, raccourcis ; chaque tuile ouvre son écran (parcours 11) ; 71 tests au vert |
 | 21/10/2026 | M5 · étape 4b (Conversations) | Liste (recherche, 7 filtres avec compteurs, pastilles de mode, publicité, commande) et conversation (publicité d'origine, coût, langue, commande ; messages texte avec traduction, vocal avec transcription, photo, récapitulatif, lignes système, « Pourquoi cette réponse ? », indicateur de frappe ; pied selon qui répond) ; bureau en deux volets, mobile en deux écrans ; lecture à l'ouverture ; parcours 6 (prendre la main, écrire, rendre la main) ; états de liste (chargement, vide, erreur) ; 85 tests au vert |
 | 22/10/2026 | M5 · étape 4c (Questions de l'IA) | Pile de questions (position, points, précédente / suivante), carte (raison, cliente, citation et traduction, résumé, réponse de l'IA bloquée avec la phrase barrée, ajout de ville avec tarif et délai, réclamation), suggestions, réponse, aperçu « Ce que la cliente recevra », « Retenir pour toutes » ou « Cas particulier » ; l'envoi écrit dans la conversation, ajoute à « Ce que l'IA a appris » et à « Villes et livraison » ; parcours 1 et 3 ; états vide, chargement, erreur ; 97 tests au vert |
+| 22/10/2026 | M5 · étape 4d (Validation) | Une commande à la fois, la plus ancienne d'abord (celles remises à plus tard passent après), avec cartes empilées derrière ; vérifications (téléphone valide, ville connue et livraison, première commande, adresse), articles et total ; sur bureau la conversation à côté de la carte ; « Valider la commande » envoie la carte au loin, confirme à la cliente dans la conversation et propose « Annuler » pendant 5 s ; « Plus tard » ; « Annuler la commande » ; état « Tout est validé » ; parcours 2 ; 106 tests au vert |
 
 ## ⏳ À faire
 
@@ -73,7 +74,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | **M2** | Backend WhatsApp | Webhook (signature, idempotence), file pg-boss, enregistrement, médias, envoi, statuts avec coût réel |
 | **M3** | Agent IA | Couche IA, contexte en cache, outils, contrôle avant envoi, regroupement, transcription, bac à sable |
 | **M4** | Banc d'essai | 60 à 80 scénarios relus par le vendeur, lanceur, benchmark, choix du modèle |
-| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 3 faites, étape 4 en cours (Accueil, Conversations, Questions de l'IA faits ; restent Validation, Commandes) |
+| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 3 faites, étape 4 en cours (Accueil, Conversations, Questions de l'IA, Validation faits ; reste Commandes) |
 | **M6** | Escalade et apprentissage | Escalade, notification, secours WhatsApp, horaires calmes, retenir pour toutes, base de connaissances |
 | **M7** | Commandes et livraison | Cycle de vie, validation, stock, doublons, livreurs, export, intégration du livreur |
 | **M8** | Production | Vérification Meta, numéro dédié, templates, Supabase Pro, Railway, Sentry, revue de sécurité, lancement progressif |

@@ -910,5 +910,139 @@
       }
     }
   },
-  "actionSee": "Voir"
+  "actionSee": "Voir",
+  "validationLeft": "{count, plural, =1{1 restante} other{{count} restantes}}",
+  "@validationLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationDoneTitle": "Tout est validé.",
+  "validationDoneText": "Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.",
+  "validationSeeOrders": "Voir les commandes",
+  "validationConfirmedBy": "#{id} · confirmée par la cliente {ago}",
+  "@validationConfirmedBy": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "validationCheckPhone": "Téléphone valide · {phone}",
+  "@validationCheckPhone": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "validationCheckCity": "Ville connue · {city} · {fee} · {delay}",
+  "@validationCheckCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "validationFreeShipping": "livraison offerte",
+  "validationCheckCityMissing": "Ville hors tableau",
+  "validationCheckStock": "Variantes en stock · montants vérifiés par le contrôle",
+  "validationCheckRecap": "Récapitulatif confirmé par la cliente dans WhatsApp",
+  "validationCheckOther": "Autre commande en cours pour cette cliente",
+  "validationCheckFirst": "Première commande de cette cliente",
+  "validationAddress": "{street} · {city}",
+  "@validationAddress": {
+    "placeholders": {
+      "street": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "validationAddressDefault": "Adresse complète dans le récapitulatif",
+  "validationReread": "Relire la conversation",
+  "validationCta": "Valider la commande",
+  "validationLater": "Plus tard",
+  "validationCancel": "Annuler la commande",
+  "validationConvWith": "Conversation avec {name}",
+  "@validationConvWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "validationConvFromAd": "Venue de la pub « {ad} » · {language}",
+  "@validationConvFromAd": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "validationConvNoWhatsapp": "Commande créée hors WhatsApp",
+  "validationOpen": "Ouvrir",
+  "validationWhoCustomer": "Cliente · ",
+  "validationWhoAi": "IA · ",
+  "validationWhoSeller": "Vous · ",
+  "validationVoiceText": "Vocal {duration} : « {transcript} »",
+  "@validationVoiceText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "transcript": {
+        "type": "String"
+      }
+    }
+  },
+  "validationPhotoText": "Photo envoyée · {caption}",
+  "@validationPhotoText": {
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "validationRecapText": "Récapitulatif · total {total} · {address}",
+  "@validationRecapText": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "toastValidated": "Commande validée. La cliente a été prévenue.",
+  "toastUndo": "Annuler",
+  "toastValidationUndone": "Validation annulée. La commande attend de nouveau.",
+  "toastOrderStatus": "#{id} · {status}",
+  "@toastOrderStatus": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  }
 }

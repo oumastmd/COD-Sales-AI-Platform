@@ -9,6 +9,12 @@ extension AppNavigation on BuildContext {
   /// A tab or sidebar entry: starts a new history (`tab()` in the prototype).
   void openTab(AppScreen screen) => go(screen.location());
 
+  /// `back()` of the prototype: the screen before this one, or home when there is none.
+  void goBack() {
+    final router = GoRouter.of(this);
+    router.canPop() ? router.pop() : go(AppScreen.home.location());
+  }
+
   /// A screen opened from another (`go()` in the prototype): the back arrow returns here.
   void openScreen(AppScreen screen, [Object? id]) => push(screen.location(id));
 }

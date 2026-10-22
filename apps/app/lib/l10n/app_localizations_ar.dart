@@ -1313,4 +1313,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get actionSee => 'Voir';
+
+  @override
+  String validationLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count restantes',
+      one: '1 restante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get validationDoneTitle => 'Tout est validé.';
+
+  @override
+  String get validationDoneText =>
+      'Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.';
+
+  @override
+  String get validationSeeOrders => 'Voir les commandes';
+
+  @override
+  String validationConfirmedBy(int id, String ago) {
+    return '#$id · confirmée par la cliente $ago';
+  }
+
+  @override
+  String validationCheckPhone(String phone) {
+    return 'Téléphone valide · $phone';
+  }
+
+  @override
+  String validationCheckCity(String city, String fee, String delay) {
+    return 'Ville connue · $city · $fee · $delay';
+  }
+
+  @override
+  String get validationFreeShipping => 'livraison offerte';
+
+  @override
+  String get validationCheckCityMissing => 'Ville hors tableau';
+
+  @override
+  String get validationCheckStock =>
+      'Variantes en stock · montants vérifiés par le contrôle';
+
+  @override
+  String get validationCheckRecap =>
+      'Récapitulatif confirmé par la cliente dans WhatsApp';
+
+  @override
+  String get validationCheckOther =>
+      'Autre commande en cours pour cette cliente';
+
+  @override
+  String get validationCheckFirst => 'Première commande de cette cliente';
+
+  @override
+  String validationAddress(String street, String city) {
+    return '$street · $city';
+  }
+
+  @override
+  String get validationAddressDefault =>
+      'Adresse complète dans le récapitulatif';
+
+  @override
+  String get validationReread => 'Relire la conversation';
+
+  @override
+  String get validationCta => 'تأكيد الطلب';
+
+  @override
+  String get validationLater => 'Plus tard';
+
+  @override
+  String get validationCancel => 'Annuler la commande';
+
+  @override
+  String validationConvWith(String name) {
+    return 'Conversation avec $name';
+  }
+
+  @override
+  String validationConvFromAd(String ad, String language) {
+    return 'Venue de la pub « $ad » · $language';
+  }
+
+  @override
+  String get validationConvNoWhatsapp => 'Commande créée hors WhatsApp';
+
+  @override
+  String get validationOpen => 'Ouvrir';
+
+  @override
+  String get validationWhoCustomer => 'Cliente · ';
+
+  @override
+  String get validationWhoAi => 'IA · ';
+
+  @override
+  String get validationWhoSeller => 'Vous · ';
+
+  @override
+  String validationVoiceText(String duration, String transcript) {
+    return 'Vocal $duration : « $transcript »';
+  }
+
+  @override
+  String validationPhotoText(String caption) {
+    return 'Photo envoyée · $caption';
+  }
+
+  @override
+  String validationRecapText(String total, String address) {
+    return 'Récapitulatif · total $total · $address';
+  }
+
+  @override
+  String get toastValidated => 'Commande validée. La cliente a été prévenue.';
+
+  @override
+  String get toastUndo => 'Annuler';
+
+  @override
+  String get toastValidationUndone =>
+      'Validation annulée. La commande attend de nouveau.';
+
+  @override
+  String toastOrderStatus(int id, String status) {
+    return '#$id · $status';
+  }
 }

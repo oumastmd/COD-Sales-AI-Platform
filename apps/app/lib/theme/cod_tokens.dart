@@ -76,6 +76,9 @@ abstract final class CodProto {
   static const double tabIconH = 30;
   static const double tabMinH = 52;
   static const double tabBarBottom = 20;
+
+  /// A validated order's card leaves the screen in 380 ms (`fly`).
+  static const Duration flyAway = Duration(milliseconds: 380);
 }
 
 /// Elevations (shadow-1..3) and the keyboard focus ring, per theme brightness.

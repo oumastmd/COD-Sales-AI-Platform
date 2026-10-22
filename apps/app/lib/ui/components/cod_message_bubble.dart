@@ -10,7 +10,7 @@ enum CodMessageSide { incoming, ai, seller }
 /// Chat message (`msg`): sender line, bubble, delivery line, and anything that hangs under it (« Pourquoi cette réponse ? »).
 /// Incoming messages sit at the start and outgoing ones at the end; the bubble's tail corner follows the side.
 class CodMessageBubble extends StatelessWidget {
-  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below});
+  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below, this.compact = false});
 
   final CodMessageSide side;
   final Widget child;
@@ -19,6 +19,9 @@ class CodMessageBubble extends StatelessWidget {
   final String? who;
   final Widget? meta;
   final Widget? below;
+
+  /// Small version for a conversation preview: 14 px text, up to 88 % of the width, no entrance animation.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +42,9 @@ class CodMessageBubble extends StatelessWidget {
       builder: (context, constraints) => Align(
         alignment: incoming ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (context.isDesktop ? 0.62 : 0.84)),
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (compact ? 0.88 : (context.isDesktop ? 0.62 : 0.84))),
           child: _MessageEnter(
+            enabled: !compact,
             child: Column(
               crossAxisAlignment: incoming ? CrossAxisAlignment.start : CrossAxisAlignment.end,
               mainAxisSize: MainAxisSize.min,
@@ -71,7 +75,7 @@ class CodMessageBubble extends StatelessWidget {
                     border: incoming ? Border.all(color: c.border) : null,
                   ),
                   child: DefaultTextStyle.merge(
-                    style: CodText.bodyLg.copyWith(color: c.text),
+                    style: (compact ? CodText.body.copyWith(fontSize: 14, height: 20 / 14) : CodText.bodyLg).copyWith(color: c.text),
                     child: child,
                   ),
                 ),
@@ -92,13 +96,14 @@ class CodMessageBubble extends StatelessWidget {
 
 /// A new message rises 10 px and fades in (`msgIn`, 320 ms); nothing moves when animations are reduced.
 class _MessageEnter extends StatelessWidget {
-  const _MessageEnter({required this.child});
+  const _MessageEnter({required this.child, this.enabled = true});
 
   final Widget child;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
+    if (!enabled || MediaQuery.disableAnimationsOf(context)) return child;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: CodMotion.durationSlow,

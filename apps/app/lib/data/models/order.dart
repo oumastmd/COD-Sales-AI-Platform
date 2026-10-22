@@ -106,6 +106,7 @@ class Order {
     this.adId,
     this.courierId,
     this.note = '',
+    this.address,
     required this.fee,
     required this.total,
     required this.aiCost,
@@ -124,6 +125,9 @@ class Order {
 
   /// Why the order is off the normal path (courier remark, cancellation reason…).
   final String note;
+
+  /// Street address given in the conversation; null when the order only has the one in the recap.
+  final String? address;
 
   /// Delivery fee in dirhams (0 when offered).
   final int fee;
@@ -146,6 +150,7 @@ class Order {
     adId: adId,
     courierId: courierId ?? this.courierId,
     note: note,
+    address: address,
     fee: fee,
     total: total,
     aiCost: aiCost,

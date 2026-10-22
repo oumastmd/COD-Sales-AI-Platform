@@ -23,6 +23,7 @@ class CodButton extends StatelessWidget {
     this.icon,
     this.block = false,
     this.loading = false,
+    this.horizontalPadding,
   });
 
   final String label;
@@ -32,6 +33,10 @@ class CodButton extends StatelessWidget {
   final CodIcons? icon;
   final bool block;
   final bool loading;
+
+  /// Side padding replacing the size's own: 0 for a text link that lines up with the content next to it,
+  /// less for a long label in a narrow cell.
+  final double? horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +48,12 @@ class CodButton extends StatelessWidget {
       CodButtonSize.medium => CodText.label,
       CodButtonSize.large => CodText.label.copyWith(fontSize: 16, height: 1.375),
     };
-    final padding = switch (size) {
+    final sidePadding = switch (size) {
       CodButtonSize.small => CodSpace.space3,
       CodButtonSize.medium => CodSpace.space4,
       CodButtonSize.large => CodSpace.space6,
     };
+    final padding = horizontalPadding ?? sidePadding;
     final enabled = onPressed != null && !loading;
 
     return CodPressable(

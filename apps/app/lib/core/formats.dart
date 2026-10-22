@@ -25,6 +25,9 @@ String fmtNum(num n) {
 /// Amount in dirhams: `129 DH`, `1 500 DH`.
 String dh(num n) => '${fmtNum(n)}${nbsp}DH';
 
+/// Delivery delay: `24 h`, `72 h`.
+String deliveryLabel(int hours) => '$hours${nbsp}h';
+
 /// Amount in dirhams with two decimals and no grouping: `1,35 DH`.
 String dh2(num n) => '${n.toStringAsFixed(2).replaceAll('.', ',')}${nbsp}DH';
 

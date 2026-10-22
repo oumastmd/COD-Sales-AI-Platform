@@ -2359,6 +2359,204 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir'**
   String get actionSee;
+
+  /// No description provided for @validationLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 restante} other{{count} restantes}}'**
+  String validationLeft(int count);
+
+  /// No description provided for @validationDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est validé.'**
+  String get validationDoneTitle;
+
+  /// No description provided for @validationDoneText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.'**
+  String get validationDoneText;
+
+  /// No description provided for @validationSeeOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les commandes'**
+  String get validationSeeOrders;
+
+  /// No description provided for @validationConfirmedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · confirmée par la cliente {ago}'**
+  String validationConfirmedBy(int id, String ago);
+
+  /// No description provided for @validationCheckPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone valide · {phone}'**
+  String validationCheckPhone(String phone);
+
+  /// No description provided for @validationCheckCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville connue · {city} · {fee} · {delay}'**
+  String validationCheckCity(String city, String fee, String delay);
+
+  /// No description provided for @validationFreeShipping.
+  ///
+  /// In fr, this message translates to:
+  /// **'livraison offerte'**
+  String get validationFreeShipping;
+
+  /// No description provided for @validationCheckCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville hors tableau'**
+  String get validationCheckCityMissing;
+
+  /// No description provided for @validationCheckStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes en stock · montants vérifiés par le contrôle'**
+  String get validationCheckStock;
+
+  /// No description provided for @validationCheckRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif confirmé par la cliente dans WhatsApp'**
+  String get validationCheckRecap;
+
+  /// No description provided for @validationCheckOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre commande en cours pour cette cliente'**
+  String get validationCheckOther;
+
+  /// No description provided for @validationCheckFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première commande de cette cliente'**
+  String get validationCheckFirst;
+
+  /// No description provided for @validationAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{street} · {city}'**
+  String validationAddress(String street, String city);
+
+  /// No description provided for @validationAddressDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse complète dans le récapitulatif'**
+  String get validationAddressDefault;
+
+  /// No description provided for @validationReread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relire la conversation'**
+  String get validationReread;
+
+  /// No description provided for @validationCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la commande'**
+  String get validationCta;
+
+  /// No description provided for @validationLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get validationLater;
+
+  /// No description provided for @validationCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la commande'**
+  String get validationCancel;
+
+  /// No description provided for @validationConvWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation avec {name}'**
+  String validationConvWith(String name);
+
+  /// No description provided for @validationConvFromAd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Venue de la pub « {ad} » · {language}'**
+  String validationConvFromAd(String ad, String language);
+
+  /// No description provided for @validationConvNoWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande créée hors WhatsApp'**
+  String get validationConvNoWhatsapp;
+
+  /// No description provided for @validationOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get validationOpen;
+
+  /// No description provided for @validationWhoCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente · '**
+  String get validationWhoCustomer;
+
+  /// No description provided for @validationWhoAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA · '**
+  String get validationWhoAi;
+
+  /// No description provided for @validationWhoSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous · '**
+  String get validationWhoSeller;
+
+  /// No description provided for @validationVoiceText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal {duration} : « {transcript} »'**
+  String validationVoiceText(String duration, String transcript);
+
+  /// No description provided for @validationPhotoText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo envoyée · {caption}'**
+  String validationPhotoText(String caption);
+
+  /// No description provided for @validationRecapText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif · total {total} · {address}'**
+  String validationRecapText(String total, String address);
+
+  /// No description provided for @toastValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée. La cliente a été prévenue.'**
+  String get toastValidated;
+
+  /// No description provided for @toastUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get toastUndo;
+
+  /// No description provided for @toastValidationUndone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation annulée. La commande attend de nouveau.'**
+  String get toastValidationUndone;
+
+  /// No description provided for @toastOrderStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · {status}'**
+  String toastOrderStatus(int id, String status);
 }
 
 class _AppLocalizationsDelegate

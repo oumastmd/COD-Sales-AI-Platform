@@ -34,5 +34,6 @@
   "homeDayCost": "تكلفة اليوم",
   "convGiveBack": "إرجاعها للمساعد",
   "convTakeOver": "تولّي المحادثة",
-  "questionSend": "إرسال للزبونة"
+  "questionSend": "إرسال للزبونة",
+  "validationCta": "تأكيد الطلب"
 }

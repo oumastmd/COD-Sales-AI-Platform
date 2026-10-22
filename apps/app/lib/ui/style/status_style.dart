@@ -84,3 +84,15 @@ CodAvatarTone avatarTone(int hue) => _avatarTones[hue % _avatarTones.length];
     ActivityKind.sellerValidated => (icon: CodIcons.check, tone: me),
   };
 }
+
+/// Text and background colours of a customer's avatar (the same 7 hues as [avatarTone]).
+Tone avatarColors(CodColors c, int hue) => switch (avatarTone(hue)) {
+  CodAvatarTone.confirmed => (fg: c.statusConfirmed, bg: c.statusConfirmedSoft),
+  CodAvatarTone.toValidate => (fg: c.statusToValidate, bg: c.statusToValidateSoft),
+  CodAvatarTone.preparing => (fg: c.statusPreparing, bg: c.statusPreparingSoft),
+  CodAvatarTone.shipped => (fg: c.statusShipped, bg: c.statusShippedSoft),
+  CodAvatarTone.paid => (fg: c.statusPaid, bg: c.statusPaidSoft),
+  CodAvatarTone.unreachable => (fg: c.statusUnreachable, bg: c.statusUnreachableSoft),
+  CodAvatarTone.postponed => (fg: c.statusPostponed, bg: c.statusPostponedSoft),
+  CodAvatarTone.duplicate => (fg: c.statusDuplicate, bg: c.statusDuplicateSoft),
+};
