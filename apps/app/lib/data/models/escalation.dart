@@ -63,6 +63,17 @@ class Escalation {
   final BlockedDraft? blockedDraft;
 
   static const sandboxConversationId = 'sandbox';
+
+  /// What the customer receives for the seller's [text]: the AI's adaptation when it is one of the suggestions,
+  /// otherwise the text itself (the real AI adapts it to the customer's language).
+  String adaptedReply(String text) {
+    for (final suggestion in suggestions) {
+      if (suggestion.text == text) return suggestion.adapted;
+    }
+    return text;
+  }
+
+  bool isSuggestion(String text) => suggestions.any((s) => s.text == text);
 }
 
 enum HumanRequestKind { complaint, exchange, productReturn }

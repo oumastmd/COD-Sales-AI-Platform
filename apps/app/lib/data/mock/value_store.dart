@@ -18,9 +18,11 @@ class ValueStore<T> {
   void update(T Function(T current) change) => value = change(_value);
 
   Stream<T> watch() => Stream<T>.multi((listener) {
-    listener.add(_value);
+    // Subscribe and register the cancellation before the first value: a listener that cancels while
+    // receiving it (`first`) must not leave the subscription behind.
     final subscription = _changes.stream.listen(listener.add, onDone: listener.close);
     listener.onCancel = subscription.cancel;
+    listener.add(_value);
   });
 
   Future<void> close() => _changes.close();

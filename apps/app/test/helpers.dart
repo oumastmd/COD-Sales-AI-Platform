@@ -5,6 +5,7 @@ import 'package:cod_sales_app/l10n/app_localizations.dart';
 import 'package:cod_sales_app/theme/cod_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Pumps [child] inside the COD theme, French localizations and a ProviderScope.
@@ -73,3 +74,11 @@ String fr(String text) => text
     .replaceAll(RegExp(r'«[  ]'), '« ')
     .replaceAllMapped(RegExp(r'(\d)[  ](DH|s|h|min|pts|j)\b'), (m) => '${m[1]} ${m[2]}')
     .replaceAllMapped(RegExp(r'(\d)[  ](\d{3})\b'), (m) => '${m[1]} ${m[2]}');
+
+/// Current value of a repository stream: listens to it, lets the first value arrive, and reads it.
+/// (Awaiting `.first` on the stream itself leaves a widget test hanging at teardown.)
+Future<T> latest<T>(WidgetTester tester, ProviderContainer container, ProviderListenable<AsyncValue<T>> provider) async {
+  container.listen(provider, (previous, next) {});
+  await settle(tester);
+  return container.read(provider).requireValue;
+}

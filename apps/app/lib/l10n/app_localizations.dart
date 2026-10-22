@@ -2137,6 +2137,228 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L’IA reprend la conversation.'**
   String get toastHandedBack;
+
+  /// No description provided for @questionsPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} en attente'**
+  String questionsPending(int count);
+
+  /// No description provided for @questionsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les questions.'**
+  String get questionsLoadError;
+
+  /// No description provided for @questionsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune question en attente.'**
+  String get questionsEmptyTitle;
+
+  /// No description provided for @questionsEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.'**
+  String get questionsEmptyText;
+
+  /// No description provided for @questionsSeeLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ce que l’IA a appris'**
+  String get questionsSeeLearned;
+
+  /// No description provided for @questionPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question {pos} sur {count}'**
+  String questionPosition(int pos, int count);
+
+  /// No description provided for @questionPrev.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question précédente'**
+  String get questionPrev;
+
+  /// No description provided for @questionNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question suivante'**
+  String get questionNext;
+
+  /// No description provided for @questionSeeConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la conversation'**
+  String get questionSeeConversation;
+
+  /// No description provided for @questionWrote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente a écrit'**
+  String get questionWrote;
+
+  /// No description provided for @questionSandboxCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente test (bac à sable)'**
+  String get questionSandboxCustomer;
+
+  /// No description provided for @questionBlockedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de l’IA bloquée avant envoi'**
+  String get questionBlockedTitle;
+
+  /// No description provided for @questionBlockedWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.'**
+  String questionBlockedWord(String word);
+
+  /// No description provided for @questionManageBanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer les phrases interdites'**
+  String get questionManageBanned;
+
+  /// No description provided for @questionCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} n’est pas dans votre tableau des villes.'**
+  String questionCityMissing(String city);
+
+  /// No description provided for @questionCityFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif de livraison'**
+  String get questionCityFee;
+
+  /// No description provided for @questionCityFeeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get questionCityFeeLabel;
+
+  /// No description provided for @questionCityDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai'**
+  String get questionCityDelay;
+
+  /// No description provided for @questionCityAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {city} au tableau des villes en envoyant'**
+  String questionCityAdd(String city);
+
+  /// No description provided for @questionComplaintNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande reste aussi dans « À traiter par un humain ».'**
+  String get questionComplaintNote;
+
+  /// No description provided for @questionYourReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse'**
+  String get questionYourReply;
+
+  /// No description provided for @questionReplyPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez en français, l’IA l’adapte à la cliente.'**
+  String get questionReplyPlaceholder;
+
+  /// No description provided for @questionPreviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que la cliente recevra'**
+  String get questionPreviewTitle;
+
+  /// No description provided for @questionPreviewAdapted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adapté par l’IA à la langue et au ton de la cliente.'**
+  String get questionPreviewAdapted;
+
+  /// No description provided for @questionPreviewWillAdapt.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.'**
+  String get questionPreviewWillAdapt;
+
+  /// No description provided for @questionRememberTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA doit-elle retenir cette réponse ?'**
+  String get questionRememberTitle;
+
+  /// No description provided for @questionRememberAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenir pour toutes les clientes'**
+  String get questionRememberAll;
+
+  /// No description provided for @questionParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cas particulier'**
+  String get questionParticular;
+
+  /// No description provided for @questionScopeGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.'**
+  String get questionScopeGeneral;
+
+  /// No description provided for @questionScopeParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.'**
+  String get questionScopeParticular;
+
+  /// No description provided for @questionSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à la cliente'**
+  String get questionSend;
+
+  /// No description provided for @questionSendAddCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {city} et répondre'**
+  String questionSendAddCity(String city);
+
+  /// No description provided for @questionNeedText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez une réponse ou choisissez une suggestion.'**
+  String get questionNeedText;
+
+  /// No description provided for @questionSentGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée. L’IA la retient pour toutes les clientes.'**
+  String get questionSentGeneral;
+
+  /// No description provided for @questionSentParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à la cliente.'**
+  String get questionSentParticular;
+
+  /// No description provided for @questionCityAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} ajoutée aux villes.'**
+  String questionCityAdded(String city);
+
+  /// No description provided for @actionSee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get actionSee;
 }
 
 class _AppLocalizationsDelegate

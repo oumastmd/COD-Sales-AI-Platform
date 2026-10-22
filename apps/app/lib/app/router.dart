@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/conversations/conversations_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/questions/questions_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../theme/cod_theme.dart';
@@ -39,6 +40,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
 Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.home => const HomeScreen(),
+  AppScreen.questions => QuestionsScreen(questionId: state.uri.queryParameters['id']),
   AppScreen.conversations => const ConversationsScreen(),
   AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
   AppScreen.more => const MoreScreen(),

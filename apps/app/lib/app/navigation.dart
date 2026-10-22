@@ -19,9 +19,14 @@ AppScreen currentScreen(GoRouter router) => AppScreen.values.asNameMap()[router.
 /// Opens what a line of activity, a notification or a toast action points to (`follow()` in the prototype).
 void followTarget(BuildContext context, NavTarget target) => switch (target) {
   ConversationTarget(:final conversationId) => context.openConversation(conversationId),
-  EscalationTarget() => context.openScreen(AppScreen.questions),
+  EscalationTarget(:final escalationId) => context.openQuestion(escalationId),
   OrderTarget(:final orderId) => context.openScreen(AppScreen.order, orderId),
 };
+
+extension QuestionNavigation on BuildContext {
+  /// Opens « Questions de l’IA » on the question [id] (`openEsc`), or on the first one.
+  void openQuestion([String? id]) => push(id == null ? AppScreen.questions.location() : '${AppScreen.questions.location()}?id=$id');
+}
 
 extension ConversationNavigation on BuildContext {
   /// Opens a conversation (`openConv`): replaces the one shown when already in the conversations area

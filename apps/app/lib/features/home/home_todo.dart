@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
@@ -14,6 +13,7 @@ import '../../ui/components/cod_card.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_icon_avatar.dart';
 import '../../ui/components/cod_pill.dart';
+import '../../ui/components/cod_ring_bubble.dart';
 import '../../ui/components/cod_section_header.dart';
 import '../../ui/labels/enum_labels.dart';
 import '../../ui/labels/time_labels.dart';
@@ -222,39 +222,23 @@ class _NextQuestion extends ConsumerWidget {
   }
 }
 
-/// « Tout est à jour. » with the ring-bubble drawing (inline in the prototype).
+/// « Tout est à jour. » with the ring-bubble drawing.
 class _AllClear extends StatelessWidget {
   const _AllClear();
-
-  static String _hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
 
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    final svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M18 18a10 10 0 0 1 10-10h64a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10H50l-16 14V64h-6a10 10 0 0 1-10-10z" stroke="${_hex(c.borderStrong)}" stroke-width="2"/>'
-        '<path d="M48 39a12 12 0 1 0 24 0a12 12 0 1 0-24 0" stroke="${_hex(c.ai)}" stroke-width="2.5"/>'
-        '<path d="M55 20h10l3 4-8 6-8-6z" stroke="${_hex(c.accent)}" stroke-width="2" fill="${_hex(c.accentSoft)}"/>'
-        '</svg>';
     return CodCard(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
       child: Column(
         children: [
-          ExcludeSemantics(child: SvgPicture.string(svg, width: 120, height: 90)),
+          const CodRingBubble(),
           const SizedBox(height: 10),
-          Text(
-            l.homeAllClearTitle,
-            textAlign: TextAlign.center,
-            style: CodText.titleSm.copyWith(color: c.text),
-          ),
+          Text(l.homeAllClearTitle, textAlign: TextAlign.center, style: CodText.titleSm.copyWith(color: c.text)),
           const SizedBox(height: 10),
-          Text(
-            l.homeAllClearText,
-            textAlign: TextAlign.center,
-            style: CodText.bodySm.copyWith(color: c.textMuted),
-          ),
+          Text(l.homeAllClearText, textAlign: TextAlign.center, style: CodText.bodySm.copyWith(color: c.textMuted)),
         ],
       ),
     );

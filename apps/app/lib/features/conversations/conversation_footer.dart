@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_state.dart';
 import '../../app/navigation.dart';
-import '../../app/screens.dart';
 import '../../data/models/conversation.dart';
 import '../../data/providers.dart';
 import '../../data/streams.dart';
@@ -16,7 +15,6 @@ import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_pulse.dart';
 import '../../ui/components/cod_text_field.dart';
 import '../../ui/components/cod_toast.dart';
-import '../questions/question_selection.dart';
 
 /// Bottom of a conversation: what the seller can do depends on who is answering.
 class ConversationFooter extends ConsumerWidget {
@@ -78,8 +76,8 @@ class ConversationFooter extends ConsumerWidget {
                 label: l.homeAnswer,
                 icon: CodIcons.send,
                 onPressed: () {
-                  ref.read(selectedQuestionConversationProvider.notifier).set(conversation.id);
-                  context.openScreen(AppScreen.questions);
+                  final question = ref.read(escalationsProvider).value?.where((e) => e.conversationId == conversation.id).firstOrNull;
+                  context.openQuestion(question?.id);
                 },
               ),
             ],

@@ -10,7 +10,7 @@ enum CodAvatarTone { confirmed, toValidate, preparing, shipped, paid, unreachabl
 /// [tiny] (18 px) marks the sender line above AI messages.
 enum CodAvatarSize { tiny, small, medium, large }
 
-enum _AvatarKind { customer, ai, seller }
+enum _AvatarKind { customer, ai, seller, neutral }
 
 /// Round avatar: customer initials, the AI (ring-bubble symbol on `ai`) or the seller.
 class CodAvatar extends StatelessWidget {
@@ -30,6 +30,12 @@ class CodAvatar extends StatelessWidget {
 
   const CodAvatar.seller({super.key, required String this.initials, this.size = CodAvatarSize.medium})
       : _kind = _AvatarKind.seller,
+        tone = null,
+        whatsapp = false;
+
+  /// A test customer (sandbox): sunken background, muted initials.
+  const CodAvatar.neutral({super.key, required String this.initials, this.size = CodAvatarSize.medium})
+      : _kind = _AvatarKind.neutral,
         tone = null,
         whatsapp = false;
 
@@ -53,6 +59,7 @@ class CodAvatar extends StatelessWidget {
     final (Color bg, Color fg) = switch (_kind) {
       _AvatarKind.ai => (c.ai, c.onAi),
       _AvatarKind.seller => (c.brandPrimary, c.onBrandPrimary),
+      _AvatarKind.neutral => (c.surfaceSunken, c.textMuted),
       _AvatarKind.customer => _toneColors(c, tone!),
     };
     return SizedBox.square(

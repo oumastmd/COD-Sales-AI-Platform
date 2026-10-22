@@ -1179,4 +1179,138 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toastHandedBack => 'L’IA reprend la conversation.';
+
+  @override
+  String questionsPending(int count) {
+    return '$count en attente';
+  }
+
+  @override
+  String get questionsLoadError => 'Impossible de charger les questions.';
+
+  @override
+  String get questionsEmptyTitle => 'Aucune question en attente.';
+
+  @override
+  String get questionsEmptyText =>
+      'L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.';
+
+  @override
+  String get questionsSeeLearned => 'Voir ce que l’IA a appris';
+
+  @override
+  String questionPosition(int pos, int count) {
+    return 'Question $pos sur $count';
+  }
+
+  @override
+  String get questionPrev => 'Question précédente';
+
+  @override
+  String get questionNext => 'Question suivante';
+
+  @override
+  String get questionSeeConversation => 'Voir la conversation';
+
+  @override
+  String get questionWrote => 'La cliente a écrit';
+
+  @override
+  String get questionSandboxCustomer => 'Cliente test (bac à sable)';
+
+  @override
+  String get questionBlockedTitle => 'Réponse de l’IA bloquée avant envoi';
+
+  @override
+  String questionBlockedWord(String word) {
+    return 'Phrase interdite : « $word ». La cliente n’a rien reçu de faux.';
+  }
+
+  @override
+  String get questionManageBanned => 'Gérer les phrases interdites';
+
+  @override
+  String questionCityMissing(String city) {
+    return '$city n’est pas dans votre tableau des villes.';
+  }
+
+  @override
+  String get questionCityFee => 'Tarif de livraison';
+
+  @override
+  String get questionCityFeeLabel => 'Tarif';
+
+  @override
+  String get questionCityDelay => 'Délai';
+
+  @override
+  String questionCityAdd(String city) {
+    return 'Ajouter $city au tableau des villes en envoyant';
+  }
+
+  @override
+  String get questionComplaintNote =>
+      'Cette demande reste aussi dans « À traiter par un humain ».';
+
+  @override
+  String get questionYourReply => 'Votre réponse';
+
+  @override
+  String get questionReplyPlaceholder =>
+      'Écrivez en français, l’IA l’adapte à la cliente.';
+
+  @override
+  String get questionPreviewTitle => 'Ce que la cliente recevra';
+
+  @override
+  String get questionPreviewAdapted =>
+      'Adapté par l’IA à la langue et au ton de la cliente.';
+
+  @override
+  String get questionPreviewWillAdapt =>
+      'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.';
+
+  @override
+  String get questionRememberTitle => 'L’IA doit-elle retenir cette réponse ?';
+
+  @override
+  String get questionRememberAll => 'Retenir pour toutes les clientes';
+
+  @override
+  String get questionParticular => 'Cas particulier';
+
+  @override
+  String get questionScopeGeneral =>
+      'La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.';
+
+  @override
+  String get questionScopeParticular =>
+      'Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.';
+
+  @override
+  String get questionSend => 'Envoyer à la cliente';
+
+  @override
+  String questionSendAddCity(String city) {
+    return 'Ajouter $city et répondre';
+  }
+
+  @override
+  String get questionNeedText =>
+      'Écrivez une réponse ou choisissez une suggestion.';
+
+  @override
+  String get questionSentGeneral =>
+      'Réponse envoyée. L’IA la retient pour toutes les clientes.';
+
+  @override
+  String get questionSentParticular => 'Réponse envoyée à la cliente.';
+
+  @override
+  String questionCityAdded(String city) {
+    return '$city ajoutée aux villes.';
+  }
+
+  @override
+  String get actionSee => 'Voir';
 }

@@ -821,5 +821,94 @@
   "convWaiting": "L’IA attend votre réponse pour continuer.",
   "convToHandle": "À traiter par un humain. L’IA ne promet rien.",
   "toastTakenOver": "Vous avez la main. L’IA ne répond plus à cette cliente.",
-  "toastHandedBack": "L’IA reprend la conversation."
+  "toastHandedBack": "L’IA reprend la conversation.",
+  "questionsPending": "{count} en attente",
+  "@questionsPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questionsLoadError": "Impossible de charger les questions.",
+  "questionsEmptyTitle": "Aucune question en attente.",
+  "questionsEmptyText": "L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.",
+  "questionsSeeLearned": "Voir ce que l’IA a appris",
+  "questionPosition": "Question {pos} sur {count}",
+  "@questionPosition": {
+    "placeholders": {
+      "pos": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questionPrev": "Question précédente",
+  "questionNext": "Question suivante",
+  "questionSeeConversation": "Voir la conversation",
+  "questionWrote": "La cliente a écrit",
+  "questionSandboxCustomer": "Cliente test (bac à sable)",
+  "questionBlockedTitle": "Réponse de l’IA bloquée avant envoi",
+  "questionBlockedWord": "Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.",
+  "@questionBlockedWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "questionManageBanned": "Gérer les phrases interdites",
+  "questionCityMissing": "{city} n’est pas dans votre tableau des villes.",
+  "@questionCityMissing": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionCityFee": "Tarif de livraison",
+  "questionCityFeeLabel": "Tarif",
+  "questionCityDelay": "Délai",
+  "questionCityAdd": "Ajouter {city} au tableau des villes en envoyant",
+  "@questionCityAdd": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionComplaintNote": "Cette demande reste aussi dans « À traiter par un humain ».",
+  "questionYourReply": "Votre réponse",
+  "questionReplyPlaceholder": "Écrivez en français, l’IA l’adapte à la cliente.",
+  "questionPreviewTitle": "Ce que la cliente recevra",
+  "questionPreviewAdapted": "Adapté par l’IA à la langue et au ton de la cliente.",
+  "questionPreviewWillAdapt": "L’IA adaptera votre texte à la langue de la cliente avant l’envoi.",
+  "questionRememberTitle": "L’IA doit-elle retenir cette réponse ?",
+  "questionRememberAll": "Retenir pour toutes les clientes",
+  "questionParticular": "Cas particulier",
+  "questionScopeGeneral": "La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.",
+  "questionScopeParticular": "Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.",
+  "questionSend": "Envoyer à la cliente",
+  "questionSendAddCity": "Ajouter {city} et répondre",
+  "@questionSendAddCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionNeedText": "Écrivez une réponse ou choisissez une suggestion.",
+  "questionSentGeneral": "Réponse envoyée. L’IA la retient pour toutes les clientes.",
+  "questionSentParticular": "Réponse envoyée à la cliente.",
+  "questionCityAdded": "{city} ajoutée aux villes.",
+  "@questionCityAdded": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "actionSee": "Voir"
 }

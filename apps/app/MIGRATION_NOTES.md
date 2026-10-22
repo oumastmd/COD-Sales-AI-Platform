@@ -44,6 +44,8 @@
 | Lecture | Afficher une conversation la marque lue (`markRead`), liste et compteurs se mettent à jour | Comme `openConv()` |
 | Fil de messages | Liste inversée : la conversation s'ouvre sur le dernier message et reste collée en bas ; bulles à 84 % (mobile) ou 62 % (bureau) de la largeur du fil, chacune se rétrécit à son texte | Comme `.body.rev` et `.msg` |
 | Photos | Dessins au trait du prototype (`CodJewelArt`) à la place des vraies photos, dans la couleur de la finition | À remplacer par les vraies photos (M5 suite) |
+| Questions de l'IA | Adresse `/questions?id=e2` (la question à ouvrir, sinon la première) ; la rédaction (position, texte, choix de portée, tarif, délai) vit dans un fournisseur et repart à zéro à chaque ouverture ou envoi (`openEsc`) ; le délai tapé (« 48 h », « 2 jours ») est converti en heures | Comme `openEsc()` / `sendEsc()` ; le tarif vide ou nul retombe sur 25 DH comme le prototype |
+| Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
 ## Composants : le prototype gagne sur le design system

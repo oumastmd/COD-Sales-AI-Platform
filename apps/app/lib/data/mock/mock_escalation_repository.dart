@@ -29,7 +29,6 @@ class MockEscalationRepository implements EscalationRepository {
     final conversation = _db.conversation(escalation.conversationId);
 
     if (conversation != null) {
-      final suggestion = escalation.suggestions.where((s) => s.text == text);
       _db.updateConversation(
         conversation.id,
         (c) =>
@@ -41,7 +40,7 @@ class MockEscalationRepository implements EscalationRepository {
           id: _db.messageIds.next(),
           sender: MessageSender.seller,
           at: now,
-          text: suggestion.isEmpty ? text : suggestion.first.adapted,
+          text: escalation.adaptedReply(text),
           relayed: true,
           original: text,
           status: DeliveryStatus.delivered,
