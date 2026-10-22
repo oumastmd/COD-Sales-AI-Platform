@@ -47,7 +47,7 @@ class _CodHighlightState extends State<CodHighlight> with SingleTickerProviderSt
       child: widget.child,
       builder: (context, child) {
         final t = _controller.value;
-        final fade = t <= 0.7 ? 0.0 : Curves.easeOut.transform((t - 0.7) / 0.3);
+        final fade = t <= 0.7 ? 0.0 : Curves.easeOut.transform(((t - 0.7) / 0.3).clamp(0.0, 1.0));
         final showing = _controller.status == AnimationStatus.forward;
         return DecoratedBox(
           decoration: BoxDecoration(

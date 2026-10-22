@@ -79,6 +79,17 @@ class CodChip extends StatelessWidget {
   }
 }
 
+/// Chips wrapped on several rows (`row g6 wrapr`), 6 px apart. A chip is laid out 44 px high (36 visual, 4 px of touch area
+/// above and below), so rows sit 2 px closer than their gap; callers take the 4 px at each end of the group into account.
+class CodChipWrap extends StatelessWidget {
+  const CodChipWrap({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Wrap(spacing: 6, runSpacing: -2, children: children);
+}
+
 class _RemoveButton extends StatelessWidget {
   const _RemoveButton({required this.onTap, required this.label, required this.color});
 

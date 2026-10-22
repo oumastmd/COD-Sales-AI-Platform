@@ -49,6 +49,12 @@
 | Validation sur bureau | Carte et conversation côte à côte (conversation de 560 px de haut, 9 derniers messages en bulles compactes) ; le pied avec les boutons est limité à 640 px | Comme `.vwrap` du prototype |
 | Adresse de livraison | `Order.address` : l'adresse donnée dans la conversation, vide tant que la cliente n'a donné que celle du récapitulatif (« Adresse complète dans le récapitulatif · Agadir ») | Seule la commande #1049 de la démo (étape 8) en aura une |
 | Boutons | `CodButton.horizontalPadding` remplace la marge latérale de la taille (lien aligné sur le contenu voisin, libellé long dans une cellule étroite) | Besoin du prototype : « Plus tard », « Annuler la commande » |
+| Commandes | Onglets « Bloquées » et 12 statuts (« À valider » à l'ouverture), tri par âge (les plus récentes d'abord, à égalité l'ordre des données) ; « Bloquées » = hors parcours (injoignable, reportée, doublon), à valider depuis plus de 2 h, expédiée depuis plus de 4 000 min ; mobile : liste de cartes ; bureau : tableau de 7 colonnes (`GROUPS`) | Comme `decoOrder`, `rvOrders` et `KB` du prototype |
+| Glisser-déposer | `Draggable` à la souris, `LongPressDraggable` sur écran tactile (qui défile) ; la colonne reçoit la commande : statut du groupe (« Livrée · Payée » donne « Livrée »), « Exceptions » ouvre « Changer le statut » | Comme `drop` du prototype ; pas de surbrillance de la colonne, le prototype n'en a pas |
+| Anneau doré | `CodHighlight` : anneau de 3 px `accent` qui tient 70 % de 2,6 s puis s'efface ; `highlightedOrderProvider` garde la dernière commande modifiée ou créée ; aucune animation avec « réduire les animations » | Comme `.hl` |
+| Puces | 44 px de hauteur de mise en page (36 visibles et 4 px de zone tactile de chaque côté) ; les bandes d'une seule rangée enlèvent 4 px à leurs marges et `CodChipWrap` rapproche les rangées de 2 px | Le prototype ajoute la zone tactile par un pseudo-élément hors mise en page, ce que Flutter ne permet pas |
+| Feuilles | Sur mobile, par-dessus la barre du bas (navigateur racine) ; sur bureau, 88 % de la hauteur au plus ; les marges défilent avec le contenu | Comme `.sheet` |
+| Logo de la barre latérale | Le dessin du prototype (bulle pleine, anneau, gemme) au lieu du symbole du design système (contour) ; `CodAppMark` | Le prototype gagne |
 | Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
@@ -102,6 +108,9 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 11 | Feuille du bas | La feuille du design system n'avait pas le bouton de fermeture que le prototype place à droite du titre | Ajouté à `CodSheet` (corrige l'étape 1) |
 | 12 | Toast | Hors d'un `Material`, son texte prenait le soulignement de débogage de Flutter dans l'application complète (invisible dans la galerie) | `Material` transparent autour du toast ; test de non-régression |
 | 10 | Livreur assigné automatiquement | Le prototype choisit Rapide Souss pour Agadir et Tiznit, Colis Atlas ailleurs (en dur) | Premier livreur qui dessert la ville, sinon le dernier : même résultat avec les données |
+| 15 | Kanban | Déposer une commande « Payée » sur la colonne « Livrée · Payée » la repasse en « Livrée » (le prototype applique le premier statut du groupe) | Sans effet ici : une commande déjà dans la colonne y reste |
+| 16 | Cartes du Kanban | `.kc` (marge 10, espacement 6) est écrasé par `.ocard`, déclaré plus bas : les cartes ont 12 et 8 comme celles de la liste | Reproduit ce qui s'affiche |
+| 17 | Titres en Newsreader | Le navigateur applique la taille optique du texte (axe `opsz`), pas nos instances statiques : « Commandes » est 3 % plus large | À traiter à l'étape 9 (instances à 22 et 28 px) |
 
 ## Sources (design system, prototype)
 

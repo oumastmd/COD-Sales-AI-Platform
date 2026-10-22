@@ -83,7 +83,8 @@ class ConversationListPane extends ConsumerWidget {
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.fromLTRB(margin, 6, margin, 10),
+          // 6 / 10 px around 36 px chips; ours are 44 px high with 4 px of touch area on each side.
+          padding: EdgeInsets.fromLTRB(margin, 2, margin, 6),
           child: Row(
             children: [
               for (final f in ConversationFilter.values) ...[

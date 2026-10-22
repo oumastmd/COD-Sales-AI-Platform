@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../data/models/product.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import 'svg_color.dart';
 
 /// Line drawings the prototype shows in place of the real photos (`ART`), one per category, on a 48 px grid.
 const _art = {
@@ -51,12 +52,10 @@ class CodJewelArt extends StatelessWidget {
   final Color color;
   final double size;
 
-  static String _hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
-
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SvgPicture.string(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="${_hex(color)}" stroke-width="2.4" '
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="${svgColor(color)}" stroke-width="2.4" '
       'stroke-linecap="round" stroke-linejoin="round"><path d="${_art[category]}"/></svg>',
       width: size,
       height: size,
