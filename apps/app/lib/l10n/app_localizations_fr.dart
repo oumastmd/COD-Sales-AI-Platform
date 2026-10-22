@@ -2118,4 +2118,150 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsSectionMore => 'Aller plus loin';
+
+  @override
+  String get rulesQualityLabel => 'Fiche « Qualité et garantie »';
+
+  @override
+  String get rulesQualityHelp =>
+      'La seule source des réponses de l’IA sur la qualité.';
+
+  @override
+  String get rulesQualityField => 'Fiche qualité';
+
+  @override
+  String get rulesPreviewTitle => 'Aperçu · « Wach kayt7ell l’or ? »';
+
+  @override
+  String get rulesPreviewReply =>
+      'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.';
+
+  @override
+  String rulesPreviewFallback(String text) {
+    return 'L’IA répondra uniquement avec ce que dit votre fiche : « $text… »';
+  }
+
+  @override
+  String get rulesBannedLabel => 'Phrases interdites';
+
+  @override
+  String get rulesBannedHelp =>
+      'Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.';
+
+  @override
+  String get rulesBannedPlaceholder => 'Ex. ne noircit jamais';
+
+  @override
+  String get rulesBannedField => 'Nouvelle phrase interdite';
+
+  @override
+  String get rulesBannedAdd => 'Ajouter';
+
+  @override
+  String rulesBannedRemove(String phrase) {
+    return 'Retirer $phrase';
+  }
+
+  @override
+  String get rulesBlockedStat =>
+      '3 réponses bloquées cette semaine, dont 2 pour « or massif ».';
+
+  @override
+  String get rulesPolicyTitle => 'Échanges, retours et réclamations';
+
+  @override
+  String get rulesPolicyText =>
+      'L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».';
+
+  @override
+  String get rulesPolicyLabel => 'Votre politique (pour vous et votre équipe)';
+
+  @override
+  String get rulesGoHuman => 'Voir la file « À traiter »';
+
+  @override
+  String get rulesSave => 'Enregistrer';
+
+  @override
+  String get toastRulesSaved =>
+      'Règles enregistrées. L’IA les applique dès maintenant.';
+
+  @override
+  String toastBannedRemoved(String phrase) {
+    return '« $phrase » retirée des phrases interdites.';
+  }
+
+  @override
+  String get toastBannedAdded =>
+      'Phrase interdite ajoutée. Le contrôle s’applique tout de suite.';
+
+  @override
+  String learnedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses',
+      one: '$count réponse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnedSearchLabel => 'Chercher';
+
+  @override
+  String get learnedSearchPlaceholder => 'Chercher une question ou une réponse';
+
+  @override
+  String get learnedIntro =>
+      'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.';
+
+  @override
+  String get learnedEmptyTitle => 'Rien pour l’instant.';
+
+  @override
+  String get learnedEmptyHint =>
+      'Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».';
+
+  @override
+  String get learnedLoadError => 'Impossible de charger les connaissances.';
+
+  @override
+  String get learnedQuestion => 'Question';
+
+  @override
+  String get learnedNew => 'Nouveau';
+
+  @override
+  String learnedUses(String count) {
+    return 'Utilisée $count fois';
+  }
+
+  @override
+  String get learnedAnswerField => 'Réponse';
+
+  @override
+  String learnedFooter(String from, String date) {
+    return '$from · $date';
+  }
+
+  @override
+  String get learnedSave => 'Enregistrer';
+
+  @override
+  String get learnedCancel => 'Annuler';
+
+  @override
+  String get learnedEdit => 'Modifier';
+
+  @override
+  String get learnedDelete => 'Supprimer';
+
+  @override
+  String get toastLearnedFixed =>
+      'Réponse corrigée. L’IA utilise la nouvelle version.';
+
+  @override
+  String get toastLearnedDeleted =>
+      'Réponse supprimée. L’IA ne l’utilisera plus.';
 }

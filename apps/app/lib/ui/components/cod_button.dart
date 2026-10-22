@@ -25,7 +25,8 @@ class CodButton extends StatelessWidget {
     this.block = false,
     this.loading = false,
     this.horizontalPadding,
-  });
+    this.showLabel = true,
+  }) : assert(showLabel || icon != null, 'A button without its label needs an icon');
 
   final String label;
   final VoidCallback? onPressed;
@@ -41,6 +42,10 @@ class CodButton extends StatelessWidget {
   /// Side padding replacing the size's own: 0 for a text link that lines up with the content next to it,
   /// less for a long label in a narrow cell.
   final double? horizontalPadding;
+
+  /// `false` shows the icon alone (the trash of an answer): [label] is then only what a screen reader says.
+  /// The button is as wide as its icon and padding, 40 px for a small one, like the prototype's.
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +68,7 @@ class CodButton extends StatelessWidget {
     return CodPressable(
       onTap: enabled ? onPressed : null,
       borderRadius: radius,
+      semanticLabel: showLabel ? null : label,
       builder: (context, state) {
         final colors = _colors(c, state);
         final content = Row(
@@ -71,11 +77,12 @@ class CodButton extends StatelessWidget {
           children: [
             if (icon != null) ...[
               CodIcon(icon!, size: large ? CodSize.iconMd : CodSize.iconSm, color: colors.fg),
-              const SizedBox(width: CodSpace.space2),
+              if (showLabel) const SizedBox(width: CodSpace.space2),
             ],
-            Flexible(
-              child: Text(label, style: textStyle.copyWith(color: colors.fg), maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
+            if (showLabel)
+              Flexible(
+                child: Text(label, style: textStyle.copyWith(color: colors.fg), maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
             if (trailingIcon != null) ...[
               const SizedBox(width: CodSpace.space2),
               CodIcon(trailingIcon!, size: large ? CodSize.iconMd : CodSize.iconSm, color: colors.fg),
@@ -86,7 +93,7 @@ class CodButton extends StatelessWidget {
           opacity: onPressed == null ? CodOpacity.disabled : 1,
           child: AnimatedContainer(
             duration: CodMotion.of(context, CodMotion.durationFast),
-            constraints: BoxConstraints(minHeight: large ? CodProto.buttonLgH : CodSize.controlH, minWidth: CodSize.touchTarget),
+            constraints: BoxConstraints(minHeight: large ? CodProto.buttonLgH : CodSize.controlH, minWidth: showLabel ? CodSize.touchTarget : 0),
             width: block || large ? double.infinity : null,
             padding: EdgeInsets.symmetric(horizontal: padding),
             decoration: BoxDecoration(

@@ -1426,5 +1426,89 @@
   "settingsNotifBudgetSub": "À 80 % du budget du mois",
   "settingsNotifRecap": "Récapitulatif du soir",
   "settingsNotifRecapSub": "Chaque jour à 22:00",
-  "settingsSectionMore": "Aller plus loin"
+  "settingsSectionMore": "Aller plus loin",
+  "rulesQualityLabel": "Fiche « Qualité et garantie »",
+  "rulesQualityHelp": "La seule source des réponses de l’IA sur la qualité.",
+  "rulesQualityField": "Fiche qualité",
+  "rulesPreviewTitle": "Aperçu · « Wach kayt7ell l’or ? »",
+  "rulesPreviewReply": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.",
+  "rulesPreviewFallback": "L’IA répondra uniquement avec ce que dit votre fiche : « {text}… »",
+  "@rulesPreviewFallback": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesBannedLabel": "Phrases interdites",
+  "rulesBannedHelp": "Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.",
+  "rulesBannedPlaceholder": "Ex. ne noircit jamais",
+  "rulesBannedField": "Nouvelle phrase interdite",
+  "rulesBannedAdd": "Ajouter",
+  "rulesBannedRemove": "Retirer {phrase}",
+  "@rulesBannedRemove": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesBlockedStat": "3 réponses bloquées cette semaine, dont 2 pour « or massif ».",
+  "rulesPolicyTitle": "Échanges, retours et réclamations",
+  "rulesPolicyText": "L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».",
+  "rulesPolicyLabel": "Votre politique (pour vous et votre équipe)",
+  "rulesGoHuman": "Voir la file « À traiter »",
+  "rulesSave": "Enregistrer",
+  "toastRulesSaved": "Règles enregistrées. L’IA les applique dès maintenant.",
+  "toastBannedRemoved": "« {phrase} » retirée des phrases interdites.",
+  "@toastBannedRemoved": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBannedAdded": "Phrase interdite ajoutée. Le contrôle s’applique tout de suite.",
+  "learnedCount": "{count, plural, one{{count} réponse} other{{count} réponses}}",
+  "@learnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learnedSearchLabel": "Chercher",
+  "learnedSearchPlaceholder": "Chercher une question ou une réponse",
+  "learnedIntro": "Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.",
+  "learnedEmptyTitle": "Rien pour l’instant.",
+  "learnedEmptyHint": "Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».",
+  "learnedLoadError": "Impossible de charger les connaissances.",
+  "learnedQuestion": "Question",
+  "learnedNew": "Nouveau",
+  "learnedUses": "Utilisée {count} fois",
+  "@learnedUses": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedAnswerField": "Réponse",
+  "learnedFooter": "{from} · {date}",
+  "@learnedFooter": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedSave": "Enregistrer",
+  "learnedCancel": "Annuler",
+  "learnedEdit": "Modifier",
+  "learnedDelete": "Supprimer",
+  "toastLearnedFixed": "Réponse corrigée. L’IA utilise la nouvelle version.",
+  "toastLearnedDeleted": "Réponse supprimée. L’IA ne l’utilisera plus."
 }

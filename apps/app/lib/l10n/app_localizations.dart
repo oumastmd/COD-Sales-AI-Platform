@@ -3649,6 +3649,240 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aller plus loin'**
   String get settingsSectionMore;
+
+  /// No description provided for @rulesQualityLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche « Qualité et garantie »'**
+  String get rulesQualityLabel;
+
+  /// No description provided for @rulesQualityHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'La seule source des réponses de l’IA sur la qualité.'**
+  String get rulesQualityHelp;
+
+  /// No description provided for @rulesQualityField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche qualité'**
+  String get rulesQualityField;
+
+  /// No description provided for @rulesPreviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu · « Wach kayt7ell l’or ? »'**
+  String get rulesPreviewTitle;
+
+  /// No description provided for @rulesPreviewReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.'**
+  String get rulesPreviewReply;
+
+  /// No description provided for @rulesPreviewFallback.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répondra uniquement avec ce que dit votre fiche : « {text}… »'**
+  String rulesPreviewFallback(String text);
+
+  /// No description provided for @rulesBannedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases interdites'**
+  String get rulesBannedLabel;
+
+  /// No description provided for @rulesBannedHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.'**
+  String get rulesBannedHelp;
+
+  /// No description provided for @rulesBannedPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. ne noircit jamais'**
+  String get rulesBannedPlaceholder;
+
+  /// No description provided for @rulesBannedField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle phrase interdite'**
+  String get rulesBannedField;
+
+  /// No description provided for @rulesBannedAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get rulesBannedAdd;
+
+  /// No description provided for @rulesBannedRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {phrase}'**
+  String rulesBannedRemove(String phrase);
+
+  /// No description provided for @rulesBlockedStat.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 réponses bloquées cette semaine, dont 2 pour « or massif ».'**
+  String get rulesBlockedStat;
+
+  /// No description provided for @rulesPolicyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échanges, retours et réclamations'**
+  String get rulesPolicyTitle;
+
+  /// No description provided for @rulesPolicyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».'**
+  String get rulesPolicyText;
+
+  /// No description provided for @rulesPolicyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre politique (pour vous et votre équipe)'**
+  String get rulesPolicyLabel;
+
+  /// No description provided for @rulesGoHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la file « À traiter »'**
+  String get rulesGoHuman;
+
+  /// No description provided for @rulesSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get rulesSave;
+
+  /// No description provided for @toastRulesSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles enregistrées. L’IA les applique dès maintenant.'**
+  String get toastRulesSaved;
+
+  /// No description provided for @toastBannedRemoved.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {phrase} » retirée des phrases interdites.'**
+  String toastBannedRemoved(String phrase);
+
+  /// No description provided for @toastBannedAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrase interdite ajoutée. Le contrôle s’applique tout de suite.'**
+  String get toastBannedAdded;
+
+  /// No description provided for @learnedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{{count} réponse} other{{count} réponses}}'**
+  String learnedCount(int count);
+
+  /// No description provided for @learnedSearchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher'**
+  String get learnedSearchLabel;
+
+  /// No description provided for @learnedSearchPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chercher une question ou une réponse'**
+  String get learnedSearchPlaceholder;
+
+  /// No description provided for @learnedIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.'**
+  String get learnedIntro;
+
+  /// No description provided for @learnedEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien pour l’instant.'**
+  String get learnedEmptyTitle;
+
+  /// No description provided for @learnedEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».'**
+  String get learnedEmptyHint;
+
+  /// No description provided for @learnedLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les connaissances.'**
+  String get learnedLoadError;
+
+  /// No description provided for @learnedQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question'**
+  String get learnedQuestion;
+
+  /// No description provided for @learnedNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau'**
+  String get learnedNew;
+
+  /// No description provided for @learnedUses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisée {count} fois'**
+  String learnedUses(String count);
+
+  /// No description provided for @learnedAnswerField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse'**
+  String get learnedAnswerField;
+
+  /// No description provided for @learnedFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{from} · {date}'**
+  String learnedFooter(String from, String date);
+
+  /// No description provided for @learnedSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get learnedSave;
+
+  /// No description provided for @learnedCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get learnedCancel;
+
+  /// No description provided for @learnedEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get learnedEdit;
+
+  /// No description provided for @learnedDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get learnedDelete;
+
+  /// No description provided for @toastLearnedFixed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse corrigée. L’IA utilise la nouvelle version.'**
+  String get toastLearnedFixed;
+
+  /// No description provided for @toastLearnedDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse supprimée. L’IA ne l’utilisera plus.'**
+  String get toastLearnedDeleted;
 }
 
 class _AppLocalizationsDelegate

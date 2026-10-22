@@ -55,7 +55,7 @@ enum CodIcons {
   package('package'),
   packageCheck('package-check'),
   pause('pause'),
-  pencil('pencil'),
+  pencil('extra/edit'),
   phone('phone'),
   phoneMissed('extra/phone-off'),
   photo('extra/image'),
@@ -63,14 +63,14 @@ enum CodIcons {
   plus('plus'),
   parcelReturn('return', directional: true),
   ring('ring'),
-  search('search'),
+  search('extra/search'),
   send('send', directional: true),
   set('set'),
-  shield('shield'),
+  shield('extra/shield'),
   sliders('extra/sliders'),
   star('star'),
   tag('extra/tag'),
-  trash('trash'),
+  trash('extra/trash'),
   truck('truck'),
   undo('undo', directional: true),
   user('user'),
@@ -81,7 +81,7 @@ enum CodIcons {
 
   // From the prototype's own set (`IC` in Main.dc.html), same grid and stroke: either absent from the design system, or drawn
   // differently (the prototype wins), as for `ai`, `book`, `box`, `chart`, `checkDouble`, `conversation`, `megaphone`,
-  // `phoneMissed`, `photo`, `sliders` and `tag` above.
+  // `phoneMissed`, `photo`, `sliders` and `tag` above (and `pencil`, `search`, `shield`, `trash`).
   sun('extra/sun'),
   bag('extra/bag'),
   grid('extra/grid'),

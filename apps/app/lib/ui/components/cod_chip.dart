@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import 'cod_highlight.dart';
 import 'cod_icon.dart';
 import 'cod_pressable.dart';
 
@@ -17,6 +18,8 @@ class CodChip extends StatelessWidget {
     this.leading,
     this.onRemove,
     this.removeLabel,
+    this.danger = false,
+    this.highlighted = false,
   }) : assert(onRemove == null || removeLabel != null, 'A removable chip needs an accessible label for its remove button');
 
   final String label;
@@ -30,10 +33,16 @@ class CodChip extends StatelessWidget {
   final VoidCallback? onRemove;
   final String? removeLabel;
 
+  /// Red outline and text, for what the AI must never say (the banned phrases).
+  final bool danger;
+
+  /// Draws the eye to the chip for a moment (`hl`): a banned phrase opened from a blocked reply.
+  final bool highlighted;
+
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
-    final fg = selected ? c.onBrandPrimary : c.text;
+    final fg = selected ? c.onBrandPrimary : (danger ? c.danger : c.text);
     final radius = BorderRadius.circular(CodSpace.radiusFull);
     final style = CodText.bodySm.copyWith(fontWeight: FontWeight.w600, color: fg);
     return CodPressable(
@@ -46,33 +55,37 @@ class CodChip extends StatelessWidget {
         child: Opacity(
           // A chip that only holds a remove button (the alternative names) is not disabled.
           opacity: onTap == null && onRemove == null ? CodOpacity.disabled : 1,
-          child: Container(
-            height: CodProto.chipH,
-            // With a remove button the prototype's `margin-inline-end: -6px` leaves 6 px after it.
-            padding: EdgeInsetsDirectional.only(start: CodSpace.space3, end: onRemove == null ? CodSpace.space3 : 6),
-            decoration: BoxDecoration(
-              color: selected ? c.brandPrimary : c.surface,
-              border: Border.all(color: selected ? c.brandPrimary : c.border),
-              borderRadius: radius,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[CodIcon(icon!, size: CodSize.iconSm, color: fg), const SizedBox(width: 6)],
-                if (leading != null) ...[leading!, const SizedBox(width: 6)],
-                Text(label, style: style),
-                if (count != null) ...[
-                  const SizedBox(width: 6),
-                  Opacity(
-                    opacity: 0.75,
-                    child: Text('$count', style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-                  ),
+          child: CodHighlight(
+            active: highlighted,
+            radius: CodSpace.radiusFull,
+            child: Container(
+              height: CodProto.chipH,
+              // With a remove button the prototype's `margin-inline-end: -6px` leaves 6 px after it.
+              padding: EdgeInsetsDirectional.only(start: CodSpace.space3, end: onRemove == null ? CodSpace.space3 : 6),
+              decoration: BoxDecoration(
+                color: selected ? c.brandPrimary : c.surface,
+                border: Border.all(color: selected ? c.brandPrimary : (danger ? c.danger : c.border)),
+                borderRadius: radius,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[CodIcon(icon!, size: CodSize.iconSm, color: fg), const SizedBox(width: 6)],
+                  if (leading != null) ...[leading!, const SizedBox(width: 6)],
+                  Text(label, style: style),
+                  if (count != null) ...[
+                    const SizedBox(width: 6),
+                    Opacity(
+                      opacity: 0.75,
+                      child: Text('$count', style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                    ),
+                  ],
+                  if (onRemove != null) ...[
+                    const SizedBox(width: 6),
+                    _RemoveButton(onTap: onRemove!, label: removeLabel!, color: fg),
+                  ],
                 ],
-                if (onRemove != null) ...[
-                  const SizedBox(width: 6),
-                  _RemoveButton(onTap: onRemove!, label: removeLabel!, color: fg),
-                ],
-              ],
+              ),
             ),
           ),
         ),
@@ -151,7 +164,8 @@ class _RemoveButton extends StatelessWidget {
         width: 24,
         height: 24,
         decoration: BoxDecoration(color: state.hovered ? context.cod.surfaceHover : null, borderRadius: radius),
-        child: Center(child: CodIcon(CodIcons.close, size: CodSize.iconSm, color: state.hovered ? context.cod.text : color)),
+        // Only the background changes on hover: the cross keeps the colour of the chip.
+        child: Center(child: CodIcon(CodIcons.close, size: CodSize.iconSm, color: color)),
       ),
     );
   }
