@@ -5,7 +5,7 @@
 
 ## 📍 Où on en est
 
-**La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
+**La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données) : la **base locale existe** (8 migrations, 27 tables, sécurité par boutique, données de démo chargées, tests au vert), rien n'est encore poussé sur le projet Supabase hébergé ([database.md](database.md)).
 
 En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 6 terminées (Accueil, Conversations, Questions de l'IA, Validation, Commandes, Catalogue, Fiche bijou, Packs et offres, Villes, Réglages, Qualité et règles, Ce que l'IA a appris, À traiter par un humain, détail d'une commande, Livreurs et export, Bac à sable, Coûts, Statistiques, Notifications), étape 7 en cours : chiffres dans le bon ordre en arabe (7a), écrans bienvenue, connexion et verrouillage et parcours 8 (7b), parcours 10 et contrôle visuel mobile du thème sombre, de l'arabe et de la nuit (7c) ; reste le contrôle des états de liste sur tous les écrans, puis les étapes 8 et 9** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
 
@@ -67,6 +67,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 22/10/2026 | M5 · étape 7a (chiffres en arabe) | En arabe, les montants, pourcentages, heures, téléphones et numéros de commande gardent leur ordre de gauche à droite (« 882 DH » et non « DH 882 ») aux 42 endroits où le prototype les isole (`.kpi`, `.price`, `.num`, `.ltr`) ; dans une phrase, seul le chiffre est isolé ; les dates écrites dans une phrase française restent en français ; 261 tests au vert |
 | 22/10/2026 | M5 · étape 7b (Bienvenue, Connexion, Écran verrouillé) | Bienvenue : trois diapositives (l'agent, vous gardez la main, vous validez en un geste) avec leur image, pastilles, « Passer » et « Continuer / Commencer » ; Connexion : champs pré-remplis comme dans le prototype, mot de passe masqué, aucune vérification, « Se connecter » ouvre l'accueil et affiche « Connectée. » ; Écran verrouillé : heure et jour (01:12 la nuit), les deux premières questions de l'IA et la première commande à valider, ligne « Horaires calmes : COD Agent vous préviendra à 08:00 » la nuit, chaque notification ouvre l'écran où l'on agit ; parcours 8 testé ; 276 tests au vert |
 | 22/10/2026 | M5 · étape 7c (contrôle mobile, parcours 10) | Thème sombre, arabe et nuit comparés au prototype sur mobile : accueil, conversations, commandes, catalogue (identiques) ; corrections : les sous-titres de l'accueil, la question la plus ancienne et les noms de villes suivent la direction de leur texte comme `dir="auto"`, le bouton « Répondre » garde son avion dans le même sens en arabe (seuls trois boutons d'envoi le retournent), l'étiquette « En attente depuis … » d'une commande garde sa largeur ; parcours 10 testé (coût de la conversation, de la commande, part gratuite) ; 278 tests au vert |
+| 22/10/2026 | M1 · base de données locale | Supabase local dans Docker (Colima, sans Docker Desktop, ports sur 127.0.0.1 seulement) ; 8 migrations (27 tables, RLS partout, clés composées avec la boutique, droits par colonne, seaux de fichiers, temps réel) revues par quatre relectures indépendantes puis corrigées ; données de démo du prototype chargées (30 commandes, 24 conversations, 89 messages…) avec le compte `salma@boutique.ma` ; tests de la base (`supabase test db`) ; [database.md](database.md) |
 
 ## ⏳ À faire
 
@@ -75,9 +76,9 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | # | Tâche | Qui | Jalon |
 |---|---|---|---|
 | 1 | **Régénérer** la clé OpenAI et la clé secrète Supabase (collées dans le chat), mettre à jour `apps/api/.env` | Vendeur | — |
-| 2 | **Première migration** : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
-| 3 | Tests de RLS et relecture des alertes de sécurité et de performance | Claude | M1 |
-| 4 | Générer les types TypeScript et Dart depuis le schéma | Claude | M1 |
+| 2 | ~~**Première migration**~~ **faite en local** (voir M1 ci-dessus), reste à la pousser sur le projet hébergé, avec ta validation : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
+| 3 | Tests de RLS faits en local ; reste la relecture des alertes de sécurité et de performance du projet hébergé après le transfert | Claude | M1 |
+| 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
 | 5 | **Créer l'application Meta** et récupérer le numéro de test WhatsApp | Vendeur (guidé) | M2 |
 
 ### Ensuite (dans l'ordre)

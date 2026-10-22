@@ -15,6 +15,7 @@
 | Flutter | 3.44 | 3.44.4 (stable) | Application web et mobile |
 | Dart | 3.12 | 3.12.2 | Application |
 | Supabase CLI | 2.x | 2.121.0 (via `npx`) | Migrations, environnement local |
+| Moteur Docker | Docker Desktop, ou Colima + `docker` | Colima 0.10.3, Lima 2.2.1, Docker 29.9 (sans Docker Desktop) | Base Supabase locale |
 | git | 2.x | 2.54.0 | Versionnement |
 
 ## 2. Dépendances du backend (`apps/api`)
@@ -87,6 +88,8 @@ Toutes les variables sont validées au démarrage (`src/config.ts`). Une variabl
 | Lancer l'application (web) | `cd apps/app && flutter run -d chrome` |
 | Analyse Flutter | `cd apps/app && flutter analyze` |
 | Supabase CLI | `npx supabase <commande>` |
+| Base locale | `npx supabase start`, `npx supabase db reset` (migrations + données de démo), `npx supabase test db` ; détails dans [database.md](database.md) |
+| Données de démo | `node tools/db/build-seed.mjs` (écrit `supabase/seed.sql` depuis `supabase/seed-data/demo-data.json`) |
 
 ## 7. Exigences non fonctionnelles techniques
 

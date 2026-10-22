@@ -7,7 +7,8 @@ AI sales agent and order management platform for cash-on-delivery e-commerce in 
 ```
 apps/api/      TypeScript backend (Fastify)
 apps/app/      Flutter app (web, Android, iOS)
-supabase/      Supabase config and SQL migrations
+supabase/      Supabase config, SQL migrations, demo seed, database tests
+tools/         Local tools (prototype viewer, database seed builder)
 evals/         Agent test scenarios and benchmark runner
 design-system/ Design system v1.0: brand book, tokens, components, screens
 prototype/     Interactive demo prototype (Claude Design canvas): mobile + desktop
@@ -18,7 +19,7 @@ docs/          Specification, analyses, architecture, tasks
 
 - Node.js >= 24
 - Flutter 3.44+ (Dart 3.12+)
-- Supabase CLI (`npx supabase`)
+- Supabase CLI (`npx supabase`) and a Docker engine (Docker Desktop, or Colima) for the local database
 
 ## Getting started
 
@@ -49,6 +50,7 @@ flutter run -d chrome
 - [Architecture](docs/architecture.md) (FR)
 - [Technical requirements](docs/technical-requirements.md) (FR)
 - [Development plan](docs/development-plan.md) (FR)
+- [Database](docs/database.md) (FR): schema, security, local use, demo data, moving to Supabase
 - [Design system inputs](docs/design/) (FR): prompt and features/components
 - [Design system v1.0](design-system/) (FR): brand book, tokens (CSS / JSON / Flutter), components, key screens
 - [Interactive prototype](prototype/) (FR): all screens, simulated data, 3-min guided demo
