@@ -1453,7 +1453,7 @@
       }
     }
   },
-  "rulesBlockedStat": "3 réponses bloquées cette semaine, dont 2 pour « or massif ».",
+  "rulesBlockedStat": "{count, plural, one{{count} réponse bloquée cette semaine} other{{count} réponses bloquées cette semaine}}, dont {top} pour « {word} ».",
   "rulesPolicyTitle": "Échanges, retours et réclamations",
   "rulesPolicyText": "L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».",
   "rulesPolicyLabel": "Votre politique (pour vous et votre équipe)",
@@ -1811,6 +1811,224 @@
   "@toastPushHeld": {
     "placeholders": {
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "costsMonth": "Ce mois · {month}",
+  "@costsMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "costsBudget": "sur un budget de {budget}",
+  "@costsBudget": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "costsOfBudget": "{percent} % du budget",
+  "@costsOfBudget": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "costsAlertAt": "Alerte à {percent} %",
+  "@costsAlertAt": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "costsProjectionUnder": "Projection fin {month} : environ {amount}, sous le budget.",
+  "@costsProjectionUnder": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsProjectionOver": "Projection fin {month} : environ {amount}, au-dessus du budget.",
+  "@costsProjectionOver": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsPerOrder": "Par commande",
+  "costsGoal": "Objectif : moins de {amount}",
+  "@costsGoal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsPerConversation": "Par conversation",
+  "costsConversations": "{count} conversations",
+  "@costsConversations": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "costsLastDays": "30 derniers jours",
+  "costsLegendWhatsapp": "WhatsApp",
+  "costsChartLabel": "Coût quotidien sur 30 jours",
+  "costsBarLabel": "{day} : {amount}",
+  "@costsBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsDayDetail": "{orders, plural, one{{orders} commande} other{{orders} commandes}} · {conversations, plural, one{{conversations} conversation} other{{conversations} conversations}} · {free} % gratuites",
+  "@costsDayDetail": {
+    "placeholders": {
+      "orders": {
+        "type": "int"
+      },
+      "conversations": {
+        "type": "int"
+      },
+      "free": {
+        "type": "int"
+      }
+    }
+  },
+  "costsSplitTitle": "D’où vient le coût",
+  "costsSplitWhatsapp": "WhatsApp · messages payants",
+  "costsSplitAi": "IA · réponses et vocaux",
+  "costsSplitHosting": "Hébergement",
+  "costsFreeTitle": "Conversations gratuites",
+  "costsFreeShare": "{percent} % gratuites",
+  "@costsFreeShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "costsPaidShare": "{percent} % payantes",
+  "@costsPaidShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "costsFreeExplain": "Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.",
+  "costsTipsTitle": "Comment dépenser moins",
+  "costsTipAds": "Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.",
+  "costsTipBatch": "L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.",
+  "costsTipConfirm": "Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.",
+  "costsTopTitle": "Conversations les plus coûteuses",
+  "costsOutsideFree": "hors fenêtre gratuite",
+  "statsPeriod7": "7 jours",
+  "statsPeriod30": "30 jours",
+  "statsKpiFirstReply": "1re réponse",
+  "statsKpiAiAlone": "Gérées seule par l’IA",
+  "statsKpiConversion": "Conversion",
+  "statsKpiConfirmation": "Confirmation",
+  "statsKpiDelivery": "Livraison",
+  "statsKpiReturns": "Retours",
+  "statsKpiCostPerOrder": "Coût par commande",
+  "statsKpiConversations": "Conversations",
+  "statsGoalBelow": "objectif < {amount}",
+  "@statsGoalBelow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePoint": "{value} pt",
+  "@valuePoint": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statsChartTitle": "Conversations et commandes par jour",
+  "statsLegendConversations": "Conversations",
+  "statsLegendOrders": "Commandes",
+  "statsChartLabel": "Courbes conversations et commandes",
+  "statsQualityTitle": "Qualité de l’IA cette semaine",
+  "statsQualityQuestions": "Questions posées à vous",
+  "statsQualityBlocked": "Réponses bloquées par le contrôle",
+  "statsQualityLearned": "Réponses retenues pour toutes",
+  "statsQualityVoice": "Vocaux transcrits",
+  "notifsLock": "Écran verrouillé",
+  "notifsQuestionTitle": "L’IA a une question",
+  "notifsQuestionBody": "{customer} : « {question} »",
+  "@notifsQuestionBody": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      },
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsOrderTitle": "Commande à valider",
+  "notifsOrderBody": "#{id} · {customer} · {amount}",
+  "@notifsOrderBody": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsBudgetTitle": "Budget du mois",
+  "notifsBudgetBody": "Vous avez utilisé {percent} % du budget. Alerte prévue à {alert} %.",
+  "@notifsBudgetBody": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "alert": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsBudgetTime": "09:00",
+  "notifsChoose": "Choisir les notifications",
+  "@rulesBlockedStat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "top": {
+        "type": "int"
+      },
+      "word": {
         "type": "String"
       }
     }

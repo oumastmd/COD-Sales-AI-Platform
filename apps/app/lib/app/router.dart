@@ -6,11 +6,13 @@ import '../features/catalog/catalog_screen.dart';
 import '../features/catalog/product_screen.dart';
 import '../features/cities/cities_screen.dart';
 import '../features/conversations/conversations_screen.dart';
+import '../features/costs/costs_screen.dart';
 import '../features/couriers/couriers_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/human/human_screen.dart';
 import '../features/learned/learned_screen.dart';
+import '../features/notifications/notifications_screen.dart';
 import '../features/orders/order_detail_screen.dart';
 import '../features/orders/orders_screen.dart';
 import '../features/packs/packs_screen.dart';
@@ -21,6 +23,7 @@ import '../features/validation/validation_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../theme/cod_theme.dart';
 import 'screens.dart';
 import 'shell/app_shell.dart';
@@ -67,6 +70,9 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.rules => const RulesScreen(),
   AppScreen.learned => const LearnedScreen(),
   AppScreen.sandbox => const SandboxScreen(),
+  AppScreen.costs => const CostsScreen(),
+  AppScreen.stats => const StatsScreen(),
+  AppScreen.notifications => const NotificationsScreen(),
   AppScreen.human => const HumanScreen(),
   AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),

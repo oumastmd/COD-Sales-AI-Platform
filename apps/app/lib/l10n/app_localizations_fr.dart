@@ -2163,8 +2163,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get rulesBlockedStat =>
-      '3 réponses bloquées cette semaine, dont 2 pour « or massif ».';
+  String rulesBlockedStat(int count, int top, String word) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses bloquées cette semaine',
+      one: '$count réponse bloquée cette semaine',
+    );
+    return '$_temp0, dont $top pour « $word ».';
+  }
 
   @override
   String get rulesPolicyTitle => 'Échanges, retours et réclamations';
@@ -2666,4 +2673,231 @@ class AppLocalizationsFr extends AppLocalizations {
   String toastPushHeld(String time) {
     return 'Horaires calmes : notification gardée pour $time.';
   }
+
+  @override
+  String costsMonth(String month) {
+    return 'Ce mois · $month';
+  }
+
+  @override
+  String costsBudget(String budget) {
+    return 'sur un budget de $budget';
+  }
+
+  @override
+  String costsOfBudget(String percent) {
+    return '$percent % du budget';
+  }
+
+  @override
+  String costsAlertAt(String percent) {
+    return 'Alerte à $percent %';
+  }
+
+  @override
+  String costsProjectionUnder(String month, String amount) {
+    return 'Projection fin $month : environ $amount, sous le budget.';
+  }
+
+  @override
+  String costsProjectionOver(String month, String amount) {
+    return 'Projection fin $month : environ $amount, au-dessus du budget.';
+  }
+
+  @override
+  String get costsPerOrder => 'Par commande';
+
+  @override
+  String costsGoal(String amount) {
+    return 'Objectif : moins de $amount';
+  }
+
+  @override
+  String get costsPerConversation => 'Par conversation';
+
+  @override
+  String costsConversations(String count) {
+    return '$count conversations';
+  }
+
+  @override
+  String get costsLastDays => '30 derniers jours';
+
+  @override
+  String get costsLegendWhatsapp => 'WhatsApp';
+
+  @override
+  String get costsChartLabel => 'Coût quotidien sur 30 jours';
+
+  @override
+  String costsBarLabel(String day, String amount) {
+    return '$day : $amount';
+  }
+
+  @override
+  String costsDayDetail(int orders, int conversations, int free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      orders,
+      locale: localeName,
+      other: '$orders commandes',
+      one: '$orders commande',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      conversations,
+      locale: localeName,
+      other: '$conversations conversations',
+      one: '$conversations conversation',
+    );
+    return '$_temp0 · $_temp1 · $free % gratuites';
+  }
+
+  @override
+  String get costsSplitTitle => 'D’où vient le coût';
+
+  @override
+  String get costsSplitWhatsapp => 'WhatsApp · messages payants';
+
+  @override
+  String get costsSplitAi => 'IA · réponses et vocaux';
+
+  @override
+  String get costsSplitHosting => 'Hébergement';
+
+  @override
+  String get costsFreeTitle => 'Conversations gratuites';
+
+  @override
+  String costsFreeShare(int percent) {
+    return '$percent % gratuites';
+  }
+
+  @override
+  String costsPaidShare(int percent) {
+    return '$percent % payantes';
+  }
+
+  @override
+  String get costsFreeExplain =>
+      'Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.';
+
+  @override
+  String get costsTipsTitle => 'Comment dépenser moins';
+
+  @override
+  String get costsTipAds =>
+      'Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.';
+
+  @override
+  String get costsTipBatch =>
+      'L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.';
+
+  @override
+  String get costsTipConfirm =>
+      'Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.';
+
+  @override
+  String get costsTopTitle => 'Conversations les plus coûteuses';
+
+  @override
+  String get costsOutsideFree => 'hors fenêtre gratuite';
+
+  @override
+  String get statsPeriod7 => '7 jours';
+
+  @override
+  String get statsPeriod30 => '30 jours';
+
+  @override
+  String get statsKpiFirstReply => '1re réponse';
+
+  @override
+  String get statsKpiAiAlone => 'Gérées seule par l’IA';
+
+  @override
+  String get statsKpiConversion => 'Conversion';
+
+  @override
+  String get statsKpiConfirmation => 'Confirmation';
+
+  @override
+  String get statsKpiDelivery => 'Livraison';
+
+  @override
+  String get statsKpiReturns => 'Retours';
+
+  @override
+  String get statsKpiCostPerOrder => 'Coût par commande';
+
+  @override
+  String get statsKpiConversations => 'Conversations';
+
+  @override
+  String statsGoalBelow(String amount) {
+    return 'objectif < $amount';
+  }
+
+  @override
+  String valuePoint(String value) {
+    return '$value pt';
+  }
+
+  @override
+  String get statsChartTitle => 'Conversations et commandes par jour';
+
+  @override
+  String get statsLegendConversations => 'Conversations';
+
+  @override
+  String get statsLegendOrders => 'Commandes';
+
+  @override
+  String get statsChartLabel => 'Courbes conversations et commandes';
+
+  @override
+  String get statsQualityTitle => 'Qualité de l’IA cette semaine';
+
+  @override
+  String get statsQualityQuestions => 'Questions posées à vous';
+
+  @override
+  String get statsQualityBlocked => 'Réponses bloquées par le contrôle';
+
+  @override
+  String get statsQualityLearned => 'Réponses retenues pour toutes';
+
+  @override
+  String get statsQualityVoice => 'Vocaux transcrits';
+
+  @override
+  String get notifsLock => 'Écran verrouillé';
+
+  @override
+  String get notifsQuestionTitle => 'L’IA a une question';
+
+  @override
+  String notifsQuestionBody(String customer, String question) {
+    return '$customer : « $question »';
+  }
+
+  @override
+  String get notifsOrderTitle => 'Commande à valider';
+
+  @override
+  String notifsOrderBody(int id, String customer, String amount) {
+    return '#$id · $customer · $amount';
+  }
+
+  @override
+  String get notifsBudgetTitle => 'Budget du mois';
+
+  @override
+  String notifsBudgetBody(String percent, String alert) {
+    return 'Vous avez utilisé $percent % du budget. Alerte prévue à $alert %.';
+  }
+
+  @override
+  String get notifsBudgetTime => '09:00';
+
+  @override
+  String get notifsChoose => 'Choisir les notifications';
 }

@@ -175,6 +175,7 @@ class _BannedPhrases extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final c = context.cod;
     final highlighted = ref.watch(highlightedBannedPhraseProvider);
+    final stats = ref.watch(shopStatsProvider).value;
     final seen = <String, int>{};
     final chips = [
       for (final phrase in rules.banned)
@@ -214,7 +215,11 @@ class _BannedPhrases extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 6),
-        Text(l.rulesBlockedStat, style: CodText.caption.copyWith(color: c.textMuted)),
+        if (stats != null)
+          Text(
+            l.rulesBlockedStat(stats.blockedThisWeek, stats.blockedTopWordCount, stats.blockedTopWord),
+            style: CodText.caption.copyWith(color: c.textMuted),
+          ),
       ],
     );
   }

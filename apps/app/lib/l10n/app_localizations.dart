@@ -3725,8 +3725,8 @@ abstract class AppLocalizations {
   /// No description provided for @rulesBlockedStat.
   ///
   /// In fr, this message translates to:
-  /// **'3 réponses bloquées cette semaine, dont 2 pour « or massif ».'**
-  String get rulesBlockedStat;
+  /// **'{count, plural, one{{count} réponse bloquée cette semaine} other{{count} réponses bloquées cette semaine}}, dont {top} pour « {word} ».'**
+  String rulesBlockedStat(int count, int top, String word);
 
   /// No description provided for @rulesPolicyTitle.
   ///
@@ -4525,6 +4525,360 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Horaires calmes : notification gardée pour {time}.'**
   String toastPushHeld(String time);
+
+  /// No description provided for @costsMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois · {month}'**
+  String costsMonth(String month);
+
+  /// No description provided for @costsBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur un budget de {budget}'**
+  String costsBudget(String budget);
+
+  /// No description provided for @costsOfBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % du budget'**
+  String costsOfBudget(String percent);
+
+  /// No description provided for @costsAlertAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte à {percent} %'**
+  String costsAlertAt(String percent);
+
+  /// No description provided for @costsProjectionUnder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projection fin {month} : environ {amount}, sous le budget.'**
+  String costsProjectionUnder(String month, String amount);
+
+  /// No description provided for @costsProjectionOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Projection fin {month} : environ {amount}, au-dessus du budget.'**
+  String costsProjectionOver(String month, String amount);
+
+  /// No description provided for @costsPerOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par commande'**
+  String get costsPerOrder;
+
+  /// No description provided for @costsGoal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif : moins de {amount}'**
+  String costsGoal(String amount);
+
+  /// No description provided for @costsPerConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par conversation'**
+  String get costsPerConversation;
+
+  /// No description provided for @costsConversations.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} conversations'**
+  String costsConversations(String count);
+
+  /// No description provided for @costsLastDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 derniers jours'**
+  String get costsLastDays;
+
+  /// No description provided for @costsLegendWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp'**
+  String get costsLegendWhatsapp;
+
+  /// No description provided for @costsChartLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût quotidien sur 30 jours'**
+  String get costsChartLabel;
+
+  /// No description provided for @costsBarLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day} : {amount}'**
+  String costsBarLabel(String day, String amount);
+
+  /// No description provided for @costsDayDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'{orders, plural, one{{orders} commande} other{{orders} commandes}} · {conversations, plural, one{{conversations} conversation} other{{conversations} conversations}} · {free} % gratuites'**
+  String costsDayDetail(int orders, int conversations, int free);
+
+  /// No description provided for @costsSplitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'D’où vient le coût'**
+  String get costsSplitTitle;
+
+  /// No description provided for @costsSplitWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp · messages payants'**
+  String get costsSplitWhatsapp;
+
+  /// No description provided for @costsSplitAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA · réponses et vocaux'**
+  String get costsSplitAi;
+
+  /// No description provided for @costsSplitHosting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hébergement'**
+  String get costsSplitHosting;
+
+  /// No description provided for @costsFreeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations gratuites'**
+  String get costsFreeTitle;
+
+  /// No description provided for @costsFreeShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % gratuites'**
+  String costsFreeShare(int percent);
+
+  /// No description provided for @costsPaidShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} % payantes'**
+  String costsPaidShare(int percent);
+
+  /// No description provided for @costsFreeExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.'**
+  String get costsFreeExplain;
+
+  /// No description provided for @costsTipsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment dépenser moins'**
+  String get costsTipsTitle;
+
+  /// No description provided for @costsTipAds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.'**
+  String get costsTipAds;
+
+  /// No description provided for @costsTipBatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.'**
+  String get costsTipBatch;
+
+  /// No description provided for @costsTipConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.'**
+  String get costsTipConfirm;
+
+  /// No description provided for @costsTopTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations les plus coûteuses'**
+  String get costsTopTitle;
+
+  /// No description provided for @costsOutsideFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'hors fenêtre gratuite'**
+  String get costsOutsideFree;
+
+  /// No description provided for @statsPeriod7.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 jours'**
+  String get statsPeriod7;
+
+  /// No description provided for @statsPeriod30.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
+  String get statsPeriod30;
+
+  /// No description provided for @statsKpiFirstReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'1re réponse'**
+  String get statsKpiFirstReply;
+
+  /// No description provided for @statsKpiAiAlone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérées seule par l’IA'**
+  String get statsKpiAiAlone;
+
+  /// No description provided for @statsKpiConversion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversion'**
+  String get statsKpiConversion;
+
+  /// No description provided for @statsKpiConfirmation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation'**
+  String get statsKpiConfirmation;
+
+  /// No description provided for @statsKpiDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison'**
+  String get statsKpiDelivery;
+
+  /// No description provided for @statsKpiReturns.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retours'**
+  String get statsKpiReturns;
+
+  /// No description provided for @statsKpiCostPerOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût par commande'**
+  String get statsKpiCostPerOrder;
+
+  /// No description provided for @statsKpiConversations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations'**
+  String get statsKpiConversations;
+
+  /// No description provided for @statsGoalBelow.
+  ///
+  /// In fr, this message translates to:
+  /// **'objectif < {amount}'**
+  String statsGoalBelow(String amount);
+
+  /// No description provided for @valuePoint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} pt'**
+  String valuePoint(String value);
+
+  /// No description provided for @statsChartTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations et commandes par jour'**
+  String get statsChartTitle;
+
+  /// No description provided for @statsLegendConversations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations'**
+  String get statsLegendConversations;
+
+  /// No description provided for @statsLegendOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get statsLegendOrders;
+
+  /// No description provided for @statsChartLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courbes conversations et commandes'**
+  String get statsChartLabel;
+
+  /// No description provided for @statsQualityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité de l’IA cette semaine'**
+  String get statsQualityTitle;
+
+  /// No description provided for @statsQualityQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions posées à vous'**
+  String get statsQualityQuestions;
+
+  /// No description provided for @statsQualityBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponses bloquées par le contrôle'**
+  String get statsQualityBlocked;
+
+  /// No description provided for @statsQualityLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponses retenues pour toutes'**
+  String get statsQualityLearned;
+
+  /// No description provided for @statsQualityVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocaux transcrits'**
+  String get statsQualityVoice;
+
+  /// No description provided for @notifsLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écran verrouillé'**
+  String get notifsLock;
+
+  /// No description provided for @notifsQuestionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a une question'**
+  String get notifsQuestionTitle;
+
+  /// No description provided for @notifsQuestionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'{customer} : « {question} »'**
+  String notifsQuestionBody(String customer, String question);
+
+  /// No description provided for @notifsOrderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande à valider'**
+  String get notifsOrderTitle;
+
+  /// No description provided for @notifsOrderBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · {customer} · {amount}'**
+  String notifsOrderBody(int id, String customer, String amount);
+
+  /// No description provided for @notifsBudgetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget du mois'**
+  String get notifsBudgetTitle;
+
+  /// No description provided for @notifsBudgetBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez utilisé {percent} % du budget. Alerte prévue à {alert} %.'**
+  String notifsBudgetBody(String percent, String alert);
+
+  /// No description provided for @notifsBudgetTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'09:00'**
+  String get notifsBudgetTime;
+
+  /// No description provided for @notifsChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les notifications'**
+  String get notifsChoose;
 }
 
 class _AppLocalizationsDelegate
