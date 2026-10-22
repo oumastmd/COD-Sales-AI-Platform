@@ -26,6 +26,8 @@ class CodButton extends StatelessWidget {
     this.loading = false,
     this.horizontalPadding,
     this.showLabel = true,
+    this.minHeight,
+    this.iconSize,
   }) : assert(showLabel || icon != null, 'A button without its label needs an icon');
 
   final String label;
@@ -46,6 +48,12 @@ class CodButton extends StatelessWidget {
   /// `false` shows the icon alone (the trash of an answer): [label] is then only what a screen reader says.
   /// The button is as wide as its icon and padding, 40 px for a small one, like the prototype's.
   final bool showLabel;
+
+  /// Least height in place of the size's own (the main button of a footer is 52 px).
+  final double? minHeight;
+
+  /// Size of the icon in place of the size's own (20 px in the main button of a footer).
+  final double? iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +84,7 @@ class CodButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              CodIcon(icon!, size: large ? CodSize.iconMd : CodSize.iconSm, color: colors.fg),
+              CodIcon(icon!, size: iconSize ?? (large ? CodSize.iconMd : CodSize.iconSm), color: colors.fg),
               if (showLabel) const SizedBox(width: CodSpace.space2),
             ],
             if (showLabel)
@@ -93,7 +101,7 @@ class CodButton extends StatelessWidget {
           opacity: onPressed == null ? CodOpacity.disabled : 1,
           child: AnimatedContainer(
             duration: CodMotion.of(context, CodMotion.durationFast),
-            constraints: BoxConstraints(minHeight: large ? CodProto.buttonLgH : CodSize.controlH, minWidth: showLabel ? CodSize.touchTarget : 0),
+            constraints: BoxConstraints(minHeight: minHeight ?? (large ? CodProto.buttonLgH : CodSize.controlH), minWidth: showLabel ? CodSize.touchTarget : 0),
             width: block || large ? double.infinity : null,
             padding: EdgeInsets.symmetric(horizontal: padding),
             decoration: BoxDecoration(

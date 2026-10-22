@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models/courier.dart';
 import '../../data/models/order.dart';
 import '../../data/providers.dart';
 import '../../data/streams.dart';
@@ -42,4 +43,13 @@ Future<void> dropOnColumn(BuildContext context, WidgetRef ref, BoardColumn colum
   if (column.asksStatus) return askOrderStatus(context, ref, order);
   if (column.statuses.contains(order.status)) return;
   return changeOrderStatus(context, ref, orderId, column.statuses.first);
+}
+
+/// Picks the courier of an order (`assignCourier`): the history gets a line and a toast says who. Nothing happens
+/// when the order already has that courier.
+Future<void> assignCourierTo(BuildContext context, WidgetRef ref, Order order, Courier courier) async {
+  if (order.courierId == courier.id) return;
+  final l = AppLocalizations.of(context);
+  await ref.read(orderRepositoryProvider).assignCourier(order.id, courier.id);
+  ref.read(codToastProvider.notifier).show(CodToastData(l.toastCourierAssigned(courier.name)));
 }

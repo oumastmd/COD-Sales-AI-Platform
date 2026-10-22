@@ -3961,6 +3961,174 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Retour marqué comme traité.'**
   String get toastHumanReturnDone;
+
+  /// No description provided for @orderPhoneValid.
+  ///
+  /// In fr, this message translates to:
+  /// **'{phone} · Téléphone valide'**
+  String orderPhoneValid(String phone);
+
+  /// No description provided for @orderOpenConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation'**
+  String get orderOpenConversation;
+
+  /// No description provided for @orderAddressSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse complète transmise au livreur'**
+  String get orderAddressSent;
+
+  /// No description provided for @orderAddressLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{address} · {city}'**
+  String orderAddressLine(String address, String city);
+
+  /// No description provided for @orderHistoryFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première commande'**
+  String get orderHistoryFirst;
+
+  /// No description provided for @orderHistoryNth.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n}e commande · {delivered, plural, one{{delivered} livrée} other{{delivered} livrées}}'**
+  String orderHistoryNth(int n, int delivered);
+
+  /// No description provided for @orderFromAd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pub « {name} »'**
+  String orderFromAd(String name);
+
+  /// No description provided for @orderRecapSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif'**
+  String get orderRecapSection;
+
+  /// No description provided for @orderItemVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'{variant} · × {qty}'**
+  String orderItemVariant(String variant, int qty);
+
+  /// No description provided for @orderDeliveryLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison {city} · {delay}'**
+  String orderDeliveryLine(String city, String delay);
+
+  /// No description provided for @orderFeeFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'offerte'**
+  String get orderFeeFree;
+
+  /// No description provided for @orderOfferLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre « 2 pièces = livraison gratuite »'**
+  String get orderOfferLine;
+
+  /// No description provided for @orderOfferApplied.
+  ///
+  /// In fr, this message translates to:
+  /// **'appliquée'**
+  String get orderOfferApplied;
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total à encaisser'**
+  String get orderTotal;
+
+  /// No description provided for @orderParcelOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouverture du colis autorisée avant paiement'**
+  String get orderParcelOpening;
+
+  /// No description provided for @orderCourierSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur'**
+  String get orderCourierSection;
+
+  /// No description provided for @orderCourierSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{contact} · {cities}'**
+  String orderCourierSub(String contact, String cities);
+
+  /// No description provided for @orderCostTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût de cette commande : {cost}'**
+  String orderCostTitle(String cost);
+
+  /// No description provided for @orderCostSubAd.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA {ai} · WhatsApp {wa} (fenêtre gratuite de la pub)'**
+  String orderCostSubAd(String ai, String wa);
+
+  /// No description provided for @orderCostSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA {ai} · WhatsApp {wa}'**
+  String orderCostSub(String ai, String wa);
+
+  /// No description provided for @orderHistorySection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get orderHistorySection;
+
+  /// No description provided for @orderWhoAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA'**
+  String get orderWhoAi;
+
+  /// No description provided for @orderWhoSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get orderWhoSeller;
+
+  /// No description provided for @orderWhoCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur'**
+  String get orderWhoCourier;
+
+  /// No description provided for @orderWhoCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente'**
+  String get orderWhoCustomer;
+
+  /// No description provided for @orderEventWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{who} · {when}'**
+  String orderEventWhen(String who, String when);
+
+  /// No description provided for @orderChangeStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le statut'**
+  String get orderChangeStatus;
+
+  /// No description provided for @toastCourierAssigned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : {name}.'**
+  String toastCourierAssigned(String name);
 }
 
 class _AppLocalizationsDelegate

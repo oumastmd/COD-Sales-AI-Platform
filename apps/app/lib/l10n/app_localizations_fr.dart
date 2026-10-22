@@ -2307,4 +2307,119 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get toastHumanReturnDone => 'Retour marqué comme traité.';
+
+  @override
+  String orderPhoneValid(String phone) {
+    return '$phone · Téléphone valide';
+  }
+
+  @override
+  String get orderOpenConversation => 'Conversation';
+
+  @override
+  String get orderAddressSent => 'Adresse complète transmise au livreur';
+
+  @override
+  String orderAddressLine(String address, String city) {
+    return '$address · $city';
+  }
+
+  @override
+  String get orderHistoryFirst => 'Première commande';
+
+  @override
+  String orderHistoryNth(int n, int delivered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      delivered,
+      locale: localeName,
+      other: '$delivered livrées',
+      one: '$delivered livrée',
+    );
+    return '${n}e commande · $_temp0';
+  }
+
+  @override
+  String orderFromAd(String name) {
+    return 'Pub « $name »';
+  }
+
+  @override
+  String get orderRecapSection => 'Récapitulatif';
+
+  @override
+  String orderItemVariant(String variant, int qty) {
+    return '$variant · × $qty';
+  }
+
+  @override
+  String orderDeliveryLine(String city, String delay) {
+    return 'Livraison $city · $delay';
+  }
+
+  @override
+  String get orderFeeFree => 'offerte';
+
+  @override
+  String get orderOfferLine => 'Offre « 2 pièces = livraison gratuite »';
+
+  @override
+  String get orderOfferApplied => 'appliquée';
+
+  @override
+  String get orderTotal => 'Total à encaisser';
+
+  @override
+  String get orderParcelOpening =>
+      'Ouverture du colis autorisée avant paiement';
+
+  @override
+  String get orderCourierSection => 'Livreur';
+
+  @override
+  String orderCourierSub(String contact, String cities) {
+    return '$contact · $cities';
+  }
+
+  @override
+  String orderCostTitle(String cost) {
+    return 'Coût de cette commande : $cost';
+  }
+
+  @override
+  String orderCostSubAd(String ai, String wa) {
+    return 'IA $ai · WhatsApp $wa (fenêtre gratuite de la pub)';
+  }
+
+  @override
+  String orderCostSub(String ai, String wa) {
+    return 'IA $ai · WhatsApp $wa';
+  }
+
+  @override
+  String get orderHistorySection => 'Historique';
+
+  @override
+  String get orderWhoAi => 'L’IA';
+
+  @override
+  String get orderWhoSeller => 'Vous';
+
+  @override
+  String get orderWhoCourier => 'Livreur';
+
+  @override
+  String get orderWhoCustomer => 'Cliente';
+
+  @override
+  String orderEventWhen(String who, String when) {
+    return '$who · $when';
+  }
+
+  @override
+  String get orderChangeStatus => 'Changer le statut';
+
+  @override
+  String toastCourierAssigned(String name) {
+    return 'Livreur assigné : $name.';
+  }
 }

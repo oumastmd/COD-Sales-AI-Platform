@@ -10,6 +10,7 @@ import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/human/human_screen.dart';
 import '../features/learned/learned_screen.dart';
+import '../features/orders/order_detail_screen.dart';
 import '../features/orders/orders_screen.dart';
 import '../features/packs/packs_screen.dart';
 import '../features/questions/questions_screen.dart';
@@ -55,6 +56,7 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.conversations => const ConversationsScreen(),
   AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
   AppScreen.orders => const OrdersScreen(),
+  AppScreen.order => OrderDetailScreen(orderId: int.tryParse(state.pathParameters['id'] ?? '')),
   AppScreen.catalog => const CatalogScreen(),
   AppScreen.packs => const PacksScreen(),
   AppScreen.cities => const CitiesScreen(),

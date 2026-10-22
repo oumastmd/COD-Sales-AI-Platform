@@ -1530,5 +1530,141 @@
   "humanMarkDone": "Marquer comme traité",
   "toastHumanComplaintDone": "Réclamation marquée comme traitée.",
   "toastHumanExchangeDone": "Échange marqué comme traité.",
-  "toastHumanReturnDone": "Retour marqué comme traité."
+  "toastHumanReturnDone": "Retour marqué comme traité.",
+  "orderPhoneValid": "{phone} · Téléphone valide",
+  "@orderPhoneValid": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "orderOpenConversation": "Conversation",
+  "orderAddressSent": "Adresse complète transmise au livreur",
+  "orderAddressLine": "{address} · {city}",
+  "@orderAddressLine": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "orderHistoryFirst": "Première commande",
+  "orderHistoryNth": "{n}e commande · {delivered, plural, one{{delivered} livrée} other{{delivered} livrées}}",
+  "@orderHistoryNth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "delivered": {
+        "type": "int"
+      }
+    }
+  },
+  "orderFromAd": "Pub « {name} »",
+  "@orderFromAd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRecapSection": "Récapitulatif",
+  "orderItemVariant": "{variant} · × {qty}",
+  "@orderItemVariant": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDeliveryLine": "Livraison {city} · {delay}",
+  "@orderDeliveryLine": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "orderFeeFree": "offerte",
+  "orderOfferLine": "Offre « 2 pièces = livraison gratuite »",
+  "orderOfferApplied": "appliquée",
+  "orderTotal": "Total à encaisser",
+  "orderParcelOpening": "Ouverture du colis autorisée avant paiement",
+  "orderCourierSection": "Livreur",
+  "orderCourierSub": "{contact} · {cities}",
+  "@orderCourierSub": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "cities": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostTitle": "Coût de cette commande : {cost}",
+  "@orderCostTitle": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostSubAd": "IA {ai} · WhatsApp {wa} (fenêtre gratuite de la pub)",
+  "@orderCostSubAd": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      },
+      "wa": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostSub": "IA {ai} · WhatsApp {wa}",
+  "@orderCostSub": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      },
+      "wa": {
+        "type": "String"
+      }
+    }
+  },
+  "orderHistorySection": "Historique",
+  "orderWhoAi": "L’IA",
+  "orderWhoSeller": "Vous",
+  "orderWhoCourier": "Livreur",
+  "orderWhoCustomer": "Cliente",
+  "orderEventWhen": "{who} · {when}",
+  "@orderEventWhen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "orderChangeStatus": "Changer le statut",
+  "toastCourierAssigned": "Livreur assigné : {name}.",
+  "@toastCourierAssigned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
