@@ -1510,5 +1510,25 @@
   "learnedEdit": "Modifier",
   "learnedDelete": "Supprimer",
   "toastLearnedFixed": "Réponse corrigée. L’IA utilise la nouvelle version.",
-  "toastLearnedDeleted": "Réponse supprimée. L’IA ne l’utilisera plus."
+  "toastLearnedDeleted": "Réponse supprimée. L’IA ne l’utilisera plus.",
+  "humanIntro": "L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.",
+  "humanFilterComplaints": "Réclamations",
+  "humanFilterExchanges": "Échanges",
+  "humanFilterReturns": "Retours",
+  "humanLoadError": "Impossible de charger la file.",
+  "humanEmptyTitle": "Rien à traiter.",
+  "humanEmptyHint": "Aucun échange, retour ou réclamation en attente.",
+  "humanAiSaid": "L’IA a répondu : « {text} »",
+  "@humanAiSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "humanSeeOrder": "Voir la commande",
+  "humanMarkDone": "Marquer comme traité",
+  "toastHumanComplaintDone": "Réclamation marquée comme traitée.",
+  "toastHumanExchangeDone": "Échange marqué comme traité.",
+  "toastHumanReturnDone": "Retour marqué comme traité."
 }

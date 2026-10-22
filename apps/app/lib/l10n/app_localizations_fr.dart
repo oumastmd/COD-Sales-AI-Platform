@@ -2264,4 +2264,47 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get toastLearnedDeleted =>
       'Réponse supprimée. L’IA ne l’utilisera plus.';
+
+  @override
+  String get humanIntro =>
+      'L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.';
+
+  @override
+  String get humanFilterComplaints => 'Réclamations';
+
+  @override
+  String get humanFilterExchanges => 'Échanges';
+
+  @override
+  String get humanFilterReturns => 'Retours';
+
+  @override
+  String get humanLoadError => 'Impossible de charger la file.';
+
+  @override
+  String get humanEmptyTitle => 'Rien à traiter.';
+
+  @override
+  String get humanEmptyHint =>
+      'Aucun échange, retour ou réclamation en attente.';
+
+  @override
+  String humanAiSaid(String text) {
+    return 'L’IA a répondu : « $text »';
+  }
+
+  @override
+  String get humanSeeOrder => 'Voir la commande';
+
+  @override
+  String get humanMarkDone => 'Marquer comme traité';
+
+  @override
+  String get toastHumanComplaintDone => 'Réclamation marquée comme traitée.';
+
+  @override
+  String get toastHumanExchangeDone => 'Échange marqué comme traité.';
+
+  @override
+  String get toastHumanReturnDone => 'Retour marqué comme traité.';
 }

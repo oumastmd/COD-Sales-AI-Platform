@@ -3883,6 +3883,84 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réponse supprimée. L’IA ne l’utilisera plus.'**
   String get toastLearnedDeleted;
+
+  /// No description provided for @humanIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.'**
+  String get humanIntro;
+
+  /// No description provided for @humanFilterComplaints.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamations'**
+  String get humanFilterComplaints;
+
+  /// No description provided for @humanFilterExchanges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échanges'**
+  String get humanFilterExchanges;
+
+  /// No description provided for @humanFilterReturns.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retours'**
+  String get humanFilterReturns;
+
+  /// No description provided for @humanLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger la file.'**
+  String get humanLoadError;
+
+  /// No description provided for @humanEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à traiter.'**
+  String get humanEmptyTitle;
+
+  /// No description provided for @humanEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun échange, retour ou réclamation en attente.'**
+  String get humanEmptyHint;
+
+  /// No description provided for @humanAiSaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a répondu : « {text} »'**
+  String humanAiSaid(String text);
+
+  /// No description provided for @humanSeeOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la commande'**
+  String get humanSeeOrder;
+
+  /// No description provided for @humanMarkDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme traité'**
+  String get humanMarkDone;
+
+  /// No description provided for @toastHumanComplaintDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation marquée comme traitée.'**
+  String get toastHumanComplaintDone;
+
+  /// No description provided for @toastHumanExchangeDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échange marqué comme traité.'**
+  String get toastHumanExchangeDone;
+
+  /// No description provided for @toastHumanReturnDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour marqué comme traité.'**
+  String get toastHumanReturnDone;
 }
 
 class _AppLocalizationsDelegate

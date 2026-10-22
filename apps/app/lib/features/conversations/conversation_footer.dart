@@ -14,7 +14,7 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_pulse.dart';
 import '../../ui/components/cod_text_field.dart';
-import '../../ui/components/cod_toast.dart';
+import 'conversation_actions.dart';
 
 /// Bottom of a conversation: what the seller can do depends on who is answering.
 class ConversationFooter extends ConsumerWidget {
@@ -29,17 +29,11 @@ class ConversationFooter extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final paused = ref.watch(settingsProvider).value?.paused ?? false;
     final quiet = ref.watch(quietHoursActiveProvider);
-    final repository = ref.read(conversationRepositoryProvider);
-    final toast = ref.read(codToastProvider.notifier);
 
-    Future<void> toggleHand() async {
-      final toSeller = conversation.mode != ConversationMode.seller;
-      toSeller ? await repository.takeOver(conversation.id) : await repository.handBack(conversation.id);
-      toast.show(CodToastData(toSeller ? l.toastTakenOver : l.toastHandedBack));
-    }
+    void hand() => toggleHand(context, ref, conversation);
 
     final body = switch (conversation.mode) {
-      ConversationMode.seller => _SellerFooter(conversationId: conversation.id, firstName: customerFirstName, onGiveBack: toggleHand),
+      ConversationMode.seller => _SellerFooter(conversationId: conversation.id, firstName: customerFirstName, onGiveBack: hand),
       ConversationMode.ai => Row(
         children: [
           CodPulse(paused: paused),
@@ -48,7 +42,7 @@ class ConversationFooter extends ConsumerWidget {
             child: Text(paused ? l.convAiPausedShop : l.convAiReplying, style: CodText.bodySm.copyWith(color: c.text)),
           ),
           const SizedBox(width: CodSpace.space3),
-          CodButton(label: l.convTakeOver, icon: CodIcons.hand, variant: CodButtonVariant.outline, onPressed: toggleHand),
+          CodButton(label: l.convTakeOver, icon: CodIcons.hand, variant: CodButtonVariant.outline, onPressed: hand),
         ],
       ),
       ConversationMode.waiting => Column(
@@ -92,7 +86,7 @@ class ConversationFooter extends ConsumerWidget {
             child: Text(l.convToHandle, style: CodText.bodySm.copyWith(color: c.text)),
           ),
           const SizedBox(width: CodSpace.space3),
-          CodButton(label: l.convTakeOver, onPressed: toggleHand),
+          CodButton(label: l.convTakeOver, onPressed: hand),
         ],
       ),
     };

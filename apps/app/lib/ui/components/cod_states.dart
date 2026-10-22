@@ -82,6 +82,7 @@ class CodEmptyState extends StatelessWidget {
     this.illustration,
     this.action,
     this.error = false,
+    this.iconColor,
   });
 
   final String title;
@@ -93,6 +94,9 @@ class CodEmptyState extends StatelessWidget {
   /// Draws the icon in `danger`.
   final bool error;
 
+  /// Colour of the icon in place of the muted one (the green check of an empty queue).
+  final Color? iconColor;
+
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
@@ -102,7 +106,7 @@ class CodEmptyState extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (illustration != null) CodIllustration(illustration!),
-          if (illustration == null && icon != null) CodIcon(icon!, size: CodSize.iconLg, color: error ? c.danger : c.textMuted),
+          if (illustration == null && icon != null) CodIcon(icon!, size: CodSize.iconLg, color: iconColor ?? (error ? c.danger : c.textMuted)),
           const SizedBox(height: 10),
           Text(title, textAlign: TextAlign.center, style: CodText.titleSm.copyWith(color: c.text)),
           if (message != null) ...[
