@@ -60,6 +60,8 @@
 | Packs et offres | Parures : prix, somme des bijoux séparés, économie en `accent` ; la première parure et une parure créée ont le contour doré ; offres : état Terminée, Programmée, Active ou Désactivée calculé depuis les dates et l'interrupteur ; « Créer une offre » prend deux dates jour/mois de l'année en cours (la fin avant le début passe à l'année suivante) | Comme `rvShop` ; le prototype garde le texte tapé |
 | Villes et livraison | Le tarif se modifie sur place à chaque frappe (vide = 0 DH) ; le délai tapé (« 48 h », « 3 jours ») est converti en heures ; la demande d'une cliente (question « ville inconnue ») est en tête du tableau et ouvre le formulaire prérempli (25 DH) | Comme `CI` du prototype |
 | Lignes qui passent à la ligne | `CodWrapRow` : comme un `flex-wrap` du prototype, une pièce « qui grandit » prend la place restante de sa ligne et les autres passent à la ligne suivante quand elles ne tiennent plus ; sert aux variantes et aux villes | `Wrap` de Flutter ne sait pas faire grandir un enfant |
+| Réglages de l'IA | Chaque changement est enregistré aussitôt (nom de la boutique à chaque frappe) ; l'interrupteur du haut passe par la confirmation de pause de la barre latérale ; les heures des horaires calmes se choisissent dans une liste de 24 heures (`CodSelect`) | Comme `rvAI` du prototype |
+| Lignes de liste | `CodRowBox` : 56 px au moins, règle du bas comprise (`border-box`), dessinée par la ligne sauf la dernière de la liste (`CodListScope`) | Le séparateur ajouté entre deux lignes les faisait de 57 px |
 | Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
@@ -123,6 +125,8 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 22 | Segments | Les libellés des boutons d'un contrôle segmenté sont alignés au début (les boutons héritent du `text-align` de la page), pas centrés comme dans le design système | Le prototype gagne |
 | 23 | Fiche bijou | Une variante sans photo ajoute le bouton « Ajouter la photo » à la ligne : sur la largeur de la colonne, le prototype écrase le libellé de la variante (7 px) sous le stepper | Les parties passent à la ligne suivante, rien n'est caché |
 | 24 | Parures | Le prototype ne propose que les bijoux de départ dans « Créer une parure » | Tous les bijoux du catalogue sauf les parures, ceux créés aussi |
+| 25 | Heures des horaires calmes | Le prototype utilise le `select` natif du navigateur | Liste déroulante de Flutter aux couleurs de l'application ; le menu ne ressemble pas à celui du système |
+| 26 | Aide sous un champ | Le texte d'aide fait 12 px (`cap`), le design système le met à 13 px | Le prototype gagne ; les erreurs gardent 13 px |
 
 ## Sources (design system, prototype)
 

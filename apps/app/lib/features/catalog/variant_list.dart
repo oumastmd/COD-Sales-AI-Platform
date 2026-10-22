@@ -114,8 +114,7 @@ class _VariantRow extends StatelessWidget {
       photoWidth = _AddPhotoButton.widthFor(context, l.productAddPhoto);
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+    return CodRowBox(
       child: CodWrapRow(
         parts: [
           CodWrapPart(child: CodMetalDot(variant.metal), width: 16),

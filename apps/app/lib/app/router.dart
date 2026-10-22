@@ -14,6 +14,7 @@ import '../features/questions/questions_screen.dart';
 import '../features/validation/validation_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../theme/cod_theme.dart';
 import 'screens.dart';
 import 'shell/app_shell.dart';
@@ -54,6 +55,7 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.catalog => const CatalogScreen(),
   AppScreen.packs => const PacksScreen(),
   AppScreen.cities => const CitiesScreen(),
+  AppScreen.settings => const SettingsScreen(),
   AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),

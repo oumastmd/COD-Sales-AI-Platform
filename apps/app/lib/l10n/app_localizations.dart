@@ -3433,6 +3433,222 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{city} est de nouveau desservie.'**
   String toastCityOn(String city);
+
+  /// No description provided for @settingsPauseOnTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond aux clientes'**
+  String get settingsPauseOnTitle;
+
+  /// No description provided for @settingsPauseOnSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coupez-la d’un geste, partout dans l’application.'**
+  String get settingsPauseOnSub;
+
+  /// No description provided for @settingsPausedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause'**
+  String get settingsPausedTitle;
+
+  /// No description provided for @settingsPausedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse automatique. Réactivez-la d’un geste.'**
+  String get settingsPausedSub;
+
+  /// No description provided for @settingsAiSwitch.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA active'**
+  String get settingsAiSwitch;
+
+  /// No description provided for @settingsSectionShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique et ton'**
+  String get settingsSectionShop;
+
+  /// No description provided for @settingsShopName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la boutique'**
+  String get settingsShopName;
+
+  /// No description provided for @settingsShopHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affiché aux clientes. « propulsé par COD Agent » reste en petit.'**
+  String get settingsShopHint;
+
+  /// No description provided for @settingsTone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton de l’IA'**
+  String get settingsTone;
+
+  /// No description provided for @settingsToneMirror.
+  ///
+  /// In fr, this message translates to:
+  /// **'Imite la cliente'**
+  String get settingsToneMirror;
+
+  /// No description provided for @settingsToneWarm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaleureux'**
+  String get settingsToneWarm;
+
+  /// No description provided for @settingsToneSober.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sobre'**
+  String get settingsToneSober;
+
+  /// No description provided for @settingsToneMirrorHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neutre, reprend la langue et le style de la cliente (par défaut).'**
+  String get settingsToneMirrorHint;
+
+  /// No description provided for @settingsToneWarmHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de formules de politesse, toujours court.'**
+  String get settingsToneWarmHint;
+
+  /// No description provided for @settingsToneSoberHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrases brèves, sans formule.'**
+  String get settingsToneSoberHint;
+
+  /// No description provided for @settingsEmojis.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emojis dans les réponses'**
+  String get settingsEmojis;
+
+  /// No description provided for @settingsEmojisSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légers, jamais plus d’un par message'**
+  String get settingsEmojisSub;
+
+  /// No description provided for @settingsParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Ouverture du colis autorisée »'**
+  String get settingsParcel;
+
+  /// No description provided for @settingsParcelSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mention ajoutée au récapitulatif de commande'**
+  String get settingsParcelSub;
+
+  /// No description provided for @settingsSectionQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes et alertes'**
+  String get settingsSectionQuiet;
+
+  /// No description provided for @settingsQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes'**
+  String get settingsQuiet;
+
+  /// No description provided for @settingsQuietSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de notification ; la cliente est prévenue d’une réponse le matin.'**
+  String get settingsQuietSub;
+
+  /// No description provided for @settingsFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'De'**
+  String get settingsFrom;
+
+  /// No description provided for @settingsTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À'**
+  String get settingsTo;
+
+  /// No description provided for @settingsFallback.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte WhatsApp de secours'**
+  String get settingsFallback;
+
+  /// No description provided for @settingsFallbackSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).'**
+  String get settingsFallbackSub;
+
+  /// No description provided for @settingsSectionPush.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications push'**
+  String get settingsSectionPush;
+
+  /// No description provided for @settingsNotifQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions de l’IA'**
+  String get settingsNotifQuestions;
+
+  /// No description provided for @settingsNotifQuestionsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le bouton « Répondre »'**
+  String get settingsNotifQuestionsSub;
+
+  /// No description provided for @settingsNotifOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes à valider'**
+  String get settingsNotifOrders;
+
+  /// No description provided for @settingsNotifOrdersSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le bouton « Valider »'**
+  String get settingsNotifOrdersSub;
+
+  /// No description provided for @settingsNotifBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte de budget'**
+  String get settingsNotifBudget;
+
+  /// No description provided for @settingsNotifBudgetSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'À 80 % du budget du mois'**
+  String get settingsNotifBudgetSub;
+
+  /// No description provided for @settingsNotifRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif du soir'**
+  String get settingsNotifRecap;
+
+  /// No description provided for @settingsNotifRecapSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour à 22:00'**
+  String get settingsNotifRecapSub;
+
+  /// No description provided for @settingsSectionMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller plus loin'**
+  String get settingsSectionMore;
 }
 
 class _AppLocalizationsDelegate

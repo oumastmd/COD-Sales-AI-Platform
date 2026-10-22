@@ -161,8 +161,7 @@ class _OfferRow extends ConsumerWidget {
         ? (l.offerStateActive, CodTagTone.success)
         : (l.offerStateOff, CodTagTone.neutral);
     final icon = offer.kind == OfferKind.freeShipping ? CodIcons.truck : CodIcons.tag;
-    return Container(
-      constraints: const BoxConstraints(minHeight: CodProto.listItemMinH),
+    return CodRowBox(
       padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space2),
       child: Row(
         spacing: CodSpace.space3,

@@ -2002,4 +2002,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String toastCityOn(String city) {
     return '$city est de nouveau desservie.';
   }
+
+  @override
+  String get settingsPauseOnTitle => 'L’IA répond aux clientes';
+
+  @override
+  String get settingsPauseOnSub =>
+      'Coupez-la d’un geste, partout dans l’application.';
+
+  @override
+  String get settingsPausedTitle => 'L’IA est en pause';
+
+  @override
+  String get settingsPausedSub =>
+      'Aucune réponse automatique. Réactivez-la d’un geste.';
+
+  @override
+  String get settingsAiSwitch => 'IA active';
+
+  @override
+  String get settingsSectionShop => 'Boutique et ton';
+
+  @override
+  String get settingsShopName => 'Nom de la boutique';
+
+  @override
+  String get settingsShopHint =>
+      'Affiché aux clientes. « propulsé par COD Agent » reste en petit.';
+
+  @override
+  String get settingsTone => 'Ton de l’IA';
+
+  @override
+  String get settingsToneMirror => 'Imite la cliente';
+
+  @override
+  String get settingsToneWarm => 'Chaleureux';
+
+  @override
+  String get settingsToneSober => 'Sobre';
+
+  @override
+  String get settingsToneMirrorHint =>
+      'Neutre, reprend la langue et le style de la cliente (par défaut).';
+
+  @override
+  String get settingsToneWarmHint =>
+      'Plus de formules de politesse, toujours court.';
+
+  @override
+  String get settingsToneSoberHint => 'Phrases brèves, sans formule.';
+
+  @override
+  String get settingsEmojis => 'Emojis dans les réponses';
+
+  @override
+  String get settingsEmojisSub => 'Légers, jamais plus d’un par message';
+
+  @override
+  String get settingsParcel => '« Ouverture du colis autorisée »';
+
+  @override
+  String get settingsParcelSub =>
+      'Mention ajoutée au récapitulatif de commande';
+
+  @override
+  String get settingsSectionQuiet => 'Horaires calmes et alertes';
+
+  @override
+  String get settingsQuiet => 'Horaires calmes';
+
+  @override
+  String get settingsQuietSub =>
+      'Pas de notification ; la cliente est prévenue d’une réponse le matin.';
+
+  @override
+  String get settingsFrom => 'De';
+
+  @override
+  String get settingsTo => 'À';
+
+  @override
+  String get settingsFallback => 'Alerte WhatsApp de secours';
+
+  @override
+  String get settingsFallbackSub =>
+      'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).';
+
+  @override
+  String get settingsSectionPush => 'Notifications push';
+
+  @override
+  String get settingsNotifQuestions => 'Questions de l’IA';
+
+  @override
+  String get settingsNotifQuestionsSub => 'Avec le bouton « Répondre »';
+
+  @override
+  String get settingsNotifOrders => 'Commandes à valider';
+
+  @override
+  String get settingsNotifOrdersSub => 'Avec le bouton « Valider »';
+
+  @override
+  String get settingsNotifBudget => 'Alerte de budget';
+
+  @override
+  String get settingsNotifBudgetSub => 'À 80 % du budget du mois';
+
+  @override
+  String get settingsNotifRecap => 'Récapitulatif du soir';
+
+  @override
+  String get settingsNotifRecapSub => 'Chaque jour à 22:00';
+
+  @override
+  String get settingsSectionMore => 'Aller plus loin';
 }

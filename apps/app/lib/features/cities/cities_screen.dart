@@ -170,9 +170,7 @@ class _CityRow extends ConsumerWidget {
     return CodHighlight(
       active: city.isNew,
       radius: 0,
-      child: Container(
-        constraints: const BoxConstraints(minHeight: CodProto.listItemMinH),
-        padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+      child: CodRowBox(
         child: CodWrapRow(
           gap: CodSpace.space3,
           parts: [

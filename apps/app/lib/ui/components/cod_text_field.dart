@@ -170,7 +170,8 @@ class _CodTextFieldState extends State<CodTextField> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (below != null)
-                Expanded(child: Text(below, style: CodText.bodySm.copyWith(color: hasError ? c.danger : c.textMuted)))
+                // Help is a `cap muted` line in the prototype; an error keeps the larger text.
+                Expanded(child: Text(below, style: (hasError ? CodText.bodySm : CodText.caption).copyWith(color: hasError ? c.danger : c.textMuted)))
               else
                 const Spacer(),
               if (widget.maxLength != null)
