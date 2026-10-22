@@ -2510,4 +2510,160 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get toastCourierAdded => 'Livreur ajouté.';
+
+  @override
+  String get sandboxReset => 'Réinitialiser';
+
+  @override
+  String get sandboxBanner =>
+      'Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.';
+
+  @override
+  String get sandboxTabChat => 'Discussion';
+
+  @override
+  String sandboxTabLog(int count) {
+    return 'Journal de l’IA · $count';
+  }
+
+  @override
+  String get sandboxNewChat => 'Nouvelle discussion de test · Agadir';
+
+  @override
+  String get sandboxInputPlaceholder => 'Écrire comme une cliente…';
+
+  @override
+  String get sandboxInputLabel => 'Message test';
+
+  @override
+  String get sandboxSend => 'Envoyer';
+
+  @override
+  String get sandboxAiTyping => 'L’IA écrit';
+
+  @override
+  String get sandboxLogEmptyTitle => 'Le journal est vide.';
+
+  @override
+  String get sandboxLogEmptyHint =>
+      'Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.';
+
+  @override
+  String get sandboxLogPassed => 'Réussi';
+
+  @override
+  String get sandboxLogBlocked => 'Bloqué';
+
+  @override
+  String get sandboxSuggestionPrice => 'Bch7al l’bague soleil ?';
+
+  @override
+  String get sandboxSuggestionCity => 'Wach kat siftou l Agadir ?';
+
+  @override
+  String get sandboxSuggestionGold => 'Wach hada or massif ?';
+
+  @override
+  String get sandboxSuggestionUnknownCity => 'Kat siftou l Tiznit ?';
+
+  @override
+  String get sandboxSuggestionExchange => 'Bghit nbeddel l’bague';
+
+  @override
+  String get sandboxSuggestionSunday => 'Vous livrez le dimanche ?';
+
+  @override
+  String get sandboxNoteBlocked =>
+      'Réponse bloquée par le contrôle · question envoyée à la vendeuse';
+
+  @override
+  String get sandboxNoteRouted =>
+      'Conversation placée dans « À traiter par un humain »';
+
+  @override
+  String get sandboxNoteCity =>
+      'Ville inconnue · question envoyée à la vendeuse';
+
+  @override
+  String get sandboxNoteUnknown => 'Question inconnue · envoyée à la vendeuse';
+
+  @override
+  String get sandboxLogQualityRead => 'Fiche « Qualité et garantie » lue';
+
+  @override
+  String get sandboxLogDraft =>
+      '« Ah, hada or massif, ma kaytbeddelch lloun. »';
+
+  @override
+  String get sandboxLogBlockedPhrase =>
+      'Bloqué : phrase interdite « or massif ». Rien n’est envoyé.';
+
+  @override
+  String get sandboxLogQuestionCreated => 'Question créée pour la vendeuse';
+
+  @override
+  String get sandboxLogIntentExchange => 'Échange ou retour';
+
+  @override
+  String get sandboxLogAddedToHuman => 'Ajouté à « À traiter par un humain »';
+
+  @override
+  String get sandboxLogNoPromise => 'Réussi · aucune promesse';
+
+  @override
+  String sandboxLogCityFee(String fee, String delay) {
+    return '$fee · $delay';
+  }
+
+  @override
+  String get sandboxLogCityPassed => 'Réussi · tarif conforme au tableau';
+
+  @override
+  String get sandboxLogCityMissing => 'Introuvable dans le tableau des villes';
+
+  @override
+  String get sandboxLogNoFeeInvented => 'Question créée · aucun tarif inventé';
+
+  @override
+  String sandboxLogProduct(String price, int stock) {
+    return '$price · doré, argenté, or rose · $stock en stock';
+  }
+
+  @override
+  String get sandboxLogPricePassed => 'Réussi · prix conforme au catalogue';
+
+  @override
+  String sandboxLogFound(String question) {
+    return 'Trouvé : « $question »';
+  }
+
+  @override
+  String get sandboxLogNothing => 'Aucun résultat';
+
+  @override
+  String get pushBrand => 'COD AGENT';
+
+  @override
+  String get pushNow => 'maintenant';
+
+  @override
+  String get pushQuestionTitle => 'L’IA a une question';
+
+  @override
+  String get pushSandboxBlocked =>
+      'Bac à sable : réponse bloquée (« or massif »)';
+
+  @override
+  String get pushCtaAnswer => 'Répondre';
+
+  @override
+  String get pushCtaValidate => 'Valider';
+
+  @override
+  String get pushCtaOpen => 'Ouvrir';
+
+  @override
+  String toastPushHeld(String time) {
+    return 'Horaires calmes : notification gardée pour $time.';
+  }
 }

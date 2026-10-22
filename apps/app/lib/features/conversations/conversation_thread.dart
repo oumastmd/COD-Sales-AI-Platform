@@ -40,9 +40,12 @@ class ConversationThread extends ConsumerWidget {
     final typing = ref.watch(typingConversationProvider) == conversation.id;
     final desktop = context.isDesktop;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: desktop ? CodSpace.space8 : CodSpace.space4,
-        vertical: desktop ? CodSpace.space4 : CodSpace.space3,
+      // `.thread`: 16 px above and below on a wide window; 12 above and 16 below on a phone.
+      padding: EdgeInsets.fromLTRB(
+        desktop ? CodSpace.space8 : CodSpace.space4,
+        desktop ? CodSpace.space4 : CodSpace.space3,
+        desktop ? CodSpace.space8 : CodSpace.space4,
+        CodSpace.space4,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

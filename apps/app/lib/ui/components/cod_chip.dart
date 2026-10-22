@@ -97,16 +97,19 @@ class CodChip extends StatelessWidget {
 /// The scrolling strip of filter chips under a title (`chips`): 16 px margins on mobile, 32 on desktop, 8 px between chips.
 /// The prototype pads it 6 px above and 10 below around 36 px chips; ours are 44 px high (4 px of touch area on each side).
 class CodChipStrip extends StatelessWidget {
-  const CodChipStrip({super.key, required this.chips});
+  const CodChipStrip({super.key, required this.chips, this.top = 2});
 
   final List<Widget> chips;
+
+  /// Space above the chips: the prototype gives the suggestions of the sandbox 2 px more.
+  final double top;
 
   @override
   Widget build(BuildContext context) {
     final margin = context.isDesktop ? CodSpace.space8 : CodSpace.space4;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: EdgeInsets.fromLTRB(margin, 2, margin, 6),
+      padding: EdgeInsets.fromLTRB(margin, top, margin, 6),
       child: Row(spacing: CodSpace.space2, children: chips),
     );
   }

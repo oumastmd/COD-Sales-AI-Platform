@@ -1,0 +1,158 @@
+import 'package:flutter/widgets.dart';
+
+import '../../core/formats.dart';
+import '../../data/models/city.dart';
+import '../../data/models/escalation.dart';
+import '../../data/models/knowledge.dart';
+import '../../data/models/product.dart';
+import '../../l10n/app_localizations.dart';
+
+/// The line under a reply of the AI in the sandbox: what happened to the question (`sys`).
+enum SandboxNote { newChat, blocked, routedToHuman, unknownCity, unknownQuestion }
+
+/// One step of what the AI did, as the journal shows it: the tool, what it returned, and whether the check let it through.
+class SandboxLogLine {
+  const SandboxLogLine(this.tool, this.result, {this.ok = true});
+
+  final String tool;
+  final String result;
+  final bool ok;
+}
+
+/// The AI's answer to a message written in the sandbox: what it says, what it did to get there, and the question it
+/// raised for the seller, if any.
+class SandboxTurn {
+  const SandboxTurn({required this.reply, required this.log, this.note, this.escalation});
+
+  final String reply;
+
+  /// In the order the steps happened.
+  final List<SandboxLogLine> log;
+  final SandboxNote? note;
+  final Escalation? escalation;
+}
+
+final _notLetters = RegExp(r'[^a-zà-ÿ]+');
+
+/// What the AI answers a customer who writes [text] (`sbSend`): it looks the answer up in the shop's data (cities, catalog,
+/// what it learned), checks it before sending, and asks the seller when it cannot answer. The replies are the AI's own
+/// words in Darija, as in the prototype; the journal and the notes are the app's.
+///
+/// Like the prototype, the first rule is fixed: a message about solid gold is always blocked, whatever the banned phrases
+/// are now.
+SandboxTurn answerInSandbox(
+  AppLocalizations l,
+  String text, {
+  required List<City> cities,
+  required List<Product> products,
+  required List<LearnedAnswer> learned,
+  required DateTime now,
+  required String escalationId,
+}) {
+  final low = text.toLowerCase();
+  bool has(String word) => low.contains(word);
+
+  if (has('massif') || has('dhab') || has('or véritable') || has('vrai or')) {
+    return SandboxTurn(
+      reply: 'Ghadi nt2akkd lik o nrje3 lik daba.',
+      log: [
+        SandboxLogLine('get_quality_sheet()', l.sandboxLogQualityRead),
+        SandboxLogLine('draft_reply()', l.sandboxLogDraft),
+        SandboxLogLine('check_reply()', l.sandboxLogBlockedPhrase, ok: false),
+        SandboxLogLine('escalate(reason="blocked")', l.sandboxLogQuestionCreated),
+      ],
+      note: SandboxNote.blocked,
+      escalation: Escalation(
+        id: escalationId,
+        conversationId: Escalation.sandboxConversationId,
+        reason: EscalationReason.blocked,
+        at: now,
+        question: text,
+        questionFr: 'Le bijou est en or véritable ?',
+        summary: 'Question posée dans le bac à sable. La réponse préparée contenait une phrase interdite.',
+        blockedDraft: const BlockedDraft('Ah, hada ', 'or massif', ', ma kaytbeddelch lloun.'),
+        suggestions: const [
+          Suggestion(
+            text: 'Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.',
+            adapted: 'La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour.',
+          ),
+        ],
+        scope: AnswerScope.general,
+      ),
+    );
+  }
+
+  if (has('beddel') || has('échang') || has('rj3') || has('retour') || has('rembours')) {
+    return SandboxTurn(
+      reply: 'Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak.',
+      log: [
+        SandboxLogLine('detect_intent()', l.sandboxLogIntentExchange),
+        SandboxLogLine('route_to_human(reason="exchange")', l.sandboxLogAddedToHuman),
+        SandboxLogLine('check_reply()', l.sandboxLogNoPromise),
+      ],
+      note: SandboxNote.routedToHuman,
+    );
+  }
+
+  if (has('tiznit') || has('guelmim') || has('essaouira')) {
+    final name = has('tiznit') ? 'Tiznit' : (has('guelmim') ? 'Guelmim' : 'Essaouira');
+    final known = cities.where((c) => c.name == name).firstOrNull;
+    if (known != null) return _cityFee(l, known);
+    return SandboxTurn(
+      reply: 'Ghadi nt2akkd lik mn tawsil l $name o nrje3 lik daba.',
+      log: [
+        SandboxLogLine('get_city_fee("${name.toLowerCase()}")', l.sandboxLogCityMissing, ok: false),
+        SandboxLogLine('escalate(reason="city")', l.sandboxLogNoFeeInvented),
+      ],
+      note: SandboxNote.unknownCity,
+    );
+  }
+
+  final city = cities.where((c) => [...c.altNames, c.name.toLowerCase()].any((a) => a.isNotEmpty && has(a.toLowerCase()))).firstOrNull;
+  if (city != null) return _cityFee(l, city, offerToOrder: true);
+
+  if (has('ch7al') || has('bch7al') || has('prix') || has('combien') || has('soleil') || has('bague')) {
+    final ring = products.where((p) => p.id == 'p1').firstOrNull;
+    if (ring != null) {
+      return SandboxTurn(
+        reply: 'Bague Soleil b ${ring.price} DH, kayna f doré, argenté o or rose. Bghiti nsiftlik tswira ?',
+        log: [
+          SandboxLogLine('get_product("bague soleil")', l.sandboxLogProduct(dh(ring.price), ring.totalStock)),
+          SandboxLogLine('check_reply()', l.sandboxLogPricePassed),
+        ],
+      );
+    }
+  }
+
+  final query = text.characters.take(24).toString();
+  final hit = learned.where((a) => a.question.toLowerCase().split(_notLetters).where((w) => w.length > 4).any(has)).firstOrNull;
+  if (hit != null) {
+    return SandboxTurn(
+      reply: hit.answer,
+      log: [
+        SandboxLogLine('search_knowledge("$query")', l.sandboxLogFound(hit.question)),
+        SandboxLogLine('check_reply()', l.sandboxLogPassed),
+      ],
+    );
+  }
+  return SandboxTurn(
+    reply: 'Je vérifie et je reviens vers vous très vite.',
+    log: [
+      SandboxLogLine('search_knowledge("$query")', l.sandboxLogNothing, ok: false),
+      SandboxLogLine('escalate(reason="unknown")', l.sandboxLogQuestionCreated),
+    ],
+    note: SandboxNote.unknownQuestion,
+  );
+}
+
+/// The fee and the delay of a city that is in the table: the AI quotes only what the table says.
+SandboxTurn _cityFee(AppLocalizations l, City city, {bool offerToOrder = false}) {
+  return SandboxTurn(
+    // The AI's words are written as the AI writes them, with plain spaces; the journal is the app's, with its typography.
+    reply: 'Tawsil l ${city.name} b ${city.fee} DH, f ${city.deliveryHours} h.${offerToOrder ? ' Bghiti tcommandi ?' : ''}',
+    log: [
+      SandboxLogLine('get_city_fee("${city.name.toLowerCase()}")', l.sandboxLogCityFee(dh(city.fee), deliveryLabel(city.deliveryHours))),
+      SandboxLogLine('check_reply()', l.sandboxLogCityPassed),
+    ],
+  );
+}

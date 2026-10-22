@@ -37,3 +37,11 @@ npm run export-data   # écrit apps/app/test/fixtures/prototype_data.json
 ```
 
 `export-data.mjs` exécute la partie « données » de `Main.dc.html` (tableaux, `rnd`, `mkOrder`, `buildConvs`, `COSTS`, `initState`) dans un bac à sable Node et enregistre l'état initial en JSON. Le test `apps/app/test/data/prototype_parity_test.dart` compare les données simulées de l'application à ce fichier, valeur par valeur. À relancer si le prototype change.
+
+## Comparer les icônes
+
+```bash
+npm run icon-diff   # code de sortie 1 si un glyphe diffère
+```
+
+`icon-diff.mjs` dessine chaque glyphe de la table `IC` du prototype et le fichier SVG que l'application Flutter utilise à sa place (`apps/app/assets/icons/`), à 96 px, et compte les pixels qui diffèrent : `0.000` veut dire identiques. Les 56 glyphes sont à `0.000`.

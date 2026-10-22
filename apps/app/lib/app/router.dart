@@ -16,6 +16,7 @@ import '../features/orders/orders_screen.dart';
 import '../features/packs/packs_screen.dart';
 import '../features/questions/questions_screen.dart';
 import '../features/rules/rules_screen.dart';
+import '../features/sandbox/sandbox_screen.dart';
 import '../features/validation/validation_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
@@ -65,6 +66,7 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.settings => const SettingsScreen(),
   AppScreen.rules => const RulesScreen(),
   AppScreen.learned => const LearnedScreen(),
+  AppScreen.sandbox => const SandboxScreen(),
   AppScreen.human => const HumanScreen(),
   AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),

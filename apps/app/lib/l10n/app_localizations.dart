@@ -4249,6 +4249,282 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Livreur ajouté.'**
   String get toastCourierAdded;
+
+  /// No description provided for @sandboxReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réinitialiser'**
+  String get sandboxReset;
+
+  /// No description provided for @sandboxBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.'**
+  String get sandboxBanner;
+
+  /// No description provided for @sandboxTabChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Discussion'**
+  String get sandboxTabChat;
+
+  /// No description provided for @sandboxTabLog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal de l’IA · {count}'**
+  String sandboxTabLog(int count);
+
+  /// No description provided for @sandboxNewChat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle discussion de test · Agadir'**
+  String get sandboxNewChat;
+
+  /// No description provided for @sandboxInputPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire comme une cliente…'**
+  String get sandboxInputPlaceholder;
+
+  /// No description provided for @sandboxInputLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message test'**
+  String get sandboxInputLabel;
+
+  /// No description provided for @sandboxSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get sandboxSend;
+
+  /// No description provided for @sandboxAiTyping.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA écrit'**
+  String get sandboxAiTyping;
+
+  /// No description provided for @sandboxLogEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le journal est vide.'**
+  String get sandboxLogEmptyTitle;
+
+  /// No description provided for @sandboxLogEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.'**
+  String get sandboxLogEmptyHint;
+
+  /// No description provided for @sandboxLogPassed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussi'**
+  String get sandboxLogPassed;
+
+  /// No description provided for @sandboxLogBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloqué'**
+  String get sandboxLogBlocked;
+
+  /// No description provided for @sandboxSuggestionPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bch7al l’bague soleil ?'**
+  String get sandboxSuggestionPrice;
+
+  /// No description provided for @sandboxSuggestionCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wach kat siftou l Agadir ?'**
+  String get sandboxSuggestionCity;
+
+  /// No description provided for @sandboxSuggestionGold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Wach hada or massif ?'**
+  String get sandboxSuggestionGold;
+
+  /// No description provided for @sandboxSuggestionUnknownCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kat siftou l Tiznit ?'**
+  String get sandboxSuggestionUnknownCity;
+
+  /// No description provided for @sandboxSuggestionExchange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bghit nbeddel l’bague'**
+  String get sandboxSuggestionExchange;
+
+  /// No description provided for @sandboxSuggestionSunday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous livrez le dimanche ?'**
+  String get sandboxSuggestionSunday;
+
+  /// No description provided for @sandboxNoteBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse bloquée par le contrôle · question envoyée à la vendeuse'**
+  String get sandboxNoteBlocked;
+
+  /// No description provided for @sandboxNoteRouted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation placée dans « À traiter par un humain »'**
+  String get sandboxNoteRouted;
+
+  /// No description provided for @sandboxNoteCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville inconnue · question envoyée à la vendeuse'**
+  String get sandboxNoteCity;
+
+  /// No description provided for @sandboxNoteUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question inconnue · envoyée à la vendeuse'**
+  String get sandboxNoteUnknown;
+
+  /// No description provided for @sandboxLogQualityRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche « Qualité et garantie » lue'**
+  String get sandboxLogQualityRead;
+
+  /// No description provided for @sandboxLogDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Ah, hada or massif, ma kaytbeddelch lloun. »'**
+  String get sandboxLogDraft;
+
+  /// No description provided for @sandboxLogBlockedPhrase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloqué : phrase interdite « or massif ». Rien n’est envoyé.'**
+  String get sandboxLogBlockedPhrase;
+
+  /// No description provided for @sandboxLogQuestionCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question créée pour la vendeuse'**
+  String get sandboxLogQuestionCreated;
+
+  /// No description provided for @sandboxLogIntentExchange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échange ou retour'**
+  String get sandboxLogIntentExchange;
+
+  /// No description provided for @sandboxLogAddedToHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouté à « À traiter par un humain »'**
+  String get sandboxLogAddedToHuman;
+
+  /// No description provided for @sandboxLogNoPromise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussi · aucune promesse'**
+  String get sandboxLogNoPromise;
+
+  /// No description provided for @sandboxLogCityFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'{fee} · {delay}'**
+  String sandboxLogCityFee(String fee, String delay);
+
+  /// No description provided for @sandboxLogCityPassed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussi · tarif conforme au tableau'**
+  String get sandboxLogCityPassed;
+
+  /// No description provided for @sandboxLogCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Introuvable dans le tableau des villes'**
+  String get sandboxLogCityMissing;
+
+  /// No description provided for @sandboxLogNoFeeInvented.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question créée · aucun tarif inventé'**
+  String get sandboxLogNoFeeInvented;
+
+  /// No description provided for @sandboxLogProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} · doré, argenté, or rose · {stock} en stock'**
+  String sandboxLogProduct(String price, int stock);
+
+  /// No description provided for @sandboxLogPricePassed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réussi · prix conforme au catalogue'**
+  String get sandboxLogPricePassed;
+
+  /// No description provided for @sandboxLogFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouvé : « {question} »'**
+  String sandboxLogFound(String question);
+
+  /// No description provided for @sandboxLogNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get sandboxLogNothing;
+
+  /// No description provided for @pushBrand.
+  ///
+  /// In fr, this message translates to:
+  /// **'COD AGENT'**
+  String get pushBrand;
+
+  /// No description provided for @pushNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'maintenant'**
+  String get pushNow;
+
+  /// No description provided for @pushQuestionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a une question'**
+  String get pushQuestionTitle;
+
+  /// No description provided for @pushSandboxBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bac à sable : réponse bloquée (« or massif »)'**
+  String get pushSandboxBlocked;
+
+  /// No description provided for @pushCtaAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get pushCtaAnswer;
+
+  /// No description provided for @pushCtaValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get pushCtaValidate;
+
+  /// No description provided for @pushCtaOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get pushCtaOpen;
+
+  /// No description provided for @toastPushHeld.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes : notification gardée pour {time}.'**
+  String toastPushHeld(String time);
 }
 
 class _AppLocalizationsDelegate

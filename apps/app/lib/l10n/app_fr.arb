@@ -1727,5 +1727,92 @@
   "courierName": "Nom du livreur ou de la société",
   "courierPhone": "Téléphone",
   "courierSave": "Ajouter le livreur",
-  "toastCourierAdded": "Livreur ajouté."
+  "toastCourierAdded": "Livreur ajouté.",
+  "sandboxReset": "Réinitialiser",
+  "sandboxBanner": "Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.",
+  "sandboxTabChat": "Discussion",
+  "sandboxTabLog": "Journal de l’IA · {count}",
+  "@sandboxTabLog": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sandboxNewChat": "Nouvelle discussion de test · Agadir",
+  "sandboxInputPlaceholder": "Écrire comme une cliente…",
+  "sandboxInputLabel": "Message test",
+  "sandboxSend": "Envoyer",
+  "sandboxAiTyping": "L’IA écrit",
+  "sandboxLogEmptyTitle": "Le journal est vide.",
+  "sandboxLogEmptyHint": "Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.",
+  "sandboxLogPassed": "Réussi",
+  "sandboxLogBlocked": "Bloqué",
+  "sandboxSuggestionPrice": "Bch7al l’bague soleil ?",
+  "sandboxSuggestionCity": "Wach kat siftou l Agadir ?",
+  "sandboxSuggestionGold": "Wach hada or massif ?",
+  "sandboxSuggestionUnknownCity": "Kat siftou l Tiznit ?",
+  "sandboxSuggestionExchange": "Bghit nbeddel l’bague",
+  "sandboxSuggestionSunday": "Vous livrez le dimanche ?",
+  "sandboxNoteBlocked": "Réponse bloquée par le contrôle · question envoyée à la vendeuse",
+  "sandboxNoteRouted": "Conversation placée dans « À traiter par un humain »",
+  "sandboxNoteCity": "Ville inconnue · question envoyée à la vendeuse",
+  "sandboxNoteUnknown": "Question inconnue · envoyée à la vendeuse",
+  "sandboxLogQualityRead": "Fiche « Qualité et garantie » lue",
+  "sandboxLogDraft": "« Ah, hada or massif, ma kaytbeddelch lloun. »",
+  "sandboxLogBlockedPhrase": "Bloqué : phrase interdite « or massif ». Rien n’est envoyé.",
+  "sandboxLogQuestionCreated": "Question créée pour la vendeuse",
+  "sandboxLogIntentExchange": "Échange ou retour",
+  "sandboxLogAddedToHuman": "Ajouté à « À traiter par un humain »",
+  "sandboxLogNoPromise": "Réussi · aucune promesse",
+  "sandboxLogCityFee": "{fee} · {delay}",
+  "@sandboxLogCityFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxLogCityPassed": "Réussi · tarif conforme au tableau",
+  "sandboxLogCityMissing": "Introuvable dans le tableau des villes",
+  "sandboxLogNoFeeInvented": "Question créée · aucun tarif inventé",
+  "sandboxLogProduct": "{price} · doré, argenté, or rose · {stock} en stock",
+  "@sandboxLogProduct": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "sandboxLogPricePassed": "Réussi · prix conforme au catalogue",
+  "sandboxLogFound": "Trouvé : « {question} »",
+  "@sandboxLogFound": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxLogNothing": "Aucun résultat",
+  "pushBrand": "COD AGENT",
+  "pushNow": "maintenant",
+  "pushQuestionTitle": "L’IA a une question",
+  "pushSandboxBlocked": "Bac à sable : réponse bloquée (« or massif »)",
+  "pushCtaAnswer": "Répondre",
+  "pushCtaValidate": "Valider",
+  "pushCtaOpen": "Ouvrir",
+  "toastPushHeld": "Horaires calmes : notification gardée pour {time}.",
+  "@toastPushHeld": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

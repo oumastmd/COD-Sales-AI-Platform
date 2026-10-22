@@ -5,6 +5,7 @@ import '../l10n/app_localizations.dart';
 import '../theme/cod_theme.dart';
 import '../ui/components/cod_toast.dart';
 import 'app_state.dart';
+import 'push_notice.dart';
 import 'router.dart';
 
 class CodApp extends ConsumerWidget {
@@ -22,7 +23,7 @@ class CodApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => CodToastHost(child: child!),
+      builder: (context, child) => CodToastHost(child: CodPushHost(child: child!)),
       debugShowCheckedModeBanner: false,
     );
   }
