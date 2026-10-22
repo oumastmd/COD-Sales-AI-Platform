@@ -1666,5 +1666,66 @@
         "type": "String"
       }
     }
-  }
+  },
+  "couriersSection": "Livreurs",
+  "couriersAdd": "Ajouter",
+  "couriersAvailable": "{name} disponible",
+  "@couriersAvailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couriersLoad": "{count} colis en cours",
+  "@couriersLoad": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSection": "Export",
+  "exportHint": "En attendant l’intégration du livreur",
+  "exportReady": "{count, plural, one{commande confirmée prête à partir} other{commandes confirmées prêtes à partir}}",
+  "@exportReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCsv": "CSV",
+  "exportExcel": "Excel",
+  "exportColNumber": "N°",
+  "exportColCustomer": "Cliente",
+  "exportColCity": "Ville",
+  "exportColTotal": "Total",
+  "exportButton": "{count, plural, one{Exporter {count} commande ({format})} other{Exporter {count} commandes ({format})}}",
+  "@exportButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "toastExportReady": "Fichier prêt : {file} · {count, plural, one{{count} commande} other{{count} commandes}}.",
+  "@toastExportReady": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "courierSheetTitle": "Ajouter un livreur",
+  "courierName": "Nom du livreur ou de la société",
+  "courierPhone": "Téléphone",
+  "courierSave": "Ajouter le livreur",
+  "toastCourierAdded": "Livreur ajouté."
 }

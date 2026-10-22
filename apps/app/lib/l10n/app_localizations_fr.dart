@@ -2422,4 +2422,92 @@ class AppLocalizationsFr extends AppLocalizations {
   String toastCourierAssigned(String name) {
     return 'Livreur assigné : $name.';
   }
+
+  @override
+  String get couriersSection => 'Livreurs';
+
+  @override
+  String get couriersAdd => 'Ajouter';
+
+  @override
+  String couriersAvailable(String name) {
+    return '$name disponible';
+  }
+
+  @override
+  String couriersLoad(int count) {
+    return '$count colis en cours';
+  }
+
+  @override
+  String get exportSection => 'Export';
+
+  @override
+  String get exportHint => 'En attendant l’intégration du livreur';
+
+  @override
+  String exportReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'commandes confirmées prêtes à partir',
+      one: 'commande confirmée prête à partir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportCsv => 'CSV';
+
+  @override
+  String get exportExcel => 'Excel';
+
+  @override
+  String get exportColNumber => 'N°';
+
+  @override
+  String get exportColCustomer => 'Cliente';
+
+  @override
+  String get exportColCity => 'Ville';
+
+  @override
+  String get exportColTotal => 'Total';
+
+  @override
+  String exportButton(int count, String format) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exporter $count commandes ($format)',
+      one: 'Exporter $count commande ($format)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toastExportReady(String file, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '$count commande',
+    );
+    return 'Fichier prêt : $file · $_temp0.';
+  }
+
+  @override
+  String get courierSheetTitle => 'Ajouter un livreur';
+
+  @override
+  String get courierName => 'Nom du livreur ou de la société';
+
+  @override
+  String get courierPhone => 'Téléphone';
+
+  @override
+  String get courierSave => 'Ajouter le livreur';
+
+  @override
+  String get toastCourierAdded => 'Livreur ajouté.';
 }

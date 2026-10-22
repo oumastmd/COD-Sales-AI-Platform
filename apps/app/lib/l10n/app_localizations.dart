@@ -4129,6 +4129,126 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Livreur assigné : {name}.'**
   String toastCourierAssigned(String name);
+
+  /// No description provided for @couriersSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreurs'**
+  String get couriersSection;
+
+  /// No description provided for @couriersAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get couriersAdd;
+
+  /// No description provided for @couriersAvailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} disponible'**
+  String couriersAvailable(String name);
+
+  /// No description provided for @couriersLoad.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} colis en cours'**
+  String couriersLoad(int count);
+
+  /// No description provided for @exportSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Export'**
+  String get exportSection;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attendant l’intégration du livreur'**
+  String get exportHint;
+
+  /// No description provided for @exportReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{commande confirmée prête à partir} other{commandes confirmées prêtes à partir}}'**
+  String exportReady(int count);
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In fr, this message translates to:
+  /// **'CSV'**
+  String get exportCsv;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportColNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'N°'**
+  String get exportColNumber;
+
+  /// No description provided for @exportColCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente'**
+  String get exportColCustomer;
+
+  /// No description provided for @exportColCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get exportColCity;
+
+  /// No description provided for @exportColTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get exportColTotal;
+
+  /// No description provided for @exportButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, one{Exporter {count} commande ({format})} other{Exporter {count} commandes ({format})}}'**
+  String exportButton(int count, String format);
+
+  /// No description provided for @toastExportReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier prêt : {file} · {count, plural, one{{count} commande} other{{count} commandes}}.'**
+  String toastExportReady(String file, int count);
+
+  /// No description provided for @courierSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un livreur'**
+  String get courierSheetTitle;
+
+  /// No description provided for @courierName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du livreur ou de la société'**
+  String get courierName;
+
+  /// No description provided for @courierPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get courierPhone;
+
+  /// No description provided for @courierSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter le livreur'**
+  String get courierSave;
+
+  /// No description provided for @toastCourierAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur ajouté.'**
+  String get toastCourierAdded;
 }
 
 class _AppLocalizationsDelegate
