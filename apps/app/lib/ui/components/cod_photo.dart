@@ -23,6 +23,26 @@ Color metalColor(CodColors c, Metal metal) => switch (metal) {
   Metal.rose => c.metalRoseGold,
 };
 
+/// Swatch of a finish (`metal`): 16 px disc with the finish colour and its thin outline.
+class CodMetalDot extends StatelessWidget {
+  const CodMetalDot(this.metal, {super.key, this.size = 16});
+
+  final Metal metal;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: metalColor(c, metal), shape: BoxShape.circle, border: Border.all(color: c.metalOutline)),
+      ),
+    );
+  }
+}
+
 /// The line drawing of a jewel category, in the colour of its finish.
 class CodJewelArt extends StatelessWidget {
   const CodJewelArt({super.key, required this.category, required this.color, this.size = 36});
@@ -53,6 +73,7 @@ class CodPhoto extends StatelessWidget {
     this.width = 48,
     this.height = 48,
     this.artSize = 36,
+    this.radius = 12,
     this.background,
     this.corner,
     this.semanticLabel,
@@ -63,6 +84,7 @@ class CodPhoto extends StatelessWidget {
   final double width;
   final double height;
   final double artSize;
+  final double radius;
 
   /// Frame colour; `surface-sunken` by default.
   final Color? background;
@@ -81,7 +103,7 @@ class CodPhoto extends StatelessWidget {
         width: width,
         height: height,
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(color: background ?? c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: background ?? c.surfaceSunken, borderRadius: BorderRadius.circular(radius)),
         child: Stack(
           alignment: Alignment.center,
           children: [

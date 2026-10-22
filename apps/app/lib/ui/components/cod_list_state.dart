@@ -18,7 +18,7 @@ class CodListStateView extends StatelessWidget {
     required this.skeleton,
     required this.emptyIcon,
     required this.emptyTitle,
-    required this.emptyMessage,
+    this.emptyMessage,
     required this.errorTitle,
     required this.onRetry,
     required this.child,
@@ -31,7 +31,7 @@ class CodListStateView extends StatelessWidget {
   final Widget skeleton;
   final CodIcons emptyIcon;
   final String emptyTitle;
-  final String emptyMessage;
+  final String? emptyMessage;
   final String errorTitle;
   final VoidCallback onRetry;
   final Widget child;

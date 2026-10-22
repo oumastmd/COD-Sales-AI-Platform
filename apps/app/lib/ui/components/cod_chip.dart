@@ -14,6 +14,7 @@ class CodChip extends StatelessWidget {
     this.selected = false,
     this.count,
     this.icon,
+    this.leading,
     this.onRemove,
     this.removeLabel,
   }) : assert(onRemove == null || removeLabel != null, 'A removable chip needs an accessible label for its remove button');
@@ -23,6 +24,9 @@ class CodChip extends StatelessWidget {
   final bool selected;
   final int? count;
   final CodIcons? icon;
+
+  /// Any widget before the label: a status dot, a finish swatch.
+  final Widget? leading;
   final VoidCallback? onRemove;
   final String? removeLabel;
 
@@ -53,6 +57,7 @@ class CodChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[CodIcon(icon!, size: CodSize.iconSm, color: fg), const SizedBox(width: 6)],
+                if (leading != null) ...[leading!, const SizedBox(width: 6)],
                 Text(label, style: style),
                 if (count != null) ...[
                   const SizedBox(width: 6),

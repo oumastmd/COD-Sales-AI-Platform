@@ -21,6 +21,7 @@ class CodButton extends StatelessWidget {
     this.variant = CodButtonVariant.primary,
     this.size = CodButtonSize.medium,
     this.icon,
+    this.trailingIcon,
     this.block = false,
     this.loading = false,
     this.horizontalPadding,
@@ -31,6 +32,9 @@ class CodButton extends StatelessWidget {
   final CodButtonVariant variant;
   final CodButtonSize size;
   final CodIcons? icon;
+
+  /// Icon after the label (« Passer à … › »); directional icons flip in right-to-left.
+  final CodIcons? trailingIcon;
   final bool block;
   final bool loading;
 
@@ -72,6 +76,10 @@ class CodButton extends StatelessWidget {
             Flexible(
               child: Text(label, style: textStyle.copyWith(color: colors.fg), maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
+            if (trailingIcon != null) ...[
+              const SizedBox(width: CodSpace.space2),
+              CodIcon(trailingIcon!, size: large ? CodSize.iconMd : CodSize.iconSm, color: colors.fg),
+            ],
           ],
         );
         return Opacity(
