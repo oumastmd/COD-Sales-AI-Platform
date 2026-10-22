@@ -1044,5 +1044,97 @@
         "type": "String"
       }
     }
-  }
+  },
+  "ordersNew": "Nouvelle",
+  "ordersExport": "Exporter",
+  "ordersToValidateTitle": "{count, plural, =1{1 commande à valider} other{{count} commandes à valider}}",
+  "@ordersToValidateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersToValidateSub": "{amount} au total · validez en un geste",
+  "@ordersToValidateSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersToValidateAction": "Valider",
+  "ordersTabStuck": "Bloquées",
+  "ordersEmptyTitle": "Aucune commande dans ce statut.",
+  "ordersLoadError": "Impossible de charger les commandes.",
+  "orderAdTag": "Pub",
+  "orderStuckWaiting": "En attente depuis {age}",
+  "@orderStuckWaiting": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStuckShipped": "Expédiée depuis {age}",
+  "@orderStuckShipped": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStuckCheck": "À vérifier",
+  "orderStuckBlocked": "Bloquée",
+  "orderNext": "Passer à « {status} »",
+  "@orderNext": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersColumnDone": "Livrée · Payée",
+  "ordersColumnExceptions": "Exceptions",
+  "ordersColumnDrop": "Déposez une commande ici",
+  "orderStatusSheetTitle": "Changer le statut",
+  "orderStatusCurrent": "Statut actuel",
+  "newOrderTitle": "Nouvelle commande",
+  "newOrderCustomer": "Cliente",
+  "newOrderCustomerPlaceholder": "Prénom et nom",
+  "newOrderPhone": "Téléphone",
+  "newOrderPhonePlaceholder": "06 12 34 56 78",
+  "newOrderCity": "Ville",
+  "newOrderJewel": "Bijou",
+  "newOrderColor": "Couleur",
+  "newOrderSummary": "{product} · {metal} + livraison {city}",
+  "@newOrderSummary": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "metal": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "newOrderHint": "Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.",
+  "newOrderCreate": "Créer la commande",
+  "toastOrderNameMissing": "Indiquez le nom de la cliente.",
+  "toastOrderPhoneInvalid": "Téléphone invalide : 10 chiffres commençant par 06 ou 07.",
+  "toastOrderCreated": "Commande #{id} créée · {amount}.",
+  "@toastOrderCreated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "actionOpen": "Ouvrir"
 }

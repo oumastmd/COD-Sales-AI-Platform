@@ -2557,6 +2557,210 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'#{id} · {status}'**
   String toastOrderStatus(int id, String status);
+
+  /// No description provided for @ordersNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get ordersNew;
+
+  /// No description provided for @ordersExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get ordersExport;
+
+  /// No description provided for @ordersToValidateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 commande à valider} other{{count} commandes à valider}}'**
+  String ordersToValidateTitle(int count);
+
+  /// No description provided for @ordersToValidateSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} au total · validez en un geste'**
+  String ordersToValidateSub(String amount);
+
+  /// No description provided for @ordersToValidateAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get ordersToValidateAction;
+
+  /// No description provided for @ordersTabStuck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquées'**
+  String get ordersTabStuck;
+
+  /// No description provided for @ordersEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune commande dans ce statut.'**
+  String get ordersEmptyTitle;
+
+  /// No description provided for @ordersLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les commandes.'**
+  String get ordersLoadError;
+
+  /// No description provided for @orderAdTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pub'**
+  String get orderAdTag;
+
+  /// No description provided for @orderStuckWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente depuis {age}'**
+  String orderStuckWaiting(String age);
+
+  /// No description provided for @orderStuckShipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expédiée depuis {age}'**
+  String orderStuckShipped(String age);
+
+  /// No description provided for @orderStuckCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'À vérifier'**
+  String get orderStuckCheck;
+
+  /// No description provided for @orderStuckBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquée'**
+  String get orderStuckBlocked;
+
+  /// No description provided for @orderNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer à « {status} »'**
+  String orderNext(String status);
+
+  /// No description provided for @ordersColumnDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée · Payée'**
+  String get ordersColumnDone;
+
+  /// No description provided for @ordersColumnExceptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exceptions'**
+  String get ordersColumnExceptions;
+
+  /// No description provided for @ordersColumnDrop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déposez une commande ici'**
+  String get ordersColumnDrop;
+
+  /// No description provided for @orderStatusSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer le statut'**
+  String get orderStatusSheetTitle;
+
+  /// No description provided for @orderStatusCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut actuel'**
+  String get orderStatusCurrent;
+
+  /// No description provided for @newOrderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle commande'**
+  String get newOrderTitle;
+
+  /// No description provided for @newOrderCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente'**
+  String get newOrderCustomer;
+
+  /// No description provided for @newOrderCustomerPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom et nom'**
+  String get newOrderCustomerPlaceholder;
+
+  /// No description provided for @newOrderPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get newOrderPhone;
+
+  /// No description provided for @newOrderPhonePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'06 12 34 56 78'**
+  String get newOrderPhonePlaceholder;
+
+  /// No description provided for @newOrderCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get newOrderCity;
+
+  /// No description provided for @newOrderJewel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bijou'**
+  String get newOrderJewel;
+
+  /// No description provided for @newOrderColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get newOrderColor;
+
+  /// No description provided for @newOrderSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{product} · {metal} + livraison {city}'**
+  String newOrderSummary(String product, String metal, String city);
+
+  /// No description provided for @newOrderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.'**
+  String get newOrderHint;
+
+  /// No description provided for @newOrderCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la commande'**
+  String get newOrderCreate;
+
+  /// No description provided for @toastOrderNameMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez le nom de la cliente.'**
+  String get toastOrderNameMissing;
+
+  /// No description provided for @toastOrderPhoneInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone invalide : 10 chiffres commençant par 06 ou 07.'**
+  String get toastOrderPhoneInvalid;
+
+  /// No description provided for @toastOrderCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{id} créée · {amount}.'**
+  String toastOrderCreated(int id, String amount);
+
+  /// No description provided for @actionOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get actionOpen;
 }
 
 class _AppLocalizationsDelegate

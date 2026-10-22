@@ -1446,4 +1446,128 @@ class AppLocalizationsAr extends AppLocalizations {
   String toastOrderStatus(int id, String status) {
     return '#$id · $status';
   }
+
+  @override
+  String get ordersNew => 'Nouvelle';
+
+  @override
+  String get ordersExport => 'Exporter';
+
+  @override
+  String ordersToValidateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes à valider',
+      one: '1 commande à valider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersToValidateSub(String amount) {
+    return '$amount au total · validez en un geste';
+  }
+
+  @override
+  String get ordersToValidateAction => 'Valider';
+
+  @override
+  String get ordersTabStuck => 'Bloquées';
+
+  @override
+  String get ordersEmptyTitle => 'Aucune commande dans ce statut.';
+
+  @override
+  String get ordersLoadError => 'Impossible de charger les commandes.';
+
+  @override
+  String get orderAdTag => 'Pub';
+
+  @override
+  String orderStuckWaiting(String age) {
+    return 'En attente depuis $age';
+  }
+
+  @override
+  String orderStuckShipped(String age) {
+    return 'Expédiée depuis $age';
+  }
+
+  @override
+  String get orderStuckCheck => 'À vérifier';
+
+  @override
+  String get orderStuckBlocked => 'Bloquée';
+
+  @override
+  String orderNext(String status) {
+    return 'Passer à « $status »';
+  }
+
+  @override
+  String get ordersColumnDone => 'Livrée · Payée';
+
+  @override
+  String get ordersColumnExceptions => 'Exceptions';
+
+  @override
+  String get ordersColumnDrop => 'Déposez une commande ici';
+
+  @override
+  String get orderStatusSheetTitle => 'Changer le statut';
+
+  @override
+  String get orderStatusCurrent => 'Statut actuel';
+
+  @override
+  String get newOrderTitle => 'Nouvelle commande';
+
+  @override
+  String get newOrderCustomer => 'Cliente';
+
+  @override
+  String get newOrderCustomerPlaceholder => 'Prénom et nom';
+
+  @override
+  String get newOrderPhone => 'Téléphone';
+
+  @override
+  String get newOrderPhonePlaceholder => '06 12 34 56 78';
+
+  @override
+  String get newOrderCity => 'Ville';
+
+  @override
+  String get newOrderJewel => 'Bijou';
+
+  @override
+  String get newOrderColor => 'Couleur';
+
+  @override
+  String newOrderSummary(String product, String metal, String city) {
+    return '$product · $metal + livraison $city';
+  }
+
+  @override
+  String get newOrderHint =>
+      'Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.';
+
+  @override
+  String get newOrderCreate => 'Créer la commande';
+
+  @override
+  String get toastOrderNameMissing => 'Indiquez le nom de la cliente.';
+
+  @override
+  String get toastOrderPhoneInvalid =>
+      'Téléphone invalide : 10 chiffres commençant par 06 ou 07.';
+
+  @override
+  String toastOrderCreated(int id, String amount) {
+    return 'Commande #$id créée · $amount.';
+  }
+
+  @override
+  String get actionOpen => 'Ouvrir';
 }
