@@ -1,0 +1,1048 @@
+{
+  "@@locale": "fr",
+  "appTitle": "COD Agent",
+  "@appTitle": {
+    "description": "Application name, shown in the browser tab and the task switcher."
+  },
+  "galleryTitle": "Galerie des composants",
+  "galleryThemeLight": "Clair",
+  "galleryThemeDark": "Sombre",
+  "gallerySectionButtons": "Boutons",
+  "gallerySectionFields": "Champs",
+  "gallerySectionChips": "Puces et étiquettes",
+  "gallerySectionBadges": "Badges",
+  "gallerySectionCards": "Cartes",
+  "gallerySectionLists": "Listes",
+  "gallerySectionAvatars": "Avatars",
+  "gallerySectionChoices": "Contrôle segmenté et interrupteurs",
+  "gallerySectionSheet": "Feuille du bas",
+  "gallerySectionToasts": "Toasts",
+  "gallerySectionBanners": "Bandeaux",
+  "gallerySectionStates": "États",
+  "gallerySectionIcons": "Icônes",
+  "gallerySectionLogo": "Logo",
+  "gallerySectionIllustrations": "Illustrations",
+  "galleryStateDisabled": "Désactivé",
+  "galleryStateLoading": "Chargement",
+  "sampleValidateOrder": "Valider la commande",
+  "sampleEdit": "Modifier",
+  "sampleExport": "Exporter",
+  "sampleSeeConversation": "Voir la conversation",
+  "sampleDeleteCity": "Supprimer la ville",
+  "sampleCancelOrder": "Annuler la commande",
+  "sampleRetry": "Réessayer",
+  "sampleSendToCustomer": "Envoyer à la cliente",
+  "samplePauseAi": "Mettre l’IA en pause",
+  "sampleTakeOver": "Prendre la main",
+  "sampleLater": "Plus tard",
+  "sampleNotifications": "Notifications, 7 nouvelles",
+  "sampleBack": "Retour",
+  "sampleSearch": "Rechercher",
+  "sampleEmail": "Adresse e-mail",
+  "sampleEmailValue": "salma@boutique.ma",
+  "samplePhone": "Téléphone",
+  "samplePhoneHelp": "10 chiffres, en commençant par 6 ou 7.",
+  "samplePhoneError": "Téléphone invalide : 10 chiffres commençant par 06 ou 07.",
+  "sampleFee": "Tarif",
+  "sampleShopName": "Nom de la boutique",
+  "sampleQuality": "Fiche qualité",
+  "sampleQualityPlaceholder": "Ce que l’IA a le droit de dire sur la qualité et la garantie.",
+  "sampleComposePlaceholder": "Écrire comme une cliente…",
+  "sampleChipAll": "Toutes",
+  "sampleChipUnread": "Non lues",
+  "sampleChipQuestions": "Questions",
+  "sampleChipTodo": "À traiter",
+  "sampleChipWithOrder": "Avec commande",
+  "sampleChipCasa": "casa",
+  "sampleChipRemoveCasa": "Retirer casa",
+  "sampleTagYou": "Vous",
+  "sampleTagAi": "IA",
+  "sampleTagFree": "Message gratuit",
+  "sampleTagWaiting": "Question en attente",
+  "sampleTagOutOfStock": "Rupture",
+  "sampleTagReady": "Prêt pour l’IA",
+  "sampleTagUnknown": "Question inconnue",
+  "sampleTagBestSeller": "Meilleure vente",
+  "sampleTagNew": "Nouvelle",
+  "sampleCardTitle": "Commandes à valider",
+  "sampleCardText": "640 DH · il y a 2 h 40",
+  "sampleCardInteractive": "Questions de l’IA",
+  "sampleCardInteractiveText": "La plus ancienne : il y a 2 h",
+  "sampleCardSelected": "Carte sélectionnée",
+  "sampleRowNora": "Nora A. · Marrakech",
+  "sampleRowNoraText": "IA : Je vérifie et je reviens vers vous très vite.",
+  "sampleRowHajar": "Hajar M. · Casablanca",
+  "sampleRowHajarText": "IA : Ghadi nt2akkd lik o nrje3 lik daba.",
+  "sampleRowKhadija": "Khadija E. · Agadir",
+  "sampleRowKhadijaText": "Ah confirmi",
+  "sampleRemember": "Retenir pour toutes les clientes",
+  "sampleParticular": "Cas particulier",
+  "sample7Days": "7 jours",
+  "sample30Days": "30 jours",
+  "sampleQuietHours": "Horaires calmes",
+  "sampleAgadirServed": "Agadir desservie",
+  "sampleEveningRecap": "Récapitulatif du soir",
+  "sampleAddCity": "Ajouter une ville",
+  "sampleCity": "Ville",
+  "sampleAddCityConfirm": "Ajouter la ville",
+  "sampleShowToast": "Afficher un toast",
+  "sampleToastSent": "Réponse envoyée à la cliente.",
+  "sampleToastValidated": "Commande validée. La cliente a été prévenue.",
+  "sampleUndo": "Annuler",
+  "sampleToastPhoto": "Photo ajoutée. L’IA peut maintenant l’envoyer.",
+  "sampleBannerQuiet": "Horaires calmes · notifications suspendues jusqu’à 08:00. Les clientes sont prévenues d’une réponse le matin.",
+  "sampleBannerPaused": "L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.",
+  "sampleResume": "Réactiver",
+  "sampleBannerOffline": "Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.",
+  "sampleEmptyTitle": "Aucune conversation ici.",
+  "sampleEmptyText": "Changez de filtre ou de recherche.",
+  "sampleEmptyEscTitle": "Aucune escalade en attente.",
+  "sampleEmptyEscText": "L’IA gère tout. Vous serez prévenue dès qu’elle a une question.",
+  "sampleErrorTitle": "Impossible de charger les conversations.",
+  "sampleErrorText": "Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.",
+  "@galleryTitle": {
+    "description": "Internal page showing every component in all its states, light and dark."
+  },
+  "@sampleBannerQuiet": {
+    "description": "The 08:00 time is part of the sample text."
+  },
+  "unitDh": "DH",
+  "phonePrefix": "+212",
+  "@unitDh": {
+    "description": "Currency after an amount; « درهم » in Arabic."
+  },
+  "@phonePrefix": {
+    "description": "Fixed Moroccan prefix of phone fields."
+  },
+  "timeJustNow": "à l’instant",
+  "timeYesterday": "hier",
+  "timeToday": "Aujourd’hui",
+  "timeAgo": "il y a {duration}",
+  "@timeAgo": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes}",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "durationDays": "{days} j",
+  "@durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "orderStatusNew": "Nouvelle",
+  "orderStatusToValidate": "À valider",
+  "orderStatusConfirmed": "Confirmée",
+  "orderStatusPreparing": "En préparation",
+  "orderStatusShipped": "Expédiée",
+  "orderStatusDelivered": "Livrée",
+  "orderStatusPaid": "Payée",
+  "orderStatusUnreachable": "Injoignable",
+  "orderStatusPostponed": "Reportée",
+  "orderStatusCancelled": "Annulée",
+  "orderStatusReturned": "Refusée / Retournée",
+  "orderStatusDuplicate": "Doublon suspect",
+  "metalGold": "Doré",
+  "metalSilver": "Argenté",
+  "metalRose": "Or rose",
+  "metalGoldFeminine": "dorée",
+  "metalSilverFeminine": "argentée",
+  "metalRoseFeminine": "or rose",
+  "languageDarijaLatin": "Darija latine",
+  "languageDarijaArabic": "Darija arabe",
+  "languageFrench": "Français",
+  "escalationReasonUnknown": "Question inconnue",
+  "escalationReasonCity": "Ville inconnue",
+  "escalationReasonBlocked": "Réponse bloquée",
+  "escalationReasonComplaint": "Réclamation",
+  "humanKindComplaint": "Réclamation",
+  "humanKindExchange": "Échange",
+  "humanKindReturn": "Retour",
+  "adNetworkInstagram": "Instagram",
+  "adNetworkFacebook": "Facebook",
+  "adFormatStory": "Story",
+  "adFormatReel": "Reel",
+  "adFormatPost": "Publication",
+  "orderEventCreated": "L’IA a créé la commande après la confirmation de la cliente",
+  "orderEventValidated": "Vous avez validé la commande · confirmation envoyée",
+  "orderEventCourierPreparing": "Livreur assigné : {courier} · en préparation",
+  "@orderEventCourierPreparing": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventPickedUp": "Colis récupéré par {courier}",
+  "@orderEventPickedUp": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventDelivered": "Livrée à la cliente",
+  "orderEventPaid": "Paiement encaissé : {amount}",
+  "@orderEventPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventDuplicateCheck": "Contrôle : {note}",
+  "@orderEventDuplicateCheck": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventStatus": "Statut : {status}",
+  "@orderEventStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventCourier": "Livreur assigné : {courier}",
+  "@orderEventCourier": {
+    "placeholders": {
+      "courier": {
+        "type": "String"
+      }
+    }
+  },
+  "orderEventManual": "Vous avez créé la commande manuellement",
+  "systemAdArrival": "Arrivée par la pub « {ad} » · {network}",
+  "@systemAdArrival": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      },
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "systemEscalated": "Question envoyée à la vendeuse · {reason}",
+  "@systemEscalated": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "systemAwaitingPhone": "L’IA attend le numéro de téléphone · commande #{id} « {status} »",
+  "@systemAwaitingPhone": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemIncompleteDetails": "Commande #{id} « {status} » · informations incomplètes",
+  "@systemIncompleteDetails": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemTakenOver": "Vous avez pris la main · l’IA est en pause pour cette cliente",
+  "systemHandedBack": "Vous avez rendu la main à l’IA",
+  "systemOrderCreated": "L’IA a créé la commande #{id} · {status}",
+  "@systemOrderCreated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "systemReplyBlocked": "Contrôle : réponse bloquée (« {word} ») · rien n’a été envoyé",
+  "@systemReplyBlocked": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "systemRoutedToHuman": "Envoyée dans « À traiter par un humain » · {kind}",
+  "@systemRoutedToHuman": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOrderAwaitingPhone": "L’IA a créé la commande #{id} · {customer} · en attente du téléphone",
+  "@activityOrderAwaitingPhone": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityAiAsked": "L’IA a répondu à {customer} puis vous a posé une question",
+  "@activityAiAsked": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityOrderToValidate": "Commande #{id} confirmée par {customer} · {amount} à valider",
+  "@activityOrderToValidate": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "activityReplyBlocked": "Contrôle : réponse bloquée (« {word} ») pour {customer}",
+  "@activityReplyBlocked": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activityPhotoSent": "Photo {product} {metal} envoyée à {customer}",
+  "@activityPhotoSent": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "metal": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerAnswered": "Vous avez répondu à {customer}",
+  "@activitySellerAnswered": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerAnsweredRemembered": "Vous avez répondu à {customer} · retenu pour toutes",
+  "@activitySellerAnsweredRemembered": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySellerValidated": "Vous avez validé la commande #{id} · {customer}",
+  "@activitySellerValidated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "testCustomer": "une cliente test",
+  "learnedFrom": "Réponse à {customer}",
+  "@learnedFrom": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "offerDates": "Du {from} au {to}",
+  "@offerDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "packSold": "{count} {gender, select, masculine{vendus} other{vendues}} ce mois",
+  "@packSold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "packSoldNew": "Nouvelle",
+  "navMain": "Navigation principale",
+  "navHome": "Accueil",
+  "navConversations": "Conversations",
+  "navConversation": "Conversation",
+  "navOrders": "Commandes",
+  "navOrder": "Commande",
+  "navCatalog": "Catalogue",
+  "navProduct": "Fiche bijou",
+  "navMore": "Plus",
+  "navQuestions": "Questions de l’IA",
+  "navHuman": "À traiter par un humain",
+  "navValidation": "Validation",
+  "navPacks": "Packs et offres",
+  "navCities": "Villes et livraison",
+  "navCouriers": "Livreurs et export",
+  "navSettings": "Réglages de l’IA",
+  "navRules": "Qualité et règles",
+  "navLearned": "Ce que l’IA a appris",
+  "navSandbox": "Bac à sable",
+  "navCosts": "Coûts",
+  "navStats": "Statistiques",
+  "navNotifications": "Notifications",
+  "navIntro": "Bienvenue",
+  "navLogin": "Connexion",
+  "navLock": "Écran verrouillé",
+  "navSectionShop": "Boutique",
+  "navSectionAi": "L’IA",
+  "navSectionTracking": "Suivi",
+  "navBack": "Retour",
+  "navClose": "Fermer",
+  "sidebarPoweredBy": "propulsé par COD Agent",
+  "aiActive": "IA active",
+  "aiPaused": "IA en pause",
+  "demoGuided": "Démo guidée",
+  "demoComingSoon": "La démo guidée arrive bientôt.",
+  "themeDark": "Thème sombre",
+  "themeLight": "Thème clair",
+  "languageToArabic": "العربية · RTL",
+  "languageToFrench": "Interface en français",
+  "nightSimulate": "Simuler la nuit (01:12)",
+  "nightBack": "Revenir au soir (21:42)",
+  "bannerPaused": "L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.",
+  "bannerResume": "Réactiver",
+  "bannerQuiet": "Horaires calmes · notifications suspendues jusqu’à {time}. Les clientes sont prévenues d’une réponse le matin.",
+  "@bannerQuiet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bannerOffline": "Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.",
+  "pauseSheetTitle": "Mettre l’IA en pause ?",
+  "pauseSheetText": "L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.",
+  "pauseSheetHint": "Les messages arrivent toujours dans Conversations. Vous répondez vous-même jusqu’à la réactivation.",
+  "pauseConfirm": "Mettre l’IA en pause",
+  "pauseCancel": "Laisser l’IA répondre",
+  "toastPaused": "L’IA est en pause. Vous répondez vous-même.",
+  "toastResumed": "L’IA est réactivée. Elle répond de nouveau.",
+  "moreDemoSubtitle": "3 minutes : de la pub à la commande validée",
+  "moreDisplay": "Affichage",
+  "moreArabic": "Interface en arabe (droite à gauche)",
+  "moreNightSubtitle": "Pour voir les horaires calmes",
+  "moreLogout": "Se déconnecter",
+  "screenComingSoon": "Écran à venir.",
+  "enterApp": "Ouvrir COD Agent",
+  "valueSeconds": "{value} s",
+  "@valueSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePercent": "{value} %",
+  "@valuePercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePoints": "{value} pts",
+  "@valuePoints": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreeting": "Bonsoir Salma",
+  "homeDate": "{date} · {time}",
+  "@homeDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDemoLabel": "Lancer la démo guidée",
+  "homePulseTitle": "L’IA répond en ce moment",
+  "homePulseSub": "{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s",
+  "@homePulseSub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "homePulsePausedTitle": "L’IA est en pause",
+  "homePulsePausedSub": "Aucune réponse automatique. Vous répondez vous-même.",
+  "homePulseQuietTitle": "L’IA répond, vous dormez",
+  "homePulseQuietSub": "Questions gardées pour {time} · clientes prévenues",
+  "@homePulseQuietSub": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homePause": "Pause",
+  "homeTodoTitle": "À faire maintenant",
+  "homeTodoNothing": "Rien en attente",
+  "homeTodoCount": "{count} éléments",
+  "@homeTodoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAllClearTitle": "Tout est à jour.",
+  "homeAllClearText": "Aucune question en attente. L’IA gère tout.",
+  "homeOldestQuestionSub": "La plus ancienne : {ago}",
+  "@homeOldestQuestionSub": {
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoQuestion": "Aucune en attente",
+  "homeToValidateTitle": "Commandes à valider",
+  "homeToValidateSub": "{amount} · {age}",
+  "@homeToValidateSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAllValidated": "Tout est validé",
+  "homeHumanTitle": "{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}",
+  "@homeHumanTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOldestQuestionTitle": "Question la plus ancienne",
+  "homeAnswer": "Répondre",
+  "homeSandboxWho": "Bac à sable",
+  "homeActivityTitle": "Ce que l’IA vient de faire",
+  "homeSeeAll": "Tout voir",
+  "homeToday": "Aujourd’hui",
+  "homeStats": "Statistiques",
+  "homeKpiOrders": "Commandes",
+  "homeKpiRevenue": "Chiffre du jour",
+  "homeKpiFirstReply": "1re réponse",
+  "homeKpiAiHandled": "Gérées par l’IA",
+  "homeDeltaVsYesterday": "{value} vs hier",
+  "@homeDeltaVsYesterday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDayCost": "Coût du jour",
+  "homePerOrder": "{amount} par commande",
+  "@homePerOrder": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFreeShare": "{percent} gratuites",
+  "@homeFreeShare": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homeMonthSoFar": "Ce mois : {amount} sur {budget}",
+  "@homeMonthSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetAlert": "Alerte à {percent} %",
+  "@homeBudgetAlert": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "homeShortcuts": "Raccourcis",
+  "homeShortcutSandbox": "Tester l’IA dans le bac à sable",
+  "homeShortcutLock": "Voir l’écran verrouillé",
+  "actionRetry": "Réessayer",
+  "listErrorHint": "Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.",
+  "convCount": "{count} au total",
+  "@convCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "convSearchPlaceholder": "Rechercher une cliente, une ville, un bijou",
+  "convSearchLabel": "Rechercher",
+  "convFilterAll": "Toutes",
+  "convFilterUnread": "Non lues",
+  "convFilterQuestions": "Questions",
+  "convFilterToHandle": "À traiter",
+  "convFilterWithOrder": "Avec commande",
+  "convFilterSeller": "Vous",
+  "convFilterAi": "IA",
+  "modeSeller": "Vous",
+  "modeWaiting": "Question en attente",
+  "modeToHandle": "À traiter",
+  "modeAiPaused": "IA en pause",
+  "modeAi": "IA",
+  "previewAi": "IA : {text}",
+  "@previewAi": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "previewSeller": "Vous : {text}",
+  "@previewSeller": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "previewVoice": "Vocal · {duration}",
+  "@previewVoice": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "previewPhoto": "Photo envoyée",
+  "previewRecap": "Récapitulatif de commande",
+  "convLoadError": "Impossible de charger les conversations.",
+  "convEmptyTitle": "Aucune conversation ici.",
+  "convEmptyHint": "Changez de filtre ou de recherche.",
+  "convOrderTag": "#{id} · {status}",
+  "@convOrderTag": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "convOrderTagTotal": "#{id} · {status} · {amount}",
+  "@convOrderTagTotal": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "convAdArrival": "Arrivée par une publicité",
+  "convAdTitle": "« {name} » · {network} {format}",
+  "@convAdTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "network": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "convAdProduct": "Produit reconnu : {product} · {date}",
+  "@convAdProduct": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "convCostFree": "Gratuit jusqu’au {date} · {amount}",
+  "@convCostFree": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "convCost": "Coût : {amount}",
+  "@convCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whoAi": "IA",
+  "whoAiTemplate": "IA · confirmation automatique",
+  "whoSeller": "Vous",
+  "whoSellerRelayed": "Vous · reformulé par l’IA",
+  "convAiTyping": "L’IA écrit…",
+  "voicePlay": "Écouter le vocal",
+  "voicePause": "Mettre en pause le vocal",
+  "transcriptShow": "Lire la transcription",
+  "transcriptHide": "Masquer la transcription",
+  "photoReal": "Photo réelle",
+  "recapTitle": "Récapitulatif de commande",
+  "recapTotal": "Total",
+  "recapParcelOpening": "Vous pourrez ouvrir le colis avant de payer.",
+  "metaFree": "Message gratuit",
+  "metaTemplate": "Modèle WhatsApp",
+  "deliveryRead": "Lu",
+  "deliveryDelivered": "Livré",
+  "deliveryFailed": "Échec",
+  "deliverySent": "Envoyé",
+  "whyButton": "Pourquoi cette réponse ?",
+  "convComposePlaceholder": "Écrire à {name}…",
+  "@convComposePlaceholder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "convComposeLabel": "Votre message",
+  "convSend": "Envoyer",
+  "convSellerReplying": "Vous répondez. L’IA est en pause pour cette cliente.",
+  "convGiveBack": "Rendre la main à l’IA",
+  "convTakeOver": "Prendre la main",
+  "convAiReplying": "L’IA répond à cette cliente.",
+  "convAiPausedShop": "L’IA est en pause pour toute la boutique.",
+  "convQuietNote": "Réponse prévue le matin : la cliente a été prévenue.",
+  "convWaiting": "L’IA attend votre réponse pour continuer.",
+  "convToHandle": "À traiter par un humain. L’IA ne promet rien.",
+  "toastTakenOver": "Vous avez la main. L’IA ne répond plus à cette cliente.",
+  "toastHandedBack": "L’IA reprend la conversation.",
+  "questionsPending": "{count} en attente",
+  "@questionsPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questionsLoadError": "Impossible de charger les questions.",
+  "questionsEmptyTitle": "Aucune question en attente.",
+  "questionsEmptyText": "L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.",
+  "questionsSeeLearned": "Voir ce que l’IA a appris",
+  "questionPosition": "Question {pos} sur {count}",
+  "@questionPosition": {
+    "placeholders": {
+      "pos": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questionPrev": "Question précédente",
+  "questionNext": "Question suivante",
+  "questionSeeConversation": "Voir la conversation",
+  "questionWrote": "La cliente a écrit",
+  "questionSandboxCustomer": "Cliente test (bac à sable)",
+  "questionBlockedTitle": "Réponse de l’IA bloquée avant envoi",
+  "questionBlockedWord": "Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.",
+  "@questionBlockedWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "questionManageBanned": "Gérer les phrases interdites",
+  "questionCityMissing": "{city} n’est pas dans votre tableau des villes.",
+  "@questionCityMissing": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionCityFee": "Tarif de livraison",
+  "questionCityFeeLabel": "Tarif",
+  "questionCityDelay": "Délai",
+  "questionCityAdd": "Ajouter {city} au tableau des villes en envoyant",
+  "@questionCityAdd": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionComplaintNote": "Cette demande reste aussi dans « À traiter par un humain ».",
+  "questionYourReply": "Votre réponse",
+  "questionReplyPlaceholder": "Écrivez en français, l’IA l’adapte à la cliente.",
+  "questionPreviewTitle": "Ce que la cliente recevra",
+  "questionPreviewAdapted": "Adapté par l’IA à la langue et au ton de la cliente.",
+  "questionPreviewWillAdapt": "L’IA adaptera votre texte à la langue de la cliente avant l’envoi.",
+  "questionRememberTitle": "L’IA doit-elle retenir cette réponse ?",
+  "questionRememberAll": "Retenir pour toutes les clientes",
+  "questionParticular": "Cas particulier",
+  "questionScopeGeneral": "La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.",
+  "questionScopeParticular": "Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.",
+  "questionSend": "Envoyer à la cliente",
+  "questionSendAddCity": "Ajouter {city} et répondre",
+  "@questionSendAddCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "questionNeedText": "Écrivez une réponse ou choisissez une suggestion.",
+  "questionSentGeneral": "Réponse envoyée. L’IA la retient pour toutes les clientes.",
+  "questionSentParticular": "Réponse envoyée à la cliente.",
+  "questionCityAdded": "{city} ajoutée aux villes.",
+  "@questionCityAdded": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "actionSee": "Voir",
+  "validationLeft": "{count, plural, =1{1 restante} other{{count} restantes}}",
+  "@validationLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationDoneTitle": "Tout est validé.",
+  "validationDoneText": "Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.",
+  "validationSeeOrders": "Voir les commandes",
+  "validationConfirmedBy": "#{id} · confirmée par la cliente {ago}",
+  "@validationConfirmedBy": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "validationCheckPhone": "Téléphone valide · {phone}",
+  "@validationCheckPhone": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "validationCheckCity": "Ville connue · {city} · {fee} · {delay}",
+  "@validationCheckCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "validationFreeShipping": "livraison offerte",
+  "validationCheckCityMissing": "Ville hors tableau",
+  "validationCheckStock": "Variantes en stock · montants vérifiés par le contrôle",
+  "validationCheckRecap": "Récapitulatif confirmé par la cliente dans WhatsApp",
+  "validationCheckOther": "Autre commande en cours pour cette cliente",
+  "validationCheckFirst": "Première commande de cette cliente",
+  "validationAddress": "{street} · {city}",
+  "@validationAddress": {
+    "placeholders": {
+      "street": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "validationAddressDefault": "Adresse complète dans le récapitulatif",
+  "validationReread": "Relire la conversation",
+  "validationCta": "Valider la commande",
+  "validationLater": "Plus tard",
+  "validationCancel": "Annuler la commande",
+  "validationConvWith": "Conversation avec {name}",
+  "@validationConvWith": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "validationConvFromAd": "Venue de la pub « {ad} » · {language}",
+  "@validationConvFromAd": {
+    "placeholders": {
+      "ad": {
+        "type": "String"
+      },
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "validationConvNoWhatsapp": "Commande créée hors WhatsApp",
+  "validationOpen": "Ouvrir",
+  "validationWhoCustomer": "Cliente · ",
+  "validationWhoAi": "IA · ",
+  "validationWhoSeller": "Vous · ",
+  "validationVoiceText": "Vocal {duration} : « {transcript} »",
+  "@validationVoiceText": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "transcript": {
+        "type": "String"
+      }
+    }
+  },
+  "validationPhotoText": "Photo envoyée · {caption}",
+  "@validationPhotoText": {
+    "placeholders": {
+      "caption": {
+        "type": "String"
+      }
+    }
+  },
+  "validationRecapText": "Récapitulatif · total {total} · {address}",
+  "@validationRecapText": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "toastValidated": "Commande validée. La cliente a été prévenue.",
+  "toastUndo": "Annuler",
+  "toastValidationUndone": "Validation annulée. La commande attend de nouveau.",
+  "toastOrderStatus": "#{id} · {status}",
+  "@toastOrderStatus": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,2594 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('fr'),
+  ];
+
+  /// Application name, shown in the browser tab and the task switcher.
+  ///
+  /// In fr, this message translates to:
+  /// **'COD Agent'**
+  String get appTitle;
+
+  /// Internal page showing every component in all its states, light and dark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Galerie des composants'**
+  String get galleryTitle;
+
+  /// No description provided for @galleryThemeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get galleryThemeLight;
+
+  /// No description provided for @galleryThemeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get galleryThemeDark;
+
+  /// No description provided for @gallerySectionButtons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutons'**
+  String get gallerySectionButtons;
+
+  /// No description provided for @gallerySectionFields.
+  ///
+  /// In fr, this message translates to:
+  /// **'Champs'**
+  String get gallerySectionFields;
+
+  /// No description provided for @gallerySectionChips.
+  ///
+  /// In fr, this message translates to:
+  /// **'Puces et étiquettes'**
+  String get gallerySectionChips;
+
+  /// No description provided for @gallerySectionBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badges'**
+  String get gallerySectionBadges;
+
+  /// No description provided for @gallerySectionCards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cartes'**
+  String get gallerySectionCards;
+
+  /// No description provided for @gallerySectionLists.
+  ///
+  /// In fr, this message translates to:
+  /// **'Listes'**
+  String get gallerySectionLists;
+
+  /// No description provided for @gallerySectionAvatars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avatars'**
+  String get gallerySectionAvatars;
+
+  /// No description provided for @gallerySectionChoices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle segmenté et interrupteurs'**
+  String get gallerySectionChoices;
+
+  /// No description provided for @gallerySectionSheet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Feuille du bas'**
+  String get gallerySectionSheet;
+
+  /// No description provided for @gallerySectionToasts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toasts'**
+  String get gallerySectionToasts;
+
+  /// No description provided for @gallerySectionBanners.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bandeaux'**
+  String get gallerySectionBanners;
+
+  /// No description provided for @gallerySectionStates.
+  ///
+  /// In fr, this message translates to:
+  /// **'États'**
+  String get gallerySectionStates;
+
+  /// No description provided for @gallerySectionIcons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Icônes'**
+  String get gallerySectionIcons;
+
+  /// No description provided for @gallerySectionLogo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logo'**
+  String get gallerySectionLogo;
+
+  /// No description provided for @gallerySectionIllustrations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Illustrations'**
+  String get gallerySectionIllustrations;
+
+  /// No description provided for @galleryStateDisabled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get galleryStateDisabled;
+
+  /// No description provided for @galleryStateLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement'**
+  String get galleryStateLoading;
+
+  /// No description provided for @sampleValidateOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la commande'**
+  String get sampleValidateOrder;
+
+  /// No description provided for @sampleEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get sampleEdit;
+
+  /// No description provided for @sampleExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter'**
+  String get sampleExport;
+
+  /// No description provided for @sampleSeeConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la conversation'**
+  String get sampleSeeConversation;
+
+  /// No description provided for @sampleDeleteCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la ville'**
+  String get sampleDeleteCity;
+
+  /// No description provided for @sampleCancelOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la commande'**
+  String get sampleCancelOrder;
+
+  /// No description provided for @sampleRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get sampleRetry;
+
+  /// No description provided for @sampleSendToCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à la cliente'**
+  String get sampleSendToCustomer;
+
+  /// No description provided for @samplePauseAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause'**
+  String get samplePauseAi;
+
+  /// No description provided for @sampleTakeOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre la main'**
+  String get sampleTakeOver;
+
+  /// No description provided for @sampleLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get sampleLater;
+
+  /// No description provided for @sampleNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications, 7 nouvelles'**
+  String get sampleNotifications;
+
+  /// No description provided for @sampleBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get sampleBack;
+
+  /// No description provided for @sampleSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get sampleSearch;
+
+  /// No description provided for @sampleEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get sampleEmail;
+
+  /// No description provided for @sampleEmailValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'salma@boutique.ma'**
+  String get sampleEmailValue;
+
+  /// No description provided for @samplePhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get samplePhone;
+
+  /// No description provided for @samplePhoneHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'10 chiffres, en commençant par 6 ou 7.'**
+  String get samplePhoneHelp;
+
+  /// No description provided for @samplePhoneError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone invalide : 10 chiffres commençant par 06 ou 07.'**
+  String get samplePhoneError;
+
+  /// No description provided for @sampleFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get sampleFee;
+
+  /// No description provided for @sampleShopName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la boutique'**
+  String get sampleShopName;
+
+  /// No description provided for @sampleQuality.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche qualité'**
+  String get sampleQuality;
+
+  /// No description provided for @sampleQualityPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA a le droit de dire sur la qualité et la garantie.'**
+  String get sampleQualityPlaceholder;
+
+  /// No description provided for @sampleComposePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire comme une cliente…'**
+  String get sampleComposePlaceholder;
+
+  /// No description provided for @sampleChipAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get sampleChipAll;
+
+  /// No description provided for @sampleChipUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lues'**
+  String get sampleChipUnread;
+
+  /// No description provided for @sampleChipQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions'**
+  String get sampleChipQuestions;
+
+  /// No description provided for @sampleChipTodo.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get sampleChipTodo;
+
+  /// No description provided for @sampleChipWithOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec commande'**
+  String get sampleChipWithOrder;
+
+  /// No description provided for @sampleChipCasa.
+  ///
+  /// In fr, this message translates to:
+  /// **'casa'**
+  String get sampleChipCasa;
+
+  /// No description provided for @sampleChipRemoveCasa.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer casa'**
+  String get sampleChipRemoveCasa;
+
+  /// No description provided for @sampleTagYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get sampleTagYou;
+
+  /// No description provided for @sampleTagAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get sampleTagAi;
+
+  /// No description provided for @sampleTagFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message gratuit'**
+  String get sampleTagFree;
+
+  /// No description provided for @sampleTagWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question en attente'**
+  String get sampleTagWaiting;
+
+  /// No description provided for @sampleTagOutOfStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rupture'**
+  String get sampleTagOutOfStock;
+
+  /// No description provided for @sampleTagReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt pour l’IA'**
+  String get sampleTagReady;
+
+  /// No description provided for @sampleTagUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question inconnue'**
+  String get sampleTagUnknown;
+
+  /// No description provided for @sampleTagBestSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleure vente'**
+  String get sampleTagBestSeller;
+
+  /// No description provided for @sampleTagNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get sampleTagNew;
+
+  /// No description provided for @sampleCardTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes à valider'**
+  String get sampleCardTitle;
+
+  /// No description provided for @sampleCardText.
+  ///
+  /// In fr, this message translates to:
+  /// **'640 DH · il y a 2 h 40'**
+  String get sampleCardText;
+
+  /// No description provided for @sampleCardInteractive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions de l’IA'**
+  String get sampleCardInteractive;
+
+  /// No description provided for @sampleCardInteractiveText.
+  ///
+  /// In fr, this message translates to:
+  /// **'La plus ancienne : il y a 2 h'**
+  String get sampleCardInteractiveText;
+
+  /// No description provided for @sampleCardSelected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte sélectionnée'**
+  String get sampleCardSelected;
+
+  /// No description provided for @sampleRowNora.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nora A. · Marrakech'**
+  String get sampleRowNora;
+
+  /// No description provided for @sampleRowNoraText.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA : Je vérifie et je reviens vers vous très vite.'**
+  String get sampleRowNoraText;
+
+  /// No description provided for @sampleRowHajar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hajar M. · Casablanca'**
+  String get sampleRowHajar;
+
+  /// No description provided for @sampleRowHajarText.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA : Ghadi nt2akkd lik o nrje3 lik daba.'**
+  String get sampleRowHajarText;
+
+  /// No description provided for @sampleRowKhadija.
+  ///
+  /// In fr, this message translates to:
+  /// **'Khadija E. · Agadir'**
+  String get sampleRowKhadija;
+
+  /// No description provided for @sampleRowKhadijaText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ah confirmi'**
+  String get sampleRowKhadijaText;
+
+  /// No description provided for @sampleRemember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenir pour toutes les clientes'**
+  String get sampleRemember;
+
+  /// No description provided for @sampleParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cas particulier'**
+  String get sampleParticular;
+
+  /// No description provided for @sample7Days.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 jours'**
+  String get sample7Days;
+
+  /// No description provided for @sample30Days.
+  ///
+  /// In fr, this message translates to:
+  /// **'30 jours'**
+  String get sample30Days;
+
+  /// No description provided for @sampleQuietHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes'**
+  String get sampleQuietHours;
+
+  /// No description provided for @sampleAgadirServed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agadir desservie'**
+  String get sampleAgadirServed;
+
+  /// No description provided for @sampleEveningRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif du soir'**
+  String get sampleEveningRecap;
+
+  /// No description provided for @sampleAddCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une ville'**
+  String get sampleAddCity;
+
+  /// No description provided for @sampleCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get sampleCity;
+
+  /// No description provided for @sampleAddCityConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la ville'**
+  String get sampleAddCityConfirm;
+
+  /// No description provided for @sampleShowToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher un toast'**
+  String get sampleShowToast;
+
+  /// No description provided for @sampleToastSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à la cliente.'**
+  String get sampleToastSent;
+
+  /// No description provided for @sampleToastValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée. La cliente a été prévenue.'**
+  String get sampleToastValidated;
+
+  /// No description provided for @sampleUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get sampleUndo;
+
+  /// No description provided for @sampleToastPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo ajoutée. L’IA peut maintenant l’envoyer.'**
+  String get sampleToastPhoto;
+
+  /// The 08:00 time is part of the sample text.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes · notifications suspendues jusqu’à 08:00. Les clientes sont prévenues d’une réponse le matin.'**
+  String get sampleBannerQuiet;
+
+  /// No description provided for @sampleBannerPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get sampleBannerPaused;
+
+  /// No description provided for @sampleResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get sampleResume;
+
+  /// No description provided for @sampleBannerOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.'**
+  String get sampleBannerOffline;
+
+  /// No description provided for @sampleEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation ici.'**
+  String get sampleEmptyTitle;
+
+  /// No description provided for @sampleEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changez de filtre ou de recherche.'**
+  String get sampleEmptyText;
+
+  /// No description provided for @sampleEmptyEscTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune escalade en attente.'**
+  String get sampleEmptyEscTitle;
+
+  /// No description provided for @sampleEmptyEscText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA gère tout. Vous serez prévenue dès qu’elle a une question.'**
+  String get sampleEmptyEscText;
+
+  /// No description provided for @sampleErrorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les conversations.'**
+  String get sampleErrorTitle;
+
+  /// No description provided for @sampleErrorText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.'**
+  String get sampleErrorText;
+
+  /// Currency after an amount; « درهم » in Arabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'DH'**
+  String get unitDh;
+
+  /// Fixed Moroccan prefix of phone fields.
+  ///
+  /// In fr, this message translates to:
+  /// **'+212'**
+  String get phonePrefix;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'à l’instant'**
+  String get timeJustNow;
+
+  /// No description provided for @timeYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'hier'**
+  String get timeYesterday;
+
+  /// No description provided for @timeToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get timeToday;
+
+  /// No description provided for @timeAgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'il y a {duration}'**
+  String timeAgo(String duration);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h'**
+  String durationHours(int hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h {minutes}'**
+  String durationHoursMinutes(int hours, String minutes);
+
+  /// No description provided for @durationDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} j'**
+  String durationDays(int days);
+
+  /// No description provided for @orderStatusNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get orderStatusNew;
+
+  /// No description provided for @orderStatusToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'À valider'**
+  String get orderStatusToValidate;
+
+  /// No description provided for @orderStatusConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmée'**
+  String get orderStatusConfirmed;
+
+  /// No description provided for @orderStatusPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En préparation'**
+  String get orderStatusPreparing;
+
+  /// No description provided for @orderStatusShipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expédiée'**
+  String get orderStatusShipped;
+
+  /// No description provided for @orderStatusDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée'**
+  String get orderStatusDelivered;
+
+  /// No description provided for @orderStatusPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée'**
+  String get orderStatusPaid;
+
+  /// No description provided for @orderStatusUnreachable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Injoignable'**
+  String get orderStatusUnreachable;
+
+  /// No description provided for @orderStatusPostponed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reportée'**
+  String get orderStatusPostponed;
+
+  /// No description provided for @orderStatusCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get orderStatusCancelled;
+
+  /// No description provided for @orderStatusReturned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée / Retournée'**
+  String get orderStatusReturned;
+
+  /// No description provided for @orderStatusDuplicate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doublon suspect'**
+  String get orderStatusDuplicate;
+
+  /// No description provided for @metalGold.
+  ///
+  /// In fr, this message translates to:
+  /// **'Doré'**
+  String get metalGold;
+
+  /// No description provided for @metalSilver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Argenté'**
+  String get metalSilver;
+
+  /// No description provided for @metalRose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Or rose'**
+  String get metalRose;
+
+  /// No description provided for @metalGoldFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'dorée'**
+  String get metalGoldFeminine;
+
+  /// No description provided for @metalSilverFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'argentée'**
+  String get metalSilverFeminine;
+
+  /// No description provided for @metalRoseFeminine.
+  ///
+  /// In fr, this message translates to:
+  /// **'or rose'**
+  String get metalRoseFeminine;
+
+  /// No description provided for @languageDarijaLatin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Darija latine'**
+  String get languageDarijaLatin;
+
+  /// No description provided for @languageDarijaArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Darija arabe'**
+  String get languageDarijaArabic;
+
+  /// No description provided for @languageFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get languageFrench;
+
+  /// No description provided for @escalationReasonUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question inconnue'**
+  String get escalationReasonUnknown;
+
+  /// No description provided for @escalationReasonCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville inconnue'**
+  String get escalationReasonCity;
+
+  /// No description provided for @escalationReasonBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse bloquée'**
+  String get escalationReasonBlocked;
+
+  /// No description provided for @escalationReasonComplaint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation'**
+  String get escalationReasonComplaint;
+
+  /// No description provided for @humanKindComplaint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation'**
+  String get humanKindComplaint;
+
+  /// No description provided for @humanKindExchange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échange'**
+  String get humanKindExchange;
+
+  /// No description provided for @humanKindReturn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get humanKindReturn;
+
+  /// No description provided for @adNetworkInstagram.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instagram'**
+  String get adNetworkInstagram;
+
+  /// No description provided for @adNetworkFacebook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facebook'**
+  String get adNetworkFacebook;
+
+  /// No description provided for @adFormatStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Story'**
+  String get adFormatStory;
+
+  /// No description provided for @adFormatReel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reel'**
+  String get adFormatReel;
+
+  /// No description provided for @adFormatPost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publication'**
+  String get adFormatPost;
+
+  /// No description provided for @orderEventCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande après la confirmation de la cliente'**
+  String get orderEventCreated;
+
+  /// No description provided for @orderEventValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez validé la commande · confirmation envoyée'**
+  String get orderEventValidated;
+
+  /// No description provided for @orderEventCourierPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : {courier} · en préparation'**
+  String orderEventCourierPreparing(String courier);
+
+  /// No description provided for @orderEventPickedUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis récupéré par {courier}'**
+  String orderEventPickedUp(String courier);
+
+  /// No description provided for @orderEventDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livrée à la cliente'**
+  String get orderEventDelivered;
+
+  /// No description provided for @orderEventPaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement encaissé : {amount}'**
+  String orderEventPaid(String amount);
+
+  /// No description provided for @orderEventDuplicateCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : {note}'**
+  String orderEventDuplicateCheck(String note);
+
+  /// No description provided for @orderEventStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut : {status}'**
+  String orderEventStatus(String status);
+
+  /// No description provided for @orderEventCourier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreur assigné : {courier}'**
+  String orderEventCourier(String courier);
+
+  /// No description provided for @orderEventManual.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez créé la commande manuellement'**
+  String get orderEventManual;
+
+  /// No description provided for @systemAdArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée par la pub « {ad} » · {network}'**
+  String systemAdArrival(String ad, String network);
+
+  /// No description provided for @systemEscalated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question envoyée à la vendeuse · {reason}'**
+  String systemEscalated(String reason);
+
+  /// No description provided for @systemAwaitingPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA attend le numéro de téléphone · commande #{id} « {status} »'**
+  String systemAwaitingPhone(int id, String status);
+
+  /// No description provided for @systemIncompleteDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{id} « {status} » · informations incomplètes'**
+  String systemIncompleteDetails(int id, String status);
+
+  /// No description provided for @systemTakenOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez pris la main · l’IA est en pause pour cette cliente'**
+  String get systemTakenOver;
+
+  /// No description provided for @systemHandedBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez rendu la main à l’IA'**
+  String get systemHandedBack;
+
+  /// No description provided for @systemOrderCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande #{id} · {status}'**
+  String systemOrderCreated(int id, String status);
+
+  /// No description provided for @systemReplyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : réponse bloquée (« {word} ») · rien n’a été envoyé'**
+  String systemReplyBlocked(String word);
+
+  /// No description provided for @systemRoutedToHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée dans « À traiter par un humain » · {kind}'**
+  String systemRoutedToHuman(String kind);
+
+  /// No description provided for @activityOrderAwaitingPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a créé la commande #{id} · {customer} · en attente du téléphone'**
+  String activityOrderAwaitingPhone(int id, String customer);
+
+  /// No description provided for @activityAiAsked.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA a répondu à {customer} puis vous a posé une question'**
+  String activityAiAsked(String customer);
+
+  /// No description provided for @activityOrderToValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{id} confirmée par {customer} · {amount} à valider'**
+  String activityOrderToValidate(int id, String customer, String amount);
+
+  /// No description provided for @activityReplyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle : réponse bloquée (« {word} ») pour {customer}'**
+  String activityReplyBlocked(String word, String customer);
+
+  /// No description provided for @activityPhotoSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {product} {metal} envoyée à {customer}'**
+  String activityPhotoSent(String product, String metal, String customer);
+
+  /// No description provided for @activitySellerAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez répondu à {customer}'**
+  String activitySellerAnswered(String customer);
+
+  /// No description provided for @activitySellerAnsweredRemembered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez répondu à {customer} · retenu pour toutes'**
+  String activitySellerAnsweredRemembered(String customer);
+
+  /// No description provided for @activitySellerValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez validé la commande #{id} · {customer}'**
+  String activitySellerValidated(int id, String customer);
+
+  /// No description provided for @testCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'une cliente test'**
+  String get testCustomer;
+
+  /// No description provided for @learnedFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse à {customer}'**
+  String learnedFrom(String customer);
+
+  /// No description provided for @offerDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to}'**
+  String offerDates(String from, String to);
+
+  /// No description provided for @packSold.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} {gender, select, masculine{vendus} other{vendues}} ce mois'**
+  String packSold(int count, String gender);
+
+  /// No description provided for @packSoldNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get packSoldNew;
+
+  /// No description provided for @navMain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Navigation principale'**
+  String get navMain;
+
+  /// No description provided for @navHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil'**
+  String get navHome;
+
+  /// No description provided for @navConversations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversations'**
+  String get navConversations;
+
+  /// No description provided for @navConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation'**
+  String get navConversation;
+
+  /// No description provided for @navOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get navOrders;
+
+  /// No description provided for @navOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande'**
+  String get navOrder;
+
+  /// No description provided for @navCatalog.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue'**
+  String get navCatalog;
+
+  /// No description provided for @navProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fiche bijou'**
+  String get navProduct;
+
+  /// No description provided for @navMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get navMore;
+
+  /// No description provided for @navQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions de l’IA'**
+  String get navQuestions;
+
+  /// No description provided for @navHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter par un humain'**
+  String get navHuman;
+
+  /// No description provided for @navValidation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation'**
+  String get navValidation;
+
+  /// No description provided for @navPacks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Packs et offres'**
+  String get navPacks;
+
+  /// No description provided for @navCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Villes et livraison'**
+  String get navCities;
+
+  /// No description provided for @navCouriers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livreurs et export'**
+  String get navCouriers;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages de l’IA'**
+  String get navSettings;
+
+  /// No description provided for @navRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qualité et règles'**
+  String get navRules;
+
+  /// No description provided for @navLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA a appris'**
+  String get navLearned;
+
+  /// No description provided for @navSandbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bac à sable'**
+  String get navSandbox;
+
+  /// No description provided for @navCosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coûts'**
+  String get navCosts;
+
+  /// No description provided for @navStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get navStats;
+
+  /// No description provided for @navNotifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get navNotifications;
+
+  /// No description provided for @navIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue'**
+  String get navIntro;
+
+  /// No description provided for @navLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion'**
+  String get navLogin;
+
+  /// No description provided for @navLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écran verrouillé'**
+  String get navLock;
+
+  /// No description provided for @navSectionShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Boutique'**
+  String get navSectionShop;
+
+  /// No description provided for @navSectionAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA'**
+  String get navSectionAi;
+
+  /// No description provided for @navSectionTracking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi'**
+  String get navSectionTracking;
+
+  /// No description provided for @navBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get navBack;
+
+  /// No description provided for @navClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get navClose;
+
+  /// No description provided for @sidebarPoweredBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'propulsé par COD Agent'**
+  String get sidebarPoweredBy;
+
+  /// No description provided for @aiActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA active'**
+  String get aiActive;
+
+  /// No description provided for @aiPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA en pause'**
+  String get aiPaused;
+
+  /// No description provided for @demoGuided.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démo guidée'**
+  String get demoGuided;
+
+  /// No description provided for @demoComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'La démo guidée arrive bientôt.'**
+  String get demoComingSoon;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème sombre'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème clair'**
+  String get themeLight;
+
+  /// No description provided for @languageToArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'العربية · RTL'**
+  String get languageToArabic;
+
+  /// No description provided for @languageToFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interface en français'**
+  String get languageToFrench;
+
+  /// No description provided for @nightSimulate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Simuler la nuit (01:12)'**
+  String get nightSimulate;
+
+  /// No description provided for @nightBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir au soir (21:42)'**
+  String get nightBack;
+
+  /// No description provided for @bannerPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get bannerPaused;
+
+  /// No description provided for @bannerResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réactiver'**
+  String get bannerResume;
+
+  /// No description provided for @bannerQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes · notifications suspendues jusqu’à {time}. Les clientes sont prévenues d’une réponse le matin.'**
+  String bannerQuiet(String time);
+
+  /// No description provided for @bannerOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.'**
+  String get bannerOffline;
+
+  /// No description provided for @pauseSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause ?'**
+  String get pauseSheetTitle;
+
+  /// No description provided for @pauseSheetText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.'**
+  String get pauseSheetText;
+
+  /// No description provided for @pauseSheetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les messages arrivent toujours dans Conversations. Vous répondez vous-même jusqu’à la réactivation.'**
+  String get pauseSheetHint;
+
+  /// No description provided for @pauseConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre l’IA en pause'**
+  String get pauseConfirm;
+
+  /// No description provided for @pauseCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisser l’IA répondre'**
+  String get pauseCancel;
+
+  /// No description provided for @toastPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause. Vous répondez vous-même.'**
+  String get toastPaused;
+
+  /// No description provided for @toastResumed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est réactivée. Elle répond de nouveau.'**
+  String get toastResumed;
+
+  /// No description provided for @moreDemoSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 minutes : de la pub à la commande validée'**
+  String get moreDemoSubtitle;
+
+  /// No description provided for @moreDisplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage'**
+  String get moreDisplay;
+
+  /// No description provided for @moreArabic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interface en arabe (droite à gauche)'**
+  String get moreArabic;
+
+  /// No description provided for @moreNightSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour voir les horaires calmes'**
+  String get moreNightSubtitle;
+
+  /// No description provided for @moreLogout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get moreLogout;
+
+  /// No description provided for @screenComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écran à venir.'**
+  String get screenComingSoon;
+
+  /// No description provided for @enterApp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir COD Agent'**
+  String get enterApp;
+
+  /// No description provided for @valueSeconds.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} s'**
+  String valueSeconds(String value);
+
+  /// No description provided for @valuePercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} %'**
+  String valuePercent(String value);
+
+  /// No description provided for @valuePoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} pts'**
+  String valuePoints(String value);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir Salma'**
+  String get homeGreeting;
+
+  /// No description provided for @homeDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} · {time}'**
+  String homeDate(String date, String time);
+
+  /// No description provided for @homeDemoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancer la démo guidée'**
+  String get homeDemoLabel;
+
+  /// No description provided for @homePulseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond en ce moment'**
+  String get homePulseTitle;
+
+  /// No description provided for @homePulseSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s'**
+  String homePulseSub(int count, int seconds);
+
+  /// No description provided for @homePulsePausedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause'**
+  String get homePulsePausedTitle;
+
+  /// No description provided for @homePulsePausedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse automatique. Vous répondez vous-même.'**
+  String get homePulsePausedSub;
+
+  /// No description provided for @homePulseQuietTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond, vous dormez'**
+  String get homePulseQuietTitle;
+
+  /// No description provided for @homePulseQuietSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions gardées pour {time} · clientes prévenues'**
+  String homePulseQuietSub(String time);
+
+  /// No description provided for @homePause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get homePause;
+
+  /// No description provided for @homeTodoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire maintenant'**
+  String get homeTodoTitle;
+
+  /// No description provided for @homeTodoNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien en attente'**
+  String get homeTodoNothing;
+
+  /// No description provided for @homeTodoCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} éléments'**
+  String homeTodoCount(int count);
+
+  /// No description provided for @homeAllClearTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est à jour.'**
+  String get homeAllClearTitle;
+
+  /// No description provided for @homeAllClearText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune question en attente. L’IA gère tout.'**
+  String get homeAllClearText;
+
+  /// No description provided for @homeOldestQuestionSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'La plus ancienne : {ago}'**
+  String homeOldestQuestionSub(String ago);
+
+  /// No description provided for @homeNoQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune en attente'**
+  String get homeNoQuestion;
+
+  /// No description provided for @homeToValidateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes à valider'**
+  String get homeToValidateTitle;
+
+  /// No description provided for @homeToValidateSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} · {age}'**
+  String homeToValidateSub(String amount, String age);
+
+  /// No description provided for @homeAllValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est validé'**
+  String get homeAllValidated;
+
+  /// No description provided for @homeHumanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}'**
+  String homeHumanTitle(int count);
+
+  /// No description provided for @homeOldestQuestionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question la plus ancienne'**
+  String get homeOldestQuestionTitle;
+
+  /// No description provided for @homeAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondre'**
+  String get homeAnswer;
+
+  /// No description provided for @homeSandboxWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bac à sable'**
+  String get homeSandboxWho;
+
+  /// No description provided for @homeActivityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que l’IA vient de faire'**
+  String get homeActivityTitle;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get homeToday;
+
+  /// No description provided for @homeStats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statistiques'**
+  String get homeStats;
+
+  /// No description provided for @homeKpiOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandes'**
+  String get homeKpiOrders;
+
+  /// No description provided for @homeKpiRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre du jour'**
+  String get homeKpiRevenue;
+
+  /// No description provided for @homeKpiFirstReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'1re réponse'**
+  String get homeKpiFirstReply;
+
+  /// No description provided for @homeKpiAiHandled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérées par l’IA'**
+  String get homeKpiAiHandled;
+
+  /// No description provided for @homeDeltaVsYesterday.
+  ///
+  /// In fr, this message translates to:
+  /// **'{value} vs hier'**
+  String homeDeltaVsYesterday(String value);
+
+  /// No description provided for @homeDayCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût du jour'**
+  String get homeDayCost;
+
+  /// No description provided for @homePerOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} par commande'**
+  String homePerOrder(String amount);
+
+  /// No description provided for @homeFreeShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'{percent} gratuites'**
+  String homeFreeShare(String percent);
+
+  /// No description provided for @homeMonthSoFar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois : {amount} sur {budget}'**
+  String homeMonthSoFar(String amount, String budget);
+
+  /// No description provided for @homeBudgetAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alerte à {percent} %'**
+  String homeBudgetAlert(int percent);
+
+  /// No description provided for @homeShortcuts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccourcis'**
+  String get homeShortcuts;
+
+  /// No description provided for @homeShortcutSandbox.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tester l’IA dans le bac à sable'**
+  String get homeShortcutSandbox;
+
+  /// No description provided for @homeShortcutLock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir l’écran verrouillé'**
+  String get homeShortcutLock;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get actionRetry;
+
+  /// No description provided for @listErrorHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.'**
+  String get listErrorHint;
+
+  /// No description provided for @convCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} au total'**
+  String convCount(int count);
+
+  /// No description provided for @convSearchPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une cliente, une ville, un bijou'**
+  String get convSearchPlaceholder;
+
+  /// No description provided for @convSearchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get convSearchLabel;
+
+  /// No description provided for @convFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes'**
+  String get convFilterAll;
+
+  /// No description provided for @convFilterUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non lues'**
+  String get convFilterUnread;
+
+  /// No description provided for @convFilterQuestions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions'**
+  String get convFilterQuestions;
+
+  /// No description provided for @convFilterToHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get convFilterToHandle;
+
+  /// No description provided for @convFilterWithOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec commande'**
+  String get convFilterWithOrder;
+
+  /// No description provided for @convFilterSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get convFilterSeller;
+
+  /// No description provided for @convFilterAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get convFilterAi;
+
+  /// No description provided for @modeSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get modeSeller;
+
+  /// No description provided for @modeWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question en attente'**
+  String get modeWaiting;
+
+  /// No description provided for @modeToHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter'**
+  String get modeToHandle;
+
+  /// No description provided for @modeAiPaused.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA en pause'**
+  String get modeAiPaused;
+
+  /// No description provided for @modeAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get modeAi;
+
+  /// No description provided for @previewAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA : {text}'**
+  String previewAi(String text);
+
+  /// No description provided for @previewSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous : {text}'**
+  String previewSeller(String text);
+
+  /// No description provided for @previewVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal · {duration}'**
+  String previewVoice(String duration);
+
+  /// No description provided for @previewPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo envoyée'**
+  String get previewPhoto;
+
+  /// No description provided for @previewRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif de commande'**
+  String get previewRecap;
+
+  /// No description provided for @convLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les conversations.'**
+  String get convLoadError;
+
+  /// No description provided for @convEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune conversation ici.'**
+  String get convEmptyTitle;
+
+  /// No description provided for @convEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changez de filtre ou de recherche.'**
+  String get convEmptyHint;
+
+  /// No description provided for @convOrderTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · {status}'**
+  String convOrderTag(int id, String status);
+
+  /// No description provided for @convOrderTagTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · {status} · {amount}'**
+  String convOrderTagTotal(int id, String status, String amount);
+
+  /// No description provided for @convAdArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée par une publicité'**
+  String get convAdArrival;
+
+  /// No description provided for @convAdTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » · {network} {format}'**
+  String convAdTitle(String name, String network, String format);
+
+  /// No description provided for @convAdProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit reconnu : {product} · {date}'**
+  String convAdProduct(String product, String date);
+
+  /// No description provided for @convCostFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit jusqu’au {date} · {amount}'**
+  String convCostFree(String date, String amount);
+
+  /// No description provided for @convCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût : {amount}'**
+  String convCost(String amount);
+
+  /// No description provided for @whoAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA'**
+  String get whoAi;
+
+  /// No description provided for @whoAiTemplate.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA · confirmation automatique'**
+  String get whoAiTemplate;
+
+  /// No description provided for @whoSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous'**
+  String get whoSeller;
+
+  /// No description provided for @whoSellerRelayed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous · reformulé par l’IA'**
+  String get whoSellerRelayed;
+
+  /// No description provided for @convAiTyping.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA écrit…'**
+  String get convAiTyping;
+
+  /// No description provided for @voicePlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter le vocal'**
+  String get voicePlay;
+
+  /// No description provided for @voicePause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause le vocal'**
+  String get voicePause;
+
+  /// No description provided for @transcriptShow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la transcription'**
+  String get transcriptShow;
+
+  /// No description provided for @transcriptHide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer la transcription'**
+  String get transcriptHide;
+
+  /// No description provided for @photoReal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo réelle'**
+  String get photoReal;
+
+  /// No description provided for @recapTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif de commande'**
+  String get recapTitle;
+
+  /// No description provided for @recapTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get recapTotal;
+
+  /// No description provided for @recapParcelOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pourrez ouvrir le colis avant de payer.'**
+  String get recapParcelOpening;
+
+  /// No description provided for @metaFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message gratuit'**
+  String get metaFree;
+
+  /// No description provided for @metaTemplate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle WhatsApp'**
+  String get metaTemplate;
+
+  /// No description provided for @deliveryRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu'**
+  String get deliveryRead;
+
+  /// No description provided for @deliveryDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré'**
+  String get deliveryDelivered;
+
+  /// No description provided for @deliveryFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échec'**
+  String get deliveryFailed;
+
+  /// No description provided for @deliverySent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé'**
+  String get deliverySent;
+
+  /// No description provided for @whyButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi cette réponse ?'**
+  String get whyButton;
+
+  /// No description provided for @convComposePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire à {name}…'**
+  String convComposePlaceholder(String name);
+
+  /// No description provided for @convComposeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message'**
+  String get convComposeLabel;
+
+  /// No description provided for @convSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get convSend;
+
+  /// No description provided for @convSellerReplying.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous répondez. L’IA est en pause pour cette cliente.'**
+  String get convSellerReplying;
+
+  /// No description provided for @convGiveBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendre la main à l’IA'**
+  String get convGiveBack;
+
+  /// No description provided for @convTakeOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre la main'**
+  String get convTakeOver;
+
+  /// No description provided for @convAiReplying.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond à cette cliente.'**
+  String get convAiReplying;
+
+  /// No description provided for @convAiPausedShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA est en pause pour toute la boutique.'**
+  String get convAiPausedShop;
+
+  /// No description provided for @convQuietNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse prévue le matin : la cliente a été prévenue.'**
+  String get convQuietNote;
+
+  /// No description provided for @convWaiting.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA attend votre réponse pour continuer.'**
+  String get convWaiting;
+
+  /// No description provided for @convToHandle.
+  ///
+  /// In fr, this message translates to:
+  /// **'À traiter par un humain. L’IA ne promet rien.'**
+  String get convToHandle;
+
+  /// No description provided for @toastTakenOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez la main. L’IA ne répond plus à cette cliente.'**
+  String get toastTakenOver;
+
+  /// No description provided for @toastHandedBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA reprend la conversation.'**
+  String get toastHandedBack;
+
+  /// No description provided for @questionsPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} en attente'**
+  String questionsPending(int count);
+
+  /// No description provided for @questionsLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les questions.'**
+  String get questionsLoadError;
+
+  /// No description provided for @questionsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune question en attente.'**
+  String get questionsEmptyTitle;
+
+  /// No description provided for @questionsEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.'**
+  String get questionsEmptyText;
+
+  /// No description provided for @questionsSeeLearned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ce que l’IA a appris'**
+  String get questionsSeeLearned;
+
+  /// No description provided for @questionPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question {pos} sur {count}'**
+  String questionPosition(int pos, int count);
+
+  /// No description provided for @questionPrev.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question précédente'**
+  String get questionPrev;
+
+  /// No description provided for @questionNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question suivante'**
+  String get questionNext;
+
+  /// No description provided for @questionSeeConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la conversation'**
+  String get questionSeeConversation;
+
+  /// No description provided for @questionWrote.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente a écrit'**
+  String get questionWrote;
+
+  /// No description provided for @questionSandboxCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente test (bac à sable)'**
+  String get questionSandboxCustomer;
+
+  /// No description provided for @questionBlockedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de l’IA bloquée avant envoi'**
+  String get questionBlockedTitle;
+
+  /// No description provided for @questionBlockedWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.'**
+  String questionBlockedWord(String word);
+
+  /// No description provided for @questionManageBanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer les phrases interdites'**
+  String get questionManageBanned;
+
+  /// No description provided for @questionCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} n’est pas dans votre tableau des villes.'**
+  String questionCityMissing(String city);
+
+  /// No description provided for @questionCityFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif de livraison'**
+  String get questionCityFee;
+
+  /// No description provided for @questionCityFeeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get questionCityFeeLabel;
+
+  /// No description provided for @questionCityDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai'**
+  String get questionCityDelay;
+
+  /// No description provided for @questionCityAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {city} au tableau des villes en envoyant'**
+  String questionCityAdd(String city);
+
+  /// No description provided for @questionComplaintNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette demande reste aussi dans « À traiter par un humain ».'**
+  String get questionComplaintNote;
+
+  /// No description provided for @questionYourReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse'**
+  String get questionYourReply;
+
+  /// No description provided for @questionReplyPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez en français, l’IA l’adapte à la cliente.'**
+  String get questionReplyPlaceholder;
+
+  /// No description provided for @questionPreviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que la cliente recevra'**
+  String get questionPreviewTitle;
+
+  /// No description provided for @questionPreviewAdapted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adapté par l’IA à la langue et au ton de la cliente.'**
+  String get questionPreviewAdapted;
+
+  /// No description provided for @questionPreviewWillAdapt.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.'**
+  String get questionPreviewWillAdapt;
+
+  /// No description provided for @questionRememberTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA doit-elle retenir cette réponse ?'**
+  String get questionRememberTitle;
+
+  /// No description provided for @questionRememberAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenir pour toutes les clientes'**
+  String get questionRememberAll;
+
+  /// No description provided for @questionParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cas particulier'**
+  String get questionParticular;
+
+  /// No description provided for @questionScopeGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.'**
+  String get questionScopeGeneral;
+
+  /// No description provided for @questionScopeParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.'**
+  String get questionScopeParticular;
+
+  /// No description provided for @questionSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer à la cliente'**
+  String get questionSend;
+
+  /// No description provided for @questionSendAddCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter {city} et répondre'**
+  String questionSendAddCity(String city);
+
+  /// No description provided for @questionNeedText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez une réponse ou choisissez une suggestion.'**
+  String get questionNeedText;
+
+  /// No description provided for @questionSentGeneral.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée. L’IA la retient pour toutes les clientes.'**
+  String get questionSentGeneral;
+
+  /// No description provided for @questionSentParticular.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse envoyée à la cliente.'**
+  String get questionSentParticular;
+
+  /// No description provided for @questionCityAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} ajoutée aux villes.'**
+  String questionCityAdded(String city);
+
+  /// No description provided for @actionSee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir'**
+  String get actionSee;
+
+  /// No description provided for @validationLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 restante} other{{count} restantes}}'**
+  String validationLeft(int count);
+
+  /// No description provided for @validationDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est validé.'**
+  String get validationDoneTitle;
+
+  /// No description provided for @validationDoneText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.'**
+  String get validationDoneText;
+
+  /// No description provided for @validationSeeOrders.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les commandes'**
+  String get validationSeeOrders;
+
+  /// No description provided for @validationConfirmedBy.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · confirmée par la cliente {ago}'**
+  String validationConfirmedBy(int id, String ago);
+
+  /// No description provided for @validationCheckPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone valide · {phone}'**
+  String validationCheckPhone(String phone);
+
+  /// No description provided for @validationCheckCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville connue · {city} · {fee} · {delay}'**
+  String validationCheckCity(String city, String fee, String delay);
+
+  /// No description provided for @validationFreeShipping.
+  ///
+  /// In fr, this message translates to:
+  /// **'livraison offerte'**
+  String get validationFreeShipping;
+
+  /// No description provided for @validationCheckCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville hors tableau'**
+  String get validationCheckCityMissing;
+
+  /// No description provided for @validationCheckStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes en stock · montants vérifiés par le contrôle'**
+  String get validationCheckStock;
+
+  /// No description provided for @validationCheckRecap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif confirmé par la cliente dans WhatsApp'**
+  String get validationCheckRecap;
+
+  /// No description provided for @validationCheckOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre commande en cours pour cette cliente'**
+  String get validationCheckOther;
+
+  /// No description provided for @validationCheckFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Première commande de cette cliente'**
+  String get validationCheckFirst;
+
+  /// No description provided for @validationAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{street} · {city}'**
+  String validationAddress(String street, String city);
+
+  /// No description provided for @validationAddressDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse complète dans le récapitulatif'**
+  String get validationAddressDefault;
+
+  /// No description provided for @validationReread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relire la conversation'**
+  String get validationReread;
+
+  /// No description provided for @validationCta.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la commande'**
+  String get validationCta;
+
+  /// No description provided for @validationLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get validationLater;
+
+  /// No description provided for @validationCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la commande'**
+  String get validationCancel;
+
+  /// No description provided for @validationConvWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation avec {name}'**
+  String validationConvWith(String name);
+
+  /// No description provided for @validationConvFromAd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Venue de la pub « {ad} » · {language}'**
+  String validationConvFromAd(String ad, String language);
+
+  /// No description provided for @validationConvNoWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande créée hors WhatsApp'**
+  String get validationConvNoWhatsapp;
+
+  /// No description provided for @validationOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir'**
+  String get validationOpen;
+
+  /// No description provided for @validationWhoCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cliente · '**
+  String get validationWhoCustomer;
+
+  /// No description provided for @validationWhoAi.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA · '**
+  String get validationWhoAi;
+
+  /// No description provided for @validationWhoSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous · '**
+  String get validationWhoSeller;
+
+  /// No description provided for @validationVoiceText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal {duration} : « {transcript} »'**
+  String validationVoiceText(String duration, String transcript);
+
+  /// No description provided for @validationPhotoText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo envoyée · {caption}'**
+  String validationPhotoText(String caption);
+
+  /// No description provided for @validationRecapText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif · total {total} · {address}'**
+  String validationRecapText(String total, String address);
+
+  /// No description provided for @toastValidated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande validée. La cliente a été prévenue.'**
+  String get toastValidated;
+
+  /// No description provided for @toastUndo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get toastUndo;
+
+  /// No description provided for @toastValidationUndone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Validation annulée. La commande attend de nouveau.'**
+  String get toastValidationUndone;
+
+  /// No description provided for @toastOrderStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'#{id} · {status}'**
+  String toastOrderStatus(int id, String status);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

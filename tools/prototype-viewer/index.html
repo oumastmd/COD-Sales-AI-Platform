@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>COD Agent — visionneuse du prototype</title>
+<style>
+  body { margin: 0; font: 14px/20px system-ui, sans-serif; background: #f5f0eb; color: #211d18; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e7e3dd; position: sticky; top: 0; z-index: 1; }
+  h1 { font-size: 16px; margin: 0 8px 0 0; }
+  label { display: flex; align-items: center; gap: 6px; }
+  select, button { font: inherit; padding: 4px 8px; }
+  nav a { margin-right: 12px; color: #395995; }
+  main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; padding: 24px 20px; }
+  figure { margin: 0; }
+  figcaption { font-weight: 600; margin-bottom: 8px; }
+  iframe { border: 0; background: #fff; box-shadow: 0 8px 24px rgba(33, 29, 24, .12); }
+  #mobile { width: 390px; height: 844px; border-radius: 28px; }
+  #desktop { width: 1280px; height: 800px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prototype COD Agent</h1>
+  <label>Thème <select data-prop="theme"><option>clair</option><option>sombre</option></select></label>
+  <label>Langue <select data-prop="langue"><option>français</option><option>arabe</option></select></label>
+  <label>Heure <select data-prop="heure"><option>soir</option><option>nuit</option></select></label>
+  <label>État des listes <select data-prop="etat"><option>normal</option><option>chargement</option><option>vide</option><option>erreur</option></select></label>
+  <label>Départ (mobile) <select data-prop="depart"><option>intro</option><option>accueil</option></select></label>
+  <button id="reload" type="button">Recharger</button>
+  <nav><a href="/canvas/Map.dc.html" target="_blank">Carte de navigation</a><a href="/canvas/Components.dc.html" target="_blank">Nouveaux composants</a></nav>
+</header>
+<main>
+  <figure><figcaption>Mobile · 390 × 844</figcaption><iframe id="mobile" title="Prototype mobile"></iframe></figure>
+  <figure><figcaption>Bureau · 1280 × 800</figcaption><iframe id="desktop" title="Prototype bureau"></iframe></figure>
+</main>
+<script>
+  const selects = [...document.querySelectorAll('select[data-prop]')];
+  function load() {
+    const q = new URLSearchParams();
+    for (const s of selects) q.set(s.dataset.prop, s.value);
+    document.getElementById('mobile').src = '/canvas/Main.dc.html?' + q;
+    q.delete('depart');
+    document.getElementById('desktop').src = '/canvas/Desktop.dc.html?' + q;
+  }
+  selects.forEach((s) => s.addEventListener('change', load));
+  document.getElementById('reload').addEventListener('click', load);
+  load();
+</script>
+</body>
+</html>
