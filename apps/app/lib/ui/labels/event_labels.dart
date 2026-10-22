@@ -34,7 +34,7 @@ String systemMessageText(AppLocalizations l, SystemMessage m, Map<String, Ad> ad
   final status = m.orderStatus?.label(l) ?? '';
   return switch (m.event) {
     SystemEvent.adArrival => switch (ads[m.adId]) {
-      final ad? => l.systemAdArrival(ad.name, ad.networkLabel(l)),
+      final ad? => l.systemAdArrival(ad.name, ad.networkLabel(l, network: m.network)),
       null => '',
     },
     SystemEvent.escalated => l.systemEscalated(m.reason?.label(l).toLowerCase() ?? ''),

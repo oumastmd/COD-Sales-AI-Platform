@@ -20,9 +20,13 @@ node report.mjs --moved                                # textes déplacés de pl
 node crop.mjs mobile-light-conv 0 440 390 300 2        # zoom prototype | Flutter
 ```
 
-Les serveurs (prototype sur 4173, Flutter sur 4280, tous deux en 127.0.0.1) démarrent seuls. Les résultats sont dans `test-results/parity/` : `<clé>.proto.png`, `<clé>.flutter.png`, `<clé>.diff.png` et `<clé>.cmp.png` (prototype | Flutter | différence).
+Les serveurs (prototype sur 4173, Flutter sur 4280, tous deux en 127.0.0.1) démarrent seuls. Les résultats sont dans `parity-results/` : `<clé>.proto.png`, `<clé>.flutter.png`, `<clé>.diff.png` et `<clé>.cmp.png` (prototype | Flutter | différence).
 
 Flutter lit les mêmes propriétés que le prototype dans l'adresse (`?theme=sombre&langue=arabe&heure=nuit&etat=vide`). Seuils de pixels différents : 3 % partout, 6 % en arabe (`MAX_PIXELS` pour les changer).
+
+Trois fichiers de tests : `parity.spec.js` (les écrans, avec leurs variantes), `overlays.spec.js` (feuilles du bas, formulaires et gestes d'un clic : 16 scénarios) et `demo.spec.js` (la démo guidée, pas à pas : les 32 étapes, la démo en pause entre deux étapes pour que les toasts et la frappe soient terminés).
+
+Le prototype mobile est un cadre fixe de 390 × 844 : à une autre largeur il ne s'adapte pas, donc la comparaison mobile se fait à cette taille seulement.
 
 ## Écarts connus et acceptés
 

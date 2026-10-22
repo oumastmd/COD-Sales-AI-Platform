@@ -64,7 +64,7 @@ extension HumanRequestKindLabel on HumanRequestKind {
 }
 
 extension AdLabels on Ad {
-  String networkLabel(AppLocalizations l) => switch (network) {
+  String networkLabel(AppLocalizations l, {AdNetwork? network}) => switch (network ?? this.network) {
     AdNetwork.instagram => l.adNetworkInstagram,
     AdNetwork.facebook => l.adNetworkFacebook,
   };

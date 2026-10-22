@@ -1,8 +1,8 @@
-// usage: node crop.mjs <key> <x> <y> <w> <h> [scale]  -> test-results/parity/<key>.crop.png (prototype | Flutter)
+// usage: node crop.mjs <key> <x> <y> <w> <h> [scale]  -> parity-results/<key>.crop.png (prototype | Flutter)
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
 const [key, x, y, w, h, scale = '2'] = process.argv.slice(2);
-const dir = 'test-results/parity/';
+const dir = 'parity-results/';
 const [X, Y, W, H, S] = [x, y, w, h, scale].map(Number);
 const out = new PNG({ width: (W * 2 + 4) * S, height: H * S });
 out.data.fill(255);

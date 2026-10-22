@@ -196,7 +196,7 @@ class _DemoEnd extends StatelessWidget {
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text(l.demoEndTitle, textAlign: TextAlign.center, style: context.display(CodText.displaySm).copyWith(color: c.text)),
+                child: Text(l.demoEndTitle, textAlign: TextAlign.center, style: context.display(desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
               ),
               const SizedBox(height: 16),
               Padding(
@@ -211,7 +211,7 @@ class _DemoEnd extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: CodButton(label: l.demoReplay, icon: CodIcons.reset, variant: CodButtonVariant.secondary, onPressed: runner.start),
+                    child: CodButton(label: l.demoReplay, icon: CodIcons.reset, variant: CodButtonVariant.outline, onPressed: runner.start),
                   ),
                   const SizedBox(width: 8),
                   Expanded(child: CodButton(label: l.demoExplore, onPressed: runner.quit)),

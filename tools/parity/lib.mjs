@@ -3,7 +3,7 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-export const OUT = path.resolve('test-results/parity');
+export const OUT = path.resolve('parity-results');
 
 /** Opens the prototype and returns once its component is ready. Animations are frozen so shots are repeatable. */
 export async function openPrototype(page, layout, extra = {}) {
@@ -205,4 +205,20 @@ export function boxDeltas(protoBoxes, flutterBoxesList, tolerance = 2) {
     if (Math.abs(dx) > tolerance || Math.abs(dy) > tolerance) deltas.push({ text: t.slice(0, 40), dx, dy, dw, dh });
   }
   return deltas;
+}
+
+/** Clicks the first button (or switch) of the prototype whose name contains [text]. */
+export async function clickPrototype(page, text) {
+  const app = page.locator('#dc-root .app');
+  const button = app.getByRole('button', { name: text });
+  await ((await button.count()) ? button : app.getByText(text)).first().click();
+  await page.waitForTimeout(700);
+  await page.evaluate(() => document.getAnimations().forEach((a) => { try { a.finish(); } catch { a.pause(); } }));
+  await page.waitForTimeout(100);
+}
+
+/** Clicks at a point of both pages (to focus a field). */
+export async function clickAt(page, x, y) {
+  await page.mouse.click(x, y);
+  await page.waitForTimeout(500);
 }

@@ -35,7 +35,7 @@ class AppShell extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SideNav(current: screen, rail: screen == AppScreen.orders),
-                  Expanded(child: _Main(child: child)),
+                  Expanded(child: _Main(bottomRoom: demo ? _demoBarRoomDesktop : 0, child: child)),
                 ],
               );
             }
@@ -56,7 +56,10 @@ class AppShell extends ConsumerWidget {
 }
 
 /// Space kept under the screens on mobile while the demo bar floats over them.
-const double _demoBarRoom = 120;
+const double _demoBarRoom = 112;
+
+/// The same on a wide window: the footer's padding is 110 px instead of 16.
+const double _demoBarRoomDesktop = 94;
 
 class _Main extends StatelessWidget {
   const _Main({required this.child, this.bottomBar, this.bottomRoom = 0});

@@ -1,3 +1,4 @@
+import '../models/ad.dart';
 import '../models/conversation.dart';
 import '../models/escalation.dart';
 import '../models/message.dart';
@@ -39,7 +40,7 @@ class MockDemoServer {
       language: ConversationLanguage.darijaLatin,
       freeUntil: date(28, 10),
       messages: [
-        SystemMessage(id: _db.messageIds.next(), at: _db.now, event: SystemEvent.adArrival, adId: adId),
+        SystemMessage(id: _db.messageIds.next(), at: _db.now, event: SystemEvent.adArrival, adId: adId, network: AdNetwork.instagram),
         TextMessage(
           id: _db.messageIds.next(),
           sender: MessageSender.customer,
@@ -118,6 +119,7 @@ class MockDemoServer {
       status: OrderStatus.toValidate,
       createdAt: now,
       adId: adId,
+      address: 'Hay Dakhla, rue 12, n° 8',
       fee: 19,
       total: 148,
       aiCost: 0.29,
