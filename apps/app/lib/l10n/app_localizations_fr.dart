@@ -2900,4 +2900,104 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notifsChoose => 'Choisir les notifications';
+
+  @override
+  String get introSkip => 'Passer';
+
+  @override
+  String get introContinue => 'Continuer';
+
+  @override
+  String get introStart => 'Commencer';
+
+  @override
+  String get introKicker1 => '1 / 3 · L’agent';
+
+  @override
+  String get introKicker2 => '2 / 3 · Vous';
+
+  @override
+  String get introKicker3 => '3 / 3 · Les commandes';
+
+  @override
+  String get introTitle1 => 'Votre boutique répond toute seule.';
+
+  @override
+  String get introTitle2 => 'Vous gardez la main.';
+
+  @override
+  String get introTitle3 => 'Vous validez en un geste.';
+
+  @override
+  String get introBody1 =>
+      'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.';
+
+  @override
+  String get introBody2 =>
+      'Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.';
+
+  @override
+  String get introBody3 =>
+      'La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.';
+
+  @override
+  String get introWhatsapp => 'WhatsApp';
+
+  @override
+  String get introCustomerMessage => 'Salam, bch7al hadi ?';
+
+  @override
+  String get introAiWho => 'IA · 8 s plus tard';
+
+  @override
+  String get introAiReply => 'Parure Lune b 199 DH. Kayna f doré o argenté.';
+
+  @override
+  String get introQuestionTag => 'Question de l’IA';
+
+  @override
+  String get introQuote => '« Vous pouvez graver un prénom sur la bague ? »';
+
+  @override
+  String get introRememberAll => 'Retenir pour toutes';
+
+  @override
+  String get introOrderWho => 'Khadija E. · Agadir';
+
+  @override
+  String get introOrderTotal => '218 DH';
+
+  @override
+  String get introOrderDetail => 'Parure Lune · Doré · livraison 19 DH';
+
+  @override
+  String get loginTitle => 'Bon retour';
+
+  @override
+  String get loginSubtitle =>
+      'Votre boutique répond toute seule, vous gardez la main.';
+
+  @override
+  String get loginEmail => 'Adresse e-mail';
+
+  @override
+  String get loginPassword => 'Mot de passe';
+
+  @override
+  String get loginForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get loginSubmit => 'Se connecter';
+
+  @override
+  String get loginPowered => 'propulsé par COD Agent';
+
+  @override
+  String get loginDone =>
+      'Connectée. L’IA travaille depuis 3 h sans interruption.';
+
+  @override
+  String lockQuiet(String time) {
+    return 'Horaires calmes : COD Agent vous préviendra à $time';
+  }
 }

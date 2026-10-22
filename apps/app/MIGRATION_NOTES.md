@@ -77,6 +77,7 @@
 | Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 | Chiffres en arabe | Seuls les textes que le prototype marque `.kpi`, `.price`, `.num` ou `.ltr` sont isolés de gauche à droite : `context.ltr` pour un texte entier, `context.ltrIn` pour le seul chiffre d'une phrase (« 86 % » dans « 86 % gratuites ») ; les autres suivent l'algorithme bidirectionnel comme dans le navigateur (« Alerte à 80 % » compris) ; en français aucune marque n'est ajoutée | Comme `[dir=rtl] .kpi, .price, .num, .ltr { direction: ltr; unicode-bidi: isolate }` du prototype |
+| Bienvenue, connexion, verrouillage | Hors du cadre de l'application, colonne de 460 px au plus centrée sur bureau ; la connexion est simulée (champs pré-remplis `salma@boutique.ma` / `motdepasse`, rien n'est vérifié ni envoyé) ; l'écran verrouillé est toujours bleu nuit, quel que soit le thème, et montre les deux premières questions et la première commande à valider (comme `LK.items`) ; ouvrir une notification va à l'accueil puis ouvre l'écran, pour que la flèche de retour revienne à l'accueil ; l'application démarre sur l'accueil (le prototype mobile démarre sur la bienvenue : `/bienvenue` l'ouvre, et la démo de l'étape 8 y commencera) | Comme `rvAuth` du prototype |
 | Dates | Formatées en français quelle que soit la langue (`textLocale`) : elles sont écrites dans des phrases qui restent en français en arabe | Le prototype écrit « mercredi 21 octobre » dans les deux langues |
 
 ## Composants : le prototype gagne sur le design system
@@ -108,7 +109,6 @@ Non implémentés, car aucun écran du prototype ne s'en sert : onglets soulign�
 | 6 | Bac à sable : la simulation des réponses (`sbSend`) | Portée avec l'écran, à l'étape 6 |
 | 8 | Données de la démo (conversation de Rania `c0`, question `e0`, commande `#1049`) | Portées avec le scénario, à l'étape 8 |
 | 9 | Alignement des chiffres en arabe | Dans le prototype, `direction: ltr` sur un bloc qui prend toute la largeur l'aligne aussi à gauche (contact d'un livreur, téléphone d'une cliente, heure du journal du bac à sable, ligne « #1045 · confirmée… » de la validation) ; seuls les `.kpi` sont remis à droite. L'application garde ces lignes à droite | Mesurer chaque cas dans le prototype à l'étape 9 et aligner de la même façon |
-| 3 | Écrans d'accueil (bienvenue, connexion, verrouillage) | Hors du cadre de l'application (ni barre latérale ni barre du bas) ; pour l'instant un bouton « Ouvrir COD Agent » | Contenu aux étapes 4 et 7 |
 
 ## Écarts relevés dans les sources
 

@@ -4879,6 +4879,192 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisir les notifications'**
   String get notifsChoose;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get introSkip;
+
+  /// No description provided for @introContinue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get introContinue;
+
+  /// No description provided for @introStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get introStart;
+
+  /// No description provided for @introKicker1.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 / 3 · L’agent'**
+  String get introKicker1;
+
+  /// No description provided for @introKicker2.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 / 3 · Vous'**
+  String get introKicker2;
+
+  /// No description provided for @introKicker3.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 / 3 · Les commandes'**
+  String get introKicker3;
+
+  /// No description provided for @introTitle1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre boutique répond toute seule.'**
+  String get introTitle1;
+
+  /// No description provided for @introTitle2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous gardez la main.'**
+  String get introTitle2;
+
+  /// No description provided for @introTitle3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous validez en un geste.'**
+  String get introTitle3;
+
+  /// No description provided for @introBody1.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.'**
+  String get introBody1;
+
+  /// No description provided for @introBody2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.'**
+  String get introBody2;
+
+  /// No description provided for @introBody3.
+  ///
+  /// In fr, this message translates to:
+  /// **'La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.'**
+  String get introBody3;
+
+  /// No description provided for @introWhatsapp.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp'**
+  String get introWhatsapp;
+
+  /// No description provided for @introCustomerMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salam, bch7al hadi ?'**
+  String get introCustomerMessage;
+
+  /// No description provided for @introAiWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'IA · 8 s plus tard'**
+  String get introAiWho;
+
+  /// No description provided for @introAiReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parure Lune b 199 DH. Kayna f doré o argenté.'**
+  String get introAiReply;
+
+  /// No description provided for @introQuestionTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question de l’IA'**
+  String get introQuestionTag;
+
+  /// No description provided for @introQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'« Vous pouvez graver un prénom sur la bague ? »'**
+  String get introQuote;
+
+  /// No description provided for @introRememberAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenir pour toutes'**
+  String get introRememberAll;
+
+  /// No description provided for @introOrderWho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Khadija E. · Agadir'**
+  String get introOrderWho;
+
+  /// No description provided for @introOrderTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'218 DH'**
+  String get introOrderTotal;
+
+  /// No description provided for @introOrderDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parure Lune · Doré · livraison 19 DH'**
+  String get introOrderDetail;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon retour'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre boutique répond toute seule, vous gardez la main.'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get loginEmail;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get loginPassword;
+
+  /// No description provided for @loginForgot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get loginForgot;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get loginSubmit;
+
+  /// No description provided for @loginPowered.
+  ///
+  /// In fr, this message translates to:
+  /// **'propulsé par COD Agent'**
+  String get loginPowered;
+
+  /// No description provided for @loginDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectée. L’IA travaille depuis 3 h sans interruption.'**
+  String get loginDone;
+
+  /// No description provided for @lockQuiet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Horaires calmes : COD Agent vous préviendra à {time}'**
+  String lockQuiet(String time);
 }
 
 class _AppLocalizationsDelegate

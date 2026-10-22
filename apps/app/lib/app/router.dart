@@ -20,6 +20,9 @@ import '../features/questions/questions_screen.dart';
 import '../features/rules/rules_screen.dart';
 import '../features/sandbox/sandbox_screen.dart';
 import '../features/validation/validation_screen.dart';
+import '../features/welcome/intro_screen.dart';
+import '../features/welcome/lock_screen.dart';
+import '../features/welcome/login_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
 import '../features/settings/settings_screen.dart';
@@ -45,7 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         GoRoute(
           name: screen.name,
           path: screen.path,
-          pageBuilder: (context, state) => _page(state, OutsidePlaceholderScreen(screen: screen)),
+          pageBuilder: (context, state) => _page(state, _outsideScreen(screen)),
         ),
       GoRoute(path: '/galerie', builder: (context, state) => const GalleryScreen()),
     ],
@@ -77,6 +80,13 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),
+};
+
+Widget _outsideScreen(AppScreen screen) => switch (screen) {
+  AppScreen.intro => const IntroScreen(),
+  AppScreen.login => const LoginScreen(),
+  AppScreen.lock => const LockScreen(),
+  _ => OutsidePlaceholderScreen(screen: screen),
 };
 
 /// Screens come in like `.screen` of the prototype: fade and rise by 8 px, 220 ms; nothing when animations are reduced.

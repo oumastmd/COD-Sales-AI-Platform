@@ -10,7 +10,7 @@ enum CodMessageSide { incoming, ai, seller }
 /// Chat message (`msg`): sender line, bubble, delivery line, and anything that hangs under it (« Pourquoi cette réponse ? »).
 /// Incoming messages sit at the start and outgoing ones at the end; the bubble's tail corner follows the side.
 class CodMessageBubble extends StatelessWidget {
-  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below, this.compact = false});
+  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below, this.compact = false, this.maxWidthFactor});
 
   final CodMessageSide side;
   final Widget child;
@@ -22,6 +22,9 @@ class CodMessageBubble extends StatelessWidget {
 
   /// Small version for a conversation preview: 14 px text, up to 88 % of the width, no entrance animation.
   final bool compact;
+
+  /// Share of the available width the bubble may take, in place of the usual 84 % (62 % on desktop).
+  final double? maxWidthFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +45,7 @@ class CodMessageBubble extends StatelessWidget {
       builder: (context, constraints) => Align(
         alignment: incoming ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (compact ? 0.88 : (context.isDesktop ? 0.62 : 0.84))),
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (maxWidthFactor ?? (compact ? 0.88 : (context.isDesktop ? 0.62 : 0.84)))),
           child: CodMessageEnter(
             enabled: !compact,
             child: Column(
