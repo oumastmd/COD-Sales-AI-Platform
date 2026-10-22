@@ -57,6 +57,9 @@
 | Logo de la barre latérale | Le dessin du prototype (bulle pleine, anneau, gemme) au lieu du symbole du design système (contour) ; `CodAppMark` | Le prototype gagne |
 | Catalogue | Filtres Tous, Ruptures, Photos manquantes, types (Bracelets = bracelets + joncs) avec compteurs ; grille de 2 colonnes (mobile) ou 4 (bureau) à 12 px d'écart, les tuiles d'une rangée prennent la hauteur de la plus haute ; « Packs et offres » compte les parures du catalogue et les offres actives non terminées | Comme `rvShop` ; états chargement (4 squelettes de 230 px), vide, erreur |
 | Fiche bijou | Chaque modification (nom, type, prix, description, noms alternatifs, stock) est enregistrée aussitôt, « Enregistrer » ne fait que confirmer ; un prix vide vaut 0 DH ; les lignes de variantes passent à la ligne comme le `flex-wrap` du prototype (largeur du texte mesurée) | Comme `updProduct` ; le prototype enregistre à la sortie du champ, ici à chaque frappe |
+| Packs et offres | Parures : prix, somme des bijoux séparés, économie en `accent` ; la première parure et une parure créée ont le contour doré ; offres : état Terminée, Programmée, Active ou Désactivée calculé depuis les dates et l'interrupteur ; « Créer une offre » prend deux dates jour/mois de l'année en cours (la fin avant le début passe à l'année suivante) | Comme `rvShop` ; le prototype garde le texte tapé |
+| Villes et livraison | Le tarif se modifie sur place à chaque frappe (vide = 0 DH) ; le délai tapé (« 48 h », « 3 jours ») est converti en heures ; la demande d'une cliente (question « ville inconnue ») est en tête du tableau et ouvre le formulaire prérempli (25 DH) | Comme `CI` du prototype |
+| Lignes qui passent à la ligne | `CodWrapRow` : comme un `flex-wrap` du prototype, une pièce « qui grandit » prend la place restante de sa ligne et les autres passent à la ligne suivante quand elles ne tiennent plus ; sert aux variantes et aux villes | `Wrap` de Flutter ne sait pas faire grandir un enfant |
 | Tests de widgets | Lire un flux de dépôt avec `.first` dans un `testWidgets` bloque la fin du test : on passe par un fournisseur (`latest()` dans `test/helpers.dart`) | Piège de `FakeAsync` |
 | Démo guidée | Les boutons existent (barre latérale, « Plus ») et affichent « La démo guidée arrive bientôt. » | Scénario à l'étape 8 |
 
@@ -117,6 +120,9 @@ Relevés en faisant tourner le prototype dans la visionneuse locale ([`tools/pro
 | 19 | Icônes | Onze glyphes du prototype diffèrent de ceux du design système (conversation, boîte, IA, double coche, étiquette, curseurs, graphique, mégaphone, téléphone barré, image, livre) | Le prototype gagne ; à signaler au design système |
 | 20 | États d'erreur | Chaque liste du prototype a son état d'erreur : titre et « Réessayer » seulement, sauf les conversations (icône, aide, bouton avec icône) et les questions (icône) | `CodListStateView` prend ces options liste par liste |
 | 21 | Barre latérale dépliée | Les titres de section font 42 px (la ligne de 22 px du texte hérité s'ajoute à 14 + 6 px de marge) | Reproduit ; corrige l'étape 3 |
+| 22 | Segments | Les libellés des boutons d'un contrôle segmenté sont alignés au début (les boutons héritent du `text-align` de la page), pas centrés comme dans le design système | Le prototype gagne |
+| 23 | Fiche bijou | Une variante sans photo ajoute le bouton « Ajouter la photo » à la ligne : sur la largeur de la colonne, le prototype écrase le libellé de la variante (7 px) sous le stepper | Les parties passent à la ligne suivante, rien n'est caché |
+| 24 | Parures | Le prototype ne propose que les bijoux de départ dans « Créer une parure » | Tous les bijoux du catalogue sauf les parures, ceux créés aussi |
 
 ## Sources (design system, prototype)
 

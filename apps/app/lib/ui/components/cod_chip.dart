@@ -161,11 +161,14 @@ enum CodTagTone { neutral, ai, whatsapp, warning, danger, success, info, accent,
 
 /// Non-interactive label (`tag`): « Message gratuit », « IA », « Rupture »…
 class CodTag extends StatelessWidget {
-  const CodTag({super.key, required this.label, this.tone = CodTagTone.neutral, this.icon});
+  const CodTag({super.key, required this.label, this.tone = CodTagTone.neutral, this.icon, this.minWidth});
 
   final String label;
   final CodTagTone tone;
   final CodIcons? icon;
+
+  /// Least width, the label then centred (the delay of a city).
+  final double? minWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +185,8 @@ class CodTag extends StatelessWidget {
       CodTagTone.primary => (c.brandPrimarySoft, c.brandPrimary),
     };
     return Container(
-      constraints: const BoxConstraints(minHeight: CodProto.tagH),
+      constraints: BoxConstraints(minHeight: CodProto.tagH, minWidth: minWidth ?? 0),
+      alignment: minWidth == null ? null : Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: CodSpace.space2),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(CodSpace.radiusSm)),
       child: Row(

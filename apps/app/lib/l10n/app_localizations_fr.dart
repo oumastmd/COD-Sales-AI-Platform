@@ -1809,4 +1809,197 @@ class AppLocalizationsFr extends AppLocalizations {
   String toastVariantAdded(String metal) {
     return 'Variante $metal ajoutée. Photo réelle obligatoire avant la mise en ligne.';
   }
+
+  @override
+  String get packsCreateOffer => 'Créer une offre';
+
+  @override
+  String get packsSectionPacks => 'Parures et packs';
+
+  @override
+  String get packsCreatePack => 'Créer une parure';
+
+  @override
+  String get packsFixedPrices =>
+      'Prix fixes : l’IA propose la parure, elle ne négocie pas.';
+
+  @override
+  String get packsSectionOffers => 'Offres';
+
+  @override
+  String get packsOffersHint => 'Proposées par l’IA pendant leurs dates';
+
+  @override
+  String get offerStateEnded => 'Terminée';
+
+  @override
+  String get offerStateScheduled => 'Programmée';
+
+  @override
+  String get offerStateActive => 'Active';
+
+  @override
+  String get offerStateOff => 'Désactivée';
+
+  @override
+  String offerToggle(String name) {
+    return 'Activer $name';
+  }
+
+  @override
+  String get packSheetTitle => 'Créer une parure';
+
+  @override
+  String get packName => 'Nom de la parure';
+
+  @override
+  String get packNamePlaceholder => 'Ex. Parure Soleil';
+
+  @override
+  String get packItems => 'Bijoux inclus';
+
+  @override
+  String packItemsSummary(int count, String sum) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bijoux',
+      one: '1 bijou',
+    );
+    return '$_temp0 · $sum séparément';
+  }
+
+  @override
+  String get packItemsNone => 'Choisissez au moins deux bijoux.';
+
+  @override
+  String get packPrice => 'Prix de la parure';
+
+  @override
+  String get packCreate => 'Créer la parure';
+
+  @override
+  String get toastPackInvalid =>
+      'Donnez un nom, au moins deux bijoux et un prix.';
+
+  @override
+  String get toastPackCreated =>
+      'Parure créée. L’IA peut la proposer dès maintenant.';
+
+  @override
+  String get offerSheetTitle => 'Créer une offre';
+
+  @override
+  String get offerType => 'Type d’offre';
+
+  @override
+  String get offerTypeShip => 'Livraison offerte';
+
+  @override
+  String get offerTypeHalf => '2e à −50 %';
+
+  @override
+  String get offerTypePrice => 'Prix spécial';
+
+  @override
+  String get offerFrom => 'Début';
+
+  @override
+  String get offerTo => 'Fin';
+
+  @override
+  String get offerHint =>
+      'L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.';
+
+  @override
+  String get offerCreate => 'Créer l’offre';
+
+  @override
+  String get toastOfferCreated =>
+      'Offre créée. L’IA la proposera pendant ces dates.';
+
+  @override
+  String get toastOfferDatesInvalid =>
+      'Indiquez les dates au format jour/mois, par exemple 01/11.';
+
+  @override
+  String get citiesAdd => 'Ajouter';
+
+  @override
+  String citiesRequestTitle(String city, String customer) {
+    return '$city demandée par $customer';
+  }
+
+  @override
+  String get citiesRequestSub =>
+      'L’IA n’a donné aucun tarif : elle attend le vôtre.';
+
+  @override
+  String get citiesRule =>
+      'L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.';
+
+  @override
+  String get citiesNewTag => 'Nouvelle';
+
+  @override
+  String citiesFeeLabel(String name) {
+    return 'Tarif $name';
+  }
+
+  @override
+  String citiesServedLabel(String name) {
+    return '$name desservie';
+  }
+
+  @override
+  String get citiesCaption =>
+      'Interrupteur : ville desservie. Tarifs modifiables directement.';
+
+  @override
+  String get citiesEmptyTitle => 'Aucune ville.';
+
+  @override
+  String get citiesEmptyHint => 'Commencez par Agadir, 19 DH, 24 h.';
+
+  @override
+  String get citiesLoadError => 'Impossible de charger les villes.';
+
+  @override
+  String get citySheetTitle => 'Ajouter une ville';
+
+  @override
+  String get cityName => 'Ville';
+
+  @override
+  String get cityAlts => 'Variantes d’écriture';
+
+  @override
+  String get cityAltsPlaceholder => 'Séparées par des virgules';
+
+  @override
+  String get cityFee => 'Tarif';
+
+  @override
+  String get cityDelay => 'Délai';
+
+  @override
+  String get cityAddButton => 'Ajouter la ville';
+
+  @override
+  String get toastCityInvalid => 'Indiquez la ville et son tarif.';
+
+  @override
+  String toastCityAdded(String city) {
+    return '$city ajoutée. L’IA peut maintenant donner ce tarif.';
+  }
+
+  @override
+  String toastCityOff(String city) {
+    return '$city n’est plus desservie. L’IA le dira aux clientes.';
+  }
+
+  @override
+  String toastCityOn(String city) {
+    return '$city est de nouveau desservie.';
+  }
 }

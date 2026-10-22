@@ -10,6 +10,7 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_list.dart';
 import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_pressable.dart';
+import '../../ui/components/cod_wrap_row.dart';
 import '../../ui/labels/enum_labels.dart';
 import 'catalog_actions.dart';
 
@@ -45,8 +46,8 @@ double _textWidth(BuildContext context, String text, TextStyle style) {
   return painter.width;
 }
 
-/// A row that lays its parts out like a wrapping flex row (`flex-wrap: wrap; gap: 10px`): the label takes the room left on
-/// its line, and a part that does not fit goes to the next line.
+/// A variant row (`li` with `flex-wrap: wrap; gap: 10px`): the label takes the room left on its line, and a part that does
+/// not fit goes to the next line.
 class _VariantRow extends StatelessWidget {
   const _VariantRow({
     super.key,
@@ -63,7 +64,6 @@ class _VariantRow extends StatelessWidget {
   final VoidCallback onMore;
   final VoidCallback onAddPhoto;
 
-  static const _gap = 10.0;
   static const _stepperWidth = 36 + 4 + 28 + 4 + 36.0;
 
   @override
@@ -116,39 +116,13 @@ class _VariantRow extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          // Fill the lines in order, like the browser does.
-          final parts = <({Widget widget, double width, bool grows})>[
-            (widget: CodMetalDot(variant.metal), width: 16, grows: false),
-            (widget: info, width: infoWidth, grows: true),
-            (widget: stepper, width: _stepperWidth, grows: false),
-            (widget: photo, width: photoWidth, grows: false),
-          ];
-          final lines = <List<({Widget widget, double width, bool grows})>>[[]];
-          var used = 0.0;
-          for (final part in parts) {
-            final needed = lines.last.isEmpty ? part.width : used + _gap + part.width;
-            if (lines.last.isNotEmpty && needed > constraints.maxWidth) {
-              lines.add([part]);
-              used = part.width;
-            } else {
-              lines.last.add(part);
-              used = needed;
-            }
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: _gap,
-            children: [
-              for (final line in lines)
-                Row(
-                  spacing: _gap,
-                  children: [for (final part in line) part.grows ? Expanded(child: part.widget) : part.widget],
-                ),
-            ],
-          );
-        },
+      child: CodWrapRow(
+        parts: [
+          CodWrapPart(child: CodMetalDot(variant.metal), width: 16),
+          CodWrapPart(child: info, width: infoWidth, grows: true),
+          CodWrapPart(child: stepper, width: _stepperWidth),
+          CodWrapPart(child: photo, width: photoWidth),
+        ],
       ),
     );
   }

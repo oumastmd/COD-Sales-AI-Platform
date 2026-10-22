@@ -21,6 +21,7 @@ class CodTextField extends StatefulWidget {
     this.multiline = false,
     this.maxLength,
     this.enabled = true,
+    this.height,
     this.obscureText = false,
     this.keyboardType,
     this.onChanged,
@@ -48,6 +49,9 @@ class CodTextField extends StatefulWidget {
   /// Shows a « n / max » counter.
   final int? maxLength;
   final bool enabled;
+
+  /// Height in place of the usual 48 px (the fee of a city is 44).
+  final double? height;
   final bool obscureText;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
@@ -123,7 +127,7 @@ class _CodTextFieldState extends State<CodTextField> {
 
     final box = AnimatedContainer(
       duration: CodMotion.of(context, CodMotion.durationFast),
-      constraints: BoxConstraints(minHeight: widget.multiline ? 96 : CodProto.inputH),
+      constraints: BoxConstraints(minHeight: widget.multiline ? 96 : (widget.height ?? CodProto.inputH)),
       decoration: BoxDecoration(
         color: widget.enabled ? c.surface : c.surfaceSunken,
         border: Border.all(color: borderColor),

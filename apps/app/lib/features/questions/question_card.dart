@@ -152,11 +152,14 @@ class _CustomerRow extends StatelessWidget {
           // At most 2/5 of the row, so a long label shortens instead of pushing the name out.
           Flexible(
             flex: 2,
-            child: CodButton(
-              label: l.questionSeeConversation,
-              size: CodButtonSize.small,
-              variant: CodButtonVariant.ghost,
-              onPressed: onOpenConversation,
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: CodButton(
+                label: l.questionSeeConversation,
+                size: CodButtonSize.small,
+                variant: CodButtonVariant.ghost,
+                onPressed: onOpenConversation,
+              ),
             ),
           ),
       ],

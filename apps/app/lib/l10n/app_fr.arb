@@ -1274,5 +1274,121 @@
         "type": "String"
       }
     }
+  },
+  "packsCreateOffer": "Créer une offre",
+  "packsSectionPacks": "Parures et packs",
+  "packsCreatePack": "Créer une parure",
+  "packsFixedPrices": "Prix fixes : l’IA propose la parure, elle ne négocie pas.",
+  "packsSectionOffers": "Offres",
+  "packsOffersHint": "Proposées par l’IA pendant leurs dates",
+  "offerStateEnded": "Terminée",
+  "offerStateScheduled": "Programmée",
+  "offerStateActive": "Active",
+  "offerStateOff": "Désactivée",
+  "offerToggle": "Activer {name}",
+  "@offerToggle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "packSheetTitle": "Créer une parure",
+  "packName": "Nom de la parure",
+  "packNamePlaceholder": "Ex. Parure Soleil",
+  "packItems": "Bijoux inclus",
+  "packItemsSummary": "{count, plural, =1{1 bijou} other{{count} bijoux}} · {sum} séparément",
+  "@packItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "packItemsNone": "Choisissez au moins deux bijoux.",
+  "packPrice": "Prix de la parure",
+  "packCreate": "Créer la parure",
+  "toastPackInvalid": "Donnez un nom, au moins deux bijoux et un prix.",
+  "toastPackCreated": "Parure créée. L’IA peut la proposer dès maintenant.",
+  "offerSheetTitle": "Créer une offre",
+  "offerType": "Type d’offre",
+  "offerTypeShip": "Livraison offerte",
+  "offerTypeHalf": "2e à −50 %",
+  "offerTypePrice": "Prix spécial",
+  "offerFrom": "Début",
+  "offerTo": "Fin",
+  "offerHint": "L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.",
+  "offerCreate": "Créer l’offre",
+  "toastOfferCreated": "Offre créée. L’IA la proposera pendant ces dates.",
+  "toastOfferDatesInvalid": "Indiquez les dates au format jour/mois, par exemple 01/11.",
+  "citiesAdd": "Ajouter",
+  "citiesRequestTitle": "{city} demandée par {customer}",
+  "@citiesRequestTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesRequestSub": "L’IA n’a donné aucun tarif : elle attend le vôtre.",
+  "citiesRule": "L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.",
+  "citiesNewTag": "Nouvelle",
+  "citiesFeeLabel": "Tarif {name}",
+  "@citiesFeeLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesServedLabel": "{name} desservie",
+  "@citiesServedLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesCaption": "Interrupteur : ville desservie. Tarifs modifiables directement.",
+  "citiesEmptyTitle": "Aucune ville.",
+  "citiesEmptyHint": "Commencez par Agadir, 19 DH, 24 h.",
+  "citiesLoadError": "Impossible de charger les villes.",
+  "citySheetTitle": "Ajouter une ville",
+  "cityName": "Ville",
+  "cityAlts": "Variantes d’écriture",
+  "cityAltsPlaceholder": "Séparées par des virgules",
+  "cityFee": "Tarif",
+  "cityDelay": "Délai",
+  "cityAddButton": "Ajouter la ville",
+  "toastCityInvalid": "Indiquez la ville et son tarif.",
+  "toastCityAdded": "{city} ajoutée. L’IA peut maintenant donner ce tarif.",
+  "@toastCityAdded": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCityOff": "{city} n’est plus desservie. L’IA le dira aux clientes.",
+  "@toastCityOff": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCityOn": "{city} est de nouveau desservie.",
+  "@toastCityOn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
   }
 }

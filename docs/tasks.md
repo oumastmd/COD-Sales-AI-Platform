@@ -7,7 +7,7 @@
 
 **La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données).
 
-En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 4 terminées (Accueil, Conversations, Questions de l'IA, Validation, Commandes), étape 5 en cours (Catalogue et Fiche bijou faits)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
+En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 4 terminées (Accueil, Conversations, Questions de l'IA, Validation, Commandes), étape 5 en cours (Catalogue, Fiche bijou, Packs et offres, Villes faits)** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
 
 ## ✅ Terminé
 
@@ -56,6 +56,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 22/10/2026 | M5 · étape 4d (Validation) | Une commande à la fois, la plus ancienne d'abord (celles remises à plus tard passent après), avec cartes empilées derrière ; vérifications (téléphone valide, ville connue et livraison, première commande, adresse), articles et total ; sur bureau la conversation à côté de la carte ; « Valider la commande » envoie la carte au loin, confirme à la cliente dans la conversation et propose « Annuler » pendant 5 s ; « Plus tard » ; « Annuler la commande » ; état « Tout est validé » ; parcours 2 ; 106 tests au vert |
 | 22/10/2026 | M5 · étape 4e (Commandes) | Onglets « Bloquées » et 12 statuts avec compteurs ; mobile : cartes (rail de progression, vignettes, « Pub », « En attente depuis… », « Passer à … »), états chargement, vide, erreur ; bureau : tableau de 7 colonnes avec glisser-déposer (« Exceptions » demande le statut) ; bandeau « N commandes à valider » ; feuilles « Nouvelle commande » et « Changer le statut » ; anneau doré sur la carte modifiée ; barre latérale réduite à 76 px avec le logo du prototype ; parcours 2 de bout en bout ; 126 tests au vert |
 | 22/10/2026 | M5 · étape 5a (Catalogue et Fiche bijou) | Catalogue : filtres avec compteurs, grille de 2 ou 4 colonnes, tuiles (finitions, stock, « Meilleure vente », « Photo manquante », « Prêt pour l'IA »), lien « Packs et offres », alertes de rupture et de photo, états chargement, vide, erreur, « Ajouter » ; Fiche bijou : image par finition, nom, type, prix, description, noms alternatifs (arabe de droite à gauche), points forts, variantes avec stock + / −, « Ajouter la photo », ajout de variante, enregistrement immédiat ; parcours 5 ; icônes et barre latérale alignées sur le prototype ; 139 tests au vert |
+| 22/10/2026 | M5 · étape 5b et 5c (Packs et offres, Villes et livraison) | Packs : parures avec prix, somme des bijoux et économie, offres avec état (active, programmée, terminée) et interrupteur, feuilles « Créer une parure » et « Créer une offre » (dates jour/mois vérifiées) ; Villes : demande d'une cliente en tête, tableau avec orthographes, tarif modifiable sur place, délai, interrupteur « desservie », feuille « Ajouter une ville » ; parcours 3 de bout en bout ; segments alignés comme dans le prototype ; 156 tests au vert |
 
 ## ⏳ À faire
 
@@ -76,7 +77,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | **M2** | Backend WhatsApp | Webhook (signature, idempotence), file pg-boss, enregistrement, médias, envoi, statuts avec coût réel |
 | **M3** | Agent IA | Couche IA, contexte en cache, outils, contrôle avant envoi, regroupement, transcription, bac à sable |
 | **M4** | Banc d'essai | 60 à 80 scénarios relus par le vendeur, lanceur, benchmark, choix du modèle |
-| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 4 faites (écrans principaux), étape 5 en cours (Catalogue et Fiche bijou faits ; restent Packs, Villes, Réglages, Qualité, Appris) |
+| **M5** | Application Flutter | Thème du design system, authentification, temps réel, écrans du prototype, notifications push. En cours : migration du prototype avec données simulées, étapes 0 à 4 faites (écrans principaux), étape 5 en cours (Catalogue, Fiche bijou, Packs et offres, Villes faits ; restent Réglages, Qualité, Appris) |
 | **M6** | Escalade et apprentissage | Escalade, notification, secours WhatsApp, horaires calmes, retenir pour toutes, base de connaissances |
 | **M7** | Commandes et livraison | Cycle de vie, validation, stock, doublons, livreurs, export, intégration du livreur |
 | **M8** | Production | Vérification Meta, numéro dédié, templates, Supabase Pro, Railway, Sentry, revue de sécurité, lancement progressif |

@@ -3109,6 +3109,330 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.'**
   String toastVariantAdded(String metal);
+
+  /// No description provided for @packsCreateOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une offre'**
+  String get packsCreateOffer;
+
+  /// No description provided for @packsSectionPacks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parures et packs'**
+  String get packsSectionPacks;
+
+  /// No description provided for @packsCreatePack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une parure'**
+  String get packsCreatePack;
+
+  /// No description provided for @packsFixedPrices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix fixes : l’IA propose la parure, elle ne négocie pas.'**
+  String get packsFixedPrices;
+
+  /// No description provided for @packsSectionOffers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres'**
+  String get packsSectionOffers;
+
+  /// No description provided for @packsOffersHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposées par l’IA pendant leurs dates'**
+  String get packsOffersHint;
+
+  /// No description provided for @offerStateEnded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get offerStateEnded;
+
+  /// No description provided for @offerStateScheduled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Programmée'**
+  String get offerStateScheduled;
+
+  /// No description provided for @offerStateActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Active'**
+  String get offerStateActive;
+
+  /// No description provided for @offerStateOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get offerStateOff;
+
+  /// No description provided for @offerToggle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer {name}'**
+  String offerToggle(String name);
+
+  /// No description provided for @packSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une parure'**
+  String get packSheetTitle;
+
+  /// No description provided for @packName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la parure'**
+  String get packName;
+
+  /// No description provided for @packNamePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Parure Soleil'**
+  String get packNamePlaceholder;
+
+  /// No description provided for @packItems.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bijoux inclus'**
+  String get packItems;
+
+  /// No description provided for @packItemsSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 bijou} other{{count} bijoux}} · {sum} séparément'**
+  String packItemsSummary(int count, String sum);
+
+  /// No description provided for @packItemsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez au moins deux bijoux.'**
+  String get packItemsNone;
+
+  /// No description provided for @packPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de la parure'**
+  String get packPrice;
+
+  /// No description provided for @packCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la parure'**
+  String get packCreate;
+
+  /// No description provided for @toastPackInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom, au moins deux bijoux et un prix.'**
+  String get toastPackInvalid;
+
+  /// No description provided for @toastPackCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parure créée. L’IA peut la proposer dès maintenant.'**
+  String get toastPackCreated;
+
+  /// No description provided for @offerSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une offre'**
+  String get offerSheetTitle;
+
+  /// No description provided for @offerType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type d’offre'**
+  String get offerType;
+
+  /// No description provided for @offerTypeShip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison offerte'**
+  String get offerTypeShip;
+
+  /// No description provided for @offerTypeHalf.
+  ///
+  /// In fr, this message translates to:
+  /// **'2e à −50 %'**
+  String get offerTypeHalf;
+
+  /// No description provided for @offerTypePrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix spécial'**
+  String get offerTypePrice;
+
+  /// No description provided for @offerFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Début'**
+  String get offerFrom;
+
+  /// No description provided for @offerTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fin'**
+  String get offerTo;
+
+  /// No description provided for @offerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.'**
+  String get offerHint;
+
+  /// No description provided for @offerCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer l’offre'**
+  String get offerCreate;
+
+  /// No description provided for @toastOfferCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre créée. L’IA la proposera pendant ces dates.'**
+  String get toastOfferCreated;
+
+  /// No description provided for @toastOfferDatesInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez les dates au format jour/mois, par exemple 01/11.'**
+  String get toastOfferDatesInvalid;
+
+  /// No description provided for @citiesAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get citiesAdd;
+
+  /// No description provided for @citiesRequestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} demandée par {customer}'**
+  String citiesRequestTitle(String city, String customer);
+
+  /// No description provided for @citiesRequestSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA n’a donné aucun tarif : elle attend le vôtre.'**
+  String get citiesRequestSub;
+
+  /// No description provided for @citiesRule.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.'**
+  String get citiesRule;
+
+  /// No description provided for @citiesNewTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle'**
+  String get citiesNewTag;
+
+  /// No description provided for @citiesFeeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif {name}'**
+  String citiesFeeLabel(String name);
+
+  /// No description provided for @citiesServedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} desservie'**
+  String citiesServedLabel(String name);
+
+  /// No description provided for @citiesCaption.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interrupteur : ville desservie. Tarifs modifiables directement.'**
+  String get citiesCaption;
+
+  /// No description provided for @citiesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ville.'**
+  String get citiesEmptyTitle;
+
+  /// No description provided for @citiesEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencez par Agadir, 19 DH, 24 h.'**
+  String get citiesEmptyHint;
+
+  /// No description provided for @citiesLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les villes.'**
+  String get citiesLoadError;
+
+  /// No description provided for @citySheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une ville'**
+  String get citySheetTitle;
+
+  /// No description provided for @cityName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get cityName;
+
+  /// No description provided for @cityAlts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes d’écriture'**
+  String get cityAlts;
+
+  /// No description provided for @cityAltsPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séparées par des virgules'**
+  String get cityAltsPlaceholder;
+
+  /// No description provided for @cityFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get cityFee;
+
+  /// No description provided for @cityDelay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délai'**
+  String get cityDelay;
+
+  /// No description provided for @cityAddButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la ville'**
+  String get cityAddButton;
+
+  /// No description provided for @toastCityInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez la ville et son tarif.'**
+  String get toastCityInvalid;
+
+  /// No description provided for @toastCityAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} ajoutée. L’IA peut maintenant donner ce tarif.'**
+  String toastCityAdded(String city);
+
+  /// No description provided for @toastCityOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} n’est plus desservie. L’IA le dira aux clientes.'**
+  String toastCityOff(String city);
+
+  /// No description provided for @toastCityOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} est de nouveau desservie.'**
+  String toastCityOn(String city);
 }
 
 class _AppLocalizationsDelegate
