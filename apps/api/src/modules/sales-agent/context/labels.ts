@@ -11,10 +11,7 @@ export const CATEGORY_LABEL: Record<ProductCategory, string> = {
   bangle: 'jonc',
 };
 
-/** Short, stable reference the model uses to name a variant or a pack in a tool call (the start of its id). */
-export const variantRef = (id: string): string => `v_${id.slice(0, 8)}`;
-export const packRef = (id: string): string => `pk_${id.slice(0, 8)}`;
-export const productRef = (id: string): string => `p_${id.slice(0, 8)}`;
+export { packRef, productRef, variantRef } from '../../catalog/refs.js';
 
 /** `2026-10-31` → `31/10/2026`. */
 export const frenchDate = (isoDate: string): string => isoDate.split('-').reverse().join('/');

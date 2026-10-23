@@ -54,6 +54,7 @@ export class OrdersService {
       .selectFrom('orders')
       .select(['id', 'number', 'status', 'version', 'total_dh', 'city_name', 'created_at'])
       .where('shop_id', '=', shopId)
+      .where('is_sandbox', '=', false)
       .orderBy('created_at', 'desc')
       .orderBy('number', 'desc')
       .execute();
@@ -132,6 +133,11 @@ export class OrdersService {
       });
       return summary(updated);
     }));
+  }
+
+  /** The same change of status inside a transaction of the caller, who then calls `events.requestDelivery()` after the commit. */
+  changeOrderStatusIn(tx: Db, command: OrderCommand & { to: OrderStatus; note?: string }): Promise<OrderSummary> {
+    return this.moveStatus(tx, command, command.to, 'status_changed');
   }
 
   /** Once the transaction has committed, ask for the events it recorded to be delivered. */

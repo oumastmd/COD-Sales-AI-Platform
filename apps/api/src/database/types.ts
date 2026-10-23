@@ -404,6 +404,10 @@ export interface Orders {
   delivery_fee_dh: Generated<Numeric>;
   discount_dh: Generated<Numeric>;
   id: Generated<string>;
+  /**
+   * Order taken in the sandbox: numbered apart (10 000 000 and up), left out of lists, figures and costs.
+   */
+  is_sandbox: Generated<boolean>;
   note: Generated<string>;
   number: number;
   offer_id: string | null;

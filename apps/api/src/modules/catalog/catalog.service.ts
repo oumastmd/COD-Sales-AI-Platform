@@ -123,4 +123,16 @@ export class CatalogService {
       })),
     };
   }
+
+  /** Where the real photo of a variant and the video of its jewel are stored (null when the shop has none). */
+  async mediaOf(db: Db, shopId: string, variantId: string): Promise<{ productId: string; productName: string; metal: Metal; photoPath: string | null; videoPath: string | null } | null> {
+    const row = await db
+      .selectFrom('variants')
+      .innerJoin('products', (join) => join.onRef('products.id', '=', 'variants.product_id').onRef('products.shop_id', '=', 'variants.shop_id'))
+      .select(['products.id as product_id', 'products.name as product_name', 'variants.metal', 'variants.photo_path', 'products.video_path'])
+      .where('variants.id', '=', variantId)
+      .where('variants.shop_id', '=', shopId)
+      .executeTakeFirst();
+    return row ? { productId: row.product_id, productName: row.product_name, metal: row.metal, photoPath: row.photo_path, videoPath: row.video_path } : null;
+  }
 }

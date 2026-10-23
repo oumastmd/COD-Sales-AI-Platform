@@ -1,7 +1,7 @@
 -- M3 foundations: prompt version, sandbox flags. Everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(10);
+select plan(14);
 
 insert into public.shops (id, name) values ('a0000000-0000-4000-8000-00000000000a', 'Shop A');
 insert into public.customers (id, shop_id, name, wa_id, is_sandbox) values
@@ -23,6 +23,17 @@ select throws_ok($$insert into public.ai_runs (shop_id, model, prompt_version) v
 select lives_ok($$insert into public.ai_runs (shop_id, model, purpose) values ('a0000000-0000-4000-8000-00000000000a', 'gpt-4o-mini', 'summary')$$, 'a summary is a kind of run');
 select throws_ok($$insert into public.ai_runs (shop_id, model, purpose) values ('a0000000-0000-4000-8000-00000000000a', 'gpt-4o-mini', 'chitchat')$$, '23514', null, 'a run has a known purpose');
 select throws_ok($$update public.conversations set summary_until_seq = 0 where id = 'a0000004-0000-4000-8000-000000000001'$$, '23514', null, 'the summary marker is positive');
+
+-- Sandbox orders
+insert into public.orders (id, shop_id, customer_id, subtotal_dh, total_dh) values
+  ('a0000009-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'a0000003-0000-4000-8000-000000000002', 100, 100);
+insert into public.orders (id, shop_id, customer_id, subtotal_dh, total_dh, is_sandbox) values
+  ('a0000009-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-00000000000a', 'a0000003-0000-4000-8000-000000000001', 100, 100, true),
+  ('a0000009-0000-4000-8000-000000000003', 'a0000000-0000-4000-8000-00000000000a', 'a0000003-0000-4000-8000-000000000001', 100, 100, true);
+select is((select number from public.orders where id = 'a0000009-0000-4000-8000-000000000001'), 1001, 'a real order takes the first number');
+select is((select array_agg(number order by number) from public.orders where is_sandbox), array[10000000, 10000001], 'sandbox orders are numbered apart');
+select is((select last_order_number from public.shops where id = 'a0000000-0000-4000-8000-00000000000a'), 1001, 'sandbox orders do not move the shop counter');
+select throws_ok($$insert into public.orders (shop_id, customer_id, subtotal_dh, total_dh, number) values ('a0000000-0000-4000-8000-00000000000a', 'a0000003-0000-4000-8000-000000000002', 1, 1, 10000005)$$, '23514', null, 'a real order cannot take a sandbox number');
 
 select * from finish();
 rollback;

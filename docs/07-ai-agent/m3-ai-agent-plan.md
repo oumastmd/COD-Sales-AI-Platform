@@ -2,7 +2,7 @@
 
 > Version 1.0 — 23 octobre 2026
 > Branche : `feat/m3-ai-agent` (créée depuis `develop`) · un commit par étape, poussé directement (pas de pull request)
-> Statut : **en cours** (feu vert reçu le 23/10/2026) ; étapes 0 et 1 faites
+> Statut : **en cours** (feu vert reçu le 23/10/2026) ; étapes 0 à 2 faites
 > Documents liés : [platform-core.md](../02-architecture/platform-core.md) · [architecture.md](../02-architecture/architecture.md) §6 · [technical-study.md](../02-architecture/technical-study.md) §4 · [project-specification.md](../01-product/project-specification.md) (F-IA, F-ESC) · [m2-backend-plan.md](../06-backend/m2-backend-plan.md)
 
 ---
