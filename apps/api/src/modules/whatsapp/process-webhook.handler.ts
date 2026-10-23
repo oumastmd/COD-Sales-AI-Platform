@@ -1,22 +1,69 @@
 import { Injectable, Logger, type OnModuleInit } from '@nestjs/common';
+import { DatabaseService } from '../../database/database.service.js';
+import { EventsService } from '../../events/events.service.js';
 import type { JobHandler } from '../../queue/job-handler.js';
 import { QueueService } from '../../queue/queue.service.js';
+import { ConversationsService } from '../conversations/conversations.service.js';
+import { InboundMessageService } from './inbound-message.service.js';
+import { inboundMessage, messagesValue } from './inbound-message.js';
+import { webhookEnvelope } from './webhook.schema.js';
 import { PROCESS_WEBHOOK_QUEUE } from './whatsapp-webhook.service.js';
 
-/** Reads a stored webhook: messages are recorded in step 5, statuses and costs in step 8. */
+/**
+ * Reads a stored webhook: the messages of the customers are recorded (step 5); the statuses and their costs come in step 8.
+ * The whole webhook is one transaction, marked processed at the end, so a replay never records anything twice.
+ */
 @Injectable()
 export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, OnModuleInit {
   private readonly logger = new Logger(ProcessWebhookHandler.name);
   readonly queue = PROCESS_WEBHOOK_QUEUE;
+  // A message should appear in the app within a second or two.
+  readonly workOptions = { pollingIntervalSeconds: 0.5 };
 
-  constructor(private readonly jobs: QueueService) {}
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly inbound: InboundMessageService,
+    private readonly events: EventsService,
+    private readonly conversations: ConversationsService,
+    private readonly jobs: QueueService,
+  ) {}
 
   onModuleInit(): void {
     this.jobs.register(this);
   }
 
   async handle({ eventId }: { eventId: string }): Promise<void> {
-    // Not marked processed: the webhook stays pending until its content is handled.
-    this.logger.log(`webhook ${eventId} waits for its processing (not implemented yet)`);
+    const touched = await this.database.transaction(async (tx) => {
+      // The lock makes two workers (or a retry) wait for each other on the same webhook.
+      const event = await tx.selectFrom('whatsapp_webhook_events').selectAll().where('id', '=', eventId).forUpdate().executeTakeFirst();
+      if (!event || event.processed_at || !event.shop_id) return [];
+
+      const touchedConversations = new Map<string, string>();
+      const envelope = webhookEnvelope.parse(event.payload);
+      for (const entry of envelope.entry) {
+        for (const change of entry.changes) {
+          if (change.field !== 'messages') continue;
+          const value = messagesValue.safeParse(change.value);
+          if (!value.success) continue;
+          for (const raw of value.data.messages ?? []) {
+            const message = inboundMessage.safeParse(raw);
+            if (!message.success) {
+              // Kept in the raw webhook; one odd message must not block the others.
+              this.logger.warn(`webhook ${eventId}: a message was skipped (unexpected shape)`);
+              continue;
+            }
+            const profile = value.data.contacts?.find((contact) => contact.wa_id === message.data.from)?.profile?.name;
+            const recorded = await this.inbound.record(tx, event.shop_id, profile, message.data);
+            if (recorded.created) touchedConversations.set(recorded.conversationId, event.shop_id);
+          }
+        }
+      }
+      await tx.updateTable('whatsapp_webhook_events').set({ processed_at: new Date(), error: null }).where('id', '=', eventId).execute();
+      return [...touchedConversations];
+    });
+
+    // After the commit: the agent will read the burst of messages a few seconds after the last one.
+    for (const [conversationId, shopId] of touched) await this.conversations.scheduleTurn(shopId, conversationId);
+    if (touched.length > 0) await this.events.requestDelivery();
   }
 }

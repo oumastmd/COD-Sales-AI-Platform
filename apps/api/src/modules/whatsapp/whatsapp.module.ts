@@ -1,11 +1,14 @@
 import { Module } from '@nestjs/common';
+import { ConversationsModule } from '../conversations/conversations.module.js';
+import { InboundMessageService } from './inbound-message.service.js';
 import { ProcessWebhookHandler } from './process-webhook.handler.js';
 import { PurgeWebhookEventsHandler } from './purge-webhook-events.handler.js';
 import { WhatsappWebhookController } from './whatsapp-webhook.controller.js';
 import { WhatsappWebhookService } from './whatsapp-webhook.service.js';
 
 @Module({
+  imports: [ConversationsModule],
   controllers: [WhatsappWebhookController],
-  providers: [WhatsappWebhookService, ProcessWebhookHandler, PurgeWebhookEventsHandler],
+  providers: [WhatsappWebhookService, InboundMessageService, ProcessWebhookHandler, PurgeWebhookEventsHandler],
 })
 export class WhatsappModule {}

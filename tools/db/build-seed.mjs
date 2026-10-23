@@ -499,6 +499,10 @@ insert(
   })),
 )
 
+line('-- Time of the last message of each customer (the 24-hour window of WhatsApp).')
+line('update public.conversations c set last_customer_message_at = (select max(m.created_at) from public.messages m where m.conversation_id = c.id and m.shop_id = c.shop_id and m.sender = \'customer\');')
+line()
+
 // -- Counts the database must match -------------------------------------------------------------------------------------
 
 const counts = data._meta.counts

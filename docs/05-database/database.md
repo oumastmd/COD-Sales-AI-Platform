@@ -65,6 +65,7 @@ Une migration par domaine, dans l'ordre :
 | `…100500_escalations_and_knowledge` | `escalations`, `human_requests`, `knowledge_entries`, `knowledge_embeddings`, `banned_phrases` |
 | `…100600_costs_stats_activity` | `ai_runs`, `daily_stats`, `shop_metrics`, `activity_events` |
 | `…100700_storage_and_realtime` | Buckets `product-media` et `chat-media`, publication temps réel |
+| `20261023100100_conversation_customer_window` | `conversations.last_customer_message_at` : début de la fenêtre de 24 h de WhatsApp |
 | `20261023100000_m2_backend_foundations` | M2 : `whatsapp_channels`, `whatsapp_webhook_events`, `domain_events` (réservées au backend), `agent_actions` (lue par propriétaire et admins), `orders.version` (verrou optimiste) |
 
 ### Les 31 tables

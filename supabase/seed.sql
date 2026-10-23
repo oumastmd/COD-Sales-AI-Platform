@@ -579,3 +579,6 @@ insert into public.activity_events (id, shop_id, kind, occurred_at, customer_id,
   ('2064fbb6-7401-5f93-b6f4-bbbf08f72742', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'reply_blocked', '2026-10-21 21:05:00+00'::timestamptz, 'f435f8a2-ef39-5db0-8981-bd6f85fa0d75', '4f249cb9-3ae4-5cf4-85bf-32f8064f6d43', null, null, null, null, null, 'or massif', false), -- replyBlocked -> conversation c4
   ('0875d5f5-bc0c-5f1e-a517-ff9dc376f71a', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'photo_sent', '2026-10-21 20:55:00+00'::timestamptz, 'b0335a84-06cf-56fc-b3e4-54ddb122334b', 'eeefc211-6e93-5df1-899c-9daa141e2602', null, null, '005a9426-1af6-5c75-ba01-96554b4078e9', 'silver', null, null, false); -- photoSent -> conversation c7
 
+-- Time of the last message of each customer (the 24-hour window of WhatsApp).
+update public.conversations c set last_customer_message_at = (select max(m.created_at) from public.messages m where m.conversation_id = c.id and m.shop_id = c.shop_id and m.sender = 'customer');
+

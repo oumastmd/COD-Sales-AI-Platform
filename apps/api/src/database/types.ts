@@ -173,6 +173,10 @@ export interface Conversations {
   id: Generated<string>;
   language: Generated<ConversationLanguage>;
   last_activity_at: Generated<Timestamp>;
+  /**
+   * When the customer last wrote. The 24-hour customer service window ends 24 h later; null if she never wrote.
+   */
+  last_customer_message_at: Timestamp | null;
   mode: Generated<ConversationMode>;
   shop_id: string;
   summary: string | null;

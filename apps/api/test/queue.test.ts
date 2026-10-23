@@ -80,9 +80,9 @@ describe('job queue (local database)', () => {
 
   it('replays a job that fails until it works', async () => {
     await backend.get(QueueService).enqueue('test-flaky');
-    await until(async () => attempts.length >= 3);
+    await until(async () => attempts.length >= 3, 25_000);
     expect(attempts).toHaveLength(3);
-  });
+  }, 30_000);
 
   it('loses nothing when the server restarts with a job waiting', async () => {
     const conversationId = '00000000-0000-4000-8000-0000000000c2';

@@ -1,7 +1,7 @@
 -- M2 foundations: backend-only tables, the agent action log, the order version. Everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(22);
 
 insert into auth.users (instance_id, id, aud, role, email, encrypted_password, created_at, updated_at) values
   ('00000000-0000-0000-0000-000000000000', 'a1111111-1111-4111-8111-111111111111', 'authenticated', 'authenticated', 'owner-a@test.local', 'x', now(), now()),
@@ -42,6 +42,8 @@ create function pg_temp.change_at(v int) returns int language sql as $f$
 $f$;
 select is(pg_temp.change_at(1), 0, 'a change made from a stale version updates nothing');
 select is(pg_temp.change_at(2), 1, 'a change made from the current version succeeds');
+
+select is((select count(*)::int from public.conversations where last_customer_message_at is null and id in (select conversation_id from public.messages where sender = 'customer')), 0, 'the demo conversations know when the customer last wrote');
 
 -- Owner of A: reads the action log, nothing else of the new tables
 create function pg_temp.become(uid uuid) returns void language plpgsql as $$
