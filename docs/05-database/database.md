@@ -9,7 +9,7 @@
 
 | Sujet | État |
 |---|---|
-| Base **locale** (Supabase dans Docker, sur ce Mac seulement) | Créée : 8 migrations, 31 tables, données de démo chargées, tests au vert |
+| Base **locale** (Supabase dans Docker, sur ce Mac seulement) | Créée : 11 migrations, 31 tables, données de démo chargées, tests au vert |
 | Projet Supabase **hébergé** `cod-sales-ai-dev` | **Toujours vide** : rien n'y a été poussé. Le transfert est une étape à part, avec ta validation (voir §8) |
 | Application Flutter | Lit encore sa mémoire (`MockStore`). Elle sera branchée sur la base plus tard (voir §9) |
 | Backend (`apps/api`) | Pas encore branché : c'est M2 |
@@ -66,6 +66,7 @@ Une migration par domaine, dans l'ordre :
 | `…100600_costs_stats_activity` | `ai_runs`, `daily_stats`, `shop_metrics`, `activity_events` |
 | `…100700_storage_and_realtime` | Buckets `product-media` et `chat-media`, publication temps réel |
 | `20261023100100_conversation_customer_window` | `conversations.last_customer_message_at` : début de la fenêtre de 24 h de WhatsApp |
+| `20261023110000_m3_ai_foundations` | `ai_runs.prompt_version` et `sandbox` ; `is_sandbox` sur `customers` et `conversations` (une cliente et une conversation de bac à sable par boutique) |
 | `20261023100000_m2_backend_foundations` | M2 : `whatsapp_channels`, `whatsapp_webhook_events`, `domain_events` (réservées au backend), `agent_actions` (lue par propriétaire et admins), `orders.version` (verrou optimiste) |
 
 ### Les 31 tables

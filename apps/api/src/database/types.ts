@@ -137,7 +137,15 @@ export interface AiRuns {
   message_id: string | null;
   model: string;
   output_tokens: number | null;
+  /**
+   * Version of the instructions that produced the run (`v1`...), to know which prompt wrote which answer.
+   */
+  prompt_version: string | null;
   purpose: Generated<string>;
+  /**
+   * The run was made in the sandbox: it is not counted in the costs of the shop.
+   */
+  sandbox: Generated<boolean>;
   shop_id: string;
   tools: Generated<Json>;
 }
@@ -171,6 +179,10 @@ export interface Conversations {
   customer_id: string;
   free_until: Timestamp | null;
   id: Generated<string>;
+  /**
+   * The conversation of the sandbox: the AI runs on it, nothing is sent to WhatsApp.
+   */
+  is_sandbox: Generated<boolean>;
   language: Generated<ConversationLanguage>;
   last_activity_at: Generated<Timestamp>;
   /**
@@ -203,6 +215,10 @@ export interface Customers {
   city: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
+  /**
+   * The test customer of the sandbox (never a real person).
+   */
+  is_sandbox: Generated<boolean>;
   name: string;
   notes: Generated<string>;
   phone: string | null;

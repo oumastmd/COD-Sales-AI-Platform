@@ -1,5 +1,13 @@
 import { z } from 'zod';
 
+const aiPriceSchema = z.object({
+  input: z.number().nonnegative().optional(),
+  cachedInput: z.number().nonnegative().optional(),
+  output: z.number().nonnegative().optional(),
+  perMinute: z.number().nonnegative().optional(),
+});
+const aiPricesSchema = z.record(z.string(), aiPriceSchema);
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   // Local only by default: the server is never reachable from the network unless HOST says so.
@@ -35,6 +43,27 @@ const envSchema = z.object({
     })
     .optional(),
   USD_TO_DH: z.coerce.number().positive().optional(),
+  // OpenAI. Without a key the AI cannot answer (the agent escalates); normal tests never need one.
+  OPENAI_API_KEY: z.string().min(1).optional(),
+  AI_MODEL: z.string().min(1).default('gpt-4o-mini'),
+  AI_TRANSCRIBE_MODEL: z.string().min(1).default('gpt-4o-mini-transcribe'),
+  // 1536 dimensions, like the database column.
+  AI_EMBEDDING_MODEL: z.string().min(1).default('text-embedding-3-small'),
+  // Most steps (model call + tools) the agent may take to write one answer.
+  AI_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
+  // Price of a model when it is not in the built-in table, or to correct one: USD per million tokens (or per minute of audio).
+  // Example: {"gpt-4o-mini":{"input":0.15,"cachedInput":0.075,"output":0.6}}
+  AI_PRICES_USD: z
+    .string()
+    .transform((value, context) => {
+      try {
+        return aiPricesSchema.parse(JSON.parse(value));
+      } catch {
+        context.addIssue({ code: 'custom', message: 'must be a JSON object of model → {input, cachedInput?, output?, perMinute?} prices in USD' });
+        return z.NEVER;
+      }
+    })
+    .optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
