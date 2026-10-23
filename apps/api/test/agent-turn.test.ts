@@ -23,6 +23,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
     const v = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
     variant = variantRef(v.id);
+    await db().insertInto('banned_phrases').values({ shop_id: shopId(), phrase: 'or massif' }).execute();
     await db().insertInto('cities').values({ shop_id: shopId(), name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
   });
   afterAll(async () => {
@@ -55,12 +56,12 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     await say('customer', 'b9addach l livraison l agadir ?');
     fake.replies.push(
       { toolCalls: [{ name: 'get_delivery_fee', input: { city_text: 'agadir' } }, { name: 'check_stock', input: { variant } }], usage: { input: 3000, cached: 0, output: 40 } },
-      { text: 'Salam ! La bague Soleil est à 99 DH et la livraison à Agadir 19 DH.', usage: { input: 3100, cached: 2900, output: 30 } },
+      { text: 'Salam ! Bague Soleil b 99 DH w livraison l Agadir b 19 DH.', usage: { input: 3100, cached: 2900, output: 30 } },
     );
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
     expect(outcome.status).toBe('drafted');
     if (outcome.status !== 'drafted') return;
-    expect(outcome.draft.text).toBe('Salam ! La bague Soleil est à 99 DH et la livraison à Agadir 19 DH.');
+    expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH w livraison l Agadir b 19 DH.');
     expect(outcome.draft.state.calls.map((c) => c.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(outcome.draft.usage).toEqual({ inputTokens: 6100, cachedInputTokens: 2900, outputTokens: 70 });
     // The three messages were read together, in one model call sequence (two steps: tools, then the reply).
@@ -68,13 +69,80 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     expect(JSON.stringify(fake.calls[0])).toContain('bghit bague soleil');
     expect(JSON.stringify(fake.calls[0])).toContain('b9addach l livraison');
     const run = await db().selectFrom('ai_runs').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
-    expect(run).toMatchObject({ purpose: 'agent', prompt_version: 'v1', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
+    expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v1', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
     expect((run.tools as { name: string }[]).map((t) => t.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(Number(run.cost_dh)).toBeGreaterThan(0);
     expect(await events('AgentReplyDrafted')).toHaveLength(1);
     // The claim is released.
     const row = await db().selectFrom('conversations').select('agent_turn_claimed_at').where('id', '=', conversationId).executeTakeFirstOrThrow();
     expect(row.agent_turn_claimed_at).toBeNull();
+  });
+
+  describe('the check before sending', () => {
+    const burst = async () => {
+      await say('customer', 'salam');
+      await say('customer', 'chhal taman dyal bague soleil ?');
+    };
+
+    it('asks for one corrected reply when the first one invents an amount, and says why', async () => {
+      await burst();
+      fake.replies.push(
+        { text: 'Salam ! Bague Soleil b 129 DH, ghir lyouma.', usage: { input: 3000, output: 20 } },
+        { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3100, output: 15 } },
+      );
+      const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+      expect(outcome.status).toBe('drafted');
+      if (outcome.status !== 'drafted') return;
+      expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH.');
+      expect(outcome.draft.check.result).toBe('retried');
+      expect(outcome.draft.usage.inputTokens).toBe(6100);
+      expect(fake.calls).toHaveLength(2);
+      expect(JSON.stringify(fake.calls[1])).toContain('Contrôle automatique');
+      expect(JSON.stringify(fake.calls[1])).toContain('129');
+      const run = await db().selectFrom('ai_runs').select(['check_result', 'input_tokens']).where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
+      expect(run).toEqual({ check_result: 'retried', input_tokens: 6100 });
+      expect(await events('AgentReplyBlocked')).toHaveLength(0);
+    });
+
+    it('blocks a reply refused twice: waiting message to the customer, question to the seller', async () => {
+      await burst();
+      fake.replies.push(
+        { text: 'Salam ! Bijoux en or massif b 99 DH.', usage: { input: 3000, output: 20 } },
+        { text: 'Salam ! Wah, dahab massif... or massif 100 %.', usage: { input: 3100, output: 20 } },
+      );
+      const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+      expect(outcome.status).toBe('drafted');
+      if (outcome.status !== 'drafted') return;
+      expect(outcome.draft.check.result).toBe('blocked');
+      expect(outcome.draft.text).toBe('Chwiya afak, ghadi nt2ekked w nrje3 lik f aqrab wa9t.');
+      expect(outcome.draft.blockedText).toContain('or massif');
+      const escalation = await db().selectFrom('escalations').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
+      expect(escalation).toMatchObject({ reason: 'blocked', blocked_phrase: 'or massif', status: 'open' });
+      expect(escalation.blocked_draft).toContain('or massif');
+      expect((await db().selectFrom('conversations').select('mode').where('id', '=', conversationId).executeTakeFirstOrThrow()).mode).toBe('waiting');
+      const line = await db().selectFrom('messages').select('payload').where('conversation_id', '=', conversationId).where('system_event', '=', 'reply_blocked').executeTakeFirstOrThrow();
+      expect(line.payload).toMatchObject({ word: 'or massif' });
+      const run = await db().selectFrom('ai_runs').select(['check_result', 'check_detail']).where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
+      expect(run.check_result).toBe('blocked');
+      expect(JSON.stringify(run.check_detail)).toContain('or massif');
+      expect((await events('AgentReplyBlocked')).map((e) => e.payload)).toEqual([{ reason: 'check', rules: ['banned_phrase'] }]);
+      expect(await events('AgentReplyDrafted')).toHaveLength(0);
+    });
+
+    it('answers in Arabic letters to a customer who writes in Arabic letters, and waits in Arabic when blocked', async () => {
+      await say('customer', 'سلام بغيت خاتم');
+      fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } }, { text: 'Hello, the ring is 99 DH.', usage: { input: 100, output: 5 } });
+      const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+      expect(outcome.status === 'drafted' && outcome.draft.check.result).toBe('blocked');
+      expect(outcome.status === 'drafted' && outcome.draft.text).toMatch(/[\u0600-\u06FF]/);
+    });
+
+    it('does not accept an empty reply with nothing to send', async () => {
+      await burst();
+      fake.replies.push({ text: '', usage: { input: 100, output: 1 } }, { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } });
+      const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+      expect(outcome.status === 'drafted' && outcome.draft.check.result).toBe('retried');
+    });
   });
 
   it('says nothing when the AI is paused, or the seller has the conversation', async () => {

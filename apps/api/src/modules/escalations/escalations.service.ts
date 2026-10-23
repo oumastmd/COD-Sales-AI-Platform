@@ -6,8 +6,8 @@ import { EventsService } from '../../events/events.service.js';
 export interface EscalationInput {
   shopId: string;
   conversationId: string;
-  /** `unknown`: the agent has no answer; `city`: the delivery city is not in the table. */
-  reason: 'unknown' | 'city';
+  /** `unknown`: the agent has no answer; `city`: the delivery city is not in the table; `blocked`: the pre-send check refused the reply twice. */
+  reason: 'unknown' | 'city' | 'blocked';
   /** The customer's words, as written. */
   question: string;
   /** The question in plain French for the seller. */
@@ -16,6 +16,9 @@ export interface EscalationInput {
   questionTranslationFr?: string;
   cityName?: string;
   summary?: string;
+  /** reason `blocked`: the reply that was refused, and why (a banned phrase, a wrong amount...). */
+  blockedDraft?: string;
+  blockedPhrase?: string;
 }
 
 export interface HumanRequestInput {
@@ -64,10 +67,13 @@ export class EscalationsService {
           question_fr: input.questionFr,
           summary: input.summary ?? '',
           city_name: input.reason === 'city' ? (input.cityName ?? input.question.slice(0, 80)) : null,
+          blocked_draft: input.reason === 'blocked' ? (input.blockedDraft ?? '') : null,
+          blocked_phrase: input.reason === 'blocked' ? (input.blockedPhrase ?? 'contrôle') : null,
         })
         .returning('id')
         .executeTakeFirstOrThrow();
-      await this.stopAgent(tx, input.shopId, input.conversationId, 'waiting', 'escalated', { reason: input.reason, escalation_id: row.id });
+      if (input.reason === 'blocked') await this.stopAgent(tx, input.shopId, input.conversationId, 'waiting', 'reply_blocked', { word: input.blockedPhrase ?? 'contrôle', escalation_id: row.id });
+      else await this.stopAgent(tx, input.shopId, input.conversationId, 'waiting', 'escalated', { reason: input.reason, escalation_id: row.id });
       await this.events.record(tx, { shopId: input.shopId, type: 'EscalationCreated', actor: 'sales_agent', subjectType: 'escalation', subjectId: row.id, payload: { reason: input.reason, conversationId: input.conversationId } });
       return { id: row.id, created: true };
     });

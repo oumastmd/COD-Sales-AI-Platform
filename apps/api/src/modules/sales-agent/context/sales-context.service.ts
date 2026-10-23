@@ -30,6 +30,12 @@ export interface SalesContext {
   /** `messages.seq` of the customer's last message read for this turn, and whether it is the last message of the conversation. */
   lastCustomerSeq: string | null;
   awaitingReply: boolean;
+  /** What the pre-send check needs. */
+  bannedPhrases: string[];
+  /** The customer's last messages (text, and voice by transcript), oldest first. */
+  customerTexts: string[];
+  /** Phone numbers already in the conversation, as digits. */
+  knownPhones: string[];
 }
 
 export interface BuildContextOptions {
@@ -56,7 +62,7 @@ export class SalesContextService {
     const conversation = await db
       .selectFrom('conversations')
       .innerJoin('customers', (join) => join.onRef('customers.id', '=', 'conversations.customer_id').onRef('customers.shop_id', '=', 'conversations.shop_id'))
-      .select(['conversations.id', 'conversations.mode', 'conversations.language', 'conversations.summary', 'conversations.ad_id', 'conversations.active_order_id', 'conversations.is_sandbox', 'customers.name as customer_name', 'customers.city as customer_city'])
+      .select(['conversations.id', 'conversations.mode', 'conversations.language', 'customers.wa_id as customer_wa_id', 'customers.phone as customer_phone', 'conversations.summary', 'conversations.ad_id', 'conversations.active_order_id', 'conversations.is_sandbox', 'customers.name as customer_name', 'customers.city as customer_city'])
       .where('conversations.id', '=', conversationId)
       .where('conversations.shop_id', '=', shopId)
       .executeTakeFirst();
@@ -95,6 +101,13 @@ export class SalesContextService {
       .reverse()
       .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> }));
 
+    const banned = await db.selectFrom('banned_phrases').select('phrase').where('shop_id', '=', shopId).orderBy('phrase').execute();
+    const customerTexts = history
+      .filter((m) => m.sender === 'customer')
+      .slice(-5)
+      .map((m) => (m.kind === 'voice' ? m.transcript : m.kind === 'text' ? m.body : null))
+      .filter((t): t is string => !!t);
+    const knownPhones = [conversation.customer_wa_id, conversation.customer_phone, order?.recipientPhone].filter((p): p is string => !!p).map((p) => p.replace(/\D/g, ''));
     const lastReadable = [...history].reverse().find((m) => m.kind !== 'system');
     const lastCustomer = [...history].reverse().find((m) => m.sender === 'customer');
 
@@ -120,6 +133,9 @@ export class SalesContextService {
       quietHours: quiet,
       lastCustomerSeq: lastCustomer?.seq ?? null,
       awaitingReply: lastReadable?.sender === 'customer',
+      bannedPhrases: banned.map((b) => b.phrase),
+      customerTexts,
+      knownPhones,
     };
   }
 

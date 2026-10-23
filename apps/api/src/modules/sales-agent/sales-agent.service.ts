@@ -4,11 +4,15 @@ import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
 import { DatabaseService } from '../../database/database.service.js';
 import { EventsService } from '../../events/events.service.js';
-import { BudgetExceededError, type AiUsage } from '../ai/ai-pricing.js';
+import type { ModelMessage } from 'ai';
+import { addUsage, BudgetExceededError, type AiUsage } from '../ai/ai-pricing.js';
 import { AiRunsService } from '../ai/ai-runs.service.js';
 import { AiService } from '../ai/ai.service.js';
 import { EscalationsService } from '../escalations/escalations.service.js';
 import { localClock } from './context/clock.js';
+import { allowedAmounts } from './checks/amounts.js';
+import { preSendCheck, type CheckFailure } from './checks/pre-send-check.js';
+import { waitingMessage } from './checks/waiting-message.js';
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
 import { TurnState } from './tools/turn-state.js';
@@ -23,7 +27,11 @@ export type SkipReason =
   | 'budget_exceeded';
 
 export interface TurnDraft {
+  /** What the customer gets: the model's reply, or the waiting message when the check refused the reply twice. */
   text: string;
+  check: { result: 'passed' | 'retried' | 'blocked'; failures: CheckFailure[] };
+  /** The refused reply, when the check blocked it. */
+  blockedText?: string;
   state: TurnState;
   context: SalesContext;
   model: string;
@@ -95,18 +103,36 @@ export class SalesAgentService {
     const state = new TurnState(shopId, conversationId, context, today);
     const sandbox = context.conversation.sandbox;
     try {
-      const call = await this.ai.generateText(
-        { shopId, conversationId, sandbox },
-        {
-          system: context.system,
-          messages: context.messages,
-          tools: this.tools.forTurn(state),
-          stopWhen: isStepCount(this.env.AI_MAX_STEPS),
-          maxOutputTokens: MAX_OUTPUT_TOKENS,
-          temperature: 0.3,
-        },
-      );
-      const draft: TurnDraft = { text: call.value.text.trim(), state, context, model: call.model, usage: call.usage, costDh: call.costDh, durationMs: call.durationMs, sandbox };
+      const first = await this.generate(shopId, conversationId, sandbox, context, state, context.messages);
+      let failures = this.check(first.text, state, context);
+      let text = first.text;
+      let usage = first.usage;
+      let costDh = first.costDh;
+      let durationMs = first.durationMs;
+      let result: TurnDraft['check']['result'] = 'passed';
+
+      if (failures.length > 0) {
+        // One more try, told why the first was refused.
+        const reasons = failures.map((f) => f.detail).join(' ; ');
+        const second = await this.generate(shopId, conversationId, sandbox, context, state, [
+          ...context.messages,
+          { role: 'assistant', content: first.text || '(réponse vide)' },
+          { role: 'user', content: `[Contrôle automatique, ce n'est pas la cliente] Ta réponse a été refusée : ${reasons}. Écris UNE réponse corrigée pour la cliente, dans sa langue et son écriture, sans parler de ce contrôle.` },
+        ]);
+        usage = addUsage(usage, second.usage);
+        costDh += second.costDh;
+        durationMs += second.durationMs;
+        text = second.text;
+        failures = this.check(second.text, state, context);
+        result = failures.length === 0 ? 'retried' : 'blocked';
+      }
+
+      if (result === 'blocked') {
+        const draft: TurnDraft = { text: waitingMessage(context.customerTexts, context.conversation.language), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
+        await this.block(shopId, conversationId, draft);
+        return { status: 'drafted', draft };
+      }
+      const draft: TurnDraft = { text, check: { result, failures: [] }, state, context, model: first.model, usage, costDh, durationMs, sandbox };
       await this.record(shopId, conversationId, draft);
       return { status: 'drafted', draft };
     } catch (error) {
@@ -114,6 +140,30 @@ export class SalesAgentService {
       await this.stopForBudget(shopId, conversationId, context);
       return { status: 'skipped', reason: 'budget_exceeded' };
     }
+  }
+
+  private async generate(shopId: string, conversationId: string, sandbox: boolean, context: SalesContext, state: TurnState, messages: ModelMessage[]) {
+    const call = await this.ai.generateText(
+      { shopId, conversationId, sandbox },
+      { system: context.system, messages, tools: this.tools.forTurn(state), stopWhen: isStepCount(this.env.AI_MAX_STEPS), maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.3 },
+    );
+    return { text: call.value.text.trim(), usage: call.usage, costDh: call.costDh, durationMs: call.durationMs, model: call.model };
+  }
+
+  /** The check every reply passes. A reply with nothing to say and nothing to send (no photo, summary or escalation) fails too. */
+  private check(text: string, state: TurnState, context: SalesContext): CheckFailure[] {
+    if (!text) {
+      const hasPayload = state.media.length > 0 || state.recap !== null || state.escalation !== null || state.handoff !== null || state.submittedOrder !== null;
+      if (!hasPayload) return [{ rule: 'form', detail: 'la réponse est vide : écris un court message à la cliente' }];
+      return [];
+    }
+    return preSendCheck({
+      text,
+      allowedAmounts: allowedAmounts(state.amounts, context.catalog, context.cities),
+      bannedPhrases: context.bannedPhrases,
+      customerTexts: context.customerTexts,
+      knownPhones: context.knownPhones,
+    }).failures;
   }
 
   /** Journal and event of the draft (the check and the sending come after and add to this). */
@@ -128,10 +178,45 @@ export class SalesAgentService {
       usage: draft.usage,
       costDh: draft.costDh,
       tools: draft.state.calls,
+      checkResult: draft.check.result,
+      checkDetail: draft.check.failures.length > 0 ? { failures: draft.check.failures } : undefined,
       durationMs: draft.durationMs,
     });
     await this.database.transaction((tx) =>
       this.events.record(tx, { shopId, type: 'AgentReplyDrafted', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { tools: draft.state.calls.map((c) => c.name), length: draft.text.length } }),
+    );
+    await this.events.requestDelivery();
+  }
+
+  /** The reply was refused twice: the agent does not answer, the customer gets the waiting message, the seller is asked. */
+  private async block(shopId: string, conversationId: string, draft: TurnDraft): Promise<void> {
+    const failure = draft.check.failures[0];
+    await this.runs.record({
+      shopId,
+      conversationId,
+      purpose: 'agent',
+      model: draft.model,
+      promptVersion: draft.context.promptVersion,
+      sandbox: draft.sandbox,
+      usage: draft.usage,
+      costDh: draft.costDh,
+      tools: draft.state.calls,
+      checkResult: 'blocked',
+      checkDetail: { failures: draft.check.failures, blockedDraft: draft.blockedText },
+      durationMs: draft.durationMs,
+    });
+    const last = draft.context.customerTexts.at(-1) ?? '[message]';
+    await this.escalations.escalate({
+      shopId,
+      conversationId,
+      reason: 'blocked',
+      question: last.slice(0, 1000),
+      questionFr: `La réponse de l'IA a été bloquée par le contrôle (${draft.check.failures.map((f) => f.detail).join(' ; ')}). À vous de répondre à la cliente.`,
+      blockedDraft: draft.blockedText?.slice(0, 4000),
+      blockedPhrase: failure?.phrase ?? failure?.rule ?? 'contrôle',
+    });
+    await this.database.transaction((tx) =>
+      this.events.record(tx, { shopId, type: 'AgentReplyBlocked', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { reason: 'check', rules: draft.check.failures.map((f) => f.rule) } }),
     );
     await this.events.requestDelivery();
   }

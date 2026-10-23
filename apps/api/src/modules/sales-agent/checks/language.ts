@@ -1,0 +1,69 @@
+import { normalizeText } from '../../../text/normalize.js';
+
+export type Script = 'arabic' | 'latin' | 'none';
+export type LatinLanguage = 'french' | 'english' | 'darija_latin';
+
+export function scriptOf(text: string): Script {
+  const arabic = (text.match(/[\u0600-\u06FF]/g) ?? []).length;
+  const latin = (text.match(/[a-zA-ZÀ-ÿ]/g) ?? []).length;
+  if (arabic + latin === 0) return 'none';
+  return arabic >= latin ? 'arabic' : 'latin';
+}
+
+const words = (list: string): Set<string> => new Set(list.split(/\s+/).filter(Boolean));
+
+const FRENCH = words(
+  'je tu il elle nous vous ils bonjour bonsoir merci est sont pas des les une un avec pour voudrais voudrai combien prix livraison svp oui non quel quelle quels votre vos ma mon mes le la de du ce cet cette ces suis ai avez avoir être comment pourquoi quand où dans sur sans très aussi mais ou et donc bague collier bracelet parure disponible stock commande adresse ville taille couleur doré argenté pouvez peut puis voila voilà salut',
+);
+const ENGLISH = words(
+  'the is are you your how much price hello hi hey thanks thank please delivery ring necklace do does what can could would like want need have has i my me we with for and not yes no ok order address city size color available stock where when why which this that it of to in on at',
+);
+const DARIJA_LATIN = words(
+  'salam slm salamu bghit bghina bghiti wach wash kayn kayna kayen chhal shhal chal b9addach bch7al bsh7al bshhal dyal dial diali dyali mzyan mzyana afak 3afak safi iyeh iyah wah ghadi fin fine kifach kifash ana nta nti hadi hada had mn f l ou w bzaf shukran choukran mrhba merhba lhamdulillah inchallah machi mashi daba bla ghir ila ma3endi 3andi 3andek andek 3ndk wakha wkha nn lla la3 zwin zwina n9der t9der nconfirmi nconfirmiw sift 3tini 3titi khassni khasni hna temma tema chno shno cho ach aji jibi',
+);
+
+const tokens = (text: string): string[] => normalizeText(text).split(' ').filter(Boolean);
+
+function score(list: Set<string>, all: string[]): number {
+  return all.filter((token) => list.has(token)).length;
+}
+
+/**
+ * The language of Latin-script text, or null when it cannot tell (too few telling words, or a tie). It only needs to be right
+ * when it speaks: the check compares two confident answers and stays silent otherwise.
+ */
+export function latinLanguageOf(text: string): LatinLanguage | null {
+  const all = tokens(text);
+  const scores: [LatinLanguage, number][] = [
+    ['french', score(FRENCH, all)],
+    ['english', score(ENGLISH, all)],
+    ['darija_latin', score(DARIJA_LATIN, all)],
+  ];
+  scores.sort((a, b) => b[1] - a[1]);
+  const [best, second] = scores;
+  if (!best || !second || best[1] < 2 || best[1] === second[1]) return null;
+  return best[0];
+}
+
+export interface LanguageVerdict {
+  ok: boolean;
+  detail?: string;
+}
+
+/**
+ * Does the reply speak the customer's language, in her script? Arabic letters answered in Latin letters (or the reverse) is
+ * always a failure; between Latin languages only when both sides are clear.
+ */
+export function sameLanguage(customerTexts: string[], reply: string): LanguageVerdict {
+  const customer = customerTexts.join('\n');
+  const customerScript = scriptOf(customer);
+  const replyScript = scriptOf(reply);
+  if (customerScript === 'none' || replyScript === 'none') return { ok: true };
+  if (customerScript !== replyScript) return { ok: false, detail: `la cliente écrit en lettres ${customerScript === 'arabic' ? 'arabes' : 'latines'}, la réponse est en lettres ${replyScript === 'arabic' ? 'arabes' : 'latines'}` };
+  if (customerScript === 'latin') {
+    const wanted = latinLanguageOf(customer);
+    const got = latinLanguageOf(reply);
+    if (wanted && got && wanted !== got) return { ok: false, detail: `la cliente écrit en ${wanted.replace('_', ' ')}, la réponse est en ${got.replace('_', ' ')}` };
+  }
+  return { ok: true };
+}
