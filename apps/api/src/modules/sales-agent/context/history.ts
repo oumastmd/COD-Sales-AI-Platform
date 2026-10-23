@@ -1,0 +1,56 @@
+import type { ModelMessage } from 'ai';
+import type { MessageKind, MessageSender, Metal } from '../../../database/types.js';
+import { METAL_LABEL } from './labels.js';
+
+/** A stored message, as much of it as the prompt needs. */
+export interface HistoryMessage {
+  seq: string;
+  kind: MessageKind;
+  sender: MessageSender;
+  body: string | null;
+  transcript: string | null;
+  productName: string | null;
+  metal: Metal | null;
+  payload: Record<string, unknown>;
+}
+
+/** What a message looks like to the model. Voice notes count by their transcript; what the model cannot see is named. */
+export function messageText(message: HistoryMessage): string | null {
+  switch (message.kind) {
+    case 'text':
+      return message.body;
+    case 'voice':
+      return message.transcript ? `[Vocal] ${message.transcript}` : '[Vocal non transcrit : tu ne peux pas savoir ce qu\'elle a dit]';
+    case 'image':
+      if (message.sender === 'ai') return `[Photo envoyée : ${message.productName ?? 'bijou'}${message.metal ? ` · ${METAL_LABEL[message.metal]}` : ''}]`;
+      return `[Photo envoyée par la cliente, que tu ne peux pas voir]${message.body ? ` Légende : ${message.body}` : ''}`;
+    case 'video':
+      return message.sender === 'ai' ? '[Vidéo envoyée]' : `[Vidéo envoyée par la cliente, que tu ne peux pas voir]${message.body ? ` Légende : ${message.body}` : ''}`;
+    case 'location':
+      return '[Localisation envoyée par la cliente]';
+    case 'unsupported':
+      return '[Message d\'un type que tu ne peux pas lire]';
+    case 'recap': {
+      const recap = message.payload as { lines?: { label: string; amount: string }[]; total?: string; address?: string };
+      const lines = (recap.lines ?? []).map((l) => `${l.label} ${l.amount}`).join(' ; ');
+      return `[Récapitulatif envoyé : ${lines} ; total ${recap.total ?? '?'} ; ${recap.address ?? ''}]`;
+    }
+    case 'system':
+      return null;
+  }
+}
+
+/**
+ * The last messages, oldest first, as chat turns: the customer is « user », the shop (AI or seller) is « assistant ».
+ * Keeps at least `limit` messages, and every message of the customer's latest burst (the ones to answer) even if there are more.
+ */
+export function toModelMessages(messages: HistoryMessage[], limit = 10): ModelMessage[] {
+  const readable = messages.filter((m) => messageText(m) !== null);
+  let burst = 0;
+  while (burst < readable.length && readable[readable.length - 1 - burst]?.sender === 'customer') burst++;
+  const kept = readable.slice(-Math.max(limit, burst));
+  return kept.map((m) => {
+    const text = messageText(m) as string;
+    return m.sender === 'customer' ? { role: 'user', content: text } : { role: 'assistant', content: m.sender === 'seller' ? `(écrit par la vendeuse) ${text}` : text };
+  });
+}

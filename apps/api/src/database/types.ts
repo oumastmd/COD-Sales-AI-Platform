@@ -192,6 +192,10 @@ export interface Conversations {
   mode: Generated<ConversationMode>;
   shop_id: string;
   summary: string | null;
+  /**
+   * `messages.seq` of the last message the summary covers; null while there is no summary.
+   */
+  summary_until_seq: Int8 | null;
   unread_count: Generated<number>;
   updated_at: Generated<Timestamp>;
 }

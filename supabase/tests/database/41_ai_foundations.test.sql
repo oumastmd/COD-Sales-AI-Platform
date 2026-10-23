@@ -1,7 +1,7 @@
 -- M3 foundations: prompt version, sandbox flags. Everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(7);
+select plan(10);
 
 insert into public.shops (id, name) values ('a0000000-0000-4000-8000-00000000000a', 'Shop A');
 insert into public.customers (id, shop_id, name, wa_id, is_sandbox) values
@@ -18,6 +18,11 @@ insert into public.ai_runs (shop_id, model, prompt_version, sandbox) values ('a0
 select is((select sandbox from public.ai_runs limit 1), true, 'a run remembers it was made in the sandbox');
 select is((select prompt_version from public.ai_runs limit 1), 'v1', 'a run remembers its prompt version');
 select throws_ok($$insert into public.ai_runs (shop_id, model, prompt_version) values ('a0000000-0000-4000-8000-00000000000a', 'gpt-4o-mini', ' ')$$, '23514', null, 'a prompt version is not blank');
+
+-- Summary marker and purposes
+select lives_ok($$insert into public.ai_runs (shop_id, model, purpose) values ('a0000000-0000-4000-8000-00000000000a', 'gpt-4o-mini', 'summary')$$, 'a summary is a kind of run');
+select throws_ok($$insert into public.ai_runs (shop_id, model, purpose) values ('a0000000-0000-4000-8000-00000000000a', 'gpt-4o-mini', 'chitchat')$$, '23514', null, 'a run has a known purpose');
+select throws_ok($$update public.conversations set summary_until_seq = 0 where id = 'a0000004-0000-4000-8000-000000000001'$$, '23514', null, 'the summary marker is positive');
 
 select * from finish();
 rollback;

@@ -11,10 +11,11 @@ import { AgentsModule } from './modules/agents/agents.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
 import { ConversationsModule } from './modules/conversations/conversations.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
+import { SalesAgentModule } from './modules/sales-agent/sales-agent.module.js';
 import { WhatsappModule } from './modules/whatsapp/whatsapp.module.js';
 
 @Module({
-  imports: [ConfigModule, LoggingModule, DatabaseModule, AuthModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, AiModule, ConversationsModule, WhatsappModule],
+  imports: [ConfigModule, LoggingModule, DatabaseModule, AuthModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, AiModule, SalesAgentModule, ConversationsModule, WhatsappModule],
   controllers: [HealthController],
 })
 export class AppModule {}
