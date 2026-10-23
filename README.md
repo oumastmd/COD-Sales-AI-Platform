@@ -54,6 +54,7 @@ All docs are in French, one folder per project step: see [docs/README.md](docs/R
 - [05-database](docs/05-database/): schema, security, local database
 - [06-backend](docs/06-backend/): [M2 backend plan](docs/06-backend/m2-backend-plan.md) (WhatsApp + platform core foundations)
 - [07-ai-agent](docs/07-ai-agent/): [M3 AI sales agent plan](docs/07-ai-agent/m3-ai-agent-plan.md)
-- [08-evals](docs/08-evals/): [M4 evaluation bench plan](docs/08-evals/m4-evals-plan.md) (choosing the model)
+- [08-evals](docs/08-evals/): [M4 evaluation bench plan](docs/08-evals/m4-evals-plan.md) (not done: gpt-4o-mini kept)
+- [09-app-connect](docs/09-app-connect/): [plan to connect the app to Supabase and the API](docs/09-app-connect/m5-app-connect-plan.md)
 - [Design system v1.0](design-system/) and [interactive prototype](prototype/)
 - [Changelog](CHANGELOG.md)

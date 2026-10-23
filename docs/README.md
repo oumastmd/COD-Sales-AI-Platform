@@ -13,6 +13,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [06-backend](06-backend/) | Backend (M2) | WhatsApp et fondations du Patron : étapes 0 à 8 faites, étape 9 reportée |
 | [07-ai-agent](07-ai-agent/) | Agent de vente IA (M3) | Outils, contrôle avant envoi, vocaux, bac à sable, le Patron observe : terminé et fusionné |
 | [08-evals](08-evals/) | Banc d'essai (M4) | **Non retenu** : `gpt-4o-mini` gardé (validé en M3) ; plan gardé comme référence |
+| [09-app-connect](09-app-connect/) | Brancher l'application (fin de M5) | Plan détaillé : connexion, temps réel, actions par l'API (en cours) |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 

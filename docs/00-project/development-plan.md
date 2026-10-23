@@ -144,6 +144,8 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 ### M5 — Application Flutter
 
+> Écrans du prototype : faits ([brief](../04-flutter-app/prototype-to-flutter-migration.md)). **Branchement sur la base et l'API : [m5-app-connect-plan.md](../09-app-connect/m5-app-connect-plan.md).** Les notifications push passent en M6.
+
 **Objectif :** la vraie application, fidèle au prototype.
 
 | Étape | Contenu |

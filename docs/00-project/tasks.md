@@ -97,6 +97,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 6 | ~~Créer l'application Meta~~ faite le 23/10 (app et portfolio « COD Agent ») ; reste le numéro de test, voir [pending-log.md](pending-log.md) | Vendeur (guidé) | M2 |
 | 7 | **M3 — Agent de vente IA** : **terminé, vérifié et fusionné** dans `develop` et `main` ([m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md)). 3 problèmes trouvés avec le vrai modèle OpenAI et corrigés (vocal silencieux, phrases recopiées en français, test de cache instable) ; 319 tests backend, 158 tests de base, 14 tests en direct, tous relancés et au vert | Claude | M3 |
 | 8 | ~~**M4 — Banc d'essai**~~ **non retenu** (décision du 23/10) : `gpt-4o-mini` gardé, validé par les tests en direct de M3 ([plan gardé comme référence](../08-evals/m4-evals-plan.md)) | — | M4 |
+| 9 | **M5 (suite) — Brancher l'application** : plan prêt ([m5-app-connect-plan.md](../09-app-connect/m5-app-connect-plan.md)), branche `feat/m5-app-connect` (étapes 0 à 7 : socle, connexion, lectures en temps réel, écritures, actions par l'API, bac à sable et médias, états réels, bout en bout) | Claude | M5 |
 
 ### Ensuite (dans l'ordre)
 
