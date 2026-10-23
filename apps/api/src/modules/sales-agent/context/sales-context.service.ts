@@ -27,6 +27,9 @@ export interface SalesContext {
   cities: DeliveryCity[];
   conversation: { id: string; language: ConversationLanguage; mode: string; sandbox: boolean; activeOrderId: string | null };
   quietHours: boolean;
+  /** `messages.seq` of the customer's last message read for this turn, and whether it is the last message of the conversation. */
+  lastCustomerSeq: string | null;
+  awaitingReply: boolean;
 }
 
 export interface BuildContextOptions {
@@ -92,6 +95,9 @@ export class SalesContextService {
       .reverse()
       .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> }));
 
+    const lastReadable = [...history].reverse().find((m) => m.kind !== 'system');
+    const lastCustomer = [...history].reverse().find((m) => m.sender === 'customer');
+
     const variable = buildVariablePart({
       clock,
       timeZone: shop.timezone,
@@ -112,6 +118,8 @@ export class SalesContextService {
       cities,
       conversation: { id: conversation.id, language: conversation.language, mode: conversation.mode, sandbox: conversation.is_sandbox, activeOrderId: conversation.active_order_id },
       quietHours: quiet,
+      lastCustomerSeq: lastCustomer?.seq ?? null,
+      awaitingReply: lastReadable?.sender === 'customer',
     };
   }
 

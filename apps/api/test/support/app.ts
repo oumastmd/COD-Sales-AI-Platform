@@ -6,9 +6,11 @@ import { createShop } from './fixtures.js';
 import { DatabaseService } from '../../src/database/database.service.js';
 
 /** The whole backend module on the local database, plus a throw-away shop. */
-export async function startBackend(options: { queue?: boolean; providers?: Provider[] } = {}) {
+export async function startBackend(options: { queue?: boolean; providers?: Provider[]; overrides?: { provide: unknown; useValue: unknown }[] } = {}) {
   useTestEnv({ queue: options.queue });
-  const moduleRef: TestingModule = await Test.createTestingModule({ imports: [AppModule], providers: options.providers ?? [] }).compile();
+  const builder = Test.createTestingModule({ imports: [AppModule], providers: options.providers ?? [] });
+  for (const override of options.overrides ?? []) builder.overrideProvider(override.provide as never).useValue(override.useValue);
+  const moduleRef: TestingModule = await builder.compile();
   await moduleRef.init();
   const database = moduleRef.get(DatabaseService);
   const shop = await createShop(database.db);

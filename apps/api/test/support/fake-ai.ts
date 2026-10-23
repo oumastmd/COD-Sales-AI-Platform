@@ -1,5 +1,6 @@
 import { MockEmbeddingModelV4, MockLanguageModelV4 } from 'ai/test';
 import type { EmbeddingModel, LanguageModel } from 'ai';
+import type { Env } from '../../src/config/env.js';
 import { AiProvider } from '../../src/modules/ai/ai-provider.js';
 
 export interface FakeUsage {
@@ -22,7 +23,13 @@ function usageOf({ input, cached = 0, output }: FakeUsage) {
  * The AI provider of the tests: the SDK's fake models replay written replies, nothing goes to OpenAI. `calls` keeps what the
  * agent sent to the model (to check the prompt).
  */
+const DEFAULT_MODELS = { AI_MODEL: 'gpt-4o-mini', AI_TRANSCRIBE_MODEL: 'gpt-4o-mini-transcribe', AI_EMBEDDING_MODEL: 'text-embedding-3-small' };
+
 export class FakeAiProvider extends AiProvider {
+  constructor(env: Pick<Env, 'AI_MODEL' | 'AI_TRANSCRIBE_MODEL' | 'AI_EMBEDDING_MODEL'> = DEFAULT_MODELS) {
+    super(env as Env);
+  }
+
   replies: FakeReply[] = [];
   calls: unknown[] = [];
   embeddingTokens = 10;

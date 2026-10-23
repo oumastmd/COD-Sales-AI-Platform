@@ -174,6 +174,10 @@ export interface Cities {
 export interface Conversations {
   active_order_id: string | null;
   ad_id: string | null;
+  /**
+   * Set while the AI is writing a reply on this conversation; a claim older than 5 minutes is ignored.
+   */
+  agent_turn_claimed_at: Timestamp | null;
   cost_dh: Generated<Numeric>;
   created_at: Generated<Timestamp>;
   customer_id: string;
