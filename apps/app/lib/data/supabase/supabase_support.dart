@@ -1,0 +1,117 @@
+import 'dart:async';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// What every Supabase repository needs: the client and the shop it reads (the seller's shop, from `currentShopProvider`).
+class ShopScope {
+  const ShopScope({required this.client, required this.shopId});
+
+  final SupabaseClient client;
+  final String shopId;
+}
+
+/// A row as PostgREST sends it.
+typedef Row = Map<String, dynamic>;
+
+/// `snake_case` (SQL enum value) → the Dart enum value, whose name is the camelCase form (`to_validate` → `toValidate`).
+/// The few values whose name differs from that rule are given in [special] (`new` → `newOrder`).
+T parseEnum<T extends Enum>(List<T> values, String sql, {Map<String, T> special = const {}}) {
+  final named = special[sql];
+  if (named != null) return named;
+  final camel = sql.replaceAllMapped(RegExp(r'_([a-z])'), (m) => m[1]!.toUpperCase());
+  return values.byName(camel);
+}
+
+/// `numeric` columns arrive as int or double depending on their value.
+int asInt(Object? value) => (value as num).round();
+double asDouble(Object? value) => (value as num).toDouble();
+int? asIntOrNull(Object? value) => value == null ? null : asInt(value);
+
+/// A `timestamptz` column: an instant, in UTC.
+DateTime asTime(Object? value) => DateTime.parse(value as String).toUtc();
+DateTime? asTimeOrNull(Object? value) => value == null ? null : asTime(value);
+
+/// A `date` column (`2026-10-21`) as midnight UTC.
+DateTime asDate(Object? value) => DateTime.parse('${value as String}T00:00:00Z');
+
+List<String> asStrings(Object? value) => [for (final item in (value as List?) ?? const []) item as String];
+
+/// A `time` column (`23:00:00`) as its hour.
+int hourOf(Object? time) => int.parse((time as String).substring(0, 2));
+
+/// Rows of the last [days] hours count as new in the lists that mark what was just added.
+bool isRecent(DateTime createdAt, DateTime now, {Duration within = const Duration(days: 1)}) => now.difference(createdAt) < within;
+
+int _channelCounter = 0;
+
+/// A value read from the database that follows it live: [fetch] runs once at once, then again whenever a row of
+/// one of [tables] changes in the shop (and when the connection comes back after a break). The list is read again
+/// instead of patching the rows received: simple, and always what the database holds.
+///
+/// A failed read is sent as an error, and the next change or reconnection tries again.
+Stream<T> watchQuery<T>(ShopScope scope, List<String> tables, Future<T> Function() fetch, {Duration debounce = const Duration(milliseconds: 120)}) {
+  late final StreamController<T> controller;
+  RealtimeChannel? channel;
+  Timer? timer;
+  var running = false;
+  var again = false;
+  var firstSubscription = true;
+
+  Future<void> read() async {
+    if (running) {
+      again = true;
+      return;
+    }
+    running = true;
+    try {
+      do {
+        again = false;
+        try {
+          final value = await fetch();
+          if (!controller.isClosed) controller.add(value);
+        } on Object catch (error, stack) {
+          if (!controller.isClosed) controller.addError(error, stack);
+        }
+      } while (again && !controller.isClosed);
+    } finally {
+      running = false;
+    }
+  }
+
+  void changed() {
+    timer?.cancel();
+    timer = Timer(debounce, read);
+  }
+
+  controller = StreamController<T>(
+    onListen: () {
+      read();
+      final created = scope.client.channel('shop-${scope.shopId}-${_channelCounter++}');
+      for (final table in tables) {
+        created.onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: table,
+          filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'shop_id', value: scope.shopId),
+          callback: (_) => changed(),
+        );
+      }
+      created.subscribe((status, _) {
+        if (status != RealtimeSubscribeStatus.subscribed) return;
+        // The first subscription follows the read just started; a later one is a reconnection: read what was missed.
+        if (firstSubscription) {
+          firstSubscription = false;
+        } else {
+          changed();
+        }
+      });
+      channel = created;
+    },
+    onCancel: () async {
+      timer?.cancel();
+      final open = channel;
+      if (open != null) await scope.client.removeChannel(open);
+    },
+  );
+  return controller.stream;
+}

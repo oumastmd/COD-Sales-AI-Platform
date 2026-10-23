@@ -57,3 +57,9 @@ String? normalizeMoroccanPhone(String input) {
   final local = digits.substring(digits.length - 9);
   return '+212 ${local.substring(0, 3)} ${local.substring(3, 5)} ${local.substring(5, 7)} ${local.substring(7)}';
 }
+
+/// `+212661234567` (E.164, as stored) as `+212 661 23 45 67`; anything else is returned as it is.
+String formatPhone(String phone) {
+  final match = RegExp(r'^\+212(\d{3})(\d{2})(\d{2})(\d{2})$').firstMatch(phone);
+  return match == null ? phone : '+212 ${match[1]} ${match[2]} ${match[3]} ${match[4]}';
+}

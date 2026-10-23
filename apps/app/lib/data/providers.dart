@@ -8,6 +8,14 @@ import 'api/api_client.dart';
 import 'auth/auth_repository.dart';
 import 'mock/mock_auth_repository.dart';
 import 'supabase/supabase_auth_repository.dart';
+import 'supabase/supabase_catalog_repository.dart';
+import 'supabase/supabase_conversation_repository.dart';
+import 'supabase/supabase_customer_repository.dart';
+import 'supabase/supabase_escalation_repository.dart';
+import 'supabase/supabase_order_repository.dart';
+import 'supabase/supabase_places_repositories.dart';
+import 'supabase/supabase_shop_repositories.dart';
+import 'supabase/supabase_support.dart';
 import 'mock/mock_catalog_repository.dart';
 import 'mock/mock_conversation_repository.dart';
 import 'mock/mock_demo_server.dart';
@@ -27,17 +35,11 @@ import 'repositories/order_repository.dart';
 import 'repositories/settings_repository.dart';
 import 'repositories/stats_repository.dart';
 
-/// Where the data comes from (`--dart-define=DATA_SOURCE=demo|live`). Overridden in tests.
-final appConfigProvider = Provider<AppConfig>(
-  (ref) => AppConfig.fromEnvironment(),
-);
-
 /// The API client, signed with the seller's Supabase token. Live mode only.
 final apiClientProvider = Provider<ApiClient>((ref) {
   final client = ApiClient(
     baseUrl: ref.watch(appConfigProvider).apiUrl,
-    accessToken: () =>
-        Supabase.instance.client.auth.currentSession?.accessToken,
+    accessToken: () => Supabase.instance.client.auth.currentSession?.accessToken,
   );
   ref.onDispose(client.close);
   return client;
@@ -58,45 +60,52 @@ final currentShopProvider = Provider<ShopMembership>((ref) {
 });
 
 /// The in-memory backend. Screens never read it: they only see the repository interfaces below,
-/// implemented by the `Mock…` classes in demo mode and, in live mode, by the Supabase ones (M5 step 2 on; until then they stay simulated).
+/// implemented by the `Mock…` classes in demo mode and by the `Supabase…` ones in live mode.
 final mockStoreProvider = Provider<MockStore>((ref) {
   final store = MockStore(now: () => ref.read(clockProvider));
   ref.onDispose(store.dispose);
   return store;
 });
 
+bool _live(Ref ref) => ref.watch(appConfigProvider).isLive;
+
+/// The Supabase client and the shop of the signed-in seller. Live mode only.
+final shopScopeProvider = Provider<ShopScope>((ref) => ShopScope(client: Supabase.instance.client, shopId: ref.watch(currentShopProvider).shopId));
+
+DateTime Function() _now(Ref ref) => () => ref.read(clockProvider);
+
 final catalogRepositoryProvider = Provider<CatalogRepository>(
-  (ref) => MockCatalogRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseCatalogRepository(ref.watch(shopScopeProvider), _now(ref)) : MockCatalogRepository(ref.watch(mockStoreProvider)),
 );
 final customerRepositoryProvider = Provider<CustomerRepository>(
-  (ref) => MockCustomerRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseCustomerRepository(ref.watch(shopScopeProvider)) : MockCustomerRepository(ref.watch(mockStoreProvider)),
 );
 final conversationRepositoryProvider = Provider<ConversationRepository>(
-  (ref) => MockConversationRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseConversationRepository(ref.watch(shopScopeProvider)) : MockConversationRepository(ref.watch(mockStoreProvider)),
 );
 final orderRepositoryProvider = Provider<OrderRepository>(
-  (ref) => MockOrderRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseOrderRepository(ref.watch(shopScopeProvider)) : MockOrderRepository(ref.watch(mockStoreProvider)),
 );
 final escalationRepositoryProvider = Provider<EscalationRepository>(
-  (ref) => MockEscalationRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseEscalationRepository(ref.watch(shopScopeProvider)) : MockEscalationRepository(ref.watch(mockStoreProvider)),
 );
 final cityRepositoryProvider = Provider<CityRepository>(
-  (ref) => MockCityRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseCityRepository(ref.watch(shopScopeProvider), _now(ref)) : MockCityRepository(ref.watch(mockStoreProvider)),
 );
 final courierRepositoryProvider = Provider<CourierRepository>(
-  (ref) => MockCourierRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseCourierRepository(ref.watch(shopScopeProvider)) : MockCourierRepository(ref.watch(mockStoreProvider)),
 );
 final knowledgeRepositoryProvider = Provider<KnowledgeRepository>(
-  (ref) => MockKnowledgeRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseKnowledgeRepository(ref.watch(shopScopeProvider), _now(ref)) : MockKnowledgeRepository(ref.watch(mockStoreProvider)),
 );
 final settingsRepositoryProvider = Provider<SettingsRepository>(
-  (ref) => MockSettingsRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseSettingsRepository(ref.watch(shopScopeProvider)) : MockSettingsRepository(ref.watch(mockStoreProvider)),
 );
 final statsRepositoryProvider = Provider<StatsRepository>(
-  (ref) => MockStatsRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseStatsRepository(ref.watch(shopScopeProvider), _now(ref)) : MockStatsRepository(ref.watch(mockStoreProvider)),
 );
 final activityRepositoryProvider = Provider<ActivityRepository>(
-  (ref) => MockActivityRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseActivityRepository(ref.watch(shopScopeProvider)) : MockActivityRepository(ref.watch(mockStoreProvider)),
 );
 
 /// The events of the guided demo (the customer writes, the AI answers, an order arrives). Mock only.

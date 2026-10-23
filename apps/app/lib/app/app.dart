@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../features/demo/demo_host.dart';
 import '../theme/cod_theme.dart';
@@ -24,8 +25,22 @@ class CodApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => CodToastHost(child: CodPushHost(child: DemoHost(child: child!))),
+      builder: (context, child) => CodToastHost(
+        child: CodPushHost(
+          child: DemoHost(
+            // Live mode: nothing is shown before we know whether a session exists, or screens would read a shop that is not there yet.
+            child: ref.watch(membershipProvider).isLoading ? const _Waiting() : child!,
+          ),
+        ),
+      ),
       debugShowCheckedModeBanner: false,
     );
   }
+}
+
+class _Waiting extends StatelessWidget {
+  const _Waiting();
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(color: Theme.of(context).scaffoldBackgroundColor, child: const Center(child: CircularProgressIndicator()));
 }

@@ -1,0 +1,214 @@
+import '../models/activity.dart';
+import '../models/knowledge.dart';
+import '../models/product.dart';
+import '../models/settings.dart';
+import '../models/stats.dart';
+import '../repositories/activity_repository.dart';
+import '../repositories/knowledge_repository.dart';
+import '../repositories/settings_repository.dart';
+import '../repositories/stats_repository.dart';
+import 'supabase_customer_repository.dart';
+import 'supabase_support.dart';
+
+AiSettings settingsFromRows(String shopName, Row row) => AiSettings(
+  shopName: shopName,
+  tone: parseEnum(AiTone.values, row['ai_tone'] as String),
+  emojis: row['use_emojis'] as bool,
+  quietHoursOn: row['quiet_hours_enabled'] as bool,
+  quietStartHour: hourOf(row['quiet_start']),
+  quietEndHour: hourOf(row['quiet_end']),
+  fallbackMinutes: row['fallback_minutes'] as int,
+  parcelOpeningAllowed: row['parcel_opening_allowed'] as bool,
+  notifyQuestions: row['notify_questions'] as bool,
+  notifyOrders: row['notify_orders'] as bool,
+  notifyBudget: row['notify_budget'] as bool,
+  notifyEveningRecap: row['notify_evening_recap'] as bool,
+  paused: row['ai_paused'] as bool,
+);
+
+class SupabaseSettingsRepository implements SettingsRepository {
+  SupabaseSettingsRepository(this._scope);
+
+  final ShopScope _scope;
+
+  @override
+  Stream<AiSettings> watchSettings() => watchQuery(_scope, ['shop_settings'], () async {
+    final shop = await _scope.client.from('shops').select('name').eq('id', _scope.shopId).single();
+    final settings = await _scope.client.from('shop_settings').select().eq('shop_id', _scope.shopId).single();
+    return settingsFromRows(shop['name'] as String, settings);
+  });
+
+  @override
+  Future<void> saveSettings(AiSettings settings) => throw UnimplementedError('M5c step 3');
+}
+
+LearnedAnswer learnedFromRow(Row row, DateTime now) {
+  final source = row['source'] as Row?;
+  final created = asTime(row['created_at']);
+  return LearnedAnswer(
+    id: row['id'] as String,
+    question: row['question'] as String,
+    answer: row['answer'] as String,
+    sourceCustomer: source == null ? null : _shortName(source['name'] as String),
+    date: created,
+    uses: row['uses'] as int,
+    isNew: isRecent(created, now),
+  );
+}
+
+/// `Khadija Elalami` → `Khadija E.` (the same rule as [Customer.shortName]).
+String _shortName(String name) => customerFromRow({'id': '', 'name': name, 'avatar_hue': 0}).shortName;
+
+class SupabaseKnowledgeRepository implements KnowledgeRepository {
+  SupabaseKnowledgeRepository(this._scope, this._now);
+
+  final ShopScope _scope;
+  final DateTime Function() _now;
+
+  @override
+  Stream<List<LearnedAnswer>> watchLearned() => watchQuery(_scope, ['knowledge_entries'], () async {
+    final rows = await _scope.client
+        .from('knowledge_entries')
+        .select('id, question, answer, uses, created_at, source:customers(name)')
+        .eq('active', true)
+        .order('created_at', ascending: false)
+        .order('id', ascending: true);
+    final now = _now();
+    return [for (final row in rows) learnedFromRow(row, now)];
+  });
+
+  @override
+  Future<void> updateAnswer(String learnedId, String answer) => throw UnimplementedError('M5c step 3');
+
+  @override
+  Future<LearnedAnswer?> deleteAnswer(String learnedId) => throw UnimplementedError('M5c step 3');
+
+  @override
+  Future<void> restoreAnswer(LearnedAnswer answer) => throw UnimplementedError('M5c step 3');
+
+  @override
+  Stream<ShopRules> watchRules() => watchQuery(_scope, ['shop_settings', 'banned_phrases'], () async {
+    final settings = await _scope.client.from('shop_settings').select('quality_sheet, return_policy').eq('shop_id', _scope.shopId).single();
+    final banned = await _scope.client.from('banned_phrases').select('phrase').order('created_at', ascending: true).order('id', ascending: true);
+    return ShopRules(
+      quality: (settings['quality_sheet'] as String?) ?? '',
+      banned: [for (final row in banned) row['phrase'] as String],
+      returnPolicy: (settings['return_policy'] as String?) ?? '',
+    );
+  });
+
+  @override
+  Future<void> saveRules(ShopRules rules) => throw UnimplementedError('M5c step 3');
+}
+
+DayStats dayFromRow(Row row) => DayStats(
+  date: asDate(row['day']),
+  aiCost: asDouble(row['ai_cost_dh']),
+  whatsappCost: asDouble(row['whatsapp_cost_dh']),
+  hostingCost: asDouble(row['hosting_cost_dh']),
+  total: asDouble(row['total_cost_dh']),
+  conversations: row['conversations'] as int,
+  orders: row['orders'] as int,
+  freePercent: row['free_percent'] as int,
+  firstResponseSeconds: row['first_response_seconds'] as int,
+  autoPercent: row['auto_percent'] as int,
+);
+
+ShopStats shopStatsFromRows(List<Row> metrics, Row settings) {
+  final byName = {for (final row in metrics) row['metric'] as String: row};
+  Row metric(String name) => byName[name] ?? const {'value': 0, 'delta': 0, 'label': ''};
+  Kpi kpi(String name) => Kpi(metric(name)['value'] as num, (metric(name)['delta'] as num?) ?? 0);
+  int value(String name) => asInt(metric(name)['value']);
+  return ShopStats(
+    firstResponseSeconds: kpi('first_response_seconds'),
+    aiHandledPercent: kpi('ai_handled_percent'),
+    conversionPercent: kpi('conversion_percent'),
+    confirmationPercent: kpi('confirmation_percent'),
+    deliveryPercent: kpi('delivery_percent'),
+    returnPercent: kpi('return_percent'),
+    conversationsDeltaPercent: value('conversations_delta_percent'),
+    ordersDeltaVsYesterday: value('orders_delta_vs_yesterday'),
+    revenueToday: kpi('revenue_today_dh'),
+    freeSharePercent: value('free_share_percent'),
+    monthlyBudget: asInt(settings['monthly_budget_dh']),
+    budgetAlertPercent: settings['budget_alert_percent'] as int,
+    blockedThisWeek: value('blocked_this_week'),
+    blockedTopWordCount: value('blocked_top_word_count'),
+    blockedTopWord: (metric('blocked_top_word_count')['label'] as String?) ?? '',
+    questionsAskedBefore: value('questions_asked_before'),
+    voiceNotesTranscribed: value('voice_notes_transcribed'),
+    costPerOrderGoal: asInt(settings['cost_per_order_goal_dh']),
+    lastReplySeconds: value('last_reply_seconds'),
+    aiUptimeHours: value('ai_uptime_hours'),
+  );
+}
+
+class SupabaseStatsRepository implements StatsRepository {
+  SupabaseStatsRepository(this._scope, this._now);
+
+  final ShopScope _scope;
+  final DateTime Function() _now;
+
+  /// The 30 days, or the whole month when it started earlier (the window of the cost screen).
+  @override
+  Stream<CostLedger> watchCosts() => watchQuery(_scope, ['daily_stats'], () async {
+    final now = _now();
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final monthStart = DateTime.utc(now.year, now.month);
+    final from = monthStart.isBefore(today.subtract(const Duration(days: 29))) ? monthStart : today.subtract(const Duration(days: 29));
+    final rows = await _scope.client.from('daily_stats').select().gte('day', from.toIso8601String().substring(0, 10)).order('day', ascending: true);
+    return CostLedger(days: [for (final row in rows) dayFromRow(row)]);
+  });
+
+  @override
+  Stream<ShopStats> watchShopStats() => watchQuery(_scope, ['shop_metrics', 'shop_settings'], () async {
+    final metrics = await _scope.client.from('shop_metrics').select('metric, value, delta, label');
+    final settings = await _scope.client
+        .from('shop_settings')
+        .select('monthly_budget_dh, budget_alert_percent, cost_per_order_goal_dh')
+        .eq('shop_id', _scope.shopId)
+        .single();
+    return shopStatsFromRows(metrics, settings);
+  });
+}
+
+Activity activityFromRow(Row row) {
+  final order = row['order'] as Row?;
+  final escalationId = row['escalation_id'] as String?;
+  final conversationId = row['conversation_id'] as String?;
+  final orderNumber = order == null ? null : order['number'] as int;
+  final customerId = row['customer_id'] as String?;
+  final metal = row['metal'] as String?;
+  return Activity(
+    kind: parseEnum(ActivityKind.values, row['kind'] as String),
+    at: asTime(row['occurred_at']),
+    target: escalationId != null
+        ? EscalationTarget(escalationId)
+        : conversationId != null
+        ? ConversationTarget(conversationId)
+        : OrderTarget(orderNumber!),
+    customerId: customerId,
+    orderId: orderNumber,
+    amount: asIntOrNull(row['amount_dh']),
+    word: row['word'] as String?,
+    productId: row['product_id'] as String?,
+    metal: metal == null ? null : parseEnum(Metal.values, metal),
+    remembered: row['remembered'] as bool,
+  );
+}
+
+class SupabaseActivityRepository implements ActivityRepository {
+  SupabaseActivityRepository(this._scope);
+
+  final ShopScope _scope;
+
+  @override
+  Stream<List<Activity>> watchActivity() => watchQuery(_scope, ['activity_events'], () async {
+    final rows = await _scope.client
+        .from('activity_events')
+        .select('kind, occurred_at, customer_id, conversation_id, escalation_id, product_id, metal, amount_dh, word, remembered, order:orders(number)')
+        .order('occurred_at', ascending: false)
+        .limit(5);
+    return [for (final row in rows) activityFromRow(row)];
+  });
+}

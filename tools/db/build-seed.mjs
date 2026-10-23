@@ -250,8 +250,8 @@ insert(
 
 insert(
   'public.offers',
-  ['id', 'shop_id', 'name', 'kind', 'starts_on', 'ends_on', 'active', 'min_quantity', 'discount_percent', 'special_price_dh', 'target_product_id'],
-  data.offers.map((o) => {
+  ['id', 'shop_id', 'name', 'kind', 'starts_on', 'ends_on', 'active', 'min_quantity', 'discount_percent', 'special_price_dh', 'target_product_id', 'created_at'],
+  data.offers.map((o, i) => {
     const kind = mapped(OFFER_KIND, o.kind, `offer ${o.id}`)
     // The app keeps only a name; the parameters the server needs are read from it (and checked).
     const price = kind === 'special_price' ? Number((o.name.match(/(\d+)\s*DH/) ?? fail(`offer ${o.id}: no price in the name`))[1]) : null
@@ -261,6 +261,8 @@ insert(
       values: [
         uuidLit(id('offer', o.id)), uuidLit(SHOP_ID), str(o.name), str(kind), day(o.from), day(o.to), bool(o.active),
         num(kind === 'free_shipping' || kind === 'second_half_price' ? 2 : null), num(discount), num(price), uuidLit(target ? id('product', target.id) : null),
+        // Offers are listed newest first: the first of the app's list is the newest (one minute apart keeps the order).
+        ts(new Date(Date.UTC(2026, 8, 1, 9, 0, 0) - i * 60000).toISOString()),
       ],
       note: o.id,
     }
@@ -449,7 +451,12 @@ insert(
     return { values: [uuidLit(id('knowledge', l.id)), uuidLit(SHOP_ID), str(l.question), str(l.answer), uuidLit(sources[0] ? id('customer', sources[0].id) : null), num(l.uses), ts(l.date)], note: l.id }
   }),
 )
-insert('public.banned_phrases', ['id', 'shop_id', 'phrase'], data.rules.banned.map((phrase) => ({ values: [uuidLit(id('banned-phrase', phrase)), uuidLit(SHOP_ID), str(phrase)] })))
+// Listed in the order they were added: one second apart keeps the app's order.
+insert(
+  'public.banned_phrases',
+  ['id', 'shop_id', 'phrase', 'created_at'],
+  data.rules.banned.map((phrase, i) => ({ values: [uuidLit(id('banned-phrase', phrase)), uuidLit(SHOP_ID), str(phrase), ts(new Date(Date.UTC(2026, 8, 1, 9, 0, i)).toISOString())] })),
+)
 
 // -- Costs, figures, activity -------------------------------------------------------------------------------------------
 

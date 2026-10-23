@@ -124,10 +124,10 @@ insert into public.ads (id, shop_id, name, network, format, launched_on, product
   ('8c59c508-5643-5bbb-9693-73fef57d7b23', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bague Soleil', 'facebook', 'reel', '2026-10-15'::date, '005a9426-1af6-5c75-ba01-96554b4078e9', 'rose'), -- ad2
   ('2e61a1eb-b904-57b2-943f-589748073ff5', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Collier Étoile', 'instagram', 'post', '2026-10-12'::date, '1fc84148-e3b7-58d3-9f33-33121338e58b', 'gold'); -- ad3
 
-insert into public.offers (id, shop_id, name, kind, starts_on, ends_on, active, min_quantity, discount_percent, special_price_dh, target_product_id) values
-  ('a240a9f6-0e53-51c3-ac04-201c74ae5ed5', '2a7580a3-8fcd-5cc1-8872-7365679750d3', '2 pièces = livraison gratuite', 'free_shipping', '2026-10-01'::date, '2026-10-31'::date, true, 2, null, null, null), -- o1
-  ('c3182e9e-a752-5da5-b0b2-85d5c9a55dc8', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'La 2e pièce à −50 %', 'second_half_price', '2026-11-01'::date, '2026-11-15'::date, true, 2, 50, null, null), -- o2
-  ('10ed1a6a-ce37-5013-91c1-dd5043cffc8c', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Parure Lune à 179 DH', 'special_price', '2026-09-20'::date, '2026-09-30'::date, false, null, null, 179, 'b0ea29c4-e223-590a-aeb2-bc6471786fe7'); -- o3
+insert into public.offers (id, shop_id, name, kind, starts_on, ends_on, active, min_quantity, discount_percent, special_price_dh, target_product_id, created_at) values
+  ('a240a9f6-0e53-51c3-ac04-201c74ae5ed5', '2a7580a3-8fcd-5cc1-8872-7365679750d3', '2 pièces = livraison gratuite', 'free_shipping', '2026-10-01'::date, '2026-10-31'::date, true, 2, null, null, null, '2026-09-01 08:00:00+00'::timestamptz), -- o1
+  ('c3182e9e-a752-5da5-b0b2-85d5c9a55dc8', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'La 2e pièce à −50 %', 'second_half_price', '2026-11-01'::date, '2026-11-15'::date, true, 2, 50, null, null, '2026-09-01 07:59:00+00'::timestamptz), -- o2
+  ('10ed1a6a-ce37-5013-91c1-dd5043cffc8c', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Parure Lune à 179 DH', 'special_price', '2026-09-20'::date, '2026-09-30'::date, false, null, null, 179, 'b0ea29c4-e223-590a-aeb2-bc6471786fe7', '2026-09-01 07:58:00+00'::timestamptz); -- o3
 
 
 -- ---------------------------------------------------------------------------------------------------------------------
@@ -510,12 +510,12 @@ insert into public.knowledge_entries (id, shop_id, question, answer, source_cust
   ('dce97dba-980c-58c3-ae51-e005dcf4c23c', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Le bijou est livré dans une boîte ?', 'Oui, chaque bijou est livré dans une pochette en velours.', '9c6c0735-80a7-5320-8fc7-63421432bc15', 17, '2026-09-26 00:00:00+00'::timestamptz), -- L6
   ('b14dde24-07c2-59e5-9283-1f460392b564', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Je peux changer l’adresse après la commande ?', 'Oui, tant que la commande n’est pas expédiée. Écrivez-nous ici.', '3806c6e4-a4e5-5c44-8417-98b5a13ceabc', 3, '2026-10-14 00:00:00+00'::timestamptz); -- L7
 
-insert into public.banned_phrases (id, shop_id, phrase) values
-  ('3e52c0c5-395a-50f3-ba65-04b4b650ab7d', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'or massif'),
-  ('6b496f25-bf0b-515d-b95a-a2f87c95562f', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'ne noircit jamais'),
-  ('607b1efa-841d-5f0a-b241-10334dcc22a7', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'garanti à vie'),
-  ('5ed2f845-f400-5467-874b-096523aec10f', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'or 18 carats'),
-  ('442ecf6e-9438-586c-8ff8-14e01aefe574', '2a7580a3-8fcd-5cc1-8872-7365679750d3', '100 % hypoallergénique');
+insert into public.banned_phrases (id, shop_id, phrase, created_at) values
+  ('3e52c0c5-395a-50f3-ba65-04b4b650ab7d', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'or massif', '2026-09-01 08:00:00+00'::timestamptz),
+  ('6b496f25-bf0b-515d-b95a-a2f87c95562f', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'ne noircit jamais', '2026-09-01 08:00:01+00'::timestamptz),
+  ('607b1efa-841d-5f0a-b241-10334dcc22a7', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'garanti à vie', '2026-09-01 08:00:02+00'::timestamptz),
+  ('5ed2f845-f400-5467-874b-096523aec10f', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'or 18 carats', '2026-09-01 08:00:03+00'::timestamptz),
+  ('442ecf6e-9438-586c-8ff8-14e01aefe574', '2a7580a3-8fcd-5cc1-8872-7365679750d3', '100 % hypoallergénique', '2026-09-01 08:00:04+00'::timestamptz);
 
 
 -- ---------------------------------------------------------------------------------------------------------------------

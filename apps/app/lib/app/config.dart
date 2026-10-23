@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 /// Where the app gets its data. `demo` (default): simulated in-memory data, no connection, used by the tests and the guided demo.
 /// `live`: the seller's real account on Supabase and the API.
 ///
@@ -40,3 +42,6 @@ class AppConfig {
 
   bool get isLive => dataSource == DataSource.live;
 }
+
+/// Where the data comes from (`--dart-define=DATA_SOURCE=demo|live`). Overridden in tests.
+final appConfigProvider = Provider<AppConfig>((ref) => AppConfig.fromEnvironment());
