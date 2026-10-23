@@ -4,11 +4,17 @@ import { DatabaseService } from '../../database/database.service.js';
 import type { JobHandler } from '../../queue/job-handler.js';
 import { QueueService } from '../../queue/queue.service.js';
 import { GraphClient, PermanentSendError } from '../whatsapp/graph-client.js';
+import { MediaStorageService } from '../whatsapp/media-storage.service.js';
+import { formatRecap } from './recap-text.js';
 import { SEND_MESSAGE_FAILED_QUEUE, SEND_MESSAGE_QUEUE } from './outbound-message.service.js';
 
+/** One message, or several to send in this order (the photo, the text, the summary of one reply of the AI). */
 interface SendJob {
-  messageId: string;
+  messageId?: string;
+  messageIds?: string[];
 }
+
+const idsOf = (job: SendJob): string[] => job.messageIds ?? (job.messageId ? [job.messageId] : []);
 
 async function markFailed(database: DatabaseService, messageId: string, reason: string): Promise<void> {
   await database.db
@@ -34,6 +40,7 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
   constructor(
     private readonly database: DatabaseService,
     private readonly graph: GraphClient,
+    private readonly media: MediaStorageService,
     private readonly jobs: QueueService,
   ) {}
 
@@ -41,14 +48,18 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
     this.jobs.register(this);
   }
 
-  async handle({ messageId }: SendJob): Promise<void> {
+  async handle(job: SendJob): Promise<void> {
+    for (const messageId of idsOf(job)) await this.sendOne(messageId);
+  }
+
+  private async sendOne(messageId: string): Promise<void> {
     const message = await this.database.db
       .selectFrom('messages')
       .innerJoin('conversations', (join) => join.onRef('conversations.id', '=', 'messages.conversation_id').onRef('conversations.shop_id', '=', 'messages.shop_id'))
       .innerJoin('customers', (join) => join.onRef('customers.id', '=', 'conversations.customer_id').onRef('customers.shop_id', '=', 'conversations.shop_id'))
-      .select(['messages.id', 'messages.shop_id', 'messages.body', 'messages.is_template', 'messages.payload', 'messages.wa_message_id', 'messages.status', 'customers.wa_id'])
+      .select(['messages.id', 'messages.shop_id', 'messages.kind', 'messages.body', 'messages.media_path', 'messages.is_template', 'messages.payload', 'messages.wa_message_id', 'messages.status', 'customers.wa_id'])
       .where('messages.id', '=', messageId)
-      .where('messages.sender', '=', 'seller')
+      .where('messages.sender', 'in', ['seller', 'ai'])
       .executeTakeFirst();
     if (!message || message.wa_message_id || message.status === 'failed') return;
 
@@ -65,10 +76,18 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
 
     try {
       const template = (message.payload as { template?: { name: string; language: string } }).template;
-      const wamid =
-        message.is_template && template
-          ? await this.graph.sendTemplate(channel.phone_number_id, message.wa_id, template.name, template.language)
-          : await this.graph.sendText(channel.phone_number_id, message.wa_id, message.body ?? '');
+      const phoneNumberId = channel.phone_number_id;
+      let wamid: string;
+      if (message.is_template && template) {
+        wamid = await this.graph.sendTemplate(phoneNumberId, message.wa_id, template.name, template.language);
+      } else if ((message.kind === 'image' || message.kind === 'video') && message.media_path) {
+        const media = { link: await this.media.signedUrl(message.media_path) };
+        wamid = message.kind === 'image' ? await this.graph.sendImage(phoneNumberId, message.wa_id, media, message.body ?? undefined) : await this.graph.sendVideo(phoneNumberId, message.wa_id, media, message.body ?? undefined);
+      } else if (message.kind === 'recap') {
+        wamid = await this.graph.sendText(phoneNumberId, message.wa_id, formatRecap(message.payload as Parameters<typeof formatRecap>[0]));
+      } else {
+        wamid = await this.graph.sendText(phoneNumberId, message.wa_id, message.body ?? '');
+      }
       await this.database.db.updateTable('messages').set({ wa_message_id: wamid, status: 'sent' }).where('id', '=', messageId).execute();
     } catch (error) {
       if (!(error instanceof PermanentSendError)) throw error; // retried, then handed to the failed queue
@@ -94,8 +113,10 @@ export class SendMessageFailedHandler implements JobHandler<SendJob>, OnModuleIn
     this.jobs.register(this);
   }
 
-  async handle({ messageId }: SendJob): Promise<void> {
-    this.logger.error(`message ${messageId}: sending failed after all retries`);
-    await markFailed(this.database, messageId, 'sending failed after several attempts');
+  async handle(job: SendJob): Promise<void> {
+    for (const messageId of idsOf(job)) {
+      this.logger.error(`message ${messageId}: sending failed after all retries`);
+      await markFailed(this.database, messageId, 'sending failed after several attempts');
+    }
   }
 }

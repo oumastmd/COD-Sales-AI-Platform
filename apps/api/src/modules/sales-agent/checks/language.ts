@@ -67,3 +67,11 @@ export function sameLanguage(customerTexts: string[], reply: string): LanguageVe
   }
   return { ok: true };
 }
+
+/** The language to remember for the conversation (`conversations.language`), or null when the customer's words do not tell. */
+export function conversationLanguageOf(customerTexts: string[]): 'darija_arabic' | LatinLanguage | null {
+  const text = customerTexts.join('\n');
+  const script = scriptOf(text);
+  if (script === 'arabic') return 'darija_arabic';
+  return script === 'latin' ? latinLanguageOf(text) : null;
+}

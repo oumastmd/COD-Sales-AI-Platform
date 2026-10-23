@@ -37,6 +37,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
   beforeEach(async () => {
     fake.replies = [];
     fake.calls = [];
+    fake.beforeReply = undefined;
     await db().deleteFrom('escalations').where('shop_id', '=', shopId()).execute();
     await db().deleteFrom('ai_runs').where('shop_id', '=', shopId()).execute();
     await db().deleteFrom('daily_stats').where('shop_id', '=', shopId()).execute();
@@ -59,8 +60,8 @@ describe('a turn of the sales agent (fake model, local database)', () => {
       { text: 'Salam ! Bague Soleil b 99 DH w livraison l Agadir b 19 DH.', usage: { input: 3100, cached: 2900, output: 30 } },
     );
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-    expect(outcome.status).toBe('drafted');
-    if (outcome.status !== 'drafted') return;
+    expect(outcome.status).toBe('replied');
+    if (outcome.status !== 'replied') return;
     expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH w livraison l Agadir b 19 DH.');
     expect(outcome.draft.state.calls.map((c) => c.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(outcome.draft.usage).toEqual({ inputTokens: 6100, cachedInputTokens: 2900, outputTokens: 70 });
@@ -72,7 +73,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v1', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
     expect((run.tools as { name: string }[]).map((t) => t.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(Number(run.cost_dh)).toBeGreaterThan(0);
-    expect(await events('AgentReplyDrafted')).toHaveLength(1);
+    expect(await events('AgentReplySent')).toHaveLength(1);
     // The claim is released.
     const row = await db().selectFrom('conversations').select('agent_turn_claimed_at').where('id', '=', conversationId).executeTakeFirstOrThrow();
     expect(row.agent_turn_claimed_at).toBeNull();
@@ -91,8 +92,8 @@ describe('a turn of the sales agent (fake model, local database)', () => {
         { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3100, output: 15 } },
       );
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-      expect(outcome.status).toBe('drafted');
-      if (outcome.status !== 'drafted') return;
+      expect(outcome.status).toBe('replied');
+      if (outcome.status !== 'replied') return;
       expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH.');
       expect(outcome.draft.check.result).toBe('retried');
       expect(outcome.draft.usage.inputTokens).toBe(6100);
@@ -111,8 +112,8 @@ describe('a turn of the sales agent (fake model, local database)', () => {
         { text: 'Salam ! Wah, dahab massif... or massif 100 %.', usage: { input: 3100, output: 20 } },
       );
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-      expect(outcome.status).toBe('drafted');
-      if (outcome.status !== 'drafted') return;
+      expect(outcome.status).toBe('replied');
+      if (outcome.status !== 'replied') return;
       expect(outcome.draft.check.result).toBe('blocked');
       expect(outcome.draft.text).toBe('Chwiya afak, ghadi nt2ekked w nrje3 lik f aqrab wa9t.');
       expect(outcome.draft.blockedText).toContain('or massif');
@@ -126,23 +127,54 @@ describe('a turn of the sales agent (fake model, local database)', () => {
       expect(run.check_result).toBe('blocked');
       expect(JSON.stringify(run.check_detail)).toContain('or massif');
       expect((await events('AgentReplyBlocked')).map((e) => e.payload)).toEqual([{ reason: 'check', rules: ['banned_phrase'] }]);
-      expect(await events('AgentReplyDrafted')).toHaveLength(0);
+      expect(await events('AgentReplySent')).toHaveLength(0);
     });
 
     it('answers in Arabic letters to a customer who writes in Arabic letters, and waits in Arabic when blocked', async () => {
       await say('customer', 'سلام بغيت خاتم');
       fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } }, { text: 'Hello, the ring is 99 DH.', usage: { input: 100, output: 5 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-      expect(outcome.status === 'drafted' && outcome.draft.check.result).toBe('blocked');
-      expect(outcome.status === 'drafted' && outcome.draft.text).toMatch(/[\u0600-\u06FF]/);
+      expect(outcome.status === 'replied' && outcome.draft.check.result).toBe('blocked');
+      expect(outcome.status === 'replied' && outcome.draft.text).toMatch(/[\u0600-\u06FF]/);
     });
 
     it('does not accept an empty reply with nothing to send', async () => {
       await burst();
       fake.replies.push({ text: '', usage: { input: 100, output: 1 } }, { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-      expect(outcome.status === 'drafted' && outcome.draft.check.result).toBe('retried');
+      expect(outcome.status === 'replied' && outcome.draft.check.result).toBe('retried');
     });
+  });
+
+  it('drops a reply when the customer wrote again meanwhile, and the next turn answers everything', async () => {
+    await say('customer', 'salam');
+    fake.beforeReply = async () => {
+      fake.beforeReply = undefined;
+      await say('customer', 'wach kayn bague b dahab ?');
+    };
+    fake.replies.push({ text: 'Salam ! Kifach n3awnek ?', usage: { input: 100, output: 5 } });
+    const first = await agent.runTurn(shopId(), conversationId, NOON);
+    expect(first.status === 'replied' && first.superseded).toBe(true);
+    expect(await db().selectFrom('messages').select('id').where('conversation_id', '=', conversationId).where('sender', '=', 'ai').execute()).toHaveLength(0);
+    expect((await events('AgentReplyBlocked')).map((e) => e.payload)).toEqual([{ reason: 'superseded' }]);
+    const run = await db().selectFrom('ai_runs').select('check_detail').where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
+    expect(run.check_detail).toMatchObject({ superseded: true });
+
+    fake.replies.push({ text: 'Salam ! Wah kayn bague b dahab.', usage: { input: 100, output: 5 } });
+    const second = await agent.runTurn(shopId(), conversationId, NOON);
+    expect(second.status === 'replied' && second.superseded).toBe(false);
+    expect(JSON.stringify(fake.calls.at(-1))).toContain('wach kayn bague b dahab');
+    const stored = await db().selectFrom('messages').select(['body', 'sender']).where('conversation_id', '=', conversationId).where('sender', '=', 'ai').execute();
+    expect(stored).toEqual([{ body: 'Salam ! Wah kayn bague b dahab.', sender: 'ai' }]);
+  });
+
+  it('answers once: a replayed turn finds the customer already answered', async () => {
+    await say('customer', 'salam');
+    fake.replies.push({ text: 'Salam ! Kifach n3awnek ?', usage: { input: 100, output: 5 } });
+    expect((await agent.runTurn(shopId(), conversationId, NOON)).status).toBe('replied');
+    expect(await agent.runTurn(shopId(), conversationId, NOON)).toEqual({ status: 'skipped', reason: 'nothing_to_answer' });
+    expect(fake.calls).toHaveLength(1);
+    expect(await db().selectFrom('messages').select('id').where('conversation_id', '=', conversationId).where('sender', '=', 'ai').execute()).toHaveLength(1);
   });
 
   it('says nothing when the AI is paused, or the seller has the conversation', async () => {
@@ -159,7 +191,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
   it('says nothing when the last word is not the customer\'s', async () => {
     await say('customer', 'salam');
-    await say('ai', 'Salam, kifach nعawnek ?');
+    await say('ai', 'Salam, kifach n3awnek ?');
     expect(await agent.runTurn(shopId(), conversationId, NOON)).toEqual({ status: 'skipped', reason: 'nothing_to_answer' });
     await say('seller', 'Je prends la main');
     expect(await agent.runTurn(shopId(), conversationId, NOON)).toEqual({ status: 'skipped', reason: 'nothing_to_answer' });
@@ -170,7 +202,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     await say('customer', 'salam');
     fake.replies.push({ text: 'Salam !', usage: { input: 100, output: 5 } }, { text: 'Salam encore !', usage: { input: 100, output: 5 } });
     const [a, b] = await Promise.all([agent.runTurn(shopId(), conversationId, NOON), agent.runTurn(shopId(), conversationId, NOON)]);
-    expect([a.status, b.status].sort()).toEqual(['drafted', 'skipped']);
+    expect([a.status, b.status].sort()).toEqual(['replied', 'skipped']);
     expect([a, b].find((o) => o.status === 'skipped')).toEqual({ status: 'skipped', reason: 'turn_in_progress' });
     expect(fake.calls).toHaveLength(1);
   });
@@ -179,7 +211,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     await say('customer', 'salam');
     await db().updateTable('conversations').set({ agent_turn_claimed_at: new Date(Date.now() - 6 * 60_000) }).where('id', '=', conversationId).execute();
     fake.replies.push({ text: 'Salam !', usage: { input: 100, output: 5 } });
-    expect((await agent.runTurn(shopId(), conversationId, NOON)).status).toBe('drafted');
+    expect((await agent.runTurn(shopId(), conversationId, NOON)).status).toBe('replied');
   });
 
   it('stops and asks the seller when the monthly budget is used up, once', async () => {
@@ -201,7 +233,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     await say('customer', 'salam');
     fake.replies.push({ text: 'Salam !', usage: { input: 1000, output: 5 } });
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
-    expect(outcome.status).toBe('drafted');
+    expect(outcome.status).toBe('replied');
     const run = await db().selectFrom('ai_runs').select(['sandbox', 'cost_dh']).where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
     expect(run.sandbox).toBe(true);
     expect(Number(run.cost_dh)).toBeGreaterThan(0);

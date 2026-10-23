@@ -6,10 +6,10 @@ import { DatabaseService } from '../../database/database.service.js';
 import { EventsService } from '../../events/events.service.js';
 import type { ModelMessage } from 'ai';
 import { addUsage, BudgetExceededError, type AiUsage } from '../ai/ai-pricing.js';
-import { AiRunsService } from '../ai/ai-runs.service.js';
 import { AiService } from '../ai/ai.service.js';
 import { EscalationsService } from '../escalations/escalations.service.js';
 import { localClock } from './context/clock.js';
+import { AgentDeliveryService } from './agent-delivery.service.js';
 import { allowedAmounts } from './checks/amounts.js';
 import { preSendCheck, type CheckFailure } from './checks/pre-send-check.js';
 import { waitingMessage } from './checks/waiting-message.js';
@@ -41,7 +41,7 @@ export interface TurnDraft {
   sandbox: boolean;
 }
 
-export type TurnOutcome = { status: 'skipped'; reason: SkipReason } | { status: 'drafted'; draft: TurnDraft };
+export type TurnOutcome = { status: 'skipped'; reason: SkipReason } | { status: 'replied'; draft: TurnDraft; messageIds: string[]; superseded: boolean };
 
 /** A claim on a conversation older than this was left by a crash. */
 const CLAIM_EXPIRES_MINUTES = 5;
@@ -62,7 +62,7 @@ export class SalesAgentService {
     private readonly context: SalesContextService,
     private readonly tools: SalesToolsFactory,
     private readonly ai: AiService,
-    private readonly runs: AiRunsService,
+    private readonly delivery: AgentDeliveryService,
     private readonly events: EventsService,
     private readonly escalations: EscalationsService,
   ) {}
@@ -130,11 +130,12 @@ export class SalesAgentService {
       if (result === 'blocked') {
         const draft: TurnDraft = { text: waitingMessage(context.customerTexts, context.conversation.language), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
         await this.block(shopId, conversationId, draft);
-        return { status: 'drafted', draft };
+        const delivery = await this.delivery.deliver(draft);
+        return { status: 'replied', draft, ...delivery };
       }
       const draft: TurnDraft = { text, check: { result, failures: [] }, state, context, model: first.model, usage, costDh, durationMs, sandbox };
-      await this.record(shopId, conversationId, draft);
-      return { status: 'drafted', draft };
+      const delivery = await this.delivery.deliver(draft);
+      return { status: 'replied', draft, ...delivery };
     } catch (error) {
       if (!(error instanceof BudgetExceededError)) throw error;
       await this.stopForBudget(shopId, conversationId, context);
@@ -166,45 +167,9 @@ export class SalesAgentService {
     }).failures;
   }
 
-  /** Journal and event of the draft (the check and the sending come after and add to this). */
-  private async record(shopId: string, conversationId: string, draft: TurnDraft): Promise<void> {
-    await this.runs.record({
-      shopId,
-      conversationId,
-      purpose: 'agent',
-      model: draft.model,
-      promptVersion: draft.context.promptVersion,
-      sandbox: draft.sandbox,
-      usage: draft.usage,
-      costDh: draft.costDh,
-      tools: draft.state.calls,
-      checkResult: draft.check.result,
-      checkDetail: draft.check.failures.length > 0 ? { failures: draft.check.failures } : undefined,
-      durationMs: draft.durationMs,
-    });
-    await this.database.transaction((tx) =>
-      this.events.record(tx, { shopId, type: 'AgentReplyDrafted', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { tools: draft.state.calls.map((c) => c.name), length: draft.text.length } }),
-    );
-    await this.events.requestDelivery();
-  }
-
   /** The reply was refused twice: the agent does not answer, the customer gets the waiting message, the seller is asked. */
   private async block(shopId: string, conversationId: string, draft: TurnDraft): Promise<void> {
     const failure = draft.check.failures[0];
-    await this.runs.record({
-      shopId,
-      conversationId,
-      purpose: 'agent',
-      model: draft.model,
-      promptVersion: draft.context.promptVersion,
-      sandbox: draft.sandbox,
-      usage: draft.usage,
-      costDh: draft.costDh,
-      tools: draft.state.calls,
-      checkResult: 'blocked',
-      checkDetail: { failures: draft.check.failures, blockedDraft: draft.blockedText },
-      durationMs: draft.durationMs,
-    });
     const last = draft.context.customerTexts.at(-1) ?? '[message]';
     await this.escalations.escalate({
       shopId,

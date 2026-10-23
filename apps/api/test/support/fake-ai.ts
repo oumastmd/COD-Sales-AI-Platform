@@ -33,6 +33,8 @@ export class FakeAiProvider extends AiProvider {
   replies: FakeReply[] = [];
   calls: unknown[] = [];
   embeddingTokens = 10;
+  /** Runs before each model call (to simulate the world moving while the model thinks). */
+  beforeReply: (() => Promise<void>) | undefined;
   /** Vector of a text; the default is a unit vector made from its length, enough to count calls. */
   embed: (value: string) => number[] = (value) => [value.length, 1];
   private model: MockLanguageModelV4 | undefined;
@@ -41,6 +43,7 @@ export class FakeAiProvider extends AiProvider {
     this.model ??= new MockLanguageModelV4({
       doGenerate: async (options) => {
         this.calls.push(options);
+        await this.beforeReply?.();
         const reply = this.replies.shift();
         if (!reply) throw new Error('The fake model has no reply left');
         const usage = usageOf(reply.usage);

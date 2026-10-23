@@ -1,0 +1,112 @@
+import { Injectable } from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import { DatabaseService } from '../../database/database.service.js';
+import { EventsService } from '../../events/events.service.js';
+import { QueueService } from '../../queue/queue.service.js';
+import { AiRunsService } from '../ai/ai-runs.service.js';
+import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
+import { MediaStorageService } from '../whatsapp/media-storage.service.js';
+import { conversationLanguageOf } from './checks/language.js';
+import { whyLines } from './explain.js';
+import type { TurnDraft } from './sales-agent.service.js';
+import { SummarizeConversationHandler } from './summarize-conversation.handler.js';
+
+const EXTENSION: Record<string, string> = { jpg: 'jpg', jpeg: 'jpg', png: 'png', webp: 'webp', mp4: 'mp4' };
+const extensionOf = (path: string, fallback: string): string => EXTENSION[path.split('.').pop()?.toLowerCase() ?? ''] ?? fallback;
+
+export interface Delivery {
+  messageIds: string[];
+  /** The customer wrote again while the reply was being written: it was dropped, the next turn answers everything. */
+  superseded: boolean;
+}
+
+/**
+ * Puts a checked reply in the conversation and sends it. The messages (photos, text, order summary), the journal line of the
+ * run (pointing at the message) and the events are written in ONE transaction; the sending is queued after the commit, so a
+ * crash leaves either everything or nothing, and a replayed turn finds the customer already answered.
+ */
+@Injectable()
+export class AgentDeliveryService {
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly runs: AiRunsService,
+    private readonly events: EventsService,
+    private readonly jobs: QueueService,
+    private readonly storage: MediaStorageService,
+    private readonly summaries: SummarizeConversationHandler,
+  ) {}
+
+  async deliver(draft: TurnDraft): Promise<Delivery> {
+    const { shopId, conversationId } = draft.state;
+    const blocked = draft.check.result === 'blocked';
+
+    // The jewel's files are copied next to the conversation's other media (where the app reads them), before the transaction:
+    // an orphan copy after a failure is harmless, a message pointing at a missing file is not.
+    const files = blocked
+      ? []
+      : draft.state.media.map((media) => {
+          const id = randomUUID();
+          return { ...media, id, path: `${shopId}/${conversationId}/${id}.${extensionOf(media.path, media.kind === 'photo' ? 'jpg' : 'mp4')}`, from: media.path };
+        });
+    if (this.storage.configured) for (const file of files) await this.storage.copyProductMedia(file.from, file.path);
+
+    const result = await this.database.transaction(async (tx) => {
+      const conversation = await tx.selectFrom('conversations').select('id').where('id', '=', conversationId).where('shop_id', '=', shopId).forUpdate().executeTakeFirstOrThrow();
+      const newer = draft.context.lastCustomerSeq
+        ? await tx
+            .selectFrom('messages')
+            .select('id')
+            .where('conversation_id', '=', conversation.id)
+            .where('shop_id', '=', shopId)
+            .where('sender', '=', 'customer')
+            .where('seq', '>', draft.context.lastCustomerSeq)
+            .limit(1)
+            .executeTakeFirst()
+        : undefined;
+
+      const run = { shopId, conversationId, purpose: 'agent' as const, model: draft.model, promptVersion: draft.context.promptVersion, sandbox: draft.sandbox, usage: draft.usage, costDh: draft.costDh, tools: draft.state.calls, durationMs: draft.durationMs };
+      const detail = { ...(draft.check.failures.length > 0 ? { failures: draft.check.failures } : {}), ...(draft.blockedText ? { blockedDraft: draft.blockedText } : {}) };
+
+      if (newer) {
+        const recorded = await this.runs.recordIn(tx, { ...run, checkResult: draft.check.result, checkDetail: { ...detail, superseded: true } });
+        await this.events.record(tx, { shopId, type: 'AgentReplyBlocked', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { reason: 'superseded' } });
+        return { messageIds: [] as string[], alerted: recorded.alerted, superseded: true };
+      }
+
+      const why = whyLines(draft);
+      const messageIds: string[] = [];
+      const insert = async (values: Record<string, unknown>): Promise<string> => {
+        const row = await tx
+          .insertInto('messages')
+          .values({ shop_id: shopId, conversation_id: conversationId, sender: 'ai', ...values } as never)
+          .returning('id')
+          .executeTakeFirstOrThrow();
+        messageIds.push(row.id);
+        return row.id;
+      };
+      for (const file of files) await insert({ id: file.id, kind: file.kind === 'photo' ? 'image' : 'video', product_id: file.productId, metal: file.metal, media_path: this.storage.configured ? file.path : file.from, why: [] });
+      const textId = draft.text ? await insert({ kind: 'text', body: draft.text, why }) : null;
+      if (!blocked && draft.state.recap) {
+        await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: ['Récapitulatif écrit par le serveur', 'Montants vérifiés : catalogue et tableau des villes'] });
+      }
+
+      const language = conversationLanguageOf(draft.context.customerTexts);
+      await tx
+        .updateTable('conversations')
+        .set({ last_activity_at: new Date(), ...(language ? { language } : {}) })
+        .where('id', '=', conversationId)
+        .where('shop_id', '=', shopId)
+        .execute();
+      const recorded = await this.runs.recordIn(tx, { ...run, messageId: textId ?? messageIds[0] ?? null, checkResult: draft.check.result, checkDetail: Object.keys(detail).length > 0 ? detail : undefined });
+      if (!blocked) {
+        await this.events.record(tx, { shopId, type: 'AgentReplySent', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { messageIds, tools: draft.state.calls.map((c) => c.name), sandbox: draft.sandbox } });
+      }
+      return { messageIds, alerted: recorded.alerted, superseded: false };
+    });
+
+    if (!result.superseded && result.messageIds.length > 0 && !draft.sandbox) await this.jobs.enqueue(SEND_MESSAGE_QUEUE, { messageIds: result.messageIds });
+    await this.events.requestDelivery();
+    if (!result.superseded && !draft.sandbox) await this.summaries.request(shopId, conversationId);
+    return { messageIds: result.messageIds, superseded: result.superseded };
+  }
+}

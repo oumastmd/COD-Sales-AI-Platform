@@ -2,7 +2,7 @@
 
 > Version 1.0 — 23 octobre 2026
 > Branche : `feat/m3-ai-agent` (créée depuis `develop`) · un commit par étape, poussé directement (pas de pull request)
-> Statut : **en cours** (feu vert reçu le 23/10/2026) ; étapes 0 à 4 faites
+> Statut : **en cours** (feu vert reçu le 23/10/2026) ; étapes 0 à 5 faites
 > Documents liés : [platform-core.md](../02-architecture/platform-core.md) · [architecture.md](../02-architecture/architecture.md) §6 · [technical-study.md](../02-architecture/technical-study.md) §4 · [project-specification.md](../01-product/project-specification.md) (F-IA, F-ESC) · [m2-backend-plan.md](../06-backend/m2-backend-plan.md)
 
 ---
@@ -266,7 +266,7 @@ Les autres valeurs réelles ne vont **jamais** dans git (seule exception : la cl
 |---|---|
 | Longueur minimale de la partie fixe pour le cache d'OpenAI, et jetons en cache bien remontés par le SDK | Étapes 0 et 1 |
 | Reconnaissance des montants en chiffres arabes (١٢٩) : **faite** ; montants écrits en toutes lettres (« mya w tes3in ») : **non détectés**, limite connue | Étape 4 |
-| Envoi des photos : lien signé du stockage ou dépôt du fichier chez Meta | Étape 5 |
+| Envoi des photos : **lien signé du stockage (10 min)**, choisi ; en local Meta ne peut pas le joindre, en hébergé oui | Étape 5 |
 | Qualité de `gpt-4o-mini-transcribe` sur la darija, détection d'une transcription incertaine | Étape 6 |
 | Seuil de similarité de la recherche | Étape 7 |
 

@@ -30,6 +30,8 @@ export interface SalesContext {
   /** `messages.seq` of the customer's last message read for this turn, and whether it is the last message of the conversation. */
   lastCustomerSeq: string | null;
   awaitingReply: boolean;
+  /** The ad the customer came from, if any. */
+  ad: { name: string; productName: string | null } | null;
   /** What the pre-send check needs. */
   bannedPhrases: string[];
   /** The customer's last messages (text, and voice by transcript), oldest first. */
@@ -133,6 +135,7 @@ export class SalesContextService {
       quietHours: quiet,
       lastCustomerSeq: lastCustomer?.seq ?? null,
       awaitingReply: lastReadable?.sender === 'customer',
+      ad: ad ? { name: ad.name, productName: ad.product_name } : null,
       bannedPhrases: banned.map((b) => b.phrase),
       customerTexts,
       knownPhones,
