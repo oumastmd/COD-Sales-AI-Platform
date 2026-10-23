@@ -4,6 +4,9 @@ import { EventsService } from '../../events/events.service.js';
 import type { JobHandler } from '../../queue/job-handler.js';
 import { QueueService } from '../../queue/queue.service.js';
 import { ConversationsService } from '../conversations/conversations.service.js';
+import { DOWNLOAD_MEDIA_QUEUE } from './download-media.handler.js';
+import { GraphClient } from './graph-client.js';
+import { MediaStorageService } from './media-storage.service.js';
 import { InboundMessageService } from './inbound-message.service.js';
 import { inboundMessage, messagesValue } from './inbound-message.js';
 import { webhookEnvelope } from './webhook.schema.js';
@@ -26,6 +29,8 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
     private readonly events: EventsService,
     private readonly conversations: ConversationsService,
     private readonly jobs: QueueService,
+    private readonly graph: GraphClient,
+    private readonly storage: MediaStorageService,
   ) {}
 
   onModuleInit(): void {
@@ -33,6 +38,7 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
   }
 
   async handle({ eventId }: { eventId: string }): Promise<void> {
+    const mediaMessages: string[] = [];
     const touched = await this.database.transaction(async (tx) => {
       // The lock makes two workers (or a retry) wait for each other on the same webhook.
       const event = await tx.selectFrom('whatsapp_webhook_events').selectAll().where('id', '=', eventId).forUpdate().executeTakeFirst();
@@ -55,6 +61,7 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
             const profile = value.data.contacts?.find((contact) => contact.wa_id === message.data.from)?.profile?.name;
             const recorded = await this.inbound.record(tx, event.shop_id, profile, message.data);
             if (recorded.created) touchedConversations.set(recorded.conversationId, event.shop_id);
+            if (recorded.hasMedia && recorded.messageId) mediaMessages.push(recorded.messageId);
           }
         }
       }
@@ -65,5 +72,12 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
     // After the commit: the agent will read the burst of messages a few seconds after the last one.
     for (const [conversationId, shopId] of touched) await this.conversations.scheduleTurn(shopId, conversationId);
     if (touched.length > 0) await this.events.requestDelivery();
+
+    // The files come after: the message is already in the app, the voice note or photo follows.
+    if (this.graph.configured && this.storage.configured) {
+      for (const messageId of mediaMessages) await this.jobs.enqueue(DOWNLOAD_MEDIA_QUEUE, { messageId });
+    } else if (mediaMessages.length > 0) {
+      this.logger.warn(`${mediaMessages.length} media not downloaded: WHATSAPP_ACCESS_TOKEN or the Storage settings are missing`);
+    }
   }
 }

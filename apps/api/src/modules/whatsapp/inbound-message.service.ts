@@ -12,6 +12,9 @@ export interface RecordedMessage {
   /** False when the same webhook was received before: nothing was changed. */
   created: boolean;
   conversationId: string;
+  /** The stored message, and whether it carries a file to fetch from Meta (voice, photo, video). */
+  messageId?: string;
+  hasMedia?: boolean;
 }
 
 /** Stores a message of a customer: her record, her conversation, the message itself (once), the ad she came from. */
@@ -75,7 +78,8 @@ export class InboundMessageService {
       subjectId: conversationId,
       payload: { messageId: row.id, kind: row.kind, customerId },
     });
-    return { created: true, conversationId };
+    const hasMedia = (row.kind === 'voice' || row.kind === 'image' || row.kind === 'video') && Boolean(mediaIdOf(message));
+    return { created: true, conversationId, messageId: row.id, hasMedia };
   }
 
   private async customer(tx: Db, shopId: string, waId: string, profileName: string | undefined): Promise<string> {
@@ -140,3 +144,5 @@ function content(message: InboundMessage) {
       return { kind: 'unsupported' as const, payload: JSON.stringify({ wa_type: message.type }) };
   }
 }
+
+const mediaIdOf = (message: InboundMessage): string | undefined => (message.audio ?? message.image ?? message.video)?.id;

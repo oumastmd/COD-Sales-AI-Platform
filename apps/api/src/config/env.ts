@@ -14,6 +14,13 @@ const envSchema = z.object({
   // WhatsApp (Meta). Without them the webhook answers 503: it never accepts a message it cannot verify.
   WHATSAPP_APP_SECRET: z.string().min(1).optional(),
   WHATSAPP_VERIFY_TOKEN: z.string().min(1).optional(),
+  // Meta's Graph API (media download, sending). The base URL is the simulator's address in local and in tests.
+  WHATSAPP_ACCESS_TOKEN: z.string().min(1).optional(),
+  WHATSAPP_GRAPH_VERSION: z.string().regex(/^v[0-9]+\.[0-9]+$/).default('v23.0'),
+  WHATSAPP_GRAPH_BASE_URL: z.url().default('https://graph.facebook.com'),
+  // Supabase Storage (customers' voice notes and photos). Local values come from `npx supabase status`.
+  SUPABASE_URL: z.url().optional(),
+  SUPABASE_SECRET_KEY: z.string().min(1).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
