@@ -7,6 +7,8 @@ import { DatabaseService } from '../src/database/database.service.js';
 import { SendMessageFailedHandler, SendMessageHandler } from '../src/modules/outbound/send-message.handler.js';
 import { startFakeGraph, type FakeGraph } from './fake-meta/graph-server.js';
 import { useTestEnv } from './support/env.js';
+import * as meta from './fake-meta/payloads.js';
+import { TEST_APP_SECRET } from './support/env.js';
 import { createShop } from './support/fixtures.js';
 import { localSupabase } from './support/supabase.js';
 
@@ -33,6 +35,7 @@ describe('routes of the app (local Supabase Auth, fake Graph API)', () => {
   const tokens: Record<'owner' | 'agent' | 'outsider', string> = { owner: '', agent: '', outsider: '' };
   let conversationId: string;
   let waId: string;
+  const phoneNumberId = `sim-out-${Date.now()}`;
 
   async function newUser(role: keyof typeof tokens, member?: 'owner' | 'agent'): Promise<void> {
     const email = `${role}-${randomUUID().slice(0, 8)}@test.local`;
@@ -58,7 +61,7 @@ describe('routes of the app (local Supabase Auth, fake Graph API)', () => {
     await app.getHttpAdapter().getInstance().ready();
     db = app.get(DatabaseService).db;
     shop = await createShop(db);
-    await db.insertInto('whatsapp_channels').values({ shop_id: shop.shopId, phone_number_id: `sim-out-${Date.now()}` }).execute();
+    await db.insertInto('whatsapp_channels').values({ shop_id: shop.shopId, phone_number_id: phoneNumberId }).execute();
     await newUser('owner', 'owner');
     await newUser('agent', 'agent');
     await newUser('outsider');
@@ -116,6 +119,25 @@ describe('routes of the app (local Supabase Auth, fake Graph API)', () => {
       });
       expect(sent.status).toBe('sent');
       expect(graph.sent.at(-1)).toMatchObject({ wamid: sent.wa_message_id, body: { to: waId, type: 'text', text: { body: 'Oui, c\'est offert.' } } });
+    });
+
+    it('then follows the statuses Meta sends back, with the real cost', async () => {
+      const { id } = (await call('POST', `/conversations/${conversationId}/messages`, tokens.owner, { type: 'text', text: 'Un message suivi' })).json() as { id: string };
+      const { wa_message_id: wamid } = await until(async () => {
+        const row = await message(id);
+        return row.wa_message_id ? row : null;
+      });
+      const ctx = { phoneNumberId, from: waId };
+      for (const payload of [meta.status(ctx, wamid!, 'sent', { billable: true, category: 'utility' }), meta.status(ctx, wamid!, 'delivered'), meta.status(ctx, wamid!, 'read')]) {
+        const { body, signature } = meta.sign(payload, TEST_APP_SECRET);
+        const response = await app.inject({ method: 'POST', url: '/webhooks/whatsapp', headers: { 'content-type': 'application/json', 'x-hub-signature-256': signature }, payload: body });
+        expect(response.statusCode).toBe(200);
+      }
+      const final = await until(async () => {
+        const row = await message(id);
+        return row.status === 'read' ? row : null;
+      });
+      expect(final).toMatchObject({ billable: true, pricing_category: 'utility', cost_dh: '0.10000' });
     });
 
     it('lets an agent member answer too', async () => {

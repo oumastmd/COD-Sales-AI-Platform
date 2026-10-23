@@ -9,11 +9,13 @@ import { GraphClient } from './graph-client.js';
 import { MediaStorageService } from './media-storage.service.js';
 import { InboundMessageService } from './inbound-message.service.js';
 import { inboundMessage, messagesValue } from './inbound-message.js';
+import { UnknownMessageError, MessageStatusService } from './message-status.service.js';
+import { statusItem } from './message-status.js';
 import { webhookEnvelope } from './webhook.schema.js';
 import { PROCESS_WEBHOOK_QUEUE } from './whatsapp-webhook.service.js';
 
 /**
- * Reads a stored webhook: the messages of the customers are recorded (step 5); the statuses and their costs come in step 8.
+ * Reads a stored webhook: the messages of the customers are recorded (step 5), the delivery statuses and their costs applied (step 8).
  * The whole webhook is one transaction, marked processed at the end, so a replay never records anything twice.
  */
 @Injectable()
@@ -31,6 +33,7 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
     private readonly jobs: QueueService,
     private readonly graph: GraphClient,
     private readonly storage: MediaStorageService,
+    private readonly statuses: MessageStatusService,
   ) {}
 
   onModuleInit(): void {
@@ -62,6 +65,29 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
             const recorded = await this.inbound.record(tx, event.shop_id, profile, message.data);
             if (recorded.created) touchedConversations.set(recorded.conversationId, event.shop_id);
             if (recorded.hasMedia && recorded.messageId) mediaMessages.push(recorded.messageId);
+          }
+        }
+      }
+      for (const entry of envelope.entry) {
+        for (const change of entry.changes) {
+          if (change.field !== 'messages') continue;
+          const value = messagesValue.safeParse(change.value);
+          if (!value.success) continue;
+          for (const raw of value.data.statuses ?? []) {
+            const item = statusItem.safeParse(raw);
+            if (!item.success) {
+              this.logger.warn(`webhook ${eventId}: a status was skipped (unexpected shape)`);
+              continue;
+            }
+            try {
+              await this.statuses.apply(tx, event.shop_id, item.data);
+            } catch (error) {
+              if (!(error instanceof UnknownMessageError)) throw error;
+              // The status can reach us before the send job has saved the wamid: retry for a couple of minutes. After that
+              // it is a message sent from the phone itself (not ours to track).
+              if (Date.now() - event.received_at.getTime() < 2 * 60_000) throw error;
+              this.logger.warn(`webhook ${eventId}: status for a message we do not know, ignored`);
+            }
           }
         }
       }

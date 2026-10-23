@@ -21,6 +21,20 @@ const envSchema = z.object({
   // Supabase Storage (customers' voice notes and photos). Local values come from `npx supabase status`.
   SUPABASE_URL: z.url().optional(),
   SUPABASE_SECRET_KEY: z.string().min(1).optional(),
+  // Cost of a WhatsApp message by Meta category, in USD for Morocco (copy them from Meta's rate card), and the exchange rate.
+  // Example: {"marketing":0.05,"utility":0.01,"authentication":0.01}. Without them a paying message is recorded without its cost.
+  WHATSAPP_RATES_USD: z
+    .string()
+    .transform((value, context) => {
+      try {
+        return z.record(z.string(), z.number().nonnegative()).parse(JSON.parse(value));
+      } catch {
+        context.addIssue({ code: 'custom', message: 'must be a JSON object of category → USD price' });
+        return z.NEVER;
+      }
+    })
+    .optional(),
+  USD_TO_DH: z.coerce.number().positive().optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 

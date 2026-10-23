@@ -10,6 +10,8 @@ export function useTestEnv(options: { queue?: boolean } = {}): void {
   process.env.DATABASE_URL = TEST_DATABASE_URL;
   process.env.QUEUE_ENABLED = options.queue ? 'true' : 'false';
   process.env.CONVERSATION_TURN_DELAY_SECONDS = '1';
+  process.env.WHATSAPP_RATES_USD = '{"marketing":0.05,"utility":0.01}';
+  process.env.USD_TO_DH = '10';
   // Fake secrets: they only exist for tests.
   process.env.WHATSAPP_APP_SECRET = TEST_APP_SECRET;
   process.env.WHATSAPP_VERIFY_TOKEN = TEST_VERIFY_TOKEN;
