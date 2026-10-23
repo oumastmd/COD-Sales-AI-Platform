@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- 2026-10-23 — `supabase/config.toml`: `[auth.email] enable_signup` set back to `true`. With Supabase CLI 2.122, `false` turned off the email provider itself: nobody could sign in (demo account included) and the API route tests failed. Public signup stays closed by `[auth] enable_signup = false` (checked: demo sign-in works, a public signup is refused).
+
 ### Added
 - 2026-10-23 — M2 step 8: delivery statuses and real cost — status webhooks applied inside `process-webhook` (an older status never overwrites a newer one; a failure counts only while nothing better is known; a status that arrives before the `wamid` is saved is retried for 2 minutes); `pricing` → `messages.billable|pricing_category|cost_dh` (price per category from `WHATSAPP_RATES_USD` × `USD_TO_DH`; a paying message with no configured price keeps its cost empty rather than guessed; free and service messages cost 0); conversation cost and the day's `whatsapp_cost_dh` / `free_percent` are recomputed from the messages (idempotent, shop time zone); 15 new tests (117 in total).
 - 2026-10-23 — M2 step 7: sending and app routes — `SupabaseAuthGuard` (token checked by Supabase Auth) and `ShopAccessService` (membership and role in `shop_members`); `GraphClient` sends text, photo, video and templates; `OutboundMessageService` stores the seller's message as pending then the `send-message` job sends it and records the `wamid` (24-hour window enforced: templates only afterwards; WhatsApp refusals mark the message failed without retry, server errors are retried, then failed); routes `POST /conversations/:id/messages|takeover|handback` and `POST /orders/:id/status` (owner and admins; state machine and version → 422 / 409); fake Graph accepts sends; 13 new tests (102 in total).
