@@ -93,8 +93,8 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 2 | ~~**Première migration**~~ **faite en local** (voir M1 ci-dessus), reste à la pousser sur le projet hébergé, avec ta validation : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
 | 3 | Tests de RLS faits en local ; reste la relecture des alertes de sécurité et de performance du projet hébergé après le transfert | Claude | M1 |
 | 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
-| 5 | **M2 — Backend** : plan prêt ([m2-backend-plan.md](../06-backend/m2-backend-plan.md)), branche `feat/m2-backend` ; **étapes 0 à 8 faites** (tout le simulateur), reste l'étape 9 (essai réel avec Meta, besoin de la vendeuse) | Claude | M2 |
-| 6 | **Créer l'application Meta** et récupérer le numéro de test WhatsApp (seulement pour l'étape 9 de M2) | Vendeur (guidé) | M2 |
+| 5 | **M2 — Backend** : étapes 0 à 8 faites, testées (117 tests backend, 134 tests de base) et **fusionnées dans `develop` et `main`** ; **étape 9 reportée** (numéro de test Meta bloqué par l'ancien portfolio ToyFlow, voir [pending-log.md](pending-log.md)) | Claude | M2 |
+| 6 | ~~Créer l'application Meta~~ faite le 23/10 (app et portfolio « COD Agent ») ; reste le numéro de test, voir [pending-log.md](pending-log.md) | Vendeur (guidé) | M2 |
 
 ### Ensuite (dans l'ordre)
 

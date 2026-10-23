@@ -2,7 +2,7 @@
 
 > Version 1.0 — 23 octobre 2026
 > Branche : `feat/m2-backend` (créée depuis `develop`) · un commit par étape, poussé directement (pas de pull request)
-> Statut : **prêt, pas encore commencé** : le travail démarre seulement sur le feu vert de la vendeuse
+> Statut : **étapes 0 à 8 terminées et fusionnées le 23/10/2026** ; **étape 9 reportée** (voir [pending-log.md](../00-project/pending-log.md))
 > Documents liés : [platform-core.md](../02-architecture/platform-core.md) · [architecture.md](../02-architecture/architecture.md) · [database.md](../05-database/database.md) · [development-plan.md](../00-project/development-plan.md)
 
 ---
