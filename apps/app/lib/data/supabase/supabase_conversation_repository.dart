@@ -50,6 +50,7 @@ Message messageFromRow(Row row) {
         caption: body ?? '',
         why: why,
         status: _delivery(row['status']) ?? DeliveryStatus.read,
+        mediaPath: row['media_path'] as String?,
       );
     case 'recap':
       return RecapMessage(

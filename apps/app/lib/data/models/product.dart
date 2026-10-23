@@ -6,7 +6,7 @@ enum ProductCategory { ring, necklace, bracelet, earrings, jewelrySet, bangle }
 
 /// One sellable combination of a product: a finish and, for rings and necklaces, a size.
 class Variant {
-  const Variant({required this.id, required this.metal, this.size, required this.stock, required this.hasPhoto});
+  const Variant({required this.id, required this.metal, this.size, required this.stock, required this.hasPhoto, this.photoPath});
 
   final String id;
   final Metal metal;
@@ -18,10 +18,13 @@ class Variant {
   /// Without a real photo, the AI cannot send this variant to a customer.
   final bool hasPhoto;
 
+  /// Where the real photo is stored (bucket `product-media`); null in the demo and when there is none.
+  final String? photoPath;
+
   bool get outOfStock => stock == 0;
 
   Variant copyWith({int? stock, bool? hasPhoto}) =>
-      Variant(id: id, metal: metal, size: size, stock: stock ?? this.stock, hasPhoto: hasPhoto ?? this.hasPhoto);
+      Variant(id: id, metal: metal, size: size, stock: stock ?? this.stock, hasPhoto: hasPhoto ?? this.hasPhoto, photoPath: photoPath);
 }
 
 class Product {

@@ -1858,6 +1858,28 @@
       }
     }
   },
+  "sandboxLogCost": "{cost} · {model} · {tokens} jetons",
+  "@sandboxLogCost": {
+    "placeholders": {
+      "cost": {"type": "String"},
+      "model": {"type": "String"},
+      "tokens": {"type": "int"}
+    }
+  },
+  "sandboxLogCheckBlocked": "Bloqué : {detail}. Rien n’est envoyé.",
+  "@sandboxLogCheckBlocked": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "sandboxLogCheckRetried": "Réécrit une fois, puis accepté",
+  "sandboxNoReply": "L’IA n’a pas répondu ({reason}).",
+  "@sandboxNoReply": {
+    "placeholders": {
+      "reason": {"type": "String"}
+    }
+  },
+  "sandboxNothing": "Aucun résultat",
   "sandboxLogNothing": "Aucun résultat",
   "pushBrand": "COD AGENT",
   "pushNow": "maintenant",

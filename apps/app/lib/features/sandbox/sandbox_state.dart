@@ -12,7 +12,9 @@ import '../../data/providers.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../ui/components/cod_push_banner.dart';
+import '../../app/config.dart';
 import 'sandbox_engine.dart';
+import 'sandbox_live.dart';
 
 /// The two halves of the screen; on mobile only one shows at a time.
 enum SandboxPane { chat, log }
@@ -78,9 +80,13 @@ class SandboxController extends Notifier<SandboxState> {
     return SandboxState.fresh();
   }
 
+  bool get _live => ref.read(appConfigProvider).isLive;
+
   void reset() {
     _timer?.cancel();
     state = SandboxState.fresh();
+    // Live: the server forgets the test conversation too, so the next message starts from nothing.
+    if (_live) ref.read(sandboxApiProvider).reset();
   }
 
   void showPane(SandboxPane pane) => state = state.copyWith(pane: pane);
@@ -92,12 +98,17 @@ class SandboxController extends Notifier<SandboxState> {
     if (trimmed.isEmpty) return;
     _timer?.cancel();
     state = state.copyWith(messages: [...state.messages, SandboxMessage.customer(trimmed)], typing: true);
-    _timer = Timer(thinking, () => _answer(trimmed));
+    // Live, the AI really takes the time it takes; the demo pretends it takes a moment.
+    _timer = Timer(_live ? Duration.zero : thinking, () => _answer(trimmed));
   }
 
   Future<void> _answer(String text) async {
     final l = lookupAppLocalizations(ref.read(localeProvider));
     final now = ref.read(clockProvider);
+    if (_live) {
+      await _answerLive(l, text, now);
+      return;
+    }
     final turn = answerInSandbox(
       l,
       text,
@@ -109,7 +120,7 @@ class SandboxController extends Notifier<SandboxState> {
     );
     final time = hhmm(now);
     state = state.copyWith(
-      messages: [...state.messages, SandboxMessage.ai(turn.reply), if (turn.note != null) SandboxMessage.note(turn.note!)],
+      messages: [...state.messages, for (final reply in turn.replies) SandboxMessage.ai(reply), if (turn.note != null) SandboxMessage.note(turn.note!)],
       // The journal reads from the latest step down.
       log: [
         for (final line in turn.log.reversed) SandboxLogEntry(tool: line.tool, result: line.result, ok: line.ok, time: time),
@@ -128,6 +139,29 @@ class SandboxController extends Notifier<SandboxState> {
         body: l.pushSandboxBlocked,
         onOpen: () => router.push('/questions?id=${question.id}'),
       ),
+    );
+  }
+
+  /// The server's agent answers: the whole agent runs (prompt, tools, check) on a test conversation of the shop.
+  Future<void> _answerLive(AppLocalizations l, String text, DateTime now) async {
+    final SandboxTurn turn;
+    try {
+      turn = turnFromReply(l, await ref.read(sandboxApiProvider).send(text));
+    } finally {
+      // A failure (no network, budget…) is reported by the global handler; the dots must not spin for ever.
+      if (state.typing) state = state.copyWith(typing: false);
+    }
+    final time = hhmm(now);
+    state = state.copyWith(
+      messages: [...state.messages, for (final reply in turn.replies) SandboxMessage.ai(reply), if (turn.note != null) SandboxMessage.note(turn.note!)],
+      log: [for (final line in turn.log.reversed) SandboxLogEntry(tool: line.tool, result: line.result, ok: line.ok, time: time), ...state.log],
+      typing: false,
+    );
+    final id = turn.raisedQuestionId;
+    if (id == null || !turn.blocked) return;
+    final router = ref.read(routerProvider);
+    ref.read(pushProvider.notifier).announce(
+      PushNotice(kind: CodPushKind.question, title: l.pushQuestionTitle, body: l.pushSandboxBlocked, onOpen: () => router.push('/questions?id=$id')),
     );
   }
 }

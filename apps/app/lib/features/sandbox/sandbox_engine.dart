@@ -22,9 +22,21 @@ class SandboxLogLine {
 /// The AI's answer to a message written in the sandbox: what it says, what it did to get there, and the question it
 /// raised for the seller, if any.
 class SandboxTurn {
-  const SandboxTurn({required this.reply, required this.log, this.note, this.escalation});
+  SandboxTurn({required String reply, required this.log, this.note, this.escalation}) : replies = [reply], raisedQuestionId = null, blocked = false;
 
-  final String reply;
+  /// What the server's AI answered in live mode: one line per message it wrote (text, photo, order summary).
+  const SandboxTurn.live({required this.replies, required this.log, this.note, this.raisedQuestionId, this.blocked = false}) : escalation = null;
+
+  /// Each message the AI wrote in this turn.
+  final List<String> replies;
+
+  String get reply => replies.join('\n');
+
+  /// The question the server raised for the seller (live mode): it reaches « Questions de l’IA » by itself.
+  final String? raisedQuestionId;
+
+  /// The question was raised because the check blocked the reply (live mode).
+  final bool blocked;
 
   /// In the order the steps happened.
   final List<SandboxLogLine> log;

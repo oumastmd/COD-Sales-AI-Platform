@@ -5,7 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../app/config.dart';
 import '../core/clock.dart';
 import 'api/api_client.dart';
+import 'api/sandbox_api.dart';
 import 'auth/auth_repository.dart';
+import 'media/photo_picker.dart';
 import 'mock/mock_auth_repository.dart';
 import 'supabase/supabase_auth_repository.dart';
 import 'supabase/supabase_catalog_repository.dart';
@@ -69,13 +71,19 @@ final mockStoreProvider = Provider<MockStore>((ref) {
 
 bool _live(Ref ref) => ref.watch(appConfigProvider).isLive;
 
+/// Opens the system picker for a photo (live mode). Overridden in tests.
+final photoPickerProvider = Provider<PhotoPicker>((ref) => ImagePickerPhotoPicker());
+
+/// The sandbox of the server (live mode): the seller's agent on a test conversation.
+final sandboxApiProvider = Provider<SandboxApi>((ref) => SandboxApi(ref.watch(apiClientProvider), ref.watch(currentShopProvider).shopId));
+
 /// The Supabase client and the shop of the signed-in seller. Live mode only.
 final shopScopeProvider = Provider<ShopScope>((ref) => ShopScope(client: Supabase.instance.client, shopId: ref.watch(currentShopProvider).shopId));
 
 DateTime Function() _now(Ref ref) => () => ref.read(clockProvider);
 
 final catalogRepositoryProvider = Provider<CatalogRepository>(
-  (ref) => _live(ref) ? SupabaseCatalogRepository(ref.watch(shopScopeProvider), _now(ref)) : MockCatalogRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseCatalogRepository(ref.watch(shopScopeProvider), _now(ref), picker: ref.watch(photoPickerProvider)) : MockCatalogRepository(ref.watch(mockStoreProvider)),
 );
 final customerRepositoryProvider = Provider<CustomerRepository>(
   (ref) => _live(ref) ? SupabaseCustomerRepository(ref.watch(shopScopeProvider)) : MockCustomerRepository(ref.watch(mockStoreProvider)),

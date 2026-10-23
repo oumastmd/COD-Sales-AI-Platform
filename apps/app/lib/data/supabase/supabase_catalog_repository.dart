@@ -1,7 +1,10 @@
+import '../media/photo_picker.dart';
 import '../models/ad.dart';
 import '../models/offer.dart';
 import '../models/product.dart';
 import '../repositories/catalog_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions;
+
 import 'supabase_support.dart';
 
 Metal metalOf(Object? sql) => parseEnum(Metal.values, sql as String);
@@ -9,7 +12,7 @@ Metal metalOf(Object? sql) => parseEnum(Metal.values, sql as String);
 Product productFromRow(Row row) {
   final variants = [
     for (final v in (row['variants'] as List).cast<Row>())
-      Variant(id: v['id'] as String, metal: metalOf(v['metal']), size: v['size_label'] as String?, stock: v['stock'] as int, hasPhoto: v['photo_path'] != null),
+      Variant(id: v['id'] as String, metal: metalOf(v['metal']), size: v['size_label'] as String?, stock: v['stock'] as int, hasPhoto: v['photo_path'] != null, photoPath: v['photo_path'] as String?),
   ]..sort((a, b) {
     final byMetal = a.metal.index.compareTo(b.metal.index);
     return byMetal != 0 ? byMetal : (a.size ?? '').compareTo(b.size ?? '');
@@ -66,10 +69,11 @@ Ad adFromRow(Row row) => Ad(
 );
 
 class SupabaseCatalogRepository implements CatalogRepository {
-  SupabaseCatalogRepository(this._scope, this._now);
+  SupabaseCatalogRepository(this._scope, this._now, {PhotoPicker? picker}) : _picker = picker ?? ImagePickerPhotoPicker();
 
   final ShopScope _scope;
   final DateTime Function() _now;
+  final PhotoPicker _picker;
 
   @override
   Stream<List<Product>> watchProducts() => watchQuery(_scope, ['products', 'variants'], () async {
@@ -122,7 +126,14 @@ class SupabaseCatalogRepository implements CatalogRepository {
   Future<void> adjustStock(String productId, String variantId, int delta) => _scope.client.rpc('adjust_stock', params: {'p_variant': variantId, 'p_delta': delta});
 
   @override
-  Future<void> addPhoto(String productId, String variantId) => throw UnimplementedError('M5c step 5: the photo comes from the picker');
+  Future<void> addPhoto(String productId, String variantId) async {
+    final photo = await _picker.pick();
+    if (photo == null) return;
+    // `<shop>/<jewel>/<variant>.<ext>`: the first folder is the shop, which the storage rules check.
+    final path = '${_scope.shopId}/$productId/$variantId.${photo.extension}';
+    await _scope.client.storage.from('product-media').uploadBinary(path, photo.bytes, fileOptions: FileOptions(contentType: photo.mimeType, upsert: true));
+    await _scope.client.from('variants').update({'photo_path': path}).eq('id', variantId);
+  }
 
   @override
   Future<void> addVariant(String productId, Metal metal) async {

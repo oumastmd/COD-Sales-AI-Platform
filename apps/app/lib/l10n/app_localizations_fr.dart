@@ -2795,6 +2795,27 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String sandboxLogCost(String cost, String model, int tokens) {
+    return '$cost · $model · $tokens jetons';
+  }
+
+  @override
+  String sandboxLogCheckBlocked(String detail) {
+    return 'Bloqué : $detail. Rien n’est envoyé.';
+  }
+
+  @override
+  String get sandboxLogCheckRetried => 'Réécrit une fois, puis accepté';
+
+  @override
+  String sandboxNoReply(String reason) {
+    return 'L’IA n’a pas répondu ($reason).';
+  }
+
+  @override
+  String get sandboxNothing => 'Aucun résultat';
+
+  @override
   String get sandboxLogNothing => 'Aucun résultat';
 
   @override

@@ -5,11 +5,13 @@
 // Needs `npx supabase start` and `npx supabase db reset`; skipped when the local stack is not running.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:cod_sales_app/app/config.dart';
 import 'package:cod_sales_app/core/clock.dart';
 import 'package:cod_sales_app/data/api/api_client.dart';
+import 'package:cod_sales_app/data/media/photo_picker.dart';
 import 'package:cod_sales_app/data/mock/mock_catalog_repository.dart';
 import 'package:cod_sales_app/data/mock/mock_conversation_repository.dart';
 import 'package:cod_sales_app/data/mock/mock_escalation_repository.dart';
@@ -415,6 +417,34 @@ void main() {
     });
   });
 
+  group('photos', () {
+    parity('a photo chosen by the seller is stored and shown through a signed link', () async {
+      final catalog = SupabaseCatalogRepository(scope, now, picker: _FakePicker(PickedPhoto(bytes: Uint8List.fromList(_tinyPng), extension: 'png', mimeType: 'image/png')));
+      final products = await firstOf(catalog.watchProducts());
+      final product = products.firstWhere((p) => p.variants.any((v) => !v.hasPhoto));
+      final variant = product.variants.firstWhere((v) => !v.hasPhoto);
+      final path = '${scope.shopId}/${product.id}/${variant.id}.png';
+      try {
+        await catalog.addPhoto(product.id, variant.id);
+        final after = (await firstOf(catalog.watchProducts())).firstWhere((p) => p.id == product.id).variants.firstWhere((v) => v.id == variant.id);
+        expect([after.hasPhoto, after.photoPath], [true, path]);
+        final url = await client.storage.from('product-media').createSignedUrl(path, 60);
+        final response = await http.get(Uri.parse(url));
+        expect([response.statusCode, response.bodyBytes.length], [200, _tinyPng.length]);
+      } finally {
+        await client.storage.from('product-media').remove([path]);
+        await client.from('variants').update({'photo_path': null}).eq('id', variant.id);
+      }
+    });
+
+    parity('cancelling the picker changes nothing', () async {
+      final catalog = SupabaseCatalogRepository(scope, now, picker: _FakePicker(null));
+      final product = (await firstOf(catalog.watchProducts())).first;
+      await catalog.addPhoto(product.id, product.variants.first.id);
+      expect((await firstOf(catalog.watchProducts())).first.variants.first.photoPath, product.variants.first.photoPath);
+    });
+  });
+
   // Actions go through the API: here the API is a recorder, to check what the app asks for. (The real round trip is the
   // end-to-end scenario of step 7.)
   group('actions through the API', () {
@@ -479,3 +509,19 @@ void main() {
     });
   });
 }
+
+class _FakePicker implements PhotoPicker {
+  _FakePicker(this.photo);
+
+  final PickedPhoto? photo;
+
+  @override
+  Future<PickedPhoto?> pick() async => photo;
+}
+
+/// A 1×1 PNG.
+const _tinyPng = [
+  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
+  0x89, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0, 0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF, 0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45,
+  0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+];

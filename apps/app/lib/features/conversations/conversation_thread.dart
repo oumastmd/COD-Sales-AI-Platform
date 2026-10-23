@@ -19,6 +19,7 @@ import '../../ui/components/cod_message_bubble.dart';
 import '../../ui/components/cod_order_recap.dart';
 import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_typing_dots.dart';
+import '../../ui/components/cod_stored_image.dart';
 import '../../ui/components/cod_voice_player.dart';
 import '../../ui/labels/event_labels.dart';
 import '../../ui/labels/time_labels.dart';
@@ -213,21 +214,30 @@ class _PhotoBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        CodPhoto(
-          category: product?.category ?? ProductCategory.ring,
-          metal: message.metal,
-          width: 210,
-          height: 168,
-          artSize: 110,
-          background: c.surface,
-          semanticLabel: message.caption,
-          corner: CodTag(label: l.photoReal),
-        ),
+        if (message.mediaPath case final path?)
+          // The real photo that was sent (live mode); the drawing stands in while it loads.
+          ClipRRect(
+            borderRadius: BorderRadius.circular(CodSpace.radiusMd),
+            child: CodStoredImage(bucket: 'chat-media', path: path, width: 210, height: 168, semanticLabel: message.caption, fallback: _drawing(c, l)),
+          )
+        else
+          _drawing(c, l),
         const SizedBox(height: 6),
         Text(message.caption, style: CodText.caption.copyWith(color: c.text)),
       ],
     );
   }
+
+  Widget _drawing(CodColors c, AppLocalizations l) => CodPhoto(
+    category: product?.category ?? ProductCategory.ring,
+    metal: message.metal,
+    width: 210,
+    height: 168,
+    artSize: 110,
+    background: c.surface,
+    semanticLabel: message.caption,
+    corner: CodTag(label: l.photoReal),
+  );
 }
 
 /// Delivery line under a bubble: free window, template, time and ticks.

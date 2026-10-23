@@ -71,6 +71,7 @@ class ImageMessage extends Message {
     required this.caption,
     this.why = const [],
     this.status = DeliveryStatus.read,
+    this.mediaPath,
   }) : super(sender: MessageSender.ai);
 
   final String productId;
@@ -78,6 +79,9 @@ class ImageMessage extends Message {
   final String caption;
   final List<String> why;
   final DeliveryStatus status;
+
+  /// Where the photo sent is stored (bucket `chat-media`); null in the demo.
+  final String? mediaPath;
 }
 
 class RecapLine {

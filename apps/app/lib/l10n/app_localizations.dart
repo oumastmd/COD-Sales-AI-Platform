@@ -4724,6 +4724,36 @@ abstract class AppLocalizations {
   /// **'Trouvé : « {question} »'**
   String sandboxLogFound(String question);
 
+  /// No description provided for @sandboxLogCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'{cost} · {model} · {tokens} jetons'**
+  String sandboxLogCost(String cost, String model, int tokens);
+
+  /// No description provided for @sandboxLogCheckBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloqué : {detail}. Rien n’est envoyé.'**
+  String sandboxLogCheckBlocked(String detail);
+
+  /// No description provided for @sandboxLogCheckRetried.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réécrit une fois, puis accepté'**
+  String get sandboxLogCheckRetried;
+
+  /// No description provided for @sandboxNoReply.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA n’a pas répondu ({reason}).'**
+  String sandboxNoReply(String reason);
+
+  /// No description provided for @sandboxNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun résultat'**
+  String get sandboxNothing;
+
   /// No description provided for @sandboxLogNothing.
   ///
   /// In fr, this message translates to:

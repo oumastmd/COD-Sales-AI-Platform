@@ -11,6 +11,7 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_list.dart';
 import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_pressable.dart';
+import '../../ui/components/cod_stored_image.dart';
 import '../../ui/components/cod_wrap_row.dart';
 import '../../ui/labels/enum_labels.dart';
 import 'catalog_actions.dart';
@@ -105,9 +106,13 @@ class _VariantRow extends StatelessWidget {
     final Widget photo;
     final double photoWidth;
     if (variant.hasPhoto) {
+      final drawing = CodPhoto(category: category, metal: variant.metal, width: 40, height: 40, artSize: 30);
+      final path = variant.photoPath;
       photo = Tooltip(
         message: l.productRealPhoto,
-        child: CodPhoto(category: category, metal: variant.metal, width: 40, height: 40, artSize: 30),
+        child: path == null
+            ? drawing
+            : ClipRRect(borderRadius: BorderRadius.circular(CodSpace.radiusSm), child: CodStoredImage(bucket: 'product-media', path: path, width: 40, height: 40, fallback: drawing)),
       );
       photoWidth = 40;
     } else {
