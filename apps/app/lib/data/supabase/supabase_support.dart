@@ -111,7 +111,13 @@ Stream<T> watchQuery<T>(
           callback: (_) => changed(),
         );
       }
-      created.subscribe((status, _) {
+      created.subscribe((status, error) {
+        // A subscription that cannot be made (a table missing from the publication, the connection lost) is an error the
+        // screens show; the read is tried again by its own timer in the meantime.
+        if (status == RealtimeSubscribeStatus.channelError || status == RealtimeSubscribeStatus.timedOut) {
+          if (!controller.isClosed) controller.addError(error ?? StateError('realtime: ${status.name}'));
+          return;
+        }
         if (status != RealtimeSubscribeStatus.subscribed) return;
         // The first subscription follows the read just started; a later one is a reconnection: read what was missed.
         if (firstSubscription) {

@@ -1,7 +1,7 @@
 -- Structure and security of the schema: nothing is reachable by accident.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(17);
 
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
@@ -91,8 +91,16 @@ select is(
 
 select is(
   (select count(*)::int from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'),
-  20,
-  'twenty tables are published to the live screens'
+  22,
+  'twenty-two tables are published to the live screens'
+);
+
+-- A table the app listens to and that is not published breaks the whole realtime subscription: the order lines and the
+-- pack lines are watched with their order and their pack.
+select is(
+  (select count(*)::int from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename in ('order_items', 'pack_items')),
+  2,
+  'the lines of orders and of packs are published'
 );
 
 select has_extension('vector', 'pgvector is installed');

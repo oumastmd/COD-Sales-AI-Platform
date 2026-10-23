@@ -2,7 +2,7 @@
 
 > Version 1.0 — 23 octobre 2026
 > Branche : `feat/m5-app-connect` (créée depuis `develop`) · un commit par étape, poussé directement (pas de pull request)
-> Statut : **en cours — étapes 0 à 6 faites**
+> Statut : **terminé — étapes 0 à 7 faites** (reste, hors périmètre de ce plan : enregistrement et lecture des vocaux, vidéos, heure du fuseau de la boutique)
 > Documents liés : [database-app-mapping.md](../05-database/database-app-mapping.md) · [database.md](../05-database/database.md) · [architecture.md](../02-architecture/architecture.md) §3 · [m2-backend-plan.md](../06-backend/m2-backend-plan.md) · [m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md) · [apps/app/MIGRATION_NOTES.md](../../apps/app/MIGRATION_NOTES.md)
 
 ---

@@ -9,7 +9,8 @@
     "test": "vitest run",
     "test:live": "node scripts/test-live.ts",
     "db:types": "kysely-codegen --dialect postgres --url \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" --include-pattern \"public.*\" --out-file src/database/types.ts",
-    "sim": "node scripts/simulate.ts"
+    "sim": "node scripts/simulate.ts",
+    "local": "./scripts/local.sh"
   },
   "type": "module",
   "private": true,

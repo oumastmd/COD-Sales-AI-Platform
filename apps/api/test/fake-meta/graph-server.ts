@@ -37,7 +37,7 @@ export interface FakeGraph {
   close(): Promise<void>;
 }
 
-export async function startFakeGraph(expectedToken: string): Promise<FakeGraph> {
+export async function startFakeGraph(expectedToken: string, port = 0): Promise<FakeGraph> {
   const requests: string[] = [];
   const failures = new Map<string, number>();
   const sent: FakeGraph['sent'] = [];
@@ -97,7 +97,7 @@ export async function startFakeGraph(expectedToken: string): Promise<FakeGraph> 
       }),
     );
   });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
   const { port } = server.address() as AddressInfo;
   return {
     baseUrl: `http://127.0.0.1:${port}`,

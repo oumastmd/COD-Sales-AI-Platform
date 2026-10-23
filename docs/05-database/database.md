@@ -45,6 +45,8 @@ colima stop
 
 **Compte de démonstration** (local seulement) : `salma@boutique.ma` / `motdepasse`, les identifiants que le prototype pré-remplit. Il est créé par `supabase/seed.sql`, qui n'est jamais exécuté sur un projet hébergé (voir §8).
 
+**Lancer toute la chaîne** (base, API avec le vrai modèle de test et un faux WhatsApp, application en mode `live`) : voir le README, section « The app on your own data ». `npm run local` (dans `apps/api`) démarre l'API et le faux WhatsApp ; `flutter run --dart-define=DATA_SOURCE=live` (dans `apps/app`) ouvre l'application sur ces données.
+
 Les clés locales s'obtiennent avec `npx supabase status -o env`. Elles ne sont pas secrètes (elles ne valent que pour cette base locale) mais ne les colle nulle part.
 
 ---
@@ -174,10 +176,12 @@ Contenu : 1 boutique, 8 bijoux et 36 variantes, 3 packs, 3 offres, 3 pubs, 6 vil
 
 | Fichier | Vérifie |
 |---|---|
-| `00_schema.test.sql` | Structure : RLS partout, aucun droit pour `anon`, clés composées, seaux, publication temps réel |
+| `00_schema.test.sql` | Structure : RLS partout, aucun droit pour `anon`, clés composées, seaux, publication temps réel (une table écoutée par l'application mais absente de la publication fait échouer tout l'abonnement) |
 | `10_tenancy.test.sql` | Isolation entre deux boutiques, droits de chaque rôle, règles dont le backend dépend |
 | `20_demo_data.test.sql` | Les données de démo sont celles du prototype (comptes, totaux, ordre) |
 | `30_constraints.test.sql` | Règles de la base : types de messages, doublon de webhook, numéro et total d'une commande, historique en ajout seulement, offre active complète, phrase interdite trop courte |
+
+**Tests de l'application contre cette base** (`flutter test`, dans `apps/app`) : `test/data/supabase_repositories_test.dart` compare ce que chaque dépôt Supabase lit avec ce que donnent les données de démonstration (valeurs et ordre), puis essaie les écritures (chaque test défait ce qu'il a fait). Il demande une base **fraîche** (`npx supabase db reset`) et passe son tour si la base locale ne tourne pas. Le scénario de bout en bout (`flutter test --dart-define=E2E=true test/e2e`) démarre l'API avec un modèle scripté et un faux Meta, joue le parcours cliente → IA → validation → réponse retenue → réglage, puis demande un nouveau `db reset`.
 
 ---
 

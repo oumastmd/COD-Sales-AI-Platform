@@ -36,6 +36,26 @@ flutter pub get
 flutter run -d chrome
 ```
 
+### The app on your own data (live mode)
+
+The app has two data sources: `demo` (default, simulated data, no connection: what the tests and the guided demo use) and
+`live` (the seller's real account on Supabase and the API). With the local stack running (`npx supabase start`,
+`npx supabase db reset`):
+
+```bash
+# 1. The API with the real OpenAI test model and a fake WhatsApp (needs `npm run build` once)
+cd apps/api && npm run build && npm run local
+
+# 2. The app, signed in as the demo seller (salma@boutique.ma / motdepasse)
+cd apps/app && flutter run -d chrome --dart-define=DATA_SOURCE=live
+
+# 3. A customer writes (same secret as `npm run local`): it appears live in « Conversations » and the AI answers
+cd apps/api && WHATSAPP_APP_SECRET=local-secret npm run sim -- text "Salam, bch7al l'bague soleil ?"
+```
+
+`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `API_URL` can be given with `--dart-define` (the defaults are the local stack).
+The app never holds a secret key. Then `npx supabase db reset` to start again from the demo data.
+
 ## Branches
 
 - `main` — stable versions only (merged from `develop` when a milestone is done and validated, then tagged)
