@@ -8,6 +8,6 @@ import { TranslationService } from './translation.service.js';
   imports: [AiModule, GraphModule],
   // The failed-queue handler registers first: its queue is the dead letter queue of the other.
   providers: [TranslationService, TranscribeFailedHandler, TranscribeHandler, TranslateMessageHandler, TranslateTrigger],
-  exports: [TranslationService],
+  exports: [TranslationService, TranscribeHandler],
 })
 export class TranscriptionModule {}

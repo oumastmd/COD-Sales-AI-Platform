@@ -1,0 +1,219 @@
+import { Test } from '@nestjs/testing';
+import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
+import { createClient } from '@supabase/supabase-js';
+import { randomUUID } from 'node:crypto';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { AppModule } from '../src/app.module.js';
+import { DatabaseService } from '../src/database/database.service.js';
+import { AiProvider } from '../src/modules/ai/ai-provider.js';
+import { variantRef } from '../src/modules/catalog/refs.js';
+import { OrdersService } from '../src/modules/orders/orders.service.js';
+import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
+import { useTestEnv } from './support/env.js';
+import { createShop } from './support/fixtures.js';
+import { FakeAiProvider } from './support/fake-ai.js';
+import { localSupabase } from './support/supabase.js';
+
+// The scenarios of the prototype (Main.dc.html: sbSend and demoSteps), played against the whole agent with a scripted model.
+describe('the sandbox (fake model, local database and Auth)', () => {
+  const fake = new FakeAiProvider();
+  fake.autoTranslate = true;
+  const files = new Map<string, Buffer>();
+  const storage = { configured: true, upload: async (path: string, bytes: Buffer) => void files.set(path, bytes), download: async (path: string) => files.get(path)!, copyProductMedia: async () => undefined, signedUrl: async (path: string) => `https://storage.test/${path}` };
+  let app: NestFastifyApplication;
+  let db: DatabaseService['db'];
+  let shop: Awaited<ReturnType<typeof createShop>>;
+  let variant: string;
+  const supabase = localSupabase();
+  const admin = createClient(supabase.url, supabase.secretKey, { auth: { persistSession: false } });
+  const password = `Pw-${randomUUID()}`;
+  const userIds: string[] = [];
+  const tokens = { owner: '', agent: '' };
+
+  async function newUser(role: 'owner' | 'agent'): Promise<void> {
+    const email = `${role}-${randomUUID().slice(0, 8)}@test.local`;
+    const id = (await admin.auth.admin.createUser({ email, password, email_confirm: true })).data.user!.id;
+    userIds.push(id);
+    await db.insertInto('shop_members').values({ shop_id: shop.shopId, user_id: id, role }).execute();
+    tokens[role] = (await createClient(supabase.url, supabase.publishableKey, { auth: { persistSession: false } }).auth.signInWithPassword({ email, password })).data.session!.access_token;
+  }
+
+  beforeAll(async () => {
+    useTestEnv();
+    process.env.SUPABASE_URL = supabase.url;
+    process.env.SUPABASE_SECRET_KEY = supabase.secretKey;
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(AiProvider).useValue(fake)
+      .overrideProvider(MediaStorageService).useValue(storage)
+      .compile();
+    app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter(), { rawBody: true });
+    await app.init();
+    await app.getHttpAdapter().getInstance().ready();
+    db = app.get(DatabaseService).db;
+    shop = await createShop(db);
+    await newUser('owner');
+    await newUser('agent');
+    const product = await db.insertInto('products').values({ shop_id: shop.shopId, name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
+    variant = variantRef((await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow()).id);
+    await db.insertInto('cities').values({ shop_id: shop.shopId, name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
+    await db.insertInto('banned_phrases').values({ shop_id: shop.shopId, phrase: 'or massif' }).execute();
+  }, 60_000);
+
+  afterAll(async () => {
+    await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId });
+    await db.deleteFrom('domain_events').where('shop_id', '=', shop.shopId).execute();
+    await shop.cleanup();
+    for (const id of userIds) await admin.auth.admin.deleteUser(id);
+    await app.close();
+  }, 60_000);
+
+  beforeEach(async () => {
+    fake.replies = [];
+    fake.calls = [];
+    fake.transcripts = [];
+    await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId });
+    await db.deleteFrom('orders').where('shop_id', '=', shop.shopId).where('is_sandbox', '=', false).execute();
+    await db.updateTable('shops').set({ last_order_number: 0 }).where('id', '=', shop.shopId).execute();
+  });
+
+  const post = (url: string, token: string | null, payload: object) =>
+    app.inject({ method: 'POST', url, headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, payload: JSON.stringify(payload) });
+  const ask = async (text: string) => {
+    const response = await post('/sandbox/messages', tokens.owner, { shopId: shop.shopId, text });
+    expect(response.statusCode).toBe(200);
+    return response.json();
+  };
+  const call = (name: string, input: object) => ({ name, input });
+
+  it('refuses a stranger and an agent; the owner may play', async () => {
+    expect((await post('/sandbox/messages', null, { shopId: shop.shopId, text: 'salam' })).statusCode).toBe(401);
+    expect((await post('/sandbox/messages', tokens.agent, { shopId: shop.shopId, text: 'salam' })).statusCode).toBe(403);
+    expect((await post('/sandbox/messages', tokens.owner, { shopId: shop.shopId })).statusCode).toBe(400);
+    expect((await post('/sandbox/messages', tokens.owner, { shopId: randomUUID(), text: 'salam' })).statusCode).toBe(403);
+  });
+
+  it('1. the price of a jewel', async () => {
+    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, cached: 2800, output: 12 } });
+    const result = await ask('salam, chhal taman dyal bague soleil ?');
+    expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
+    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Salam ! Bague Soleil b 99 DH.']);
+    expect(result.messages[0].why).toContain('Montants vérifiés : catalogue et tableau des villes');
+    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1', inputTokens: 3000, cachedInputTokens: 2800 });
+    expect(result.cost.dh).toBeGreaterThan(0);
+  });
+
+  it('2. a known city: Agadir, 19 DH', async () => {
+    fake.replies.push({ toolCalls: [call('get_delivery_fee', { city_text: 'agadir' })], usage: { input: 3000, output: 20 } }, { text: 'Livraison l Agadir b 19 DH, f 24 h.', usage: { input: 3100, output: 12 } });
+    const result = await ask('b9addach l livraison l agadir ?');
+    expect(result.tools).toEqual([{ name: 'get_delivery_fee', input: { city_text: 'agadir' }, output: expect.objectContaining({ status: 'found', feeDh: 19 }) }]);
+    expect(result.messages[0].body).toBe('Livraison l Agadir b 19 DH, f 24 h.');
+  });
+
+  it('3. an unknown city: the question goes to the seller, the customer waits', async () => {
+    fake.replies.push(
+      { toolCalls: [call('get_delivery_fee', { city_text: 'Ouarzazate' }), call('escalate', { reason: 'city', customer_words: 'wach kat7ato l Ouarzazate ?', question_fr: 'Livrez-vous à Ouarzazate ?', city: 'Ouarzazate' })], usage: { input: 3000, output: 30 } },
+      { text: 'Chwiya afak, ghadi nt2ekked w nrje3 lik.', usage: { input: 3100, output: 12 } },
+    );
+    const result = await ask('wach kat7ato l Ouarzazate ?');
+    expect(result.status).toBe('replied');
+    expect(result.mode).toBe('waiting');
+    expect(result.escalation).toMatchObject({ reason: 'city' });
+    const escalation = await db.selectFrom('escalations').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
+    expect(escalation).toMatchObject({ reason: 'city', from_sandbox: true, city_name: 'Ouarzazate', status: 'open' });
+    // The agent stops until the seller answers.
+    expect(await ask('allo ?')).toMatchObject({ status: 'skipped', reason: 'not_ai_mode' });
+  });
+
+  it('4. a voice note in darija', async () => {
+    fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 6 });
+    fake.replies.push({ text: 'مرحبا ! خاتم الشمس ب 99 درهم.', usage: { input: 3000, output: 14 } });
+    const response = await post('/sandbox/voice', tokens.owner, { shopId: shop.shopId, mimeType: 'audio/ogg; codecs=opus', audioBase64: Buffer.alloc(9000, 7).toString('base64') });
+    expect(response.statusCode).toBe(200);
+    const result = response.json();
+    expect(result).toMatchObject({ status: 'replied', check: { result: 'passed' } });
+    expect(result.messages[0].body).toBe('مرحبا ! خاتم الشمس ب 99 درهم.');
+    const voice = await db.selectFrom('messages').select(['transcript', 'translation_fr', 'media_path']).where('shop_id', '=', shop.shopId).where('kind', '=', 'voice').executeTakeFirstOrThrow();
+    expect(voice).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', translation_fr: '[traduction]' });
+    expect(files.has(voice.media_path!)).toBe(true);
+    expect((await post('/sandbox/voice', tokens.owner, { shopId: shop.shopId, mimeType: 'application/zip', audioBase64: 'AAAA' })).statusCode).toBe(400);
+  });
+
+  it('5. an order up to « À valider », without touching the real orders', async () => {
+    await db.insertInto('orders').values({ shop_id: shop.shopId, number: 1001, customer_id: shop.customerId, subtotal_dh: '100', total_dh: '100', status: 'to_validate', city_name: 'Agadir' }).execute();
+    const lines = { items: [{ variant, quantity: 1 }], recipient_name: 'Khadija Elalami', recipient_phone: '0662481973', city_text: 'agadir', address: 'Hay Salam, bloc C, n° 14' };
+    fake.replies.push(
+      { toolCalls: [call('upsert_order_draft', lines)], usage: { input: 3000, output: 40 } },
+      { toolCalls: [call('request_confirmation', { question: 'Wach nconfirmi lik ?' })], usage: { input: 3100, output: 10 } },
+      { text: 'Choukran Khadija !', usage: { input: 3200, output: 8 } },
+    );
+    const summary = await ask('bghit bague soleil 54, smiyti Khadija Elalami, 0662481973, hay salam bloc C n 14 agadir');
+    expect(summary.order).toMatchObject({ number: 10000000, status: 'new', totalDh: 118 });
+    expect(summary.messages.map((m: { kind: string }) => m.kind)).toEqual(['text', 'recap']);
+    expect(summary.messages[1].payload.total).toBe('118 DH');
+
+    fake.replies.push({ toolCalls: [call('confirm_order', {})], usage: { input: 3300, output: 5 } }, { text: 'Choukran ! Talabek wsel.', usage: { input: 3400, output: 8 } });
+    const done = await ask('iyeh confirmi');
+    expect(done.order).toMatchObject({ number: 10000000, status: 'to_validate', totalDh: 118 });
+    expect(done.tools[0]).toMatchObject({ name: 'confirm_order', output: expect.objectContaining({ ok: true }) });
+
+    // The seller's real orders and counter are untouched.
+    const real = await app.get(OrdersService).list(shop.shopId);
+    expect(real.map((o) => o.number)).toEqual([1001]);
+    expect((await db.selectFrom('shops').select('last_order_number').where('id', '=', shop.shopId).executeTakeFirstOrThrow()).last_order_number).toBe(1001);
+  });
+
+  it('6. « or massif » is blocked and the customer is not told', async () => {
+    fake.replies.push({ text: 'Salam ! Ce sont des bijoux en or massif.', usage: { input: 3000, output: 12 } }, { text: 'Salam ! Wah, or massif 100 %.', usage: { input: 3100, output: 12 } });
+    const result = await ask('wach l bague dyal dahab massif ?');
+    expect(result).toMatchObject({ status: 'replied', mode: 'waiting', check: { result: 'blocked' } });
+    expect(result.check.failures[0]).toMatchObject({ rule: 'banned_phrase', phrase: 'or massif' });
+    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Chwiya afak, ghadi nt2ekked w nrje3 lik f aqrab wa9t.']);
+    const escalation = await db.selectFrom('escalations').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
+    expect(escalation).toMatchObject({ reason: 'blocked', blocked_phrase: 'or massif', from_sandbox: true });
+    expect(escalation.blocked_draft).toContain('or massif');
+  });
+
+  it('7. an exchange goes to a human, with no promise', async () => {
+    fake.replies.push(
+      { toolCalls: [call('handoff_to_human', { kind: 'exchange', summary: 'Veut échanger sa bague', ai_said: 'La vendeuse va vous répondre' })], usage: { input: 3000, output: 25 } },
+      { text: "Mohim, l'bayi3a ghadi tjawbek.", usage: { input: 3100, output: 10 } },
+    );
+    const result = await ask("Bghit nbeddel l'bague");
+    expect(result).toMatchObject({ status: 'replied', mode: 'to_handle', handoff: { kind: 'exchange' } });
+    expect(await db.selectFrom('human_requests').select('kind').where('shop_id', '=', shop.shopId).execute()).toEqual([{ kind: 'exchange' }]);
+  });
+
+  it('answers while the AI is paused and the budget is used up, and costs the shop nothing', async () => {
+    await db.updateTable('shop_settings').set({ ai_paused: true, monthly_budget_dh: '0' }).where('shop_id', '=', shop.shopId).execute();
+    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
+    const result = await ask('salam, chhal taman dyal bague soleil ?');
+    expect(result.status).toBe('replied');
+    expect(result.cost.dh).toBeGreaterThan(0);
+    expect(await db.selectFrom('daily_stats').select('ai_cost_dh').where('shop_id', '=', shop.shopId).executeTakeFirst()).toBeUndefined();
+    expect(Number((await db.selectFrom('conversations').select('cost_dh').where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow()).cost_dh)).toBe(0);
+    await db.updateTable('shop_settings').set({ ai_paused: false, monthly_budget_dh: '1500' }).where('shop_id', '=', shop.shopId).execute();
+  });
+
+  it('sends nothing to WhatsApp', async () => {
+    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
+    await ask('salam, chhal taman dyal bague soleil ?');
+    const messages = await db.selectFrom('messages').select(['sender', 'wa_message_id', 'status']).where('shop_id', '=', shop.shopId).execute();
+    expect(messages.every((m) => m.wa_message_id === null && m.status === null)).toBe(true);
+  });
+
+  it('reset erases the test conversation, its orders and its journal, and nothing else', async () => {
+    await db.insertInto('orders').values({ shop_id: shop.shopId, number: 1001, customer_id: shop.customerId, subtotal_dh: '100', total_dh: '100', status: 'to_validate', city_name: 'Agadir' }).execute();
+    fake.replies.push({ toolCalls: [call('upsert_order_draft', { items: [{ variant, quantity: 1 }] })], usage: { input: 3000, output: 40 } }, { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3100, output: 12 } });
+    await ask('bghit bague soleil');
+    expect(await db.selectFrom('orders').select('id').where('shop_id', '=', shop.shopId).execute()).toHaveLength(2);
+    expect((await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId })).statusCode).toBe(200);
+    expect(await db.selectFrom('orders').select('number').where('shop_id', '=', shop.shopId).execute()).toEqual([{ number: 1001 }]);
+    expect(await db.selectFrom('conversations').select('id').where('shop_id', '=', shop.shopId).execute()).toEqual([]);
+    expect(await db.selectFrom('messages').select('id').where('shop_id', '=', shop.shopId).execute()).toEqual([]);
+    expect(await db.selectFrom('ai_runs').select('id').where('shop_id', '=', shop.shopId).execute()).toEqual([]);
+    expect((await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId })).statusCode).toBe(200);
+    // And it can start again.
+    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
+    expect((await ask('salam')).status).toBe('replied');
+  });
+});

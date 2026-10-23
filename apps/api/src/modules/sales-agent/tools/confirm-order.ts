@@ -11,7 +11,16 @@ export const confirmOrder = (deps: ToolDeps, state: TurnState) =>
     async () => {
       if (state.recap) return { ok: false, error: 'not_confirmed', reason: 'recap_not_sent_yet', next: 'le récapitulatif part avec cette réponse : attends le « oui » de la cliente' };
       const result = await deps.orders.submitForValidation(state.shopId, state.conversationId);
-      if (!result.ok) return result;
+      if (!result.ok) {
+        const next: Record<string, string> = {
+          no_draft: "il n'y a pas de commande en cours",
+          incomplete: 'il manque des informations : demande-les à la cliente',
+          no_recap: "le récapitulatif n'a pas encore été envoyé : appelle request_confirmation, puis attends son « oui »",
+          recap_outdated: 'la commande a changé depuis le récapitulatif : appelle request_confirmation pour en envoyer un nouveau',
+          no_answer: "la cliente n'a pas encore répondu au récapitulatif : attends son « oui »",
+        };
+        return { ...result, next: next['reason' in result ? result.reason : result.error] };
+      }
       state.submittedOrder = { number: result.order.number };
       return { ok: true, orderNumber: result.order.number, status: 'to_validate', next: 'remercie-la et dis que la boutique la contactera pour confirmer la livraison' };
     },

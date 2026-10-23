@@ -15,6 +15,11 @@ export interface AiContext {
   sandbox?: boolean;
 }
 
+/** A call that has not answered by then is abandoned (and retried by the job): a stalled connection must not hold a conversation. */
+const CHAT_TIMEOUT_MS = 60_000;
+const TRANSCRIBE_TIMEOUT_MS = 60_000;
+const EMBED_TIMEOUT_MS = 20_000;
+
 export type GenerateTextParams = Omit<Parameters<typeof generateText>[0], 'model'>;
 
 export interface Metered<T> {
@@ -74,7 +79,7 @@ export class AiService {
     await this.assertBudget(context);
     const model = this.provider.models.chat;
     const started = performance.now();
-    const result = await generateText({ ...params, model: this.provider.languageModel() } as Parameters<typeof generateText>[0]);
+    const result = await generateText({ abortSignal: AbortSignal.timeout(CHAT_TIMEOUT_MS), ...params, model: this.provider.languageModel() } as Parameters<typeof generateText>[0]);
     const usage = usageOf(result.totalUsage);
     return { value: result, model, usage, costDh: this.costDh(model, usage), durationMs: performance.now() - started };
   }
@@ -84,7 +89,7 @@ export class AiService {
     await this.assertBudget(context);
     const model = this.provider.models.embedding;
     const started = performance.now();
-    const result = await embedMany({ model: this.provider.embeddingModel(), values });
+    const result = await embedMany({ model: this.provider.embeddingModel(), values, abortSignal: AbortSignal.timeout(EMBED_TIMEOUT_MS) });
     const usage: AiUsage = { inputTokens: result.usage.tokens, cachedInputTokens: 0, outputTokens: 0 };
     const metered = { value: result.embeddings, model, usage, costDh: this.costDh(model, usage), durationMs: performance.now() - started };
     await this.runs.record({ ...context, purpose: 'embedding', model, usage, costDh: metered.costDh, durationMs: metered.durationMs });
@@ -103,6 +108,7 @@ export class AiService {
     const result = await transcribe({
       model: this.provider.transcriptionModel(),
       audio,
+      abortSignal: AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS),
       ...(options.hint ? { providerOptions: { openai: { prompt: options.hint } } } : {}),
     });
     const usage: AiUsage = { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, audioSeconds: result.durationInSeconds ?? Math.max(1, audio.length / 4000) };

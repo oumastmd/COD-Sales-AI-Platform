@@ -112,12 +112,13 @@ export class SalesAgentService {
     const row = await this.database.db
       .selectFrom('conversations')
       .innerJoin('shop_settings', 'shop_settings.shop_id', 'conversations.shop_id')
-      .select(['conversations.mode', 'shop_settings.ai_paused'])
+      .select(['conversations.mode', 'conversations.is_sandbox', 'shop_settings.ai_paused'])
       .where('conversations.id', '=', conversationId)
       .where('conversations.shop_id', '=', shopId)
       .executeTakeFirst();
     if (!row) return 'no_conversation';
-    if (row.ai_paused) return 'ai_paused';
+    // The global pause stops what reaches customers; the sandbox reaches nobody, so the seller can still test while paused.
+    if (row.ai_paused && !row.is_sandbox) return 'ai_paused';
     if (row.mode !== 'ai') return 'not_ai_mode';
     return null;
   }

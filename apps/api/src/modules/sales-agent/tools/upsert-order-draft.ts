@@ -59,6 +59,7 @@ export const upsertOrderDraft = (deps: ToolDeps, state: TurnState) =>
         },
         missing: o.missing,
         problems,
+        ...(o.missing.length === 0 && problems.length === 0 ? { next: 'tout est enregistré : appelle request_confirmation maintenant, dans ce même tour' } : {}),
       };
     },
   );
