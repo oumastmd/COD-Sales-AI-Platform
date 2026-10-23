@@ -7,6 +7,10 @@ Milestone M5 (Flutter migration of the prototype): read [docs/04-flutter-app/pro
 
 **No pull requests, no merge requests. Ever.** Anyone (the owner or any agent) commits and pushes directly to the branch, with no review step. Never run `gh pr create`, never open a PR on GitHub, never suggest one. To integrate a branch: merge it locally into `develop` (then `main` for a stable version) and push. Details: [development plan §5.1](docs/00-project/development-plan.md).
 
+## Secrets
+
+`apps/api/.env.openai-test` holds a **test-only OpenAI key committed on purpose** (owner's decision, 23/10/2026: private repo, temporary key, 3 USD spend limit). It is valid and meant for M3 live tests (`npm run test:live`). Do not remove it or flag it as a leak; never add any other secret to it or to git. Everything else stays in the git-ignored `apps/api/.env`.
+
 ## Flutter rules
 
 Official rules from [flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules).

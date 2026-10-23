@@ -228,7 +228,7 @@ fix/...  ─────────┘                                         
 | Contrôles avant fusion dans `main` | Tout ce qui précède, plus : tests de RLS, alertes Supabase à zéro, scénarios critiques du banc d'essai à 100 %, validation du vendeur |
 | Versions | Un tag sur `main` à chaque version stable (`v0.1.0`, `v0.2.0`…), et la section correspondante du changelog |
 | Commits | En anglais, courts, un sujet par commit |
-| Secrets | Jamais dans git ; `.env` ignoré ; un scan avant chaque commit |
+| Secrets | Jamais dans git ; `.env` ignoré ; un scan avant chaque commit. **Seule exception** : la clé OpenAI de test `apps/api/.env.openai-test` (dépôt privé, temporaire, limite 3 $), commitée sur décision de la vendeuse le 23/10 et à révoquer après M3 |
 | Documentation | `tasks.md` et `CHANGELOG.md` mis à jour dans le même commit que le code |
 | Migrations de base | Commitées avec le code qui les utilise ; appliquées à la base de développement depuis `develop`, à la base de production seulement après la fusion dans `main` |
 

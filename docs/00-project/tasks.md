@@ -89,7 +89,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 
 | # | Tâche | Qui | Jalon |
 |---|---|---|---|
-| 1 | **Régénérer** la clé OpenAI et la clé secrète Supabase (collées dans le chat), mettre à jour `apps/api/.env` | Vendeur | — |
+| 1 | Clé OpenAI de test **fournie et validée** (`apps/api/.env.openai-test`, limite 3 $, à révoquer après M3) ; **reste à régénérer** la clé secrète Supabase collée dans le chat | Vendeur | — |
 | 2 | ~~**Première migration**~~ **faite en local** (voir M1 ci-dessus), reste à la pousser sur le projet hébergé, avec ta validation : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
 | 3 | Tests de RLS faits en local ; reste la relecture des alertes de sécurité et de performance du projet hébergé après le transfert | Claude | M1 |
 | 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
@@ -113,8 +113,8 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 
 | Tâche | Pour | Statut |
 |---|---|---|
-| Régénérer la clé OpenAI et la clé secrète Supabase | Maintenant | À faire |
-| Limite de dépense OpenAI à 5 $ | Maintenant | À faire |
+| Clé OpenAI de test fournie (limite 3 $) ; régénérer la clé secrète Supabase | Maintenant | OpenAI : fait · Supabase : à faire |
+| Limite de dépense OpenAI | Maintenant | Fait (3 $) |
 | Noter ou réinitialiser le mot de passe de la base Supabase (Settings > Database) | M2 | À faire |
 | Compte développeur Meta et application WhatsApp (numéro de test) | M2 | À faire |
 | Un téléphone de test pour recevoir les messages | M2 | À faire |

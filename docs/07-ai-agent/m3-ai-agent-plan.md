@@ -18,7 +18,7 @@ Il répond aux clientes sur WhatsApp dans leur langue et leur écriture (darija 
 - le **contrôle avant envoi** bloque 100 % des montants inventés et des phrases interdites des tests ;
 - chaque appel à l'IA est dans `ai_runs` (modèle, jetons, coût, outils, résultat du contrôle), et son coût s'ajoute au jour ;
 - une conversation simulée de bout en bout (message entrant → réponse envoyée au faux Meta) passe sans intervention ;
-- **un essai avec le vrai modèle** OpenAI confirme les scénarios (dès que la clé est régénérée, voir [pending-log.md](../00-project/pending-log.md)).
+- **un essai avec le vrai modèle** OpenAI confirme les scénarios (clé de test fournie et validée : `apps/api/.env.openai-test`, voir [pending-log.md](../00-project/pending-log.md) §2).
 
 ## 2. Ce qui n'est pas dans M3
 
@@ -209,7 +209,7 @@ Chaque étape : un commit `M3 step N: …`, tous les contrôles du §9 au vert, 
 | Escalades | Les questions créées depuis le bac à sable sont marquées `from_sandbox` |
 | Réinitialiser | `POST /sandbox/reset` efface la conversation de bac à sable |
 | Scénarios du prototype | Tests automatiques (faux modèle) : prix d'un bijou, ville connue (Agadir 19 DH), ville inconnue (escalade), vocal en darija, commande jusqu'à « À valider », « or massif » bloqué, échange (« Bghit nbeddel l'bague » → À traiter par un humain) |
-| Essai en direct | Les mêmes scénarios avec le vrai modèle (`npm run test:live`), dès que la clé OpenAI est régénérée ; résultats notés dans le commit |
+| Essai en direct | Les mêmes scénarios avec le vrai modèle (`npm run test:live`, clé de test de `apps/api/.env.openai-test`) ; résultats notés dans le commit |
 
 **Terminé quand :** les scénarios du prototype passent avec le faux modèle, puis avec le vrai.
 
@@ -230,11 +230,11 @@ Chaque étape : un commit `M3 step N: …`, tous les contrôles du §9 au vert, 
 
 | Variable | Rôle |
 |---|---|
-| `OPENAI_API_KEY` | Appels à OpenAI (seulement pour `test:live` et l'usage réel ; les tests normaux n'en ont pas besoin) |
+| `OPENAI_API_KEY` | Appels à OpenAI (seulement pour `test:live` et l'usage réel ; les tests normaux n'en ont pas besoin). **Clé de test fournie et validée** dans `apps/api/.env.openai-test` (commitée volontairement, limite 3 $, temporaire) : `test:live` la charge. Ne jamais y ajouter d'autre secret |
 | `AI_MODEL`, `AI_TRANSCRIBE_MODEL`, `AI_EMBEDDING_MODEL` | Modèles utilisés |
 | `AI_MAX_STEPS` | Nombre maximum d'étapes d'outils par tour |
 
-Les valeurs réelles ne vont **jamais** dans git.
+Les autres valeurs réelles ne vont **jamais** dans git (seule exception : la clé OpenAI de test ci-dessus).
 
 ---
 
@@ -277,6 +277,6 @@ Les valeurs réelles ne vont **jamais** dans git.
 | Quoi | Pour |
 |---|---|
 | Feu vert pour commencer | Étape 0 |
-| Clé OpenAI régénérée, limite de 5 $ | Essai en direct (étape 8) |
+| ~~Clé OpenAI~~ **fournie et validée** le 23/10 (`apps/api/.env.openai-test`, limite 3 $) ; à révoquer à la fin de M3 | Essai en direct (étape 8) |
 | Relire les instructions de l'agent (ton, formules en darija) | Étape 1 (optionnel, je propose un texte) |
 | Fiche « Qualité et garantie » et phrases interdites réelles | Étape 4 (les valeurs de démo suffisent pour avancer) |

@@ -36,11 +36,20 @@
 
 ---
 
-## 2. Clés collées dans le chat (en attente depuis le 20/10/2026)
+## 2. Clés
+
+**Clé OpenAI de test : fournie et validée (23/10/2026).**
+
+| Élément | Détail |
+|---|---|
+| Où | `apps/api/.env.openai-test` (**commitée volontairement**, décision de la vendeuse : dépôt privé, clé temporaire, limite de dépense de **3 $**) |
+| Validée | Liste des modèles (réponse 200) et un appel réel à `gpt-4o-mini` réussi le 23/10/2026 |
+| Usage | Seulement les tests en direct de M3 (`npm run test:live`) et les essais du bac à sable |
+| Après les tests | **La révoquer** sur [platform.openai.com/api-keys](https://platform.openai.com/api-keys) et supprimer le fichier ; la clé de production ira dans `.env` (jamais commitée) |
+
+**Reste à faire :**
 
 | # | Tâche | Qui |
 |---|---|---|
-| 1 | Régénérer la clé OpenAI et la clé secrète Supabase, mettre à jour `apps/api/.env` | Vendeuse |
-| 2 | Limite de dépense OpenAI à 5 $ | Vendeuse |
-
-**Nécessaire avant :** les premiers appels réels à OpenAI (M3, étape « vrai modèle ») et l'étape 9 de M2.
+| 1 | Régénérer la clé secrète Supabase du projet hébergé (collée dans le chat), mettre à jour `apps/api/.env` | Vendeuse |
+| 2 | Révoquer la clé OpenAI de test à la fin de M3 | Vendeuse |

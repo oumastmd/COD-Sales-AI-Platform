@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+# Test-only OpenAI key, committed on purpose (see docs/00-project/pending-log.md)
+!apps/api/.env.openai-test
 
 # Node
 node_modules/
