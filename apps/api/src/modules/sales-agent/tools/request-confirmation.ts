@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { recapLeadPhrase } from '../checks/waiting-message.js';
 import { defineTool, type ToolDeps } from './tool-kit.js';
 import type { TurnState } from './turn-state.js';
 
@@ -13,6 +14,6 @@ export const requestConfirmation = (deps: ToolDeps, state: TurnState) =>
       if (!draft) return { ok: false, error: 'no_draft', next: "crée d'abord la commande avec upsert_order_draft" };
       if (draft.missing.length > 0) return { ok: false, error: 'incomplete', missing: draft.missing, next: 'demande la prochaine information manquante' };
       state.recap = await deps.orders.recapFor(deps.database.db, draft, question.trim(), state.shopId);
-      return { ok: true, recapQueued: true, totalDh: draft.totalDh, next: 'écris au plus une courte phrase ; le récapitulatif et sa question partent automatiquement' };
+      return { ok: true, recapQueued: true, totalDh: draft.totalDh, next: `réponds exactement par cette phrase, sans rien changer : « ${recapLeadPhrase(state.context.customerTexts, state.context.conversation.language)} » ; le récapitulatif et sa question partent automatiquement` };
     },
   );

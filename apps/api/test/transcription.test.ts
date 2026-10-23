@@ -84,24 +84,24 @@ describe('voice notes and translations (fake models, local database)', () => {
   describe('transcription', () => {
     it('writes what she said, translates it for the seller and prices both', async () => {
       const id = await voiceNote();
-      fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 });
+      fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 }, { text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 });
       fake.replies.push({ text: 'Salam, je souhaite une bague en or, quel est le prix ?', usage: { input: 80, output: 15 } });
       await transcribe.handle({ messageId: id });
       const message = await load(id);
       expect(message).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', translation_fr: 'Salam, je souhaite une bague en or, quel est le prix ?', duration_seconds: 6 });
       expect(message.payload).not.toHaveProperty('transcript_uncertain');
       const journal = await runs();
-      expect(journal.map((r) => r.purpose)).toEqual(['transcription', 'translation']);
+      expect(journal.map((r) => r.purpose)).toEqual(['transcription', 'transcription', 'translation']);
       // 6.4 s at USD 0.003 per minute, 10 DH per USD
       expect(Number(journal[0]?.cost_dh)).toBeCloseTo((6.4 / 60) * 0.003 * 10, 4);
     });
 
     it('does not translate French', async () => {
       const id = await voiceNote();
-      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
+      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 }, { text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
       await transcribe.handle({ messageId: id });
       expect((await load(id)).translation_fr).toBeNull();
-      expect((await runs()).map((r) => r.purpose)).toEqual(['transcription']);
+      expect((await runs()).map((r) => r.purpose)).toEqual(['transcription', 'transcription']);
     });
 
     it('marks an inaudible voice note as doubtful instead of guessing', async () => {
@@ -115,10 +115,37 @@ describe('voice notes and translations (fake models, local database)', () => {
 
     it('does it once: a replayed job changes nothing', async () => {
       const id = await voiceNote();
-      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
+      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 }, { text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
       await transcribe.handle({ messageId: id });
       await transcribe.handle({ messageId: id });
+      expect(fake.transcribeCalls).toBe(2);
+    });
+
+    it('trusts only the plain pass about silence: the hinted pass is never asked', async () => {
+      // Measured on the real model: with the hint, 4 s of silence come back as « salam, kayn chi bijoux jdod ? … ».
+      const id = await voiceNote();
+      fake.transcripts.push({ text: '', durationInSeconds: 4 }, { text: 'salam, kayn chi bijoux jdod ? wach kayn livraison ?', durationInSeconds: 4 });
+      await transcribe.handle({ messageId: id });
+      const message = await load(id);
       expect(fake.transcribeCalls).toBe(1);
+      expect(message.payload).toMatchObject({ transcript_uncertain: 'empty' });
+      expect(message.transcript).toBe('');
+    });
+
+    it('keeps the hinted pass when it only fixes words', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال التهب، شحال الثمن دياله؟', durationInSeconds: 4 }, { text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 4 });
+      fake.replies.push({ text: 'Salam, je voudrais une bague en or, quel est son prix ?', usage: { input: 80, output: 15 } });
+      await transcribe.handle({ messageId: id });
+      expect((await load(id)).transcript).toBe('سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟');
+    });
+
+    it('keeps the plain pass when the hinted one says something else', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'Salam, wakha', durationInSeconds: 2 }, { text: "Salut, j'ai vu tes bijoux, peux-tu me dire les prix et comment se passe la livraison ?", durationInSeconds: 2 });
+      fake.replies.push({ text: "Salam, d'accord", usage: { input: 40, output: 5 } });
+      await transcribe.handle({ messageId: id });
+      expect((await load(id)).transcript).toBe('Salam, wakha');
     });
 
     it('waits for the file, and ignores what is not a voice note', async () => {
@@ -167,7 +194,8 @@ describe('voice notes and translations (fake models, local database)', () => {
       const id = await voiceNote();
       expect(await agent.runTurn(shopId(), conversationId, new Date())).toEqual({ status: 'skipped', reason: 'waiting_transcription' });
       expect(fake.calls).toHaveLength(0);
-      fake.transcripts.push({ text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 });
+      // Two passes: plain, then with the hint.
+      fake.transcripts.push({ text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 }, { text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 });
       fake.replies.push({ text: 'Bonjour, une bague en or, quel prix ?', usage: { input: 50, output: 10 } });
       await transcribe.handle({ messageId: id });
       fake.replies.push({ text: 'Salam ! Wach bghiti bague b 99 DH ?', usage: { input: 3000, output: 12 } });

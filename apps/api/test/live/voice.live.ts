@@ -1,5 +1,4 @@
-import { createOpenAI } from '@ai-sdk/openai';
-import { generateSpeech } from 'ai';
+import { readFile } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AiService } from '../../src/modules/ai/ai.service.js';
 import { assessTranscript } from '../../src/modules/transcription/transcript-quality.js';
@@ -15,11 +14,12 @@ describe('real OpenAI: a voice note in darija', () => {
   afterAll(async () => backend.stop());
 
   it('is transcribed, trusted, and translated for the seller', async () => {
-    const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    // The voice note of the demo, spoken by the text-to-speech model (no real recording is needed).
-    const speech = await generateSpeech({ model: openai.speech('gpt-4o-mini-tts'), text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', voice: 'alloy', outputFormat: 'mp3' });
+    // The voice note of the demo (« سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟ »), spoken once by gpt-4o-mini-tts and kept as a
+    // fixture: the text-to-speech endpoint sometimes takes minutes, which made this test fail for the wrong reason.
+    const audio = await readFile(new URL('./fixtures/voice-darija.mp3', import.meta.url));
     const ctx = { shopId: backend.shop.shopId, sandbox: true };
-    const heard = await backend.get(AiService).transcribe(ctx, Buffer.from(speech.audio.uint8Array), { hint: 'Message vocal WhatsApp en darija marocaine, parfois mélangée avec du français. Bijoux, prix, livraison, commande.' });
+    // The first pass of the transcription job: without the hint (the hint is only used to fix words afterwards).
+    const heard = await backend.get(AiService).transcribe(ctx, audio);
     console.log('transcript:', heard.value.text, '| seconds:', heard.value.durationSeconds);
     expect(scriptOf(heard.value.text)).toBe('arabic');
     expect(assessTranscript(heard.value.text, heard.value.durationSeconds).uncertain).toBe(false);

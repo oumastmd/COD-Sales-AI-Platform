@@ -20,12 +20,15 @@ describe('real OpenAI: the AI foundations', () => {
   });
 
   it('reports cached tokens when the start of the prompt repeats (cache needs 1024+ tokens)', async () => {
-    const fixed = Array.from({ length: 120 }, (_, i) => `Bijou ${i}: bague plaquée, taille 54, prix ${100 + i} DH, en stock.`).join('\n');
+    // A fresh marker each run: OpenAI's server-side cache survives several minutes, so a fixed text would already be
+    // cached by an earlier run and make the first call misleadingly cheap.
+    const marker = `lot ${Date.now()}`;
+    const fixed = Array.from({ length: 120 }, (_, i) => `Bijou ${i} (${marker}): bague plaquée, taille 54, prix ${100 + i} DH, en stock.`).join('\n');
     const ask = () => ai.generateText({ shopId: backend.shop.shopId, sandbox: true }, { system: `Catalogue:\n${fixed}`, prompt: 'Combien de bijoux ? Réponds par un nombre.' });
     const first = await ask();
     await new Promise((resolve) => setTimeout(resolve, 2000));
     const second = await ask();
-    console.log('prompt tokens', first.usage.inputTokens, '→ cached on the second call', second.usage.cachedInputTokens);
+    console.log('prompt tokens', first.usage.inputTokens, '→ cached on the second call', second.usage.cachedInputTokens, '| cost', first.costDh, '→', second.costDh);
     expect(first.usage.inputTokens).toBeGreaterThan(1024);
     expect(second.usage.cachedInputTokens).toBeGreaterThan(0);
     expect(second.costDh).toBeLessThan(first.costDh);

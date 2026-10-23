@@ -9,7 +9,7 @@ import { BudgetExceededError } from '../ai/ai-pricing.js';
 import { AiService } from '../ai/ai.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
 import { TRANSCRIBE_FAILED_QUEUE, TRANSCRIBE_QUEUE, TRANSLATE_MESSAGE_QUEUE } from './queues.js';
-import { assessTranscript } from './transcript-quality.js';
+import { assessTranscript, sameTranscript } from './transcript-quality.js';
 import { needsFrenchTranslation, TranslationService } from './translation.service.js';
 
 interface MessageJob {
@@ -62,9 +62,16 @@ export class TranscribeHandler implements JobHandler<MessageJob>, OnModuleInit {
 
     try {
       const audio = await this.storage.download(message.media_path);
-      const heard = await this.ai.transcribe(context, audio, { hint: HINT });
-      const text = heard.value.text.trim().slice(0, 4096);
+      // First without the hint: on silence the hinted model writes a plausible customer message out of the hint itself
+      // (measured on the real model), so only the plain pass may say whether she said anything.
+      const heard = await this.ai.transcribe(context, audio);
+      let text = heard.value.text.trim().slice(0, 4096);
       const assessment = assessTranscript(text, heard.value.durationSeconds);
+      if (!assessment.uncertain) {
+        // Then with it, for darija words and product names; kept only when it says the same thing as the plain pass.
+        const hinted = (await this.ai.transcribe(context, audio, { hint: HINT })).value.text.trim().slice(0, 4096);
+        if (hinted && sameTranscript(text, hinted)) text = hinted;
+      }
       const translation = !assessment.uncertain && needsFrenchTranslation(text) ? await this.translation.toFrench(context, text) : null;
       const seconds = heard.value.durationSeconds ? Math.round(heard.value.durationSeconds) : null;
       await this.database.db

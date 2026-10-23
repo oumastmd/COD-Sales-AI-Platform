@@ -68,6 +68,23 @@ export function sameLanguage(customerTexts: string[], reply: string): LanguageVe
   return { ok: true };
 }
 
+const LANGUAGE_NAMES: Record<'darija_arabic' | LatinLanguage, string> = {
+  darija_latin: 'en darija marocaine écrite en lettres latines (comme « iyeh, mzyan, ghadi nconfirmi lik »)',
+  darija_arabic: 'en darija écrite en lettres arabes',
+  french: 'en français',
+  english: 'en anglais',
+};
+
+/**
+ * The language the reply must be in, said plainly for the model (« en darija marocaine écrite en lettres latines »): her last
+ * message first, since she may switch; null when her words do not tell.
+ */
+export function replyLanguageFor(customerTexts: string[]): string | null {
+  const last = customerTexts.at(-1);
+  const language = (last ? conversationLanguageOf([last]) : null) ?? conversationLanguageOf(customerTexts);
+  return language ? LANGUAGE_NAMES[language] : null;
+}
+
 /** The language to remember for the conversation (`conversations.language`), or null when the customer's words do not tell. */
 export function conversationLanguageOf(customerTexts: string[]): 'darija_arabic' | LatinLanguage | null {
   const text = customerTexts.join('\n');

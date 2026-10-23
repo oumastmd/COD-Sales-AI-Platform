@@ -98,7 +98,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
     expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Salam ! Bague Soleil b 99 DH.']);
     expect(result.messages[0].why).toContain('Montants vérifiés : catalogue et tableau des villes');
-    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1', inputTokens: 3000, cachedInputTokens: 2800 });
+    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1.2', inputTokens: 3000, cachedInputTokens: 2800 });
     expect(result.cost.dh).toBeGreaterThan(0);
   });
 
@@ -125,7 +125,8 @@ describe('the sandbox (fake model, local database and Auth)', () => {
   });
 
   it('4. a voice note in darija', async () => {
-    fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 6 });
+    // Two passes: plain, then with the hint.
+      fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 6 }, { text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 6 });
     fake.replies.push({ text: 'مرحبا ! خاتم الشمس ب 99 درهم.', usage: { input: 3000, output: 14 } });
     const response = await post('/sandbox/voice', tokens.owner, { shopId: shop.shopId, mimeType: 'audio/ogg; codecs=opus', audioBase64: Buffer.alloc(9000, 7).toString('base64') });
     expect(response.statusCode).toBe(200);

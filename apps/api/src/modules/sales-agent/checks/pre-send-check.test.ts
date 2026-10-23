@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allowedAmounts, pricesIn } from './amounts.js';
-import { latinLanguageOf, scriptOf } from '../../../text/language.js';
+import { latinLanguageOf, sameLanguage, scriptOf } from '../../../text/language.js';
+import { fixedPhraseLanguage, orderThanksPhrase, recapLeadPhrase } from './waiting-message.js';
 import { preSendCheck, type CheckInput } from './pre-send-check.js';
 
 const input = (text: string, overrides: Partial<CheckInput> = {}): CheckInput => ({
@@ -118,5 +119,23 @@ describe('the check before sending', () => {
     expect(report.failures.map((f) => f.rule)).toEqual(['banned_phrase', 'amount']);
     expect(report.failures[0]).toMatchObject({ phrase: 'or massif' });
     expect(report.failures[1]?.detail).toContain('129');
+  });
+});
+
+describe('the fixed phrases of the order', () => {
+  const darija = ['smiyti Khadija, ana f agadir', 'iyeh, confirmi'];
+  it('are in her language and script, and pass the language check', () => {
+    for (const [texts, fallback] of [[darija, 'french'], [['سلام، بغيت خاتم'], 'french'], [['Bonjour, je voudrais une bague'], 'darija_latin'], [['Hello, how much is the ring?'], 'french']] as const) {
+      for (const phrase of [recapLeadPhrase([...texts], fallback), orderThanksPhrase([...texts], fallback)]) {
+        expect(sameLanguage([...texts], phrase).ok, phrase).toBe(true);
+      }
+    }
+  });
+  it('follow her last message when she switches from French to darija', () => {
+    expect(fixedPhraseLanguage(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'], 'french')).toBe('darija_latin');
+  });
+  it('say what they are for', () => {
+    expect(recapLeadPhrase(darija, 'french')).toMatch(/recap/i);
+    expect(orderThanksPhrase(darija, 'french')).toMatch(/choukran/i);
   });
 });

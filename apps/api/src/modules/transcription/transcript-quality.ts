@@ -1,3 +1,5 @@
+import { editDistance, normalizeText } from '../../text/normalize.js';
+
 export interface TranscriptAssessment {
   uncertain: boolean;
   reason?: 'empty' | 'too_short' | 'sparse' | 'repetitive' | 'known_noise';
@@ -24,6 +26,18 @@ const KNOWN_NOISE = [
  * write. Doubtful means: nothing (or almost) was heard, far too few words for the length of the audio, the same word over
  * and over, or a phrase the model makes up on silence.
  */
+/**
+ * Do two transcripts of the same voice note say the same thing? The hinted pass may fix a word (« التهب » → « الذهب »), but on
+ * a near-silent note it writes a whole customer message out of the hint itself: then it is not the same thing at all.
+ */
+export function sameTranscript(plain: string, hinted: string, minSimilarity = 0.6): boolean {
+  const a = normalizeText(plain);
+  const b = normalizeText(hinted);
+  const longest = Math.max(a.length, b.length);
+  if (longest === 0) return true;
+  return 1 - editDistance(a, b) / longest >= minSimilarity;
+}
+
 export function assessTranscript(text: string, durationSeconds: number | undefined): TranscriptAssessment {
   const trimmed = text.trim();
   const letters = (trimmed.match(/\p{L}/gu) ?? []).length;

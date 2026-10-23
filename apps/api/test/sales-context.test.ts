@@ -24,7 +24,7 @@ describe('prompt context on the demo data', () => {
 
   it('puts the right data in the fixed part', async () => {
     const { system, promptVersion } = await context.build(db(), DEMO_SHOP, KHADIJA, { now: NOON });
-    expect(promptVersion).toBe('v1');
+    expect(promptVersion).toBe('v1.2');
     expect(system).toContain('Tu es l\'assistante de vente');
     expect(system).toContain('Parure Lune');
     expect(system).toContain('- Agadir : 19 DH · 24 h');

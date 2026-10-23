@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { orderThanksPhrase } from '../checks/waiting-message.js';
 import { defineTool, type ToolDeps } from './tool-kit.js';
 import type { TurnState } from './turn-state.js';
 
@@ -22,6 +23,6 @@ export const confirmOrder = (deps: ToolDeps, state: TurnState) =>
         return { ...result, next: next['reason' in result ? result.reason : result.error] };
       }
       state.submittedOrder = { number: result.order.number };
-      return { ok: true, orderNumber: result.order.number, status: 'to_validate', next: 'remercie-la et dis que la boutique la contactera pour confirmer la livraison' };
+      return { ok: true, orderNumber: result.order.number, status: 'to_validate', next: `réponds exactement par cette phrase, sans rien changer : « ${orderThanksPhrase(state.context.customerTexts, state.context.conversation.language)} »` };
     },
   );

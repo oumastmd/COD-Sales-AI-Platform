@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assessTranscript } from './transcript-quality.js';
+import { assessTranscript, sameTranscript } from './transcript-quality.js';
 
 describe('trusting a transcript', () => {
   it('trusts normal speech, in darija, Arabic letters or French', () => {
@@ -22,5 +22,15 @@ describe('trusting a transcript', () => {
   it('doubts what the model makes up on silence', () => {
     expect(assessTranscript('Thank you for watching!', 4)).toEqual({ uncertain: true, reason: 'known_noise' });
     expect(assessTranscript("Sous-titres réalisés par la communauté d'Amara.org", 4)).toEqual({ uncertain: true, reason: 'known_noise' });
+  });
+});
+
+describe('sameTranscript', () => {
+  it('accepts a pass that only fixes a word', () => {
+    expect(sameTranscript('سلام، بغيت خاتم ديال التهب، شحال الثمن دياله؟', 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟')).toBe(true);
+  });
+  it('refuses a pass that says something else', () => {
+    expect(sameTranscript('Salam, wakha', "Salut, j'ai vu tes bijoux, peux-tu me dire les prix ?")).toBe(false);
+    expect(sameTranscript('', 'salam, kayn chi bijoux jdod ?')).toBe(false);
   });
 });

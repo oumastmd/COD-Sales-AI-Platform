@@ -95,7 +95,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
 | 5 | **M2 — Backend** : étapes 0 à 8 faites, testées (117 tests backend, 134 tests de base) et **fusionnées dans `develop` et `main`** ; **étape 9 reportée** (numéro de test Meta bloqué par l'ancien portfolio ToyFlow, voir [pending-log.md](pending-log.md)) | Claude | M2 |
 | 6 | ~~Créer l'application Meta~~ faite le 23/10 (app et portfolio « COD Agent ») ; reste le numéro de test, voir [pending-log.md](pending-log.md) | Vendeur (guidé) | M2 |
-| 7 | **M3 — Agent de vente IA** : plan prêt ([m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md)), branche `feat/m3-ai-agent` ; **étapes 0 à 5 faites** (… contrôle avant envoi, envoi et « Pourquoi cette réponse ? ») ; étape 6 (vocaux) faite ; étape 7 (réponses apprises) faite ; étape 8 (bac à sable) faite ; étape 9 (le Patron observe) faite. **M3 terminé** (307 tests backend, 158 tests de base, 7 scénarios d'essai en direct) ; à faire par la vendeuse : fusion dans `develop` et `main`, révoquer la clé OpenAI de test | Claude | M3 |
+| 7 | **M3 — Agent de vente IA** : **terminé, vérifié et fusionné** dans `develop` et `main` ([m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md)). 3 problèmes trouvés avec le vrai modèle OpenAI et corrigés (vocal silencieux, phrases recopiées en français, test de cache instable) ; 319 tests backend, 158 tests de base, 14 tests en direct, tous relancés et au vert | Claude | M3 |
 
 ### Ensuite (dans l'ordre)
 

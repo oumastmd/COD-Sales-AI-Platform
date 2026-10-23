@@ -5,6 +5,7 @@ import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
 import { DatabaseService } from '../../database/database.service.js';
 import { EventsService } from '../../events/events.service.js';
+import { replyLanguageFor } from '../../text/language.js';
 import type { ModelMessage } from 'ai';
 import { addUsage, BudgetExceededError, type AiUsage } from '../ai/ai-pricing.js';
 import { AiService } from '../ai/ai.service.js';
@@ -147,10 +148,12 @@ export class SalesAgentService {
       if (failures.length > 0) {
         // One more try, told why the first was refused.
         const reasons = failures.map((f) => f.detail).join(' ; ');
+        // Named, not « dans sa langue »: told only that, the model kept answering in French (seen with the real model).
+        const language = replyLanguageFor(context.customerTexts) ?? 'dans sa langue et son écriture';
         const second = await this.generate(shopId, conversationId, sandbox, context, state, [
           ...context.messages,
           { role: 'assistant', content: first.text || '(réponse vide)' },
-          { role: 'user', content: `[Contrôle automatique, ce n'est pas la cliente] Ta réponse a été refusée : ${reasons}. Écris UNE réponse corrigée pour la cliente, dans sa langue et son écriture, sans parler de ce contrôle.` },
+          { role: 'user', content: `[Contrôle automatique, ce n'est pas la cliente] Ta réponse a été refusée : ${reasons}. Écris UNE réponse corrigée pour la cliente, ${language}, sans parler de ce contrôle.` },
         ]);
         usage = addUsage(usage, second.usage);
         costDh += second.costDh;

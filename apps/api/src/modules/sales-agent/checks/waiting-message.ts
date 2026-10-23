@@ -8,15 +8,46 @@ const WAITING: Record<ConversationLanguage, string> = {
   english: "One moment please, I'm checking and will get back to you.",
 };
 
+/** The language a fixed phrase is written in: her own words decide; the language the conversation was last known to be in is the fallback. */
+export function fixedPhraseLanguage(customerTexts: string[], fallback: ConversationLanguage): ConversationLanguage {
+  const text = customerTexts.join('\n');
+  if (scriptOf(text) === 'arabic') return 'darija_arabic';
+  const last = customerTexts.at(-1);
+  const latin = (last ? latinLanguageOf(last) : null) ?? latinLanguageOf(text);
+  return latin ?? (fallback === 'darija_arabic' ? 'french' : fallback);
+}
+
 /**
  * The message a customer gets when the agent cannot answer (a reply the check refused twice): written in advance, in her
- * language and script, so nothing unchecked reaches her and no AI call is needed. Her own words decide; the language the
- * conversation was last known to be in is the fallback.
+ * language and script, so nothing unchecked reaches her and no AI call is needed.
  */
 export function waitingMessage(customerTexts: string[], fallback: ConversationLanguage): string {
-  const text = customerTexts.join('\n');
-  if (scriptOf(text) === 'arabic') return WAITING.darija_arabic;
-  const latin = latinLanguageOf(text);
-  const language = latin ?? (fallback === 'darija_arabic' ? 'french' : fallback);
-  return WAITING[language];
+  return WAITING[fixedPhraseLanguage(customerTexts, fallback)];
+}
+
+const RECAP_LEAD: Record<ConversationLanguage, string> = {
+  darija_arabic: 'هاك الملخص ديال الطلب ديالك، شوفي من فضلك.',
+  darija_latin: "Hak l'recap dyal tlabek, chouf afak.",
+  french: 'Voici le récapitulatif de votre commande.',
+  english: 'Here is the summary of your order.',
+};
+
+const ORDER_THANKS: Record<ConversationLanguage, string> = {
+  darija_arabic: 'شكرا بزاف! الطلب ديالك تسجل، والبوتيك غادي تتصل بيك باش تأكد التوصيل.',
+  darija_latin: "Choukran bzaf ! Tlabek tsjjel, l'boutique ghadi tcontactik bach t'confirmi l'livraison.",
+  french: 'Merci beaucoup ! Votre commande est enregistrée, la boutique vous contactera pour confirmer la livraison.',
+  english: 'Thank you so much! Your order is registered, the shop will contact you to confirm the delivery.',
+};
+
+/**
+ * Two moments where the model kept copying a French instruction into a darija answer (seen with the real model): the sentence
+ * that introduces the order summary, and the thanks once the order is sent. Both are written in advance in her language and
+ * script; the tool hands the model the sentence to use as it is.
+ */
+export function recapLeadPhrase(customerTexts: string[], fallback: ConversationLanguage): string {
+  return RECAP_LEAD[fixedPhraseLanguage(customerTexts, fallback)];
+}
+
+export function orderThanksPhrase(customerTexts: string[], fallback: ConversationLanguage): string {
+  return ORDER_THANKS[fixedPhraseLanguage(customerTexts, fallback)];
 }
