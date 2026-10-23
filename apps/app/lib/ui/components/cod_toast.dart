@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/app_state.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import 'cod_icon.dart';
@@ -65,13 +66,15 @@ class CodToastHost extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final toast = ref.watch(codToastProvider);
     final desktop = context.isDesktop;
+    // Above the demo bar while it is on screen (`.demo-on .toast`).
+    final demo = ref.watch(demoBarVisibleProvider);
     return Stack(
       children: [
         child,
         PositionedDirectional(
           start: desktop ? null : CodSpace.space4,
           end: desktop ? CodSpace.space8 : CodSpace.space4,
-          bottom: desktop ? CodSpace.space8 : _mobileBottom,
+          bottom: demo ? (desktop ? 120 : 150) : (desktop ? CodSpace.space8 : _mobileBottom),
           width: desktop ? CodProto.toastDesktopW : null,
           // The host sits above the navigator, outside any Material: without it, text gets the debug underline.
           child: Material(

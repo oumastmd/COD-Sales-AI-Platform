@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../core/formats.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
@@ -52,7 +53,7 @@ class HomeActivitySection extends ConsumerWidget {
                   leading: CodIconAvatar(icon: style.icon, fg: style.tone.fg, bg: style.tone.bg),
                   semanticLabel: '$text, ${hhmm(activity.at)}',
                   trailing: Text(
-                    hhmm(activity.at),
+                    context.ltr(hhmm(activity.at)),
                     style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
                   ),
                   child: CodAutoText(text, style: CodText.bodySm.copyWith(color: c.text)),

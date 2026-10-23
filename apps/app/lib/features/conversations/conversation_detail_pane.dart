@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/bidi.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/customer.dart';
 import '../../data/providers.dart';
@@ -124,7 +125,7 @@ class _Header extends ConsumerWidget {
                   ),
                 ),
                 Text(
-                  '${customer.city} · ${customer.phone}',
+                  context.ltr('${customer.city} · ${customer.phone}'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),

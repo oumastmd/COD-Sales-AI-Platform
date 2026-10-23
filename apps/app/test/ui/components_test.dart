@@ -1,3 +1,4 @@
+import 'package:cod_sales_app/theme/cod_tokens.dart';
 import 'package:cod_sales_app/ui/components/cod_badge.dart';
 import 'package:cod_sales_app/ui/components/cod_button.dart';
 import 'package:cod_sales_app/ui/components/cod_chip.dart';
@@ -119,6 +120,88 @@ void main() {
     expect(find.text('9 / 600'), findsOneWidget);
   });
 
+  group('CodTextField text', () {
+    testWidgets('a single line is as high as asked: 48 px, or 44 px for the fee of a city', (tester) async {
+      await pumpCod(
+        tester,
+        const Column(children: [
+          CodTextField(semanticLabel: 'Nom', initialValue: 'Agadir'),
+          CodTextField(semanticLabel: 'Tarif', initialValue: '19', height: 44),
+        ]),
+      );
+      expect(tester.getSize(find.byType(AnimatedContainer).first).height, 48);
+      expect(tester.getSize(find.byType(AnimatedContainer).last).height, 44);
+    });
+
+    testWidgets('the placeholder shows while the field is empty and goes with the first letter', (tester) async {
+      await pumpCod(tester, const CodTextField(semanticLabel: 'Nouvelle phrase interdite', placeholder: 'Ex. ne noircit jamais'));
+      expect(find.text('Ex. ne noircit jamais'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'a');
+      await tester.pump();
+      expect(find.text('Ex. ne noircit jamais'), findsNothing);
+      await tester.enterText(find.byType(TextField), '');
+      await tester.pump();
+      expect(find.text('Ex. ne noircit jamais'), findsOneWidget);
+    });
+
+    testWidgets('the counter groups thousands and the text stops at the limit', (tester) async {
+      await pumpCod(tester, const SingleChildScrollView(child: CodTextField(semanticLabel: 'Fiche', multiline: true, maxLength: 1000, height: 168)));
+      expect(find.text(fr('0 / 1 000')), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'a' * 1200);
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text.length, 1000);
+      expect(find.text(fr('1 000 / 1 000')), findsOneWidget);
+      expect(tester.getSize(find.byType(AnimatedContainer)).height, greaterThanOrEqualTo(168));
+    });
+
+    testWidgets('a tap in the empty part of a tall field puts the cursor in it', (tester) async {
+      await pumpCod(tester, const CodTextField(semanticLabel: 'Fiche', multiline: true, height: 168, initialValue: 'Plaqué or'));
+      final box = tester.getRect(find.byType(AnimatedContainer));
+      await tester.tapAt(Offset(box.center.dx, box.bottom - 10));
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus, isTrue);
+    });
+  });
+
+  testWidgets('CodButton without its label is the icon alone, 40 px wide when small, and still says what it does', (tester) async {
+    final semantics = tester.ensureSemantics();
+    var taps = 0;
+    await pumpCod(
+      tester,
+      Center(
+        child: CodButton(
+          label: 'Supprimer',
+          icon: CodIcons.trash,
+          showLabel: false,
+          variant: CodButtonVariant.dangerGhost,
+          size: CodButtonSize.small,
+          onPressed: () => taps++,
+        ),
+      ),
+    );
+    expect(find.text('Supprimer'), findsNothing);
+    expect(tester.getSize(find.byType(CodButton)), const Size(40, 44));
+    await tester.tap(find.bySemanticsLabel('Supprimer'));
+    expect(taps, 1);
+    semantics.dispose();
+  });
+
+  testWidgets('CodChip can be red, for what must never be said', (tester) async {
+    await pumpCod(
+      tester,
+      Wrap(children: [
+        CodChip(label: 'or massif', onTap: null, danger: true, onRemove: () {}, removeLabel: 'Retirer or massif'),
+        const CodChip(label: 'casa', onTap: null),
+      ]),
+    );
+    BoxDecoration decoration(String label) => tester
+        .widget<Container>(find.descendant(of: find.widgetWithText(CodChip, label), matching: find.byType(Container)).first)
+        .decoration! as BoxDecoration;
+    final danger = tester.element(find.byType(CodChip).first).cod.danger;
+    expect((decoration('or massif').border! as Border).top.color, danger);
+    expect((decoration('casa').border! as Border).top.color, isNot(danger));
+  });
+
   testWidgets('directional icons are mirrored in right-to-left layouts', (tester) async {
     await pumpCod(
       tester,
@@ -127,6 +210,16 @@ void main() {
     );
     expect(find.descendant(of: find.byType(CodIcon).first, matching: find.byType(Transform)), findsOneWidget);
     expect(find.descendant(of: find.byType(CodIcon).last, matching: find.byType(Transform)), findsNothing);
+  });
+
+  testWidgets('the send plane is mirrored only where the prototype mirrors it', (tester) async {
+    await pumpCod(
+      tester,
+      const Row(children: [CodIcon(CodIcons.send), CodIcon(CodIcons.send, mirror: true)]),
+      direction: TextDirection.rtl,
+    );
+    expect(find.descendant(of: find.byType(CodIcon).first, matching: find.byType(Transform)), findsNothing);
+    expect(find.descendant(of: find.byType(CodIcon).last, matching: find.byType(Transform)), findsOneWidget);
   });
 
   group('CodToastController', () {

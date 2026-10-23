@@ -8,12 +8,13 @@ import '../../app/screens.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
+import '../demo/demo_host.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_section_header.dart';
-import '../../ui/components/cod_toast.dart';
 
 /// Greeting with the date, the demo shortcut and the notification bell.
 class HomeHeader extends ConsumerWidget {
@@ -27,10 +28,9 @@ class HomeHeader extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final desktop = context.isDesktop;
     final night = ref.watch(simulatedNightProvider);
-    final locale = Localizations.localeOf(context).toString();
     // Simulated night is Thursday 22 October, 01:12; the app clock stays on the evening.
     final moment = night ? DateTime.utc(referenceNow.year, referenceNow.month, referenceNow.day + 1, 1, 12) : ref.watch(clockProvider);
-    final date = DateFormat.MMMMEEEEd(locale).format(moment);
+    final date = DateFormat.MMMMEEEEd(textLocale).format(moment);
     final label = l.homeDate('${date.substring(0, 1).toUpperCase()}${date.substring(1)}', hhmm(moment));
     return Container(
       padding: EdgeInsetsDirectional.fromSTEB(
@@ -51,7 +51,7 @@ class HomeHeader extends ConsumerWidget {
                 const SizedBox(height: CodSpace.space1),
                 Semantics(
                   header: true,
-                  child: Text(l.homeGreeting, style: (desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
+                  child: Text(l.homeGreeting, style: context.display(desktop ? CodText.displayLg : CodText.displaySm).copyWith(color: c.text)),
                 ),
               ],
             ),
@@ -59,7 +59,7 @@ class HomeHeader extends ConsumerWidget {
           CodIconButton(
             icon: CodIcons.playCircle,
             semanticLabel: l.homeDemoLabel,
-            onPressed: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon)),
+            onPressed: () => startDemo(ref),
           ),
           CodIconButton(
             icon: CodIcons.bell,

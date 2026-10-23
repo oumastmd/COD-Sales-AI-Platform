@@ -4,6 +4,7 @@ import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_button.dart';
@@ -50,7 +51,7 @@ class OutsidePlaceholderScreen extends StatelessWidget {
                   children: [
                     Semantics(
                       header: true,
-                      child: Text(screen.label(l), style: CodText.titleLg.copyWith(color: c.text)),
+                      child: Text(screen.label(l), style: context.display(CodText.titleLg).copyWith(color: c.text)),
                     ),
                     const SizedBox(height: CodSpace.space2),
                     Text(l.screenComingSoon, style: CodText.bodySm.copyWith(color: c.textMuted)),

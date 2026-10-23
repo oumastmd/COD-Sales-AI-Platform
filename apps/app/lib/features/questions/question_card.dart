@@ -132,14 +132,15 @@ class _CustomerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    return Row(
+    return LayoutBuilder(builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      return Row(
       children: [
         customer == null
             ? const CodAvatar.neutral(initials: 'BS')
             : CodAvatar(initials: customer!.initials, tone: avatarTone(customer!.avatarHue)),
         const SizedBox(width: CodSpace.space3),
         Expanded(
-          flex: 3,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -148,10 +149,10 @@ class _CustomerRow extends StatelessWidget {
             ],
           ),
         ),
+        // The name takes what is left (`grow`); the button keeps its width, within 60 % of the row so a wide font cannot push the name out.
         if (onOpenConversation != null)
-          // At most 2/5 of the row, so a long label shortens instead of pushing the name out.
-          Flexible(
-            flex: 2,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: width * 0.6),
             child: CodButton(
               label: l.questionSeeConversation,
               size: CodButtonSize.small,
@@ -161,6 +162,7 @@ class _CustomerRow extends StatelessWidget {
           ),
       ],
     );
+    });
   }
 }
 

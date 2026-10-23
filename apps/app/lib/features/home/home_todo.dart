@@ -3,13 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_card.dart';
+import '../../ui/components/cod_auto_text.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_icon_avatar.dart';
 import '../../ui/components/cod_pill.dart';
@@ -121,11 +124,11 @@ class _Tile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: CodSpace.space1),
-            Text('$count', style: CodText.kpi.copyWith(color: c.text)),
+            Text(context.ltr('$count'), style: CodText.kpi.copyWith(color: c.text)),
             const SizedBox(height: CodSpace.space1),
             Text(label, style: CodText.label.copyWith(color: c.text)),
             const SizedBox(height: CodSpace.space1),
-            Text(sub, style: CodText.caption.copyWith(color: c.textMuted)),
+            CodAutoText(sub, style: CodText.caption.copyWith(color: c.textMuted)),
           ],
         ),
       ),
@@ -157,7 +160,7 @@ class _HumanRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(l.homeHumanTitle(home.openRequests.length), style: CodText.label.copyWith(color: c.text)),
-                  Text(kinds, style: CodText.caption.copyWith(color: c.textMuted)),
+                  CodAutoText(kinds, style: CodText.caption.copyWith(color: c.textMuted)),
                 ],
               ),
             ),
@@ -210,7 +213,7 @@ class _NextQuestion extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: CodSpace.space3),
-          Text(
+          CodAutoText(
             '«$nbsp${question.question}$nbsp»',
             style: CodText.subheading.copyWith(color: c.text, fontWeight: FontWeight.w500, height: 22 / 16),
           ),
@@ -236,7 +239,7 @@ class _AllClear extends StatelessWidget {
         children: [
           const CodRingBubble(),
           const SizedBox(height: 10),
-          Text(l.homeAllClearTitle, textAlign: TextAlign.center, style: CodText.titleSm.copyWith(color: c.text)),
+          Text(l.homeAllClearTitle, textAlign: TextAlign.center, style: context.display(CodText.titleSm).copyWith(color: c.text)),
           const SizedBox(height: 10),
           Text(l.homeAllClearText, textAlign: TextAlign.center, style: CodText.bodySm.copyWith(color: c.textMuted)),
         ],

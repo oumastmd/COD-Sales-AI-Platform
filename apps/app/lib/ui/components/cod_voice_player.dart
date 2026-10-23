@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/bidi.dart';
 import '../../core/deterministic.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -70,7 +71,7 @@ class CodVoicePlayer extends StatelessWidget {
               ),
               const SizedBox(width: CodSpace.space2),
               Text(
-                durationLabel,
+                context.ltr(durationLabel),
                 style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ],

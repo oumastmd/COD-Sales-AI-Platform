@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/bidi.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
@@ -39,7 +40,7 @@ class CodOrderRecap extends StatelessWidget {
                 Expanded(child: Text(line.label, style: small)),
                 const SizedBox(width: CodSpace.space4),
                 Text(
-                  line.amount,
+                  context.ltr(line.amount),
                   style: small.copyWith(fontWeight: FontWeight.w600, fontFeatures: tabular),
                 ),
               ],
@@ -57,7 +58,7 @@ class CodOrderRecap extends StatelessWidget {
                   child: Text(l.recapTotal, style: CodText.label.copyWith(color: c.text)),
                 ),
                 Text(
-                  total,
+                  context.ltr(total),
                   style: CodText.heading.copyWith(color: c.text, fontFeatures: tabular, height: 24 / 18),
                 ),
               ],

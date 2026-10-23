@@ -64,7 +64,7 @@ extension HumanRequestKindLabel on HumanRequestKind {
 }
 
 extension AdLabels on Ad {
-  String networkLabel(AppLocalizations l) => switch (network) {
+  String networkLabel(AppLocalizations l, {AdNetwork? network}) => switch (network ?? this.network) {
     AdNetwork.instagram => l.adNetworkInstagram,
     AdNetwork.facebook => l.adNetworkFacebook,
   };
@@ -73,5 +73,17 @@ extension AdLabels on Ad {
     AdFormat.story => l.adFormatStory,
     AdFormat.reel => l.adFormatReel,
     AdFormat.post => l.adFormatPost,
+  };
+}
+
+extension ProductCategoryLabel on ProductCategory {
+  /// `Bague`
+  String label(AppLocalizations l) => switch (this) {
+    ProductCategory.ring => l.categoryRing,
+    ProductCategory.necklace => l.categoryNecklace,
+    ProductCategory.bracelet => l.categoryBracelet,
+    ProductCategory.bangle => l.categoryBangle,
+    ProductCategory.earrings => l.categoryEarrings,
+    ProductCategory.jewelrySet => l.categorySet,
   };
 }

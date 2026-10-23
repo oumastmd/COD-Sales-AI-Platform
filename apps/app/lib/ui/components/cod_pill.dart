@@ -7,7 +7,7 @@ import 'cod_icon.dart';
 /// Status or reason pill (`pill`): 24 px high, 6 px radius, any foreground/background pair
 /// (order statuses, reasons of a question, kinds of request).
 class CodPill extends StatelessWidget {
-  const CodPill({super.key, required this.label, required this.fg, required this.bg, this.icon, this.height = CodProto.pillH, this.iconSize = CodSize.iconSm});
+  const CodPill({super.key, required this.label, required this.fg, required this.bg, this.icon, this.height = CodProto.pillH, this.iconSize = CodSize.iconSm, this.fontSize});
 
   final String label;
   final Color fg;
@@ -15,6 +15,9 @@ class CodPill extends StatelessWidget {
   final CodIcons? icon;
   final double height;
   final double iconSize;
+
+  /// Smaller text for the cards of the orders board (11 px).
+  final double? fontSize;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -25,7 +28,9 @@ class CodPill extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (icon != null) ...[CodIcon(icon!, size: iconSize, color: fg), const SizedBox(width: CodSpace.space1)],
-        Text(label, maxLines: 1, style: CodText.labelSm.copyWith(letterSpacing: 0, color: fg)),
+        Flexible(
+          child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: CodText.labelSm.copyWith(letterSpacing: 0, color: fg, fontSize: fontSize)),
+        ),
       ],
     ),
   );

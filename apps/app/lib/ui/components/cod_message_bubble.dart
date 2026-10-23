@@ -10,7 +10,7 @@ enum CodMessageSide { incoming, ai, seller }
 /// Chat message (`msg`): sender line, bubble, delivery line, and anything that hangs under it (« Pourquoi cette réponse ? »).
 /// Incoming messages sit at the start and outgoing ones at the end; the bubble's tail corner follows the side.
 class CodMessageBubble extends StatelessWidget {
-  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below, this.compact = false});
+  const CodMessageBubble({super.key, required this.side, required this.child, this.who, this.meta, this.below, this.compact = false, this.maxWidthFactor});
 
   final CodMessageSide side;
   final Widget child;
@@ -22,6 +22,9 @@ class CodMessageBubble extends StatelessWidget {
 
   /// Small version for a conversation preview: 14 px text, up to 88 % of the width, no entrance animation.
   final bool compact;
+
+  /// Share of the available width the bubble may take, in place of the usual 84 % (62 % on desktop).
+  final double? maxWidthFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +45,8 @@ class CodMessageBubble extends StatelessWidget {
       builder: (context, constraints) => Align(
         alignment: incoming ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (compact ? 0.88 : (context.isDesktop ? 0.62 : 0.84))),
-          child: _MessageEnter(
+          constraints: BoxConstraints(maxWidth: constraints.maxWidth * (maxWidthFactor ?? (compact ? 0.88 : (context.isDesktop ? 0.62 : 0.84)))),
+          child: CodMessageEnter(
             enabled: !compact,
             child: Column(
               crossAxisAlignment: incoming ? CrossAxisAlignment.start : CrossAxisAlignment.end,
@@ -52,19 +55,23 @@ class CodMessageBubble extends StatelessWidget {
                 if (who != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: CodSpace.space1),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (side == CodMessageSide.ai) ...[const CodAvatar.ai(size: CodAvatarSize.tiny), const SizedBox(width: 6)],
-                        Flexible(
-                          child: Text(
-                            who!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: CodText.labelSm.copyWith(letterSpacing: 0, color: c.textMuted),
+                    // The line of the sender is 22 px high (`line-height` of `.who`), though its avatar is 18.
+                    child: SizedBox(
+                      height: 22,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (side == CodMessageSide.ai) ...[const CodAvatar.ai(size: CodAvatarSize.tiny), const SizedBox(width: 6)],
+                          Flexible(
+                            child: Text(
+                              who!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: CodText.labelSm.copyWith(letterSpacing: 0, color: c.textMuted),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 Container(
@@ -94,9 +101,9 @@ class CodMessageBubble extends StatelessWidget {
   }
 }
 
-/// A new message rises 10 px and fades in (`msgIn`, 320 ms); nothing moves when animations are reduced.
-class _MessageEnter extends StatelessWidget {
-  const _MessageEnter({required this.child, this.enabled = true});
+/// A new message, or a new line of the AI's log, rises 10 px and fades in (`msgIn`, 320 ms); nothing moves when animations are reduced.
+class CodMessageEnter extends StatelessWidget {
+  const CodMessageEnter({super.key, required this.child, this.enabled = true});
 
   final Widget child;
   final bool enabled;
@@ -122,10 +129,13 @@ class _MessageEnter extends StatelessWidget {
 
 /// Centred system line between messages (`ev`): « Arrivée par la pub… », « Vous avez pris la main… ».
 class CodSystemEvent extends StatelessWidget {
-  const CodSystemEvent({super.key, required this.text, required this.icon});
+  const CodSystemEvent({super.key, required this.text, required this.icon, this.color});
 
   final String text;
   final Widget icon;
+
+  /// Colour of the text in place of the muted one (a blocked reply is red).
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +155,7 @@ class CodSystemEvent extends StatelessWidget {
                 child: Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: CodText.caption.copyWith(color: c.textMuted),
+                  style: CodText.caption.copyWith(color: color ?? c.textMuted),
                 ),
               ),
             ],

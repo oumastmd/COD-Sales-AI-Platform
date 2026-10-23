@@ -57,7 +57,8 @@ class CodSegmented<T> extends StatelessWidget {
           duration: CodMotion.of(context, CodMotion.durationFast),
           constraints: const BoxConstraints(minHeight: CodProto.segButtonH),
           padding: const EdgeInsets.symmetric(horizontal: CodSpace.space2),
-          alignment: Alignment.center,
+          // The prototype's buttons inherit `text-align`: the labels start at the start of their segment, they are not centred.
+          alignment: AlignmentDirectional.centerStart,
           decoration: BoxDecoration(
             color: on ? c.surface : null,
             borderRadius: radius,
@@ -65,7 +66,7 @@ class CodSegmented<T> extends StatelessWidget {
           ),
           child: Text(
             s.label,
-            textAlign: TextAlign.center,
+            textAlign: TextAlign.start,
             style: CodText.bodySm.copyWith(fontWeight: FontWeight.w600, height: 16 / 13, color: on ? c.text : c.textMuted),
           ),
         ),

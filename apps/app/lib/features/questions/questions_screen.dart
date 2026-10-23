@@ -8,6 +8,7 @@ import '../../data/models/escalation.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_button.dart';
@@ -126,6 +127,7 @@ class _SendButton extends ConsumerWidget {
     return CodButton(
       label: addCity ? l.questionSendAddCity(question.city!) : l.questionSend,
       icon: CodIcons.send,
+      mirrorIcon: true,
       size: CodButtonSize.large,
       onPressed: () => sendAnswer(context, ref, question),
     );
@@ -148,7 +150,7 @@ class _EmptyState extends StatelessWidget {
           Text(
             l.questionsEmptyTitle,
             textAlign: TextAlign.center,
-            style: CodText.titleSm.copyWith(color: c.text),
+            style: context.display(CodText.titleSm).copyWith(color: c.text),
           ),
           const SizedBox(height: 10),
           Text(
@@ -187,7 +189,7 @@ class _ErrorState extends StatelessWidget {
           Text(
             l.questionsLoadError,
             textAlign: TextAlign.center,
-            style: CodText.titleSm.copyWith(color: c.text),
+            style: context.display(CodText.titleSm).copyWith(color: c.text),
           ),
           const SizedBox(height: 10),
           CodButton(label: l.actionRetry, variant: CodButtonVariant.outline, onPressed: onRetry),

@@ -1,8 +1,10 @@
+import 'package:cod_sales_app/app/app_state.dart';
 import 'package:cod_sales_app/data/models/escalation.dart';
 import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/repositories/escalation_repository.dart';
 import 'package:cod_sales_app/data/repositories/order_repository.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
@@ -94,6 +96,14 @@ void main() {
     expect(find.text('L’IA est en pause'), findsOneWidget);
     expect(find.text('Aucune réponse automatique. Vous répondez vous-même.'), findsOneWidget);
     expect(find.text('Réactiver'), findsNWidgets(2)); // the global banner and the card
+  });
+
+  testWidgets('in Arabic the date stays French, like the text it is written in', (tester) async {
+    final container = await pumpCodApp(tester);
+    container.read(localeProvider.notifier).set(const Locale('ar'));
+    await settle(tester);
+    expect(find.text('مساء الخير سلمى'), findsOneWidget);
+    expect(find.text('MERCREDI 21 OCTOBRE · 21:42'), findsOneWidget);
   });
 
   testWidgets('at night the card says the AI answers while the seller sleeps', (tester) async {

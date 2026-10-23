@@ -12,6 +12,8 @@ class CodCard extends StatelessWidget {
     this.onTap,
     this.padding = const EdgeInsets.all(CodSpace.space4),
     this.selected = false,
+    this.borderColor,
+    this.flat = false,
     this.semanticLabel,
   });
 
@@ -19,6 +21,12 @@ class CodCard extends StatelessWidget {
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
   final bool selected;
+
+  /// Border colour in place of `border` (the featured pack has an `accent` one).
+  final Color? borderColor;
+
+  /// No shadow (`box-shadow: none` on the tiles of « Coûts » and « Statistiques »).
+  final bool flat;
   final String? semanticLabel;
 
   @override
@@ -33,10 +41,10 @@ class CodCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: radius,
-          border: Border.all(color: selected ? c.brandSecondary : c.border),
+          border: Border.all(color: selected ? c.brandSecondary : (borderColor ?? c.border)),
           boxShadow: [
             if (selected) BoxShadow(color: c.brandSecondary, spreadRadius: 1),
-            ...hovered ? CodShadows.level2(b) : CodShadows.level1(b),
+            if (!flat) ...hovered ? CodShadows.level2(b) : CodShadows.level1(b),
           ],
         ),
         child: child,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/clock.dart';
 import 'mock/mock_catalog_repository.dart';
 import 'mock/mock_conversation_repository.dart';
+import 'mock/mock_demo_server.dart';
 import 'mock/mock_escalation_repository.dart';
 import 'mock/mock_order_repository.dart';
 import 'mock/mock_shop_repositories.dart';
@@ -38,3 +39,6 @@ final knowledgeRepositoryProvider = Provider<KnowledgeRepository>((ref) => MockK
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => MockSettingsRepository(ref.watch(mockStoreProvider)));
 final statsRepositoryProvider = Provider<StatsRepository>((ref) => MockStatsRepository(ref.watch(mockStoreProvider)));
 final activityRepositoryProvider = Provider<ActivityRepository>((ref) => MockActivityRepository(ref.watch(mockStoreProvider)));
+
+/// The events of the guided demo (the customer writes, the AI answers, an order arrives). Mock only.
+final demoServerProvider = Provider<MockDemoServer>((ref) => MockDemoServer(ref.watch(mockStoreProvider)));

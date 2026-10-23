@@ -63,6 +63,7 @@ class HomeTodaySection extends ConsumerWidget {
       ),
     ];
     final over = home.budgetShare >= stats.budgetAlertPercent / 100;
+    final freeShare = l.valuePercent('${stats.freeSharePercent}');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -106,7 +107,7 @@ class HomeTodaySection extends ConsumerWidget {
               Row(
                 children: [
                   Expanded(child: CodOverline(l.homeDayCost)),
-                  CodTag(label: l.homeFreeShare(l.valuePercent('${stats.freeSharePercent}')), tone: CodTagTone.whatsapp),
+                  CodTag(label: context.ltrIn(l.homeFreeShare(freeShare), freeShare), tone: CodTagTone.whatsapp),
                 ],
               ),
               const SizedBox(height: 10),

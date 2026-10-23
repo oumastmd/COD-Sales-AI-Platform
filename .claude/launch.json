@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flutter-app",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd apps/app && flutter run -d web-server --web-port 8765 --web-hostname 0.0.0.0"],
+      "port": 8765
+    },
+    {
+      "name": "prototype",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "node tools/prototype-viewer/server.mjs"],
+      "port": 4173
+    }
+  ]
+}

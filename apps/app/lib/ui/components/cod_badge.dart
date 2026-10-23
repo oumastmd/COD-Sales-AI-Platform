@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 
-enum CodBadgeVariant { danger, neutral, warning, brand }
+/// `onSunken` is the count on a sunken column (`badge nb` with a `surface` fill).
+enum CodBadgeVariant { danger, neutral, warning, brand, onSunken }
 
 /// Counter for what waits for the seller; the parent provides the accessible label.
 class CodBadge extends StatelessWidget {
@@ -26,6 +27,7 @@ class CodBadge extends StatelessWidget {
       CodBadgeVariant.neutral => (c.surfaceSunken, c.text),
       CodBadgeVariant.warning => (c.warningSoft, c.warning),
       CodBadgeVariant.brand => (c.brandPrimary, c.onBrandPrimary),
+      CodBadgeVariant.onSunken => (c.surface, c.text),
     };
     final h = tiny ? CodProto.badgeTinyH : (small ? CodProto.badgeSmallH : 20.0);
     return Container(

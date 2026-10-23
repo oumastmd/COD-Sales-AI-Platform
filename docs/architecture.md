@@ -70,10 +70,10 @@ Brouillon (`upsert_order_draft`) → récapitulatif généré par le serveur →
 
 ## 5. Données
 
-- Toutes les tables métier ont `shop_id` (référence `shops.id`).
-- RLS activé partout : un utilisateur ne voit que les lignes des boutiques dont il est membre.
-- Migrations SQL versionnées dans `supabase/migrations/`.
-- Le schéma détaillé suit le modèle de données du cahier des charges (§11). Il sera écrit dans la première migration.
+- Toutes les tables métier ont `shop_id` (référence `shops.id`) ; une ligne enfant désigne son parent par une clé composée `(id, shop_id)`, donc jamais vers une autre boutique.
+- RLS activé partout : un utilisateur ne voit que les lignes des boutiques dont il est membre. L'application lit et ne modifie que la configuration, colonne par colonne ; les actions passent par l'API (`service_role`).
+- Migrations SQL versionnées dans `supabase/migrations/` (8 migrations, 27 tables). Le schéma, la sécurité, les données de démo et la façon de les passer sur Supabase sont décrits dans [database.md](database.md).
+- Le modèle suit le cahier des charges (§11), complété par ce que l'application affiche et ce que le backend et l'IA demanderont (messages de tout type, brouillon de commande, journal de l'IA, cumuls par jour).
 
 ## 6. Agent IA
 
@@ -87,12 +87,12 @@ Brouillon (`upsert_order_draft`) → récapitulatif généré par le serveur →
 | | Local | Production |
 |---|---|---|
 | API | `npm run dev` + tunnel pour les webhooks | Railway |
-| Base | Projet Supabase « dev » (gratuit) | Projet Supabase « prod » (Pro) |
+| Base | Supabase **local** (Docker, `supabase start`) puis projet « dev » (gratuit) | Projet Supabase « prod » (Pro) |
 | WhatsApp | Numéro de test Meta | Numéro dédié, entreprise vérifiée |
 | Application | `flutter run` (Chrome, Android) | Web statique + APK Android (iOS plus tard) |
 
 ## 8. Points à compléter
 
-- Schéma SQL détaillé (première migration).
+- ~~Schéma SQL détaillé~~ : fait, voir [database.md](database.md).
 - Contrat de l'API REST (routes et formats).
 - Format des scénarios du banc d'essai.

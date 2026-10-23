@@ -5,11 +5,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/bidi.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/order.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
+import '../../theme/display_text.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_button.dart';
@@ -70,7 +72,7 @@ class _ValidationScreenState extends ConsumerState<ValidationScreen> {
         CodAppBar(
           title: l.navValidation,
           leading: CodIconButton(icon: CodIcons.close, semanticLabel: l.navClose, onPressed: context.goBack),
-          actions: [if (queue.isNotEmpty) CodTag(label: l.validationLeft(queue.length), tone: CodTagTone.warning)],
+          actions: [if (queue.isNotEmpty) CodTag(label: context.ltr(l.validationLeft(queue.length)), tone: CodTagTone.warning)],
         ),
         Expanded(
           child: CodBody(
@@ -246,6 +248,7 @@ class _Actions extends ConsumerWidget {
           label: l.validationCta,
           icon: CodIcons.check,
           size: CodButtonSize.large,
+          minHeight: 60,
           onPressed: () => validateOrder(context, ref, order.id),
         ),
         const SizedBox(height: CodSpace.space2),
@@ -298,7 +301,7 @@ class _AllDone extends StatelessWidget {
             Text(
               l.validationDoneTitle,
               textAlign: TextAlign.center,
-              style: CodText.titleSm.copyWith(color: c.text),
+              style: context.display(CodText.titleSm).copyWith(color: c.text),
             ),
             const SizedBox(height: 10),
             Text(

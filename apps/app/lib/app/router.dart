@@ -2,13 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/catalog/catalog_screen.dart';
+import '../features/catalog/product_screen.dart';
+import '../features/cities/cities_screen.dart';
 import '../features/conversations/conversations_screen.dart';
+import '../features/costs/costs_screen.dart';
+import '../features/couriers/couriers_screen.dart';
 import '../features/gallery/gallery_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/human/human_screen.dart';
+import '../features/learned/learned_screen.dart';
+import '../features/notifications/notifications_screen.dart';
+import '../features/orders/order_detail_screen.dart';
+import '../features/orders/orders_screen.dart';
+import '../features/packs/packs_screen.dart';
 import '../features/questions/questions_screen.dart';
+import '../features/rules/rules_screen.dart';
+import '../features/sandbox/sandbox_screen.dart';
 import '../features/validation/validation_screen.dart';
+import '../features/welcome/intro_screen.dart';
+import '../features/welcome/lock_screen.dart';
+import '../features/welcome/login_screen.dart';
 import '../features/more/more_screen.dart';
 import '../features/placeholder/placeholder_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../theme/cod_theme.dart';
 import 'screens.dart';
 import 'shell/app_shell.dart';
@@ -30,7 +48,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         GoRoute(
           name: screen.name,
           path: screen.path,
-          pageBuilder: (context, state) => _page(state, OutsidePlaceholderScreen(screen: screen)),
+          pageBuilder: (context, state) => _page(state, _outsideScreen(screen)),
         ),
       GoRoute(path: '/galerie', builder: (context, state) => const GalleryScreen()),
     ],
@@ -45,8 +63,30 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.questions => QuestionsScreen(questionId: state.uri.queryParameters['id']),
   AppScreen.conversations => const ConversationsScreen(),
   AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
+  AppScreen.orders => const OrdersScreen(),
+  AppScreen.order => OrderDetailScreen(orderId: int.tryParse(state.pathParameters['id'] ?? '')),
+  AppScreen.catalog => const CatalogScreen(),
+  AppScreen.packs => const PacksScreen(),
+  AppScreen.cities => const CitiesScreen(),
+  AppScreen.couriers => const CouriersScreen(),
+  AppScreen.settings => const SettingsScreen(),
+  AppScreen.rules => const RulesScreen(),
+  AppScreen.learned => const LearnedScreen(),
+  AppScreen.sandbox => const SandboxScreen(),
+  AppScreen.costs => const CostsScreen(),
+  AppScreen.stats => const StatsScreen(),
+  AppScreen.notifications => const NotificationsScreen(),
+  AppScreen.human => const HumanScreen(),
+  AppScreen.product => ProductScreen(productId: state.pathParameters['id'] ?? ''),
   AppScreen.more => const MoreScreen(),
   _ => PlaceholderScreen(screen: screen),
+};
+
+Widget _outsideScreen(AppScreen screen) => switch (screen) {
+  AppScreen.intro => const IntroScreen(),
+  AppScreen.login => const LoginScreen(),
+  AppScreen.lock => const LockScreen(),
+  _ => OutsidePlaceholderScreen(screen: screen),
 };
 
 /// Screens come in like `.screen` of the prototype: fade and rise by 8 px, 220 ms; nothing when animations are reduced.

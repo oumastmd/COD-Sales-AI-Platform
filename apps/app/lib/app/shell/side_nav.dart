@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/streams.dart';
+import '../../features/demo/demo_host.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_badge.dart';
 import '../../ui/components/cod_icon.dart';
-import '../../ui/components/cod_logo.dart';
+import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_pulse.dart';
 import '../../ui/components/cod_switch.dart';
-import '../../ui/components/cod_toast.dart';
 import '../app_state.dart';
 import '../navigation.dart';
 import '../screens.dart';
@@ -64,7 +64,7 @@ class SideNav extends ConsumerWidget {
         icon: CodIcons.playCircle,
         label: l.demoGuided,
         rail: rail,
-        onTap: () => ref.read(codToastProvider.notifier).show(CodToastData(l.demoComingSoon)),
+        onTap: () => startDemo(ref),
       ),
       _NavItem(
         icon: dark ? CodIcons.sun : CodIcons.moon,
@@ -135,7 +135,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    final logo = CodLogo(variant: CodLogoVariant.symbol, height: 32, semanticLabel: l.appTitle);
+    final logo = CodAppMark(semanticLabel: l.appTitle);
     if (rail) return Padding(padding: const EdgeInsets.only(top: 4, bottom: 14), child: logo);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 8, 14),
@@ -225,18 +225,20 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     if (rail) {
+      // The collapsed header keeps the 22 px line box of its hidden text under the 1 px rule (`font-size: 0` leaves `line-height`).
       return Container(
         width: 40,
+        height: 23,
         margin: const EdgeInsets.symmetric(vertical: CodSpace.space2),
-        height: 1,
-        color: c.border,
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: c.border))),
       );
     }
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(CodSpace.space3, 14, CodSpace.space3, 6),
       child: Semantics(
         header: true,
-        child: Text(label.toUpperCase(), style: CodText.overline.copyWith(color: c.textMuted, letterSpacing: 0.88)),
+        // The text keeps the page's 22 px line height (`.navh` sets only the font size): the header is 42 px high.
+        child: Text(label.toUpperCase(), style: CodText.overline.copyWith(color: c.textMuted, letterSpacing: 0.88, height: 22 / 11)),
       ),
     );
   }

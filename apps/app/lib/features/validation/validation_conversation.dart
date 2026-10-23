@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/ad.dart';
@@ -122,7 +123,7 @@ class _Line extends StatelessWidget {
     final m = message;
     final text = switch (m) {
       TextMessage() => m.text,
-      VoiceMessage() => l.validationVoiceText('${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}', m.transcript),
+      VoiceMessage() => l.validationVoiceText(mmss(m.duration), m.transcript),
       ImageMessage() => l.validationPhotoText(m.caption),
       RecapMessage() => l.validationRecapText(m.total, m.address),
       SystemMessage() => systemMessageText(l, m, ads),
@@ -146,7 +147,7 @@ class _Line extends StatelessWidget {
           text: who,
           children: [
             TextSpan(
-              text: clockOrDay(l, m.at, now),
+              text: context.ltr(clockOrDay(l, m.at, now)),
               style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()]),
             ),
           ],

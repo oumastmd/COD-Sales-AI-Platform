@@ -7,6 +7,7 @@ import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_icon.dart';
+import '../../ui/components/cod_page_dots.dart';
 import 'question_card.dart';
 import 'questions_state.dart';
 
@@ -34,16 +35,18 @@ class QuestionStack extends ConsumerWidget {
               Expanded(
                 child: Text(l.questionPosition(index + 1, questions.length), style: CodText.bodySm.copyWith(color: c.textMuted)),
               ),
-              _Dots(count: questions.length, current: index),
+              CodPageDots(count: questions.length, current: index),
               const SizedBox(width: CodSpace.space2),
               CodIconButton(
                 icon: CodIcons.chevronLeft,
                 semanticLabel: l.questionPrev,
+                dimWhenDisabled: false,
                 onPressed: index == 0 ? null : () => controller.open(index - 1),
               ),
               CodIconButton(
                 icon: CodIcons.chevronRight,
                 semanticLabel: l.questionNext,
+                dimWhenDisabled: false,
                 onPressed: index >= questions.length - 1 ? null : () => controller.open(index + 1),
               ),
             ],
@@ -93,36 +96,6 @@ class _Peek extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Dots extends StatelessWidget {
-  const _Dots({required this.count, required this.current});
-
-  final int count;
-  final int current;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cod;
-    return ExcludeSemantics(
-      child: Row(
-        children: [
-          for (var i = 0; i < count; i++) ...[
-            if (i > 0) const SizedBox(width: 6),
-            AnimatedContainer(
-              duration: CodMotion.of(context, CodMotion.durationFast),
-              width: i == current ? 20 : 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: i == current ? c.brandPrimary : c.border,
-                borderRadius: BorderRadius.circular(CodSpace.radiusFull),
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }

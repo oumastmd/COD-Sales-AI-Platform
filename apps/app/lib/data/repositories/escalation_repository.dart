@@ -27,6 +27,9 @@ abstract interface class EscalationRepository {
   /// Open questions, in the order the seller handles them.
   Stream<List<Escalation>> watchEscalations();
 
+  /// A question raised by the AI while it answers (the sandbox): it joins the end of the queue.
+  Future<void> addEscalation(Escalation escalation);
+
   /// Sends the answer to the customer, closes the question, and remembers it or adds the city if asked.
   Future<AnswerOutcome> answer(EscalationAnswer answer);
   Stream<List<HumanRequest>> watchHumanRequests();

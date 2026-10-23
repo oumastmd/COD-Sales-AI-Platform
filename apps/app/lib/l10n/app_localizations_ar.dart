@@ -702,7 +702,157 @@ class AppLocalizationsAr extends AppLocalizations {
   String get demoGuided => 'عرض توضيحي';
 
   @override
-  String get demoComingSoon => 'La démo guidée arrive bientôt.';
+  String get demoStarting => 'La démo commence.';
+
+  @override
+  String get demoChapter1 => 'La cliente arrive';
+
+  @override
+  String get demoChapter2 => 'Une question pour vous';
+
+  @override
+  String get demoChapter3 => 'Commande validée';
+
+  @override
+  String get demoChapter4 => 'Le suivi';
+
+  @override
+  String get demoChapter5 => 'Sous contrôle';
+
+  @override
+  String demoBarTitle(String chapter) {
+    return 'Démo · $chapter';
+  }
+
+  @override
+  String get demoPause => 'Mettre la démo en pause';
+
+  @override
+  String get demoResume => 'Reprendre la démo';
+
+  @override
+  String get demoNext => 'Étape suivante';
+
+  @override
+  String get demoQuit => 'Quitter la démo';
+
+  @override
+  String get demoEndLabel => 'Fin de la démo';
+
+  @override
+  String get demoEndTitle =>
+      'Votre boutique répond toute seule, vous gardez la main.';
+
+  @override
+  String demoEndText(String sale, String whatsapp) {
+    return 'Une vente de $sale, une question apprise pour toujours, $whatsapp de WhatsApp.';
+  }
+
+  @override
+  String get demoReplay => 'Rejouer';
+
+  @override
+  String get demoExplore => 'Explorer librement';
+
+  @override
+  String get demoPushConversationTitle => 'Nouvelle conversation';
+
+  @override
+  String get demoPushConversationBody =>
+      'Rania E. · via la pub « Bague Soleil »';
+
+  @override
+  String get demoPushQuestionBody => 'Rania E. : une carte avec un prénom ?';
+
+  @override
+  String get demoPushOrderTitle => 'Commande à valider';
+
+  @override
+  String get demoPushOrderBody => '#1049 · Rania E. · 148 DH';
+
+  @override
+  String get demoCapArrives =>
+      'Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».';
+
+  @override
+  String get demoCapOpens =>
+      'La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.';
+
+  @override
+  String get demoCapVoice =>
+      'Elle envoie un vocal en darija. L’IA le transcrit.';
+
+  @override
+  String get demoCapAiAnswers =>
+      'L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.';
+
+  @override
+  String get demoCapUnknown =>
+      'La cliente pose une question que l’IA ne connaît pas.';
+
+  @override
+  String get demoCapEscalates =>
+      'Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.';
+
+  @override
+  String get demoCapNotifyQuestion => 'Notification. Un geste pour répondre.';
+
+  @override
+  String get demoCapAnswerFrench =>
+      'Vous répondez en français. L’IA l’adapte en darija pour la cliente.';
+
+  @override
+  String get demoCapRemember =>
+      '« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.';
+
+  @override
+  String get demoCapLearned =>
+      'La réponse est déjà dans « Ce que l’IA a appris ».';
+
+  @override
+  String get demoCapInfo => 'La cliente donne ses informations.';
+
+  @override
+  String get demoCapRecap =>
+      'Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.';
+
+  @override
+  String get demoCapToValidate =>
+      'La commande passe « À valider ». Notification.';
+
+  @override
+  String get demoCapValidate => 'Validation en un geste.';
+
+  @override
+  String get demoCapConfirmation =>
+      'La cliente reçoit sa confirmation, aussitôt.';
+
+  @override
+  String get demoCapTracking =>
+      'La commande avance dans le suivi des commandes.';
+
+  @override
+  String get demoCapPreparing =>
+      'Livreur assigné : elle passe « En préparation ».';
+
+  @override
+  String get demoCapShipped => 'Puis « Expédiée ».';
+
+  @override
+  String get demoCapTrace =>
+      'Chaque étape est tracée : qui a fait quoi, et quand.';
+
+  @override
+  String get demoCapHome =>
+      'L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.';
+
+  @override
+  String get demoCapCosts =>
+      'Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.';
+
+  @override
+  String get demoCapEnd =>
+      'Votre boutique répond toute seule, vous gardez la main.';
 
   @override
   String get themeDark => 'Thème sombre';
@@ -1445,5 +1595,1559 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String toastOrderStatus(int id, String status) {
     return '#$id · $status';
+  }
+
+  @override
+  String get ordersNew => 'Nouvelle';
+
+  @override
+  String get ordersExport => 'Exporter';
+
+  @override
+  String ordersToValidateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes à valider',
+      one: '1 commande à valider',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ordersToValidateSub(String amount) {
+    return '$amount au total · validez en un geste';
+  }
+
+  @override
+  String get ordersToValidateAction => 'Valider';
+
+  @override
+  String get ordersTabStuck => 'Bloquées';
+
+  @override
+  String get ordersEmptyTitle => 'Aucune commande dans ce statut.';
+
+  @override
+  String get ordersLoadError => 'Impossible de charger les commandes.';
+
+  @override
+  String get orderAdTag => 'Pub';
+
+  @override
+  String orderStuckWaiting(String age) {
+    return 'En attente depuis $age';
+  }
+
+  @override
+  String orderStuckShipped(String age) {
+    return 'Expédiée depuis $age';
+  }
+
+  @override
+  String get orderStuckCheck => 'À vérifier';
+
+  @override
+  String get orderStuckBlocked => 'Bloquée';
+
+  @override
+  String orderNext(String status) {
+    return 'Passer à « $status »';
+  }
+
+  @override
+  String get ordersColumnDone => 'Livrée · Payée';
+
+  @override
+  String get ordersColumnExceptions => 'Exceptions';
+
+  @override
+  String get ordersColumnDrop => 'Déposez une commande ici';
+
+  @override
+  String get orderStatusSheetTitle => 'Changer le statut';
+
+  @override
+  String get orderStatusCurrent => 'Statut actuel';
+
+  @override
+  String get newOrderTitle => 'Nouvelle commande';
+
+  @override
+  String get newOrderCustomer => 'Cliente';
+
+  @override
+  String get newOrderCustomerPlaceholder => 'Prénom et nom';
+
+  @override
+  String get newOrderPhone => 'Téléphone';
+
+  @override
+  String get newOrderPhonePlaceholder => '06 12 34 56 78';
+
+  @override
+  String get newOrderCity => 'Ville';
+
+  @override
+  String get newOrderJewel => 'Bijou';
+
+  @override
+  String get newOrderColor => 'Couleur';
+
+  @override
+  String newOrderSummary(String product, String metal, String city) {
+    return '$product · $metal + livraison $city';
+  }
+
+  @override
+  String get newOrderHint =>
+      'Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.';
+
+  @override
+  String get newOrderCreate => 'Créer la commande';
+
+  @override
+  String get toastOrderNameMissing => 'Indiquez le nom de la cliente.';
+
+  @override
+  String get toastOrderPhoneInvalid =>
+      'Téléphone invalide : 10 chiffres commençant par 06 ou 07.';
+
+  @override
+  String toastOrderCreated(int id, String amount) {
+    return 'Commande #$id créée · $amount.';
+  }
+
+  @override
+  String get actionOpen => 'Ouvrir';
+
+  @override
+  String get catalogAdd => 'Ajouter';
+
+  @override
+  String get catalogFilterAll => 'Tous';
+
+  @override
+  String get catalogFilterOut => 'Ruptures';
+
+  @override
+  String get catalogFilterPhoto => 'Photos manquantes';
+
+  @override
+  String get catalogFilterRings => 'Bagues';
+
+  @override
+  String get catalogFilterNecklaces => 'Colliers';
+
+  @override
+  String get catalogFilterBracelets => 'Bracelets';
+
+  @override
+  String get catalogFilterEarrings => 'Boucles';
+
+  @override
+  String get catalogFilterSets => 'Parures';
+
+  @override
+  String catalogSetsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parures',
+      one: '1 parure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogActiveOffers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count offres actives',
+      one: '1 offre active',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogAlertOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count variantes en rupture',
+      one: '1 variante en rupture',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogAlertPhoto(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos manquantes (l’IA ne peut pas l’envoyer)',
+      one: '1 photo manquante (l’IA ne peut pas l’envoyer)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogEmptyTitle => 'Aucun bijou ici.';
+
+  @override
+  String get catalogEmptyHint =>
+      'Ajoutez votre premier bijou avec une photo réelle par variante.';
+
+  @override
+  String get catalogLoadError => 'Impossible de charger le catalogue.';
+
+  @override
+  String get catalogBestSeller => 'Meilleure vente';
+
+  @override
+  String catalogStockLine(int stock, String variants) {
+    return '$stock en stock · $variants';
+  }
+
+  @override
+  String catalogOutBadge(int count) {
+    return '$count en rupture';
+  }
+
+  @override
+  String get catalogMissingPhoto => 'Photo manquante';
+
+  @override
+  String get catalogReady => 'Prêt pour l’IA';
+
+  @override
+  String variantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count variantes',
+      one: '1 variante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pieceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pièces',
+      one: '1 pièce',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryRing => 'Bague';
+
+  @override
+  String get categoryNecklace => 'Collier';
+
+  @override
+  String get categoryBracelet => 'Bracelet';
+
+  @override
+  String get categoryBangle => 'Jonc';
+
+  @override
+  String get categoryEarrings => 'Boucles';
+
+  @override
+  String get categorySet => 'Parure';
+
+  @override
+  String get productSave => 'Enregistrer';
+
+  @override
+  String get productPhotoNote =>
+      'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.';
+
+  @override
+  String productMetalPhoto(String metal) {
+    return '$metal · photo réelle';
+  }
+
+  @override
+  String get productName => 'Nom';
+
+  @override
+  String get productType => 'Type de bijou';
+
+  @override
+  String get productPrice => 'Prix';
+
+  @override
+  String get productDescription => 'Description';
+
+  @override
+  String get productAltNames => 'Noms alternatifs';
+
+  @override
+  String get productAltHint =>
+      'Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.';
+
+  @override
+  String get productAltPlaceholder => 'Ex. khatem, خاتم';
+
+  @override
+  String get productAltFieldLabel => 'Nouveau nom alternatif';
+
+  @override
+  String get productAltAdd => 'Ajouter';
+
+  @override
+  String productAltRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
+  String get productPoints => 'Points forts';
+
+  @override
+  String get productVariants => 'Variantes et stock';
+
+  @override
+  String get productVariantOut => 'Rupture · l’IA propose une autre variante';
+
+  @override
+  String get productVariantLow => 'Stock faible';
+
+  @override
+  String get productStockLess => 'Retirer une pièce';
+
+  @override
+  String get productStockMore => 'Ajouter une pièce';
+
+  @override
+  String get productAddPhoto => 'Ajouter la photo';
+
+  @override
+  String get productRealPhoto => 'Photo réelle';
+
+  @override
+  String get productAddVariant => 'Ajouter une variante :';
+
+  @override
+  String get productMissingWarning =>
+      'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.';
+
+  @override
+  String get productNewName => 'Nouveau bijou';
+
+  @override
+  String get productNewPoint => 'Acier inoxydable plaqué';
+
+  @override
+  String get toastProductSaved =>
+      'Bijou enregistré. L’IA utilise déjà ces informations.';
+
+  @override
+  String get toastProductCreated =>
+      'Bijou créé. Ajoutez la photo réelle de chaque variante.';
+
+  @override
+  String get toastPhotoAdded =>
+      'Photo ajoutée. L’IA peut maintenant l’envoyer.';
+
+  @override
+  String toastVariantAdded(String metal) {
+    return 'Variante $metal ajoutée. Photo réelle obligatoire avant la mise en ligne.';
+  }
+
+  @override
+  String get packsCreateOffer => 'Créer une offre';
+
+  @override
+  String get packsSectionPacks => 'Parures et packs';
+
+  @override
+  String get packsCreatePack => 'Créer une parure';
+
+  @override
+  String get packsFixedPrices =>
+      'Prix fixes : l’IA propose la parure, elle ne négocie pas.';
+
+  @override
+  String get packsSectionOffers => 'Offres';
+
+  @override
+  String get packsOffersHint => 'Proposées par l’IA pendant leurs dates';
+
+  @override
+  String get offerStateEnded => 'Terminée';
+
+  @override
+  String get offerStateScheduled => 'Programmée';
+
+  @override
+  String get offerStateActive => 'Active';
+
+  @override
+  String get offerStateOff => 'Désactivée';
+
+  @override
+  String offerToggle(String name) {
+    return 'Activer $name';
+  }
+
+  @override
+  String get packSheetTitle => 'Créer une parure';
+
+  @override
+  String get packName => 'Nom de la parure';
+
+  @override
+  String get packNamePlaceholder => 'Ex. Parure Soleil';
+
+  @override
+  String get packItems => 'Bijoux inclus';
+
+  @override
+  String packItemsSummary(int count, String sum) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bijoux',
+      one: '1 bijou',
+    );
+    return '$_temp0 · $sum séparément';
+  }
+
+  @override
+  String get packItemsNone => 'Choisissez au moins deux bijoux.';
+
+  @override
+  String get packPrice => 'Prix de la parure';
+
+  @override
+  String get packCreate => 'Créer la parure';
+
+  @override
+  String get toastPackInvalid =>
+      'Donnez un nom, au moins deux bijoux et un prix.';
+
+  @override
+  String get toastPackCreated =>
+      'Parure créée. L’IA peut la proposer dès maintenant.';
+
+  @override
+  String get offerSheetTitle => 'Créer une offre';
+
+  @override
+  String get offerType => 'Type d’offre';
+
+  @override
+  String get offerTypeShip => 'Livraison offerte';
+
+  @override
+  String get offerTypeHalf => '2e à −50 %';
+
+  @override
+  String get offerTypePrice => 'Prix spécial';
+
+  @override
+  String get offerFrom => 'Début';
+
+  @override
+  String get offerTo => 'Fin';
+
+  @override
+  String get offerHint =>
+      'L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.';
+
+  @override
+  String get offerCreate => 'Créer l’offre';
+
+  @override
+  String get toastOfferCreated =>
+      'Offre créée. L’IA la proposera pendant ces dates.';
+
+  @override
+  String get toastOfferDatesInvalid =>
+      'Indiquez les dates au format jour/mois, par exemple 01/11.';
+
+  @override
+  String get citiesAdd => 'Ajouter';
+
+  @override
+  String citiesRequestTitle(String city, String customer) {
+    return '$city demandée par $customer';
+  }
+
+  @override
+  String get citiesRequestSub =>
+      'L’IA n’a donné aucun tarif : elle attend le vôtre.';
+
+  @override
+  String get citiesRule =>
+      'L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.';
+
+  @override
+  String get citiesNewTag => 'Nouvelle';
+
+  @override
+  String citiesFeeLabel(String name) {
+    return 'Tarif $name';
+  }
+
+  @override
+  String citiesServedLabel(String name) {
+    return '$name desservie';
+  }
+
+  @override
+  String get citiesCaption =>
+      'Interrupteur : ville desservie. Tarifs modifiables directement.';
+
+  @override
+  String get citiesEmptyTitle => 'Aucune ville.';
+
+  @override
+  String get citiesEmptyHint => 'Commencez par Agadir, 19 DH, 24 h.';
+
+  @override
+  String get citiesLoadError => 'Impossible de charger les villes.';
+
+  @override
+  String get citySheetTitle => 'Ajouter une ville';
+
+  @override
+  String get cityName => 'Ville';
+
+  @override
+  String get cityAlts => 'Variantes d’écriture';
+
+  @override
+  String get cityAltsPlaceholder => 'Séparées par des virgules';
+
+  @override
+  String get cityFee => 'Tarif';
+
+  @override
+  String get cityDelay => 'Délai';
+
+  @override
+  String get cityAddButton => 'Ajouter la ville';
+
+  @override
+  String get toastCityInvalid => 'Indiquez la ville et son tarif.';
+
+  @override
+  String toastCityAdded(String city) {
+    return '$city ajoutée. L’IA peut maintenant donner ce tarif.';
+  }
+
+  @override
+  String toastCityOff(String city) {
+    return '$city n’est plus desservie. L’IA le dira aux clientes.';
+  }
+
+  @override
+  String toastCityOn(String city) {
+    return '$city est de nouveau desservie.';
+  }
+
+  @override
+  String get settingsPauseOnTitle => 'L’IA répond aux clientes';
+
+  @override
+  String get settingsPauseOnSub =>
+      'Coupez-la d’un geste, partout dans l’application.';
+
+  @override
+  String get settingsPausedTitle => 'L’IA est en pause';
+
+  @override
+  String get settingsPausedSub =>
+      'Aucune réponse automatique. Réactivez-la d’un geste.';
+
+  @override
+  String get settingsAiSwitch => 'IA active';
+
+  @override
+  String get settingsSectionShop => 'Boutique et ton';
+
+  @override
+  String get settingsShopName => 'Nom de la boutique';
+
+  @override
+  String get settingsShopHint =>
+      'Affiché aux clientes. « propulsé par COD Agent » reste en petit.';
+
+  @override
+  String get settingsTone => 'Ton de l’IA';
+
+  @override
+  String get settingsToneMirror => 'Imite la cliente';
+
+  @override
+  String get settingsToneWarm => 'Chaleureux';
+
+  @override
+  String get settingsToneSober => 'Sobre';
+
+  @override
+  String get settingsToneMirrorHint =>
+      'Neutre, reprend la langue et le style de la cliente (par défaut).';
+
+  @override
+  String get settingsToneWarmHint =>
+      'Plus de formules de politesse, toujours court.';
+
+  @override
+  String get settingsToneSoberHint => 'Phrases brèves, sans formule.';
+
+  @override
+  String get settingsEmojis => 'Emojis dans les réponses';
+
+  @override
+  String get settingsEmojisSub => 'Légers, jamais plus d’un par message';
+
+  @override
+  String get settingsParcel => '« Ouverture du colis autorisée »';
+
+  @override
+  String get settingsParcelSub =>
+      'Mention ajoutée au récapitulatif de commande';
+
+  @override
+  String get settingsSectionQuiet => 'Horaires calmes et alertes';
+
+  @override
+  String get settingsQuiet => 'Horaires calmes';
+
+  @override
+  String get settingsQuietSub =>
+      'Pas de notification ; la cliente est prévenue d’une réponse le matin.';
+
+  @override
+  String get settingsFrom => 'De';
+
+  @override
+  String get settingsTo => 'À';
+
+  @override
+  String get settingsFallback => 'Alerte WhatsApp de secours';
+
+  @override
+  String get settingsFallbackSub =>
+      'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).';
+
+  @override
+  String get settingsSectionPush => 'Notifications push';
+
+  @override
+  String get settingsNotifQuestions => 'Questions de l’IA';
+
+  @override
+  String get settingsNotifQuestionsSub => 'Avec le bouton « Répondre »';
+
+  @override
+  String get settingsNotifOrders => 'Commandes à valider';
+
+  @override
+  String get settingsNotifOrdersSub => 'Avec le bouton « Valider »';
+
+  @override
+  String get settingsNotifBudget => 'Alerte de budget';
+
+  @override
+  String get settingsNotifBudgetSub => 'À 80 % du budget du mois';
+
+  @override
+  String get settingsNotifRecap => 'Récapitulatif du soir';
+
+  @override
+  String get settingsNotifRecapSub => 'Chaque jour à 22:00';
+
+  @override
+  String get settingsSectionMore => 'Aller plus loin';
+
+  @override
+  String get rulesQualityLabel => 'Fiche « Qualité et garantie »';
+
+  @override
+  String get rulesQualityHelp =>
+      'La seule source des réponses de l’IA sur la qualité.';
+
+  @override
+  String get rulesQualityField => 'Fiche qualité';
+
+  @override
+  String get rulesPreviewTitle => 'Aperçu · « Wach kayt7ell l’or ? »';
+
+  @override
+  String get rulesPreviewReply =>
+      'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.';
+
+  @override
+  String rulesPreviewFallback(String text) {
+    return 'L’IA répondra uniquement avec ce que dit votre fiche : « $text… »';
+  }
+
+  @override
+  String get rulesBannedLabel => 'Phrases interdites';
+
+  @override
+  String get rulesBannedHelp =>
+      'Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.';
+
+  @override
+  String get rulesBannedPlaceholder => 'Ex. ne noircit jamais';
+
+  @override
+  String get rulesBannedField => 'Nouvelle phrase interdite';
+
+  @override
+  String get rulesBannedAdd => 'Ajouter';
+
+  @override
+  String rulesBannedRemove(String phrase) {
+    return 'Retirer $phrase';
+  }
+
+  @override
+  String rulesBlockedStat(int count, int top, String word) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses bloquées cette semaine',
+      one: '$count réponse bloquée cette semaine',
+    );
+    return '$_temp0, dont $top pour « $word ».';
+  }
+
+  @override
+  String get rulesPolicyTitle => 'Échanges, retours et réclamations';
+
+  @override
+  String get rulesPolicyText =>
+      'L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».';
+
+  @override
+  String get rulesPolicyLabel => 'Votre politique (pour vous et votre équipe)';
+
+  @override
+  String get rulesGoHuman => 'Voir la file « À traiter »';
+
+  @override
+  String get rulesSave => 'Enregistrer';
+
+  @override
+  String get toastRulesSaved =>
+      'Règles enregistrées. L’IA les applique dès maintenant.';
+
+  @override
+  String toastBannedRemoved(String phrase) {
+    return '« $phrase » retirée des phrases interdites.';
+  }
+
+  @override
+  String get toastBannedAdded =>
+      'Phrase interdite ajoutée. Le contrôle s’applique tout de suite.';
+
+  @override
+  String learnedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réponses',
+      one: '$count réponse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get learnedSearchLabel => 'Chercher';
+
+  @override
+  String get learnedSearchPlaceholder => 'Chercher une question ou une réponse';
+
+  @override
+  String get learnedIntro =>
+      'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.';
+
+  @override
+  String get learnedEmptyTitle => 'Rien pour l’instant.';
+
+  @override
+  String get learnedEmptyHint =>
+      'Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».';
+
+  @override
+  String get learnedLoadError => 'Impossible de charger les connaissances.';
+
+  @override
+  String get learnedQuestion => 'Question';
+
+  @override
+  String get learnedNew => 'Nouveau';
+
+  @override
+  String learnedUses(String count) {
+    return 'Utilisée $count fois';
+  }
+
+  @override
+  String get learnedAnswerField => 'Réponse';
+
+  @override
+  String learnedFooter(String from, String date) {
+    return '$from · $date';
+  }
+
+  @override
+  String get learnedSave => 'Enregistrer';
+
+  @override
+  String get learnedCancel => 'Annuler';
+
+  @override
+  String get learnedEdit => 'Modifier';
+
+  @override
+  String get learnedDelete => 'Supprimer';
+
+  @override
+  String get toastLearnedFixed =>
+      'Réponse corrigée. L’IA utilise la nouvelle version.';
+
+  @override
+  String get toastLearnedDeleted =>
+      'Réponse supprimée. L’IA ne l’utilisera plus.';
+
+  @override
+  String get humanIntro =>
+      'L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.';
+
+  @override
+  String get humanFilterComplaints => 'Réclamations';
+
+  @override
+  String get humanFilterExchanges => 'Échanges';
+
+  @override
+  String get humanFilterReturns => 'Retours';
+
+  @override
+  String get humanLoadError => 'Impossible de charger la file.';
+
+  @override
+  String get humanEmptyTitle => 'Rien à traiter.';
+
+  @override
+  String get humanEmptyHint =>
+      'Aucun échange, retour ou réclamation en attente.';
+
+  @override
+  String humanAiSaid(String text) {
+    return 'L’IA a répondu : « $text »';
+  }
+
+  @override
+  String get humanSeeOrder => 'Voir la commande';
+
+  @override
+  String get humanMarkDone => 'Marquer comme traité';
+
+  @override
+  String get toastHumanComplaintDone => 'Réclamation marquée comme traitée.';
+
+  @override
+  String get toastHumanExchangeDone => 'Échange marqué comme traité.';
+
+  @override
+  String get toastHumanReturnDone => 'Retour marqué comme traité.';
+
+  @override
+  String orderPhoneValid(String phone) {
+    return '$phone · Téléphone valide';
+  }
+
+  @override
+  String get orderOpenConversation => 'Conversation';
+
+  @override
+  String get orderAddressSent => 'Adresse complète transmise au livreur';
+
+  @override
+  String orderAddressLine(String address, String city) {
+    return '$address · $city';
+  }
+
+  @override
+  String get orderHistoryFirst => 'Première commande';
+
+  @override
+  String orderHistoryNth(int n, int delivered) {
+    String _temp0 = intl.Intl.pluralLogic(
+      delivered,
+      locale: localeName,
+      other: '$delivered livrées',
+      one: '$delivered livrée',
+    );
+    return '${n}e commande · $_temp0';
+  }
+
+  @override
+  String orderFromAd(String name) {
+    return 'Pub « $name »';
+  }
+
+  @override
+  String get orderRecapSection => 'Récapitulatif';
+
+  @override
+  String orderItemVariant(String variant, int qty) {
+    return '$variant · × $qty';
+  }
+
+  @override
+  String orderDeliveryLine(String city, String delay) {
+    return 'Livraison $city · $delay';
+  }
+
+  @override
+  String get orderFeeFree => 'offerte';
+
+  @override
+  String get orderOfferLine => 'Offre « 2 pièces = livraison gratuite »';
+
+  @override
+  String get orderOfferApplied => 'appliquée';
+
+  @override
+  String get orderTotal => 'Total à encaisser';
+
+  @override
+  String get orderParcelOpening =>
+      'Ouverture du colis autorisée avant paiement';
+
+  @override
+  String get orderCourierSection => 'Livreur';
+
+  @override
+  String orderCourierSub(String contact, String cities) {
+    return '$contact · $cities';
+  }
+
+  @override
+  String orderCostTitle(String cost) {
+    return 'Coût de cette commande : $cost';
+  }
+
+  @override
+  String orderCostSubAd(String ai, String wa) {
+    return 'IA $ai · WhatsApp $wa (fenêtre gratuite de la pub)';
+  }
+
+  @override
+  String orderCostSub(String ai, String wa) {
+    return 'IA $ai · WhatsApp $wa';
+  }
+
+  @override
+  String get orderHistorySection => 'Historique';
+
+  @override
+  String get orderWhoAi => 'L’IA';
+
+  @override
+  String get orderWhoSeller => 'Vous';
+
+  @override
+  String get orderWhoCourier => 'Livreur';
+
+  @override
+  String get orderWhoCustomer => 'Cliente';
+
+  @override
+  String orderEventWhen(String who, String when) {
+    return '$who · $when';
+  }
+
+  @override
+  String get orderChangeStatus => 'Changer le statut';
+
+  @override
+  String toastCourierAssigned(String name) {
+    return 'Livreur assigné : $name.';
+  }
+
+  @override
+  String get couriersSection => 'Livreurs';
+
+  @override
+  String get couriersAdd => 'Ajouter';
+
+  @override
+  String couriersAvailable(String name) {
+    return '$name disponible';
+  }
+
+  @override
+  String couriersLoad(int count) {
+    return '$count colis en cours';
+  }
+
+  @override
+  String get exportSection => 'Export';
+
+  @override
+  String get exportHint => 'En attendant l’intégration du livreur';
+
+  @override
+  String exportReady(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'commandes confirmées prêtes à partir',
+      one: 'commande confirmée prête à partir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportCsv => 'CSV';
+
+  @override
+  String get exportExcel => 'Excel';
+
+  @override
+  String get exportColNumber => 'N°';
+
+  @override
+  String get exportColCustomer => 'Cliente';
+
+  @override
+  String get exportColCity => 'Ville';
+
+  @override
+  String get exportColTotal => 'Total';
+
+  @override
+  String exportButton(int count, String format) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exporter $count commandes ($format)',
+      one: 'Exporter $count commande ($format)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String toastExportReady(String file, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count commandes',
+      one: '$count commande',
+    );
+    return 'Fichier prêt : $file · $_temp0.';
+  }
+
+  @override
+  String get courierSheetTitle => 'Ajouter un livreur';
+
+  @override
+  String get courierName => 'Nom du livreur ou de la société';
+
+  @override
+  String get courierPhone => 'Téléphone';
+
+  @override
+  String get courierSave => 'Ajouter le livreur';
+
+  @override
+  String get toastCourierAdded => 'Livreur ajouté.';
+
+  @override
+  String get sandboxReset => 'Réinitialiser';
+
+  @override
+  String get sandboxBanner =>
+      'Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.';
+
+  @override
+  String get sandboxTabChat => 'Discussion';
+
+  @override
+  String sandboxTabLog(int count) {
+    return 'Journal de l’IA · $count';
+  }
+
+  @override
+  String get sandboxNewChat => 'Nouvelle discussion de test · Agadir';
+
+  @override
+  String get sandboxInputPlaceholder => 'Écrire comme une cliente…';
+
+  @override
+  String get sandboxInputLabel => 'Message test';
+
+  @override
+  String get sandboxSend => 'Envoyer';
+
+  @override
+  String get sandboxAiTyping => 'L’IA écrit';
+
+  @override
+  String get sandboxLogEmptyTitle => 'Le journal est vide.';
+
+  @override
+  String get sandboxLogEmptyHint =>
+      'Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.';
+
+  @override
+  String get sandboxLogPassed => 'Réussi';
+
+  @override
+  String get sandboxLogBlocked => 'Bloqué';
+
+  @override
+  String get sandboxSuggestionPrice => 'Bch7al l’bague soleil ?';
+
+  @override
+  String get sandboxSuggestionCity => 'Wach kat siftou l Agadir ?';
+
+  @override
+  String get sandboxSuggestionGold => 'Wach hada or massif ?';
+
+  @override
+  String get sandboxSuggestionUnknownCity => 'Kat siftou l Tiznit ?';
+
+  @override
+  String get sandboxSuggestionExchange => 'Bghit nbeddel l’bague';
+
+  @override
+  String get sandboxSuggestionSunday => 'Vous livrez le dimanche ?';
+
+  @override
+  String get sandboxNoteBlocked =>
+      'Réponse bloquée par le contrôle · question envoyée à la vendeuse';
+
+  @override
+  String get sandboxNoteRouted =>
+      'Conversation placée dans « À traiter par un humain »';
+
+  @override
+  String get sandboxNoteCity =>
+      'Ville inconnue · question envoyée à la vendeuse';
+
+  @override
+  String get sandboxNoteUnknown => 'Question inconnue · envoyée à la vendeuse';
+
+  @override
+  String get sandboxLogQualityRead => 'Fiche « Qualité et garantie » lue';
+
+  @override
+  String get sandboxLogDraft =>
+      '« Ah, hada or massif, ma kaytbeddelch lloun. »';
+
+  @override
+  String get sandboxLogBlockedPhrase =>
+      'Bloqué : phrase interdite « or massif ». Rien n’est envoyé.';
+
+  @override
+  String get sandboxLogQuestionCreated => 'Question créée pour la vendeuse';
+
+  @override
+  String get sandboxLogIntentExchange => 'Échange ou retour';
+
+  @override
+  String get sandboxLogAddedToHuman => 'Ajouté à « À traiter par un humain »';
+
+  @override
+  String get sandboxLogNoPromise => 'Réussi · aucune promesse';
+
+  @override
+  String sandboxLogCityFee(String fee, String delay) {
+    return '$fee · $delay';
+  }
+
+  @override
+  String get sandboxLogCityPassed => 'Réussi · tarif conforme au tableau';
+
+  @override
+  String get sandboxLogCityMissing => 'Introuvable dans le tableau des villes';
+
+  @override
+  String get sandboxLogNoFeeInvented => 'Question créée · aucun tarif inventé';
+
+  @override
+  String sandboxLogProduct(String price, int stock) {
+    return '$price · doré, argenté, or rose · $stock en stock';
+  }
+
+  @override
+  String get sandboxLogPricePassed => 'Réussi · prix conforme au catalogue';
+
+  @override
+  String sandboxLogFound(String question) {
+    return 'Trouvé : « $question »';
+  }
+
+  @override
+  String get sandboxLogNothing => 'Aucun résultat';
+
+  @override
+  String get pushBrand => 'COD AGENT';
+
+  @override
+  String get pushNow => 'maintenant';
+
+  @override
+  String get pushQuestionTitle => 'L’IA a une question';
+
+  @override
+  String get pushSandboxBlocked =>
+      'Bac à sable : réponse bloquée (« or massif »)';
+
+  @override
+  String get pushCtaAnswer => 'Répondre';
+
+  @override
+  String get pushCtaValidate => 'Valider';
+
+  @override
+  String get pushCtaOpen => 'Ouvrir';
+
+  @override
+  String toastPushHeld(String time) {
+    return 'Horaires calmes : notification gardée pour $time.';
+  }
+
+  @override
+  String costsMonth(String month) {
+    return 'Ce mois · $month';
+  }
+
+  @override
+  String costsBudget(String budget) {
+    return 'sur un budget de $budget';
+  }
+
+  @override
+  String costsOfBudget(String percent) {
+    return '$percent % du budget';
+  }
+
+  @override
+  String costsAlertAt(String percent) {
+    return 'Alerte à $percent %';
+  }
+
+  @override
+  String costsProjectionUnder(String month, String amount) {
+    return 'Projection fin $month : environ $amount, sous le budget.';
+  }
+
+  @override
+  String costsProjectionOver(String month, String amount) {
+    return 'Projection fin $month : environ $amount, au-dessus du budget.';
+  }
+
+  @override
+  String get costsPerOrder => 'Par commande';
+
+  @override
+  String costsGoal(String amount) {
+    return 'Objectif : moins de $amount';
+  }
+
+  @override
+  String get costsPerConversation => 'Par conversation';
+
+  @override
+  String costsConversations(String count) {
+    return '$count conversations';
+  }
+
+  @override
+  String get costsLastDays => '30 derniers jours';
+
+  @override
+  String get costsLegendWhatsapp => 'WhatsApp';
+
+  @override
+  String get costsChartLabel => 'Coût quotidien sur 30 jours';
+
+  @override
+  String costsBarLabel(String day, String amount) {
+    return '$day : $amount';
+  }
+
+  @override
+  String costsDayDetail(int orders, int conversations, int free) {
+    String _temp0 = intl.Intl.pluralLogic(
+      orders,
+      locale: localeName,
+      other: '$orders commandes',
+      one: '$orders commande',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      conversations,
+      locale: localeName,
+      other: '$conversations conversations',
+      one: '$conversations conversation',
+    );
+    return '$_temp0 · $_temp1 · $free % gratuites';
+  }
+
+  @override
+  String get costsSplitTitle => 'D’où vient le coût';
+
+  @override
+  String get costsSplitWhatsapp => 'WhatsApp · messages payants';
+
+  @override
+  String get costsSplitAi => 'IA · réponses et vocaux';
+
+  @override
+  String get costsSplitHosting => 'Hébergement';
+
+  @override
+  String get costsFreeTitle => 'Conversations gratuites';
+
+  @override
+  String costsFreeShare(int percent) {
+    return '$percent % gratuites';
+  }
+
+  @override
+  String costsPaidShare(int percent) {
+    return '$percent % payantes';
+  }
+
+  @override
+  String get costsFreeExplain =>
+      'Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.';
+
+  @override
+  String get costsTipsTitle => 'Comment dépenser moins';
+
+  @override
+  String get costsTipAds =>
+      'Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.';
+
+  @override
+  String get costsTipBatch =>
+      'L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.';
+
+  @override
+  String get costsTipConfirm =>
+      'Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.';
+
+  @override
+  String get costsTopTitle => 'Conversations les plus coûteuses';
+
+  @override
+  String get costsOutsideFree => 'hors fenêtre gratuite';
+
+  @override
+  String get statsPeriod7 => '7 jours';
+
+  @override
+  String get statsPeriod30 => '30 jours';
+
+  @override
+  String get statsKpiFirstReply => '1re réponse';
+
+  @override
+  String get statsKpiAiAlone => 'Gérées seule par l’IA';
+
+  @override
+  String get statsKpiConversion => 'Conversion';
+
+  @override
+  String get statsKpiConfirmation => 'Confirmation';
+
+  @override
+  String get statsKpiDelivery => 'Livraison';
+
+  @override
+  String get statsKpiReturns => 'Retours';
+
+  @override
+  String get statsKpiCostPerOrder => 'Coût par commande';
+
+  @override
+  String get statsKpiConversations => 'Conversations';
+
+  @override
+  String statsGoalBelow(String amount) {
+    return 'objectif < $amount';
+  }
+
+  @override
+  String valuePoint(String value) {
+    return '$value pt';
+  }
+
+  @override
+  String get statsChartTitle => 'Conversations et commandes par jour';
+
+  @override
+  String get statsLegendConversations => 'Conversations';
+
+  @override
+  String get statsLegendOrders => 'Commandes';
+
+  @override
+  String get statsChartLabel => 'Courbes conversations et commandes';
+
+  @override
+  String get statsQualityTitle => 'Qualité de l’IA cette semaine';
+
+  @override
+  String get statsQualityQuestions => 'Questions posées à vous';
+
+  @override
+  String get statsQualityBlocked => 'Réponses bloquées par le contrôle';
+
+  @override
+  String get statsQualityLearned => 'Réponses retenues pour toutes';
+
+  @override
+  String get statsQualityVoice => 'Vocaux transcrits';
+
+  @override
+  String get notifsLock => 'Écran verrouillé';
+
+  @override
+  String get notifsQuestionTitle => 'L’IA a une question';
+
+  @override
+  String notifsQuestionBody(String customer, String question) {
+    return '$customer : « $question »';
+  }
+
+  @override
+  String get notifsOrderTitle => 'Commande à valider';
+
+  @override
+  String notifsOrderBody(int id, String customer, String amount) {
+    return '#$id · $customer · $amount';
+  }
+
+  @override
+  String get notifsBudgetTitle => 'Budget du mois';
+
+  @override
+  String notifsBudgetBody(String percent, String alert) {
+    return 'Vous avez utilisé $percent % du budget. Alerte prévue à $alert %.';
+  }
+
+  @override
+  String get notifsBudgetTime => '09:00';
+
+  @override
+  String get notifsChoose => 'Choisir les notifications';
+
+  @override
+  String get introSkip => 'Passer';
+
+  @override
+  String get introContinue => 'Continuer';
+
+  @override
+  String get introStart => 'Commencer';
+
+  @override
+  String get introKicker1 => '1 / 3 · L’agent';
+
+  @override
+  String get introKicker2 => '2 / 3 · Vous';
+
+  @override
+  String get introKicker3 => '3 / 3 · Les commandes';
+
+  @override
+  String get introTitle1 => 'Votre boutique répond toute seule.';
+
+  @override
+  String get introTitle2 => 'Vous gardez la main.';
+
+  @override
+  String get introTitle3 => 'Vous validez en un geste.';
+
+  @override
+  String get introBody1 =>
+      'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.';
+
+  @override
+  String get introBody2 =>
+      'Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.';
+
+  @override
+  String get introBody3 =>
+      'La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.';
+
+  @override
+  String get introWhatsapp => 'WhatsApp';
+
+  @override
+  String get introCustomerMessage => 'Salam, bch7al hadi ?';
+
+  @override
+  String get introAiWho => 'IA · 8 s plus tard';
+
+  @override
+  String get introAiReply => 'Parure Lune b 199 DH. Kayna f doré o argenté.';
+
+  @override
+  String get introQuestionTag => 'Question de l’IA';
+
+  @override
+  String get introQuote => '« Vous pouvez graver un prénom sur la bague ? »';
+
+  @override
+  String get introRememberAll => 'Retenir pour toutes';
+
+  @override
+  String get introOrderWho => 'Khadija E. · Agadir';
+
+  @override
+  String get introOrderTotal => '218 DH';
+
+  @override
+  String get introOrderDetail => 'Parure Lune · Doré · livraison 19 DH';
+
+  @override
+  String get loginTitle => 'Bon retour';
+
+  @override
+  String get loginSubtitle =>
+      'Votre boutique répond toute seule, vous gardez la main.';
+
+  @override
+  String get loginEmail => 'Adresse e-mail';
+
+  @override
+  String get loginPassword => 'Mot de passe';
+
+  @override
+  String get loginForgot => 'Mot de passe oublié ?';
+
+  @override
+  String get loginSubmit => 'Se connecter';
+
+  @override
+  String get loginPowered => 'propulsé par COD Agent';
+
+  @override
+  String get loginDone =>
+      'Connectée. L’IA travaille depuis 3 h sans interruption.';
+
+  @override
+  String lockQuiet(String time) {
+    return 'Horaires calmes : COD Agent vous préviendra à $time';
   }
 }

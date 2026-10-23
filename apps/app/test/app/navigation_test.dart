@@ -168,9 +168,12 @@ void main() {
       expect(tester.takeException(), isNull, reason: path);
       expect(routeLocation(tester), path);
     }
-    router.go('/connexion');
-    await settle(tester);
-    expect(find.text('BOUTIQUE'), findsNothing);
-    expect(find.text('Ouvrir COD Agent'), findsOneWidget);
+    // The screens outside the app have no sidebar and no tab bar.
+    for (final path in ['/bienvenue', '/connexion', '/verrouillage']) {
+      router.go(path);
+      await settle(tester);
+      expect(tester.takeException(), isNull, reason: path);
+      expect(find.text('BOUTIQUE'), findsNothing, reason: path);
+    }
   });
 }

@@ -3,83 +3,85 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../theme/cod_tokens.dart';
 
-/// The 73 icons of design-system/assets/Icones (24 px grid, 1.75 stroke), plus the few the prototype draws itself.
+/// The icons of the app: the design system's (design-system/assets/Icones, 24 px grid, 1.75 stroke) and the prototype's own.
 enum CodIcons {
-  ai('ai'),
-  alert('alert'),
+  ai('extra/ai'),
+  alert('extra/alert'),
   alertCircle('alert-circle'),
   arrowLeft('arrow-left', directional: true),
   ban('ban'),
   banknote('banknote'),
-  bell('bell'),
-  book('book'),
-  boxOpen('box-open'),
-  calendar('calendar'),
+  bell('extra/bell'),
+  book('extra/book'),
+  box('extra/box'),
+  calendar('extra/cal'),
   calendarClock('calendar-clock'),
   catalog('catalog'),
-  chart('chart'),
-  check('check'),
+  chart('extra/chart'),
+  check('extra/check'),
   checkCircle('check-circle'),
-  checkDouble('check-double'),
+  checkDouble('extra/dcheck'),
   chevronDown('chevron-down'),
-  chevronLeft('chevron-left', directional: true),
-  chevronRight('chevron-right', directional: true),
-  city('city'),
-  clock('clock'),
+  chevronLeft('extra/back', directional: true),
+  chevronRight('extra/chev', directional: true),
+  city('extra/pin'),
+  clock('extra/clock'),
   close('close'),
-  conversation('conversation'),
-  copy('copy'),
+  conversation('extra/chat'),
+  copy('extra/copy'),
   cost('cost'),
-  download('download'),
+  download('extra/download'),
   eye('eye'),
   filter('filter'),
-  flask('flask'),
-  globe('globe'),
+  flask('extra/flask'),
+  globe('extra/globe'),
   grip('grip'),
-  hand('hand'),
-  home('home'),
+  hand('extra/hand'),
+  home('extra/home'),
   hourglass('hourglass'),
   imageOff('image-off'),
-  inbox('inbox'),
+  inbox('extra/inbox'),
   info('info'),
   jewel('jewel'),
   layers('layers'),
   link('link'),
-  logout('logout'),
+  logout('extra/logout'),
   map('map'),
-  megaphone('megaphone'),
+  megaphone('extra/ad'),
   menu('menu'),
-  moon('moon'),
+  moon('extra/moon'),
   more('more'),
   order('order'),
   package('package'),
   packageCheck('package-check'),
-  pause('pause'),
-  pencil('pencil'),
+  pause('extra/pause'),
+  pencil('extra/edit'),
   phone('phone'),
-  phoneMissed('phone-missed'),
-  photo('photo'),
-  play('play'),
+  phoneMissed('extra/phone-off'),
+  photo('extra/image'),
+  play('extra/play'),
   plus('plus'),
-  parcelReturn('return', directional: true),
-  ring('ring'),
-  search('search'),
-  send('send', directional: true),
+  parcelReturn('return'),
+  ring('extra/ring'),
+  search('extra/search'),
+  send('extra/send'),
   set('set'),
-  shield('shield'),
-  sliders('sliders'),
-  star('star'),
-  tagOffer('tag-offer'),
-  trash('trash'),
-  truck('truck'),
-  undo('undo', directional: true),
-  user('user'),
-  video('video'),
+  shield('extra/shield'),
+  sliders('extra/sliders'),
+  star('extra/star'),
+  tag('extra/tag'),
+  trash('extra/trash'),
+  truck('extra/truck'),
+  undo('extra/undo'),
+  user('extra/user'),
+  video('extra/video'),
   voice('voice'),
   wifiOff('wifi-off'),
   xCircle('x-circle'),
 
-  // Not in the design system: drawn from the prototype (`IC` in Main.dc.html), same grid and stroke.
+  // From the prototype's own set (`IC` in Main.dc.html), same grid and stroke: either absent from the design system, or drawn
+  // differently (the prototype wins), as for `ai`, `book`, `box`, `chart`, `checkDouble`, `conversation`, `megaphone`,
+  // `phoneMissed`, `photo`, `sliders` and `tag` above (and every other glyph the prototype draws: the whole `IC` table is used).
   sun('extra/sun'),
   bag('extra/bag'),
   grid('extra/grid'),
@@ -88,13 +90,18 @@ enum CodIcons {
   coin('extra/coin'),
   reset('extra/reset'),
   doc('extra/doc'),
-  minus('extra/minus');
+  minus('extra/minus'),
+  skip('extra/skip'),
+  gift('extra/gift'),
+  trend('extra/trend'),
+  whatsapp('extra/wa');
 
   const CodIcons(this.file, {this.directional = false});
 
   final String file;
 
-  /// Mirrored in right-to-left layouts (chevrons, arrows, send, return, undo).
+  /// Mirrored in right-to-left layouts (chevrons, arrows). The prototype flips a few other glyphs on some screens only
+  /// (the send plane of a compose field): those sites ask for it with `mirror`.
   final bool directional;
 
   String get asset => 'assets/icons/$file.svg';
@@ -102,12 +109,15 @@ enum CodIcons {
 
 /// Draws a design-system icon in the current text colour (or [color]); the SVG files use a fixed ink.
 class CodIcon extends StatelessWidget {
-  const CodIcon(this.icon, {super.key, this.size = CodSize.iconMd, this.color, this.semanticLabel});
+  const CodIcon(this.icon, {super.key, this.size = CodSize.iconMd, this.color, this.semanticLabel, this.mirror = false});
 
   final CodIcons icon;
   final double size;
   final Color? color;
   final String? semanticLabel;
+
+  /// Mirrored in right-to-left layouts even when the glyph is not directional by itself (`class="dir"` in the prototype).
+  final bool mirror;
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +130,7 @@ class CodIcon extends StatelessWidget {
       semanticsLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
     );
-    if (icon.directional && Directionality.of(context) == TextDirection.rtl) {
+    if ((icon.directional || mirror) && Directionality.of(context) == TextDirection.rtl) {
       svg = Transform.flip(flipX: true, child: svg);
     }
     return svg;

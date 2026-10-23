@@ -4,7 +4,50 @@ import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import 'cod_pressable.dart';
 
-/// Bordered list container (`list`) with separators between rows.
+/// Tells the rows of a [CodList] whether a rule follows them: each row draws its own `border-bottom`, inside its box.
+class CodListScope extends InheritedWidget {
+  const CodListScope({super.key, required this.hasDivider, required super.child});
+
+  final bool hasDivider;
+
+  static bool hasDividerOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<CodListScope>()?.hasDivider ?? false;
+
+  @override
+  bool updateShouldNotify(CodListScope oldWidget) => oldWidget.hasDivider != hasDivider;
+}
+
+/// Box of a list row (`li`, `swrow`): 56 px at least, rule included, as the prototype's border-box rows. The rule belongs to
+/// the row, except the last one of the list.
+class CodRowBox extends StatelessWidget {
+  const CodRowBox({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+    this.color,
+    this.minHeight = CodProto.listItemMinH,
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+  final Color? color;
+  final double minHeight;
+
+  @override
+  Widget build(BuildContext context) {
+    final divider = CodListScope.hasDividerOf(context);
+    return Container(
+      constraints: BoxConstraints(minHeight: minHeight),
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color,
+        border: divider ? Border(bottom: BorderSide(color: context.cod.border)) : null,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Bordered list container (`list`); its rows draw the separators.
 class CodList extends StatelessWidget {
   const CodList({super.key, required this.children});
 
@@ -23,10 +66,7 @@ class CodList extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < children.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, color: c.border),
-            children[i],
-          ],
+          for (var i = 0; i < children.length; i++) CodListScope(hasDivider: i < children.length - 1, child: children[i]),
         ],
       ),
     );
@@ -57,9 +97,7 @@ class CodListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
-    Widget row(bool hovered) => Container(
-          constraints: const BoxConstraints(minHeight: CodProto.listItemMinH),
-          padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+    Widget row(bool hovered) => CodRowBox(
           color: selected ? c.brandPrimarySoft : (hovered ? c.surfaceHover : null),
           child: Row(
             children: [
@@ -133,9 +171,7 @@ class CodListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
-    Widget row(bool hovered) => Container(
-          constraints: const BoxConstraints(minHeight: CodProto.listItemMinH),
-          padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: CodSpace.space3),
+    Widget row(bool hovered) => CodRowBox(
           color: selected ? c.brandPrimarySoft : (hovered ? c.surfaceHover : null),
           child: Row(
             children: [

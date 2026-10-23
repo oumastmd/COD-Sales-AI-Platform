@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../data/models/product.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import 'svg_color.dart';
 
 /// Line drawings the prototype shows in place of the real photos (`ART`), one per category, on a 48 px grid.
 const _art = {
@@ -23,6 +24,26 @@ Color metalColor(CodColors c, Metal metal) => switch (metal) {
   Metal.rose => c.metalRoseGold,
 };
 
+/// Swatch of a finish (`metal`): 16 px disc with the finish colour and its thin outline.
+class CodMetalDot extends StatelessWidget {
+  const CodMetalDot(this.metal, {super.key, this.size = 16});
+
+  final Metal metal;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
+    return ExcludeSemantics(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: metalColor(c, metal), shape: BoxShape.circle, border: Border.all(color: c.metalOutline)),
+      ),
+    );
+  }
+}
+
 /// The line drawing of a jewel category, in the colour of its finish.
 class CodJewelArt extends StatelessWidget {
   const CodJewelArt({super.key, required this.category, required this.color, this.size = 36});
@@ -31,12 +52,10 @@ class CodJewelArt extends StatelessWidget {
   final Color color;
   final double size;
 
-  static String _hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
-
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: SvgPicture.string(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="${_hex(color)}" stroke-width="2.4" '
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="${svgColor(color)}" stroke-width="2.4" '
       'stroke-linecap="round" stroke-linejoin="round"><path d="${_art[category]}"/></svg>',
       width: size,
       height: size,
@@ -53,6 +72,7 @@ class CodPhoto extends StatelessWidget {
     this.width = 48,
     this.height = 48,
     this.artSize = 36,
+    this.radius = 12,
     this.background,
     this.corner,
     this.semanticLabel,
@@ -63,6 +83,7 @@ class CodPhoto extends StatelessWidget {
   final double width;
   final double height;
   final double artSize;
+  final double radius;
 
   /// Frame colour; `surface-sunken` by default.
   final Color? background;
@@ -81,7 +102,7 @@ class CodPhoto extends StatelessWidget {
         width: width,
         height: height,
         clipBehavior: Clip.antiAlias,
-        decoration: BoxDecoration(color: background ?? c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: background ?? c.surfaceSunken, borderRadius: BorderRadius.circular(radius)),
         child: Stack(
           alignment: Alignment.center,
           children: [

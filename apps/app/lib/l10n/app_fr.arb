@@ -466,7 +466,66 @@
   "aiActive": "IA active",
   "aiPaused": "IA en pause",
   "demoGuided": "Démo guidée",
-  "demoComingSoon": "La démo guidée arrive bientôt.",
+  "demoStarting": "La démo commence.",
+  "demoChapter1": "La cliente arrive",
+  "demoChapter2": "Une question pour vous",
+  "demoChapter3": "Commande validée",
+  "demoChapter4": "Le suivi",
+  "demoChapter5": "Sous contrôle",
+  "demoBarTitle": "Démo · {chapter}",
+  "@demoBarTitle": {
+    "placeholders": {
+      "chapter": {
+        "type": "String"
+      }
+    }
+  },
+  "demoPause": "Mettre la démo en pause",
+  "demoResume": "Reprendre la démo",
+  "demoNext": "Étape suivante",
+  "demoQuit": "Quitter la démo",
+  "demoEndLabel": "Fin de la démo",
+  "demoEndTitle": "Votre boutique répond toute seule, vous gardez la main.",
+  "demoEndText": "Une vente de {sale}, une question apprise pour toujours, {whatsapp} de WhatsApp.",
+  "@demoEndText": {
+    "placeholders": {
+      "sale": {
+        "type": "String"
+      },
+      "whatsapp": {
+        "type": "String"
+      }
+    }
+  },
+  "demoReplay": "Rejouer",
+  "demoExplore": "Explorer librement",
+  "demoPushConversationTitle": "Nouvelle conversation",
+  "demoPushConversationBody": "Rania E. · via la pub « Bague Soleil »",
+  "demoPushQuestionBody": "Rania E. : une carte avec un prénom ?",
+  "demoPushOrderTitle": "Commande à valider",
+  "demoPushOrderBody": "#1049 · Rania E. · 148 DH",
+  "demoCapArrives": "Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».",
+  "demoCapOpens": "La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.",
+  "demoCapVoice": "Elle envoie un vocal en darija. L’IA le transcrit.",
+  "demoCapAiAnswers": "L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.",
+  "demoCapUnknown": "La cliente pose une question que l’IA ne connaît pas.",
+  "demoCapEscalates": "Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.",
+  "demoCapNotifyQuestion": "Notification. Un geste pour répondre.",
+  "demoCapAnswerFrench": "Vous répondez en français. L’IA l’adapte en darija pour la cliente.",
+  "demoCapRemember": "« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.",
+  "demoCapLearned": "La réponse est déjà dans « Ce que l’IA a appris ».",
+  "demoCapInfo": "La cliente donne ses informations.",
+  "demoCapRecap": "Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.",
+  "demoCapToValidate": "La commande passe « À valider ». Notification.",
+  "demoCapValidate": "Validation en un geste.",
+  "demoCapConfirmation": "La cliente reçoit sa confirmation, aussitôt.",
+  "demoCapTracking": "La commande avance dans le suivi des commandes.",
+  "demoCapPreparing": "Livreur assigné : elle passe « En préparation ».",
+  "demoCapShipped": "Puis « Expédiée ».",
+  "demoCapTrace": "Chaque étape est tracée : qui a fait quoi, et quand.",
+  "demoCapHome": "L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.",
+  "demoCapCosts": "Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.",
+  "demoCapEnd": "Votre boutique répond toute seule, vous gardez la main.",
   "themeDark": "Thème sombre",
   "themeLight": "Thème clair",
   "languageToArabic": "العربية · RTL",
@@ -1041,6 +1100,1032 @@
         "type": "int"
       },
       "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersNew": "Nouvelle",
+  "ordersExport": "Exporter",
+  "ordersToValidateTitle": "{count, plural, =1{1 commande à valider} other{{count} commandes à valider}}",
+  "@ordersToValidateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ordersToValidateSub": "{amount} au total · validez en un geste",
+  "@ordersToValidateSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersToValidateAction": "Valider",
+  "ordersTabStuck": "Bloquées",
+  "ordersEmptyTitle": "Aucune commande dans ce statut.",
+  "ordersLoadError": "Impossible de charger les commandes.",
+  "orderAdTag": "Pub",
+  "orderStuckWaiting": "En attente depuis {age}",
+  "@orderStuckWaiting": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStuckShipped": "Expédiée depuis {age}",
+  "@orderStuckShipped": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "orderStuckCheck": "À vérifier",
+  "orderStuckBlocked": "Bloquée",
+  "orderNext": "Passer à « {status} »",
+  "@orderNext": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ordersColumnDone": "Livrée · Payée",
+  "ordersColumnExceptions": "Exceptions",
+  "ordersColumnDrop": "Déposez une commande ici",
+  "orderStatusSheetTitle": "Changer le statut",
+  "orderStatusCurrent": "Statut actuel",
+  "newOrderTitle": "Nouvelle commande",
+  "newOrderCustomer": "Cliente",
+  "newOrderCustomerPlaceholder": "Prénom et nom",
+  "newOrderPhone": "Téléphone",
+  "newOrderPhonePlaceholder": "06 12 34 56 78",
+  "newOrderCity": "Ville",
+  "newOrderJewel": "Bijou",
+  "newOrderColor": "Couleur",
+  "newOrderSummary": "{product} · {metal} + livraison {city}",
+  "@newOrderSummary": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "metal": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "newOrderHint": "Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.",
+  "newOrderCreate": "Créer la commande",
+  "toastOrderNameMissing": "Indiquez le nom de la cliente.",
+  "toastOrderPhoneInvalid": "Téléphone invalide : 10 chiffres commençant par 06 ou 07.",
+  "toastOrderCreated": "Commande #{id} créée · {amount}.",
+  "@toastOrderCreated": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "actionOpen": "Ouvrir",
+  "catalogAdd": "Ajouter",
+  "catalogFilterAll": "Tous",
+  "catalogFilterOut": "Ruptures",
+  "catalogFilterPhoto": "Photos manquantes",
+  "catalogFilterRings": "Bagues",
+  "catalogFilterNecklaces": "Colliers",
+  "catalogFilterBracelets": "Bracelets",
+  "catalogFilterEarrings": "Boucles",
+  "catalogFilterSets": "Parures",
+  "catalogSetsCount": "{count, plural, =1{1 parure} other{{count} parures}}",
+  "@catalogSetsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogActiveOffers": "{count, plural, =1{1 offre active} other{{count} offres actives}}",
+  "@catalogActiveOffers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogAlertOut": "{count, plural, =1{1 variante en rupture} other{{count} variantes en rupture}}",
+  "@catalogAlertOut": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogAlertPhoto": "{count, plural, =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}",
+  "@catalogAlertPhoto": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogEmptyTitle": "Aucun bijou ici.",
+  "catalogEmptyHint": "Ajoutez votre premier bijou avec une photo réelle par variante.",
+  "catalogLoadError": "Impossible de charger le catalogue.",
+  "catalogBestSeller": "Meilleure vente",
+  "catalogStockLine": "{stock} en stock · {variants}",
+  "@catalogStockLine": {
+    "placeholders": {
+      "stock": {
+        "type": "int"
+      },
+      "variants": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogOutBadge": "{count} en rupture",
+  "@catalogOutBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogMissingPhoto": "Photo manquante",
+  "catalogReady": "Prêt pour l’IA",
+  "variantCount": "{count, plural, =1{1 variante} other{{count} variantes}}",
+  "@variantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pieceCount": "{count, plural, =1{1 pièce} other{{count} pièces}}",
+  "@pieceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryRing": "Bague",
+  "categoryNecklace": "Collier",
+  "categoryBracelet": "Bracelet",
+  "categoryBangle": "Jonc",
+  "categoryEarrings": "Boucles",
+  "categorySet": "Parure",
+  "productSave": "Enregistrer",
+  "productPhotoNote": "Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.",
+  "productMetalPhoto": "{metal} · photo réelle",
+  "@productMetalPhoto": {
+    "placeholders": {
+      "metal": {
+        "type": "String"
+      }
+    }
+  },
+  "productName": "Nom",
+  "productType": "Type de bijou",
+  "productPrice": "Prix",
+  "productDescription": "Description",
+  "productAltNames": "Noms alternatifs",
+  "productAltHint": "Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.",
+  "productAltPlaceholder": "Ex. khatem, خاتم",
+  "productAltFieldLabel": "Nouveau nom alternatif",
+  "productAltAdd": "Ajouter",
+  "productAltRemove": "Retirer {name}",
+  "@productAltRemove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productPoints": "Points forts",
+  "productVariants": "Variantes et stock",
+  "productVariantOut": "Rupture · l’IA propose une autre variante",
+  "productVariantLow": "Stock faible",
+  "productStockLess": "Retirer une pièce",
+  "productStockMore": "Ajouter une pièce",
+  "productAddPhoto": "Ajouter la photo",
+  "productRealPhoto": "Photo réelle",
+  "productAddVariant": "Ajouter une variante :",
+  "productMissingWarning": "Photo manquante pour une variante. L’IA ne peut pas l’envoyer.",
+  "productNewName": "Nouveau bijou",
+  "productNewPoint": "Acier inoxydable plaqué",
+  "toastProductSaved": "Bijou enregistré. L’IA utilise déjà ces informations.",
+  "toastProductCreated": "Bijou créé. Ajoutez la photo réelle de chaque variante.",
+  "toastPhotoAdded": "Photo ajoutée. L’IA peut maintenant l’envoyer.",
+  "toastVariantAdded": "Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.",
+  "@toastVariantAdded": {
+    "placeholders": {
+      "metal": {
+        "type": "String"
+      }
+    }
+  },
+  "packsCreateOffer": "Créer une offre",
+  "packsSectionPacks": "Parures et packs",
+  "packsCreatePack": "Créer une parure",
+  "packsFixedPrices": "Prix fixes : l’IA propose la parure, elle ne négocie pas.",
+  "packsSectionOffers": "Offres",
+  "packsOffersHint": "Proposées par l’IA pendant leurs dates",
+  "offerStateEnded": "Terminée",
+  "offerStateScheduled": "Programmée",
+  "offerStateActive": "Active",
+  "offerStateOff": "Désactivée",
+  "offerToggle": "Activer {name}",
+  "@offerToggle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "packSheetTitle": "Créer une parure",
+  "packName": "Nom de la parure",
+  "packNamePlaceholder": "Ex. Parure Soleil",
+  "packItems": "Bijoux inclus",
+  "packItemsSummary": "{count, plural, =1{1 bijou} other{{count} bijoux}} · {sum} séparément",
+  "@packItemsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "packItemsNone": "Choisissez au moins deux bijoux.",
+  "packPrice": "Prix de la parure",
+  "packCreate": "Créer la parure",
+  "toastPackInvalid": "Donnez un nom, au moins deux bijoux et un prix.",
+  "toastPackCreated": "Parure créée. L’IA peut la proposer dès maintenant.",
+  "offerSheetTitle": "Créer une offre",
+  "offerType": "Type d’offre",
+  "offerTypeShip": "Livraison offerte",
+  "offerTypeHalf": "2e à −50 %",
+  "offerTypePrice": "Prix spécial",
+  "offerFrom": "Début",
+  "offerTo": "Fin",
+  "offerHint": "L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.",
+  "offerCreate": "Créer l’offre",
+  "toastOfferCreated": "Offre créée. L’IA la proposera pendant ces dates.",
+  "toastOfferDatesInvalid": "Indiquez les dates au format jour/mois, par exemple 01/11.",
+  "citiesAdd": "Ajouter",
+  "citiesRequestTitle": "{city} demandée par {customer}",
+  "@citiesRequestTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "customer": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesRequestSub": "L’IA n’a donné aucun tarif : elle attend le vôtre.",
+  "citiesRule": "L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.",
+  "citiesNewTag": "Nouvelle",
+  "citiesFeeLabel": "Tarif {name}",
+  "@citiesFeeLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesServedLabel": "{name} desservie",
+  "@citiesServedLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "citiesCaption": "Interrupteur : ville desservie. Tarifs modifiables directement.",
+  "citiesEmptyTitle": "Aucune ville.",
+  "citiesEmptyHint": "Commencez par Agadir, 19 DH, 24 h.",
+  "citiesLoadError": "Impossible de charger les villes.",
+  "citySheetTitle": "Ajouter une ville",
+  "cityName": "Ville",
+  "cityAlts": "Variantes d’écriture",
+  "cityAltsPlaceholder": "Séparées par des virgules",
+  "cityFee": "Tarif",
+  "cityDelay": "Délai",
+  "cityAddButton": "Ajouter la ville",
+  "toastCityInvalid": "Indiquez la ville et son tarif.",
+  "toastCityAdded": "{city} ajoutée. L’IA peut maintenant donner ce tarif.",
+  "@toastCityAdded": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCityOff": "{city} n’est plus desservie. L’IA le dira aux clientes.",
+  "@toastCityOff": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCityOn": "{city} est de nouveau desservie.",
+  "@toastCityOn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPauseOnTitle": "L’IA répond aux clientes",
+  "settingsPauseOnSub": "Coupez-la d’un geste, partout dans l’application.",
+  "settingsPausedTitle": "L’IA est en pause",
+  "settingsPausedSub": "Aucune réponse automatique. Réactivez-la d’un geste.",
+  "settingsAiSwitch": "IA active",
+  "settingsSectionShop": "Boutique et ton",
+  "settingsShopName": "Nom de la boutique",
+  "settingsShopHint": "Affiché aux clientes. « propulsé par COD Agent » reste en petit.",
+  "settingsTone": "Ton de l’IA",
+  "settingsToneMirror": "Imite la cliente",
+  "settingsToneWarm": "Chaleureux",
+  "settingsToneSober": "Sobre",
+  "settingsToneMirrorHint": "Neutre, reprend la langue et le style de la cliente (par défaut).",
+  "settingsToneWarmHint": "Plus de formules de politesse, toujours court.",
+  "settingsToneSoberHint": "Phrases brèves, sans formule.",
+  "settingsEmojis": "Emojis dans les réponses",
+  "settingsEmojisSub": "Légers, jamais plus d’un par message",
+  "settingsParcel": "« Ouverture du colis autorisée »",
+  "settingsParcelSub": "Mention ajoutée au récapitulatif de commande",
+  "settingsSectionQuiet": "Horaires calmes et alertes",
+  "settingsQuiet": "Horaires calmes",
+  "settingsQuietSub": "Pas de notification ; la cliente est prévenue d’une réponse le matin.",
+  "settingsFrom": "De",
+  "settingsTo": "À",
+  "settingsFallback": "Alerte WhatsApp de secours",
+  "settingsFallbackSub": "Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).",
+  "settingsSectionPush": "Notifications push",
+  "settingsNotifQuestions": "Questions de l’IA",
+  "settingsNotifQuestionsSub": "Avec le bouton « Répondre »",
+  "settingsNotifOrders": "Commandes à valider",
+  "settingsNotifOrdersSub": "Avec le bouton « Valider »",
+  "settingsNotifBudget": "Alerte de budget",
+  "settingsNotifBudgetSub": "À 80 % du budget du mois",
+  "settingsNotifRecap": "Récapitulatif du soir",
+  "settingsNotifRecapSub": "Chaque jour à 22:00",
+  "settingsSectionMore": "Aller plus loin",
+  "rulesQualityLabel": "Fiche « Qualité et garantie »",
+  "rulesQualityHelp": "La seule source des réponses de l’IA sur la qualité.",
+  "rulesQualityField": "Fiche qualité",
+  "rulesPreviewTitle": "Aperçu · « Wach kayt7ell l’or ? »",
+  "rulesPreviewReply": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.",
+  "rulesPreviewFallback": "L’IA répondra uniquement avec ce que dit votre fiche : « {text}… »",
+  "@rulesPreviewFallback": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesBannedLabel": "Phrases interdites",
+  "rulesBannedHelp": "Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.",
+  "rulesBannedPlaceholder": "Ex. ne noircit jamais",
+  "rulesBannedField": "Nouvelle phrase interdite",
+  "rulesBannedAdd": "Ajouter",
+  "rulesBannedRemove": "Retirer {phrase}",
+  "@rulesBannedRemove": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "rulesBlockedStat": "{count, plural, one{{count} réponse bloquée cette semaine} other{{count} réponses bloquées cette semaine}}, dont {top} pour « {word} ».",
+  "rulesPolicyTitle": "Échanges, retours et réclamations",
+  "rulesPolicyText": "L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».",
+  "rulesPolicyLabel": "Votre politique (pour vous et votre équipe)",
+  "rulesGoHuman": "Voir la file « À traiter »",
+  "rulesSave": "Enregistrer",
+  "toastRulesSaved": "Règles enregistrées. L’IA les applique dès maintenant.",
+  "toastBannedRemoved": "« {phrase} » retirée des phrases interdites.",
+  "@toastBannedRemoved": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "toastBannedAdded": "Phrase interdite ajoutée. Le contrôle s’applique tout de suite.",
+  "learnedCount": "{count, plural, one{{count} réponse} other{{count} réponses}}",
+  "@learnedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "learnedSearchLabel": "Chercher",
+  "learnedSearchPlaceholder": "Chercher une question ou une réponse",
+  "learnedIntro": "Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.",
+  "learnedEmptyTitle": "Rien pour l’instant.",
+  "learnedEmptyHint": "Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».",
+  "learnedLoadError": "Impossible de charger les connaissances.",
+  "learnedQuestion": "Question",
+  "learnedNew": "Nouveau",
+  "learnedUses": "Utilisée {count} fois",
+  "@learnedUses": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedAnswerField": "Réponse",
+  "learnedFooter": "{from} · {date}",
+  "@learnedFooter": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "learnedSave": "Enregistrer",
+  "learnedCancel": "Annuler",
+  "learnedEdit": "Modifier",
+  "learnedDelete": "Supprimer",
+  "toastLearnedFixed": "Réponse corrigée. L’IA utilise la nouvelle version.",
+  "toastLearnedDeleted": "Réponse supprimée. L’IA ne l’utilisera plus.",
+  "humanIntro": "L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.",
+  "humanFilterComplaints": "Réclamations",
+  "humanFilterExchanges": "Échanges",
+  "humanFilterReturns": "Retours",
+  "humanLoadError": "Impossible de charger la file.",
+  "humanEmptyTitle": "Rien à traiter.",
+  "humanEmptyHint": "Aucun échange, retour ou réclamation en attente.",
+  "humanAiSaid": "L’IA a répondu : « {text} »",
+  "@humanAiSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "humanSeeOrder": "Voir la commande",
+  "humanMarkDone": "Marquer comme traité",
+  "toastHumanComplaintDone": "Réclamation marquée comme traitée.",
+  "toastHumanExchangeDone": "Échange marqué comme traité.",
+  "toastHumanReturnDone": "Retour marqué comme traité.",
+  "orderPhoneValid": "{phone} · Téléphone valide",
+  "@orderPhoneValid": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "orderOpenConversation": "Conversation",
+  "orderAddressSent": "Adresse complète transmise au livreur",
+  "orderAddressLine": "{address} · {city}",
+  "@orderAddressLine": {
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "orderHistoryFirst": "Première commande",
+  "orderHistoryNth": "{n}e commande · {delivered, plural, one{{delivered} livrée} other{{delivered} livrées}}",
+  "@orderHistoryNth": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "delivered": {
+        "type": "int"
+      }
+    }
+  },
+  "orderFromAd": "Pub « {name} »",
+  "@orderFromAd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orderRecapSection": "Récapitulatif",
+  "orderItemVariant": "{variant} · × {qty}",
+  "@orderItemVariant": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "int"
+      }
+    }
+  },
+  "orderDeliveryLine": "Livraison {city} · {delay}",
+  "@orderDeliveryLine": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "orderFeeFree": "offerte",
+  "orderOfferLine": "Offre « 2 pièces = livraison gratuite »",
+  "orderOfferApplied": "appliquée",
+  "orderTotal": "Total à encaisser",
+  "orderParcelOpening": "Ouverture du colis autorisée avant paiement",
+  "orderCourierSection": "Livreur",
+  "orderCourierSub": "{contact} · {cities}",
+  "@orderCourierSub": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      },
+      "cities": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostTitle": "Coût de cette commande : {cost}",
+  "@orderCostTitle": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostSubAd": "IA {ai} · WhatsApp {wa} (fenêtre gratuite de la pub)",
+  "@orderCostSubAd": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      },
+      "wa": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCostSub": "IA {ai} · WhatsApp {wa}",
+  "@orderCostSub": {
+    "placeholders": {
+      "ai": {
+        "type": "String"
+      },
+      "wa": {
+        "type": "String"
+      }
+    }
+  },
+  "orderHistorySection": "Historique",
+  "orderWhoAi": "L’IA",
+  "orderWhoSeller": "Vous",
+  "orderWhoCourier": "Livreur",
+  "orderWhoCustomer": "Cliente",
+  "orderEventWhen": "{who} · {when}",
+  "@orderEventWhen": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "orderChangeStatus": "Changer le statut",
+  "toastCourierAssigned": "Livreur assigné : {name}.",
+  "@toastCourierAssigned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couriersSection": "Livreurs",
+  "couriersAdd": "Ajouter",
+  "couriersAvailable": "{name} disponible",
+  "@couriersAvailable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "couriersLoad": "{count} colis en cours",
+  "@couriersLoad": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportSection": "Export",
+  "exportHint": "En attendant l’intégration du livreur",
+  "exportReady": "{count, plural, one{commande confirmée prête à partir} other{commandes confirmées prêtes à partir}}",
+  "@exportReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCsv": "CSV",
+  "exportExcel": "Excel",
+  "exportColNumber": "N°",
+  "exportColCustomer": "Cliente",
+  "exportColCity": "Ville",
+  "exportColTotal": "Total",
+  "exportButton": "{count, plural, one{Exporter {count} commande ({format})} other{Exporter {count} commandes ({format})}}",
+  "@exportButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "toastExportReady": "Fichier prêt : {file} · {count, plural, one{{count} commande} other{{count} commandes}}.",
+  "@toastExportReady": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "courierSheetTitle": "Ajouter un livreur",
+  "courierName": "Nom du livreur ou de la société",
+  "courierPhone": "Téléphone",
+  "courierSave": "Ajouter le livreur",
+  "toastCourierAdded": "Livreur ajouté.",
+  "sandboxReset": "Réinitialiser",
+  "sandboxBanner": "Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.",
+  "sandboxTabChat": "Discussion",
+  "sandboxTabLog": "Journal de l’IA · {count}",
+  "@sandboxTabLog": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sandboxNewChat": "Nouvelle discussion de test · Agadir",
+  "sandboxInputPlaceholder": "Écrire comme une cliente…",
+  "sandboxInputLabel": "Message test",
+  "sandboxSend": "Envoyer",
+  "sandboxAiTyping": "L’IA écrit",
+  "sandboxLogEmptyTitle": "Le journal est vide.",
+  "sandboxLogEmptyHint": "Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.",
+  "sandboxLogPassed": "Réussi",
+  "sandboxLogBlocked": "Bloqué",
+  "sandboxSuggestionPrice": "Bch7al l’bague soleil ?",
+  "sandboxSuggestionCity": "Wach kat siftou l Agadir ?",
+  "sandboxSuggestionGold": "Wach hada or massif ?",
+  "sandboxSuggestionUnknownCity": "Kat siftou l Tiznit ?",
+  "sandboxSuggestionExchange": "Bghit nbeddel l’bague",
+  "sandboxSuggestionSunday": "Vous livrez le dimanche ?",
+  "sandboxNoteBlocked": "Réponse bloquée par le contrôle · question envoyée à la vendeuse",
+  "sandboxNoteRouted": "Conversation placée dans « À traiter par un humain »",
+  "sandboxNoteCity": "Ville inconnue · question envoyée à la vendeuse",
+  "sandboxNoteUnknown": "Question inconnue · envoyée à la vendeuse",
+  "sandboxLogQualityRead": "Fiche « Qualité et garantie » lue",
+  "sandboxLogDraft": "« Ah, hada or massif, ma kaytbeddelch lloun. »",
+  "sandboxLogBlockedPhrase": "Bloqué : phrase interdite « or massif ». Rien n’est envoyé.",
+  "sandboxLogQuestionCreated": "Question créée pour la vendeuse",
+  "sandboxLogIntentExchange": "Échange ou retour",
+  "sandboxLogAddedToHuman": "Ajouté à « À traiter par un humain »",
+  "sandboxLogNoPromise": "Réussi · aucune promesse",
+  "sandboxLogCityFee": "{fee} · {delay}",
+  "@sandboxLogCityFee": {
+    "placeholders": {
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxLogCityPassed": "Réussi · tarif conforme au tableau",
+  "sandboxLogCityMissing": "Introuvable dans le tableau des villes",
+  "sandboxLogNoFeeInvented": "Question créée · aucun tarif inventé",
+  "sandboxLogProduct": "{price} · doré, argenté, or rose · {stock} en stock",
+  "@sandboxLogProduct": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "sandboxLogPricePassed": "Réussi · prix conforme au catalogue",
+  "sandboxLogFound": "Trouvé : « {question} »",
+  "@sandboxLogFound": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "sandboxLogNothing": "Aucun résultat",
+  "pushBrand": "COD AGENT",
+  "pushNow": "maintenant",
+  "pushQuestionTitle": "L’IA a une question",
+  "pushSandboxBlocked": "Bac à sable : réponse bloquée (« or massif »)",
+  "pushCtaAnswer": "Répondre",
+  "pushCtaValidate": "Valider",
+  "pushCtaOpen": "Ouvrir",
+  "toastPushHeld": "Horaires calmes : notification gardée pour {time}.",
+  "@toastPushHeld": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "costsMonth": "Ce mois · {month}",
+  "@costsMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "costsBudget": "sur un budget de {budget}",
+  "@costsBudget": {
+    "placeholders": {
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "costsOfBudget": "{percent} % du budget",
+  "@costsOfBudget": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "costsAlertAt": "Alerte à {percent} %",
+  "@costsAlertAt": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "costsProjectionUnder": "Projection fin {month} : environ {amount}, sous le budget.",
+  "@costsProjectionUnder": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsProjectionOver": "Projection fin {month} : environ {amount}, au-dessus du budget.",
+  "@costsProjectionOver": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsPerOrder": "Par commande",
+  "costsGoal": "Objectif : moins de {amount}",
+  "@costsGoal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsPerConversation": "Par conversation",
+  "costsConversations": "{count} conversations",
+  "@costsConversations": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "costsLastDays": "30 derniers jours",
+  "costsLegendWhatsapp": "WhatsApp",
+  "costsChartLabel": "Coût quotidien sur 30 jours",
+  "costsBarLabel": "{day} : {amount}",
+  "@costsBarLabel": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costsDayDetail": "{orders, plural, one{{orders} commande} other{{orders} commandes}} · {conversations, plural, one{{conversations} conversation} other{{conversations} conversations}} · {free} % gratuites",
+  "@costsDayDetail": {
+    "placeholders": {
+      "orders": {
+        "type": "int"
+      },
+      "conversations": {
+        "type": "int"
+      },
+      "free": {
+        "type": "int"
+      }
+    }
+  },
+  "costsSplitTitle": "D’où vient le coût",
+  "costsSplitWhatsapp": "WhatsApp · messages payants",
+  "costsSplitAi": "IA · réponses et vocaux",
+  "costsSplitHosting": "Hébergement",
+  "costsFreeTitle": "Conversations gratuites",
+  "costsFreeShare": "{percent} % gratuites",
+  "@costsFreeShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "costsPaidShare": "{percent} % payantes",
+  "@costsPaidShare": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "costsFreeExplain": "Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.",
+  "costsTipsTitle": "Comment dépenser moins",
+  "costsTipAds": "Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.",
+  "costsTipBatch": "L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.",
+  "costsTipConfirm": "Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.",
+  "costsTopTitle": "Conversations les plus coûteuses",
+  "costsOutsideFree": "hors fenêtre gratuite",
+  "statsPeriod7": "7 jours",
+  "statsPeriod30": "30 jours",
+  "statsKpiFirstReply": "1re réponse",
+  "statsKpiAiAlone": "Gérées seule par l’IA",
+  "statsKpiConversion": "Conversion",
+  "statsKpiConfirmation": "Confirmation",
+  "statsKpiDelivery": "Livraison",
+  "statsKpiReturns": "Retours",
+  "statsKpiCostPerOrder": "Coût par commande",
+  "statsKpiConversations": "Conversations",
+  "statsGoalBelow": "objectif < {amount}",
+  "@statsGoalBelow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "valuePoint": "{value} pt",
+  "@valuePoint": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "statsChartTitle": "Conversations et commandes par jour",
+  "statsLegendConversations": "Conversations",
+  "statsLegendOrders": "Commandes",
+  "statsChartLabel": "Courbes conversations et commandes",
+  "statsQualityTitle": "Qualité de l’IA cette semaine",
+  "statsQualityQuestions": "Questions posées à vous",
+  "statsQualityBlocked": "Réponses bloquées par le contrôle",
+  "statsQualityLearned": "Réponses retenues pour toutes",
+  "statsQualityVoice": "Vocaux transcrits",
+  "notifsLock": "Écran verrouillé",
+  "notifsQuestionTitle": "L’IA a une question",
+  "notifsQuestionBody": "{customer} : « {question} »",
+  "@notifsQuestionBody": {
+    "placeholders": {
+      "customer": {
+        "type": "String"
+      },
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsOrderTitle": "Commande à valider",
+  "notifsOrderBody": "#{id} · {customer} · {amount}",
+  "@notifsOrderBody": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      },
+      "customer": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsBudgetTitle": "Budget du mois",
+  "notifsBudgetBody": "Vous avez utilisé {percent} % du budget. Alerte prévue à {alert} %.",
+  "@notifsBudgetBody": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "alert": {
+        "type": "String"
+      }
+    }
+  },
+  "notifsBudgetTime": "09:00",
+  "notifsChoose": "Choisir les notifications",
+  "@rulesBlockedStat": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "top": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "introSkip": "Passer",
+  "introContinue": "Continuer",
+  "introStart": "Commencer",
+  "introKicker1": "1 / 3 · L’agent",
+  "introKicker2": "2 / 3 · Vous",
+  "introKicker3": "3 / 3 · Les commandes",
+  "introTitle1": "Votre boutique répond toute seule.",
+  "introTitle2": "Vous gardez la main.",
+  "introTitle3": "Vous validez en un geste.",
+  "introBody1": "L’IA répond à vos clientes sur WhatsApp, 24\u00a0h sur 24, dans leur langue\u00a0: darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.",
+  "introBody2": "Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.",
+  "introBody3": "La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.",
+  "introWhatsapp": "WhatsApp",
+  "introCustomerMessage": "Salam, bch7al hadi\u00a0?",
+  "introAiWho": "IA · 8\u00a0s plus tard",
+  "introAiReply": "Parure Lune b 199\u00a0DH. Kayna f doré o argenté.",
+  "introQuestionTag": "Question de l’IA",
+  "introQuote": "«\u00a0Vous pouvez graver un prénom sur la bague\u00a0?\u00a0»",
+  "introRememberAll": "Retenir pour toutes",
+  "introOrderWho": "Khadija E. · Agadir",
+  "introOrderTotal": "218\u00a0DH",
+  "introOrderDetail": "Parure Lune · Doré · livraison 19\u00a0DH",
+  "loginTitle": "Bon retour",
+  "loginSubtitle": "Votre boutique répond toute seule, vous gardez la main.",
+  "loginEmail": "Adresse e-mail",
+  "loginPassword": "Mot de passe",
+  "loginForgot": "Mot de passe oublié\u00a0?",
+  "loginSubmit": "Se connecter",
+  "loginPowered": "propulsé par COD Agent",
+  "loginDone": "Connectée. L’IA travaille depuis 3\u00a0h sans interruption.",
+  "lockQuiet": "Horaires calmes\u00a0: COD Agent vous préviendra à {time}",
+  "@lockQuiet": {
+    "placeholders": {
+      "time": {
         "type": "String"
       }
     }

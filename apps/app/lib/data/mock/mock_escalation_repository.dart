@@ -90,6 +90,10 @@ class MockEscalationRepository implements EscalationRepository {
   }
 
   @override
+  Future<void> addEscalation(Escalation escalation) async =>
+      _db.escalations.update((list) => List.unmodifiable([...list, escalation]));
+
+  @override
   Future<void> markHandled(String requestId) async {
     final matches = _db.humanRequests.value.where((h) => h.id == requestId);
     if (matches.isEmpty) return;

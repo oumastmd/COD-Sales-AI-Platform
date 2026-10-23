@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/ad.dart';
@@ -40,23 +41,29 @@ class ConversationThread extends ConsumerWidget {
     final typing = ref.watch(typingConversationProvider) == conversation.id;
     final desktop = context.isDesktop;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: desktop ? CodSpace.space8 : CodSpace.space4,
-        vertical: desktop ? CodSpace.space4 : CodSpace.space3,
+      // `.thread`: 16 px above and below on a wide window; 12 above and 16 below on a phone.
+      padding: EdgeInsets.fromLTRB(
+        desktop ? CodSpace.space8 : CodSpace.space4,
+        desktop ? CodSpace.space4 : CodSpace.space3,
+        desktop ? CodSpace.space8 : CodSpace.space4,
+        CodSpace.space4,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final m in conversation.messages) ...[
+          // 10 px between two items (`gap` of `.thread`), none after the last one.
+          for (final (i, m) in conversation.messages.indexed) ...[
+            if (i > 0) const SizedBox(height: 10),
             _MessageView(key: ValueKey(m.id), message: m, conversation: conversation, l: l, ads: ads, products: products, now: now, ui: ui),
-            const SizedBox(height: 10),
           ],
-          if (typing)
+          if (typing) ...[
+            const SizedBox(height: 10),
             CodMessageBubble(
               side: CodMessageSide.ai,
               who: l.convAiTyping,
               child: CodTypingDots(semanticLabel: l.convAiTyping),
             ),
+          ],
         ],
       ),
     );
@@ -135,7 +142,7 @@ class _MessageView extends ConsumerWidget {
       child: switch (m) {
         TextMessage() => _TextBody(text: m.text, translation: m.translation),
         VoiceMessage() => CodVoicePlayer(
-          durationLabel: '${m.duration.inMinutes}:${pad2(m.duration.inSeconds % 60)}',
+          durationLabel: mmss(m.duration),
           seed: int.tryParse(m.id.replaceAll(RegExp(r'\D'), '')) ?? 3,
           playing: ui.playing == m.id,
           onTogglePlay: () => notifier.update((s) => s.togglePlaying(m.id)),
@@ -236,7 +243,8 @@ class _Meta extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    final style = CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400);
+    // `.meta` lines are 22 px high (line-height 22 on a 12 px text).
+    final style = CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400, height: 22 / 12);
     Widget dot() => Text('·', style: style);
     final read = status == DeliveryStatus.read;
     return Wrap(
@@ -251,7 +259,7 @@ class _Meta extends StatelessWidget {
           dot(),
         ],
         if (template) ...[Text(l.metaTemplate, style: style), dot()],
-        Text(time, style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+        Text(context.ltr(time), style: style.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
         if (status != null) ...[
           CodIcon(
             status == DeliveryStatus.sent ? CodIcons.check : CodIcons.checkDouble,

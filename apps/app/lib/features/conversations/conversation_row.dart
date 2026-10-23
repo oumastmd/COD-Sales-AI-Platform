@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/bidi.dart';
 import '../../data/models/ad.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/customer.dart';
@@ -92,7 +93,7 @@ class ConversationRow extends StatelessWidget {
                         ),
                         const SizedBox(width: CodSpace.space2),
                         Text(
-                          time,
+                          context.ltr(time),
                           style: CodText.caption.copyWith(color: c.textMuted, fontFeatures: const [FontFeature.tabularFigures()]),
                         ),
                       ],

@@ -13,11 +13,19 @@ Future<T?> showCodSheet<T>(BuildContext context, {required String title, require
     return showDialog<T>(
       context: context,
       barrierColor: c.scrim,
-      builder: (context) => Center(child: CodSheet(title: title, desktop: true, child: builder(context))),
+      // `max-height: 88%`, the content scrolls beyond.
+      builder: (context) => Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.88),
+          child: CodSheet(title: title, desktop: true, child: builder(context)),
+        ),
+      ),
     );
   }
   return showModalBottomSheet<T>(
     context: context,
+    // Over the tab bar too: the sheet covers the whole screen, like the prototype's.
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
@@ -48,19 +56,22 @@ class CodSheet extends StatelessWidget {
     final radius = desktop
         ? BorderRadius.circular(CodSpace.radiusLg)
         : const BorderRadius.vertical(top: Radius.circular(CodProto.sheetRadius));
+    final padding = desktop
+        ? const EdgeInsets.fromLTRB(CodSpace.space6, CodSpace.space5, CodSpace.space6, CodSpace.space6)
+        : EdgeInsets.fromLTRB(CodSpace.space4, CodSpace.space2, CodSpace.space4, 28 + MediaQuery.viewInsetsOf(context).bottom);
     return Material(
       type: MaterialType.transparency,
       child: Container(
         width: desktop ? CodProto.sheetDesktopW : double.infinity,
-        padding: desktop
-            ? const EdgeInsets.fromLTRB(CodSpace.space6, CodSpace.space5, CodSpace.space6, CodSpace.space6)
-            : const EdgeInsets.fromLTRB(CodSpace.space4, CodSpace.space2, CodSpace.space4, 28),
+        clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: c.surfaceRaised,
           borderRadius: radius,
           boxShadow: CodShadows.level3(context.brightness),
         ),
+        // The padding scrolls with the content (`overflow-y: auto` on the sheet itself).
         child: SingleChildScrollView(
+          padding: padding,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

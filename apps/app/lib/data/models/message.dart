@@ -1,3 +1,4 @@
+import 'ad.dart';
 import 'escalation.dart';
 import 'order.dart';
 import 'product.dart';
@@ -145,6 +146,7 @@ class SystemMessage extends Message {
     this.orderStatus,
     this.word,
     this.requestKind,
+    this.network,
   }) : super(sender: MessageSender.system);
 
   final SystemEvent event;
@@ -154,4 +156,7 @@ class SystemMessage extends Message {
   final OrderStatus? orderStatus;
   final String? word;
   final HumanRequestKind? requestKind;
+
+  /// The network named on an ad-arrival line when it is not the ad's own (the demo's line says Instagram for a Facebook ad, as the prototype does).
+  final AdNetwork? network;
 }
