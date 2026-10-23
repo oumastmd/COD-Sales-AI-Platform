@@ -106,6 +106,8 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 ### M3 — Agent IA
 
+> **Plan détaillé : [m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md)** (étapes 0 à 9). M3 inclut aussi le début de l'**étape B du Patron** (il observe et propose, sans agir seul).
+
 **Objectif :** un agent qui répond juste, ne ment jamais sur un prix et sait dire « je vérifie ».
 
 | Tâche | Détail |
