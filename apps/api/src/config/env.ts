@@ -67,6 +67,11 @@ const envSchema = z.object({
       }
     })
     .optional(),
+  // Addresses of the seller app allowed to call the API from a browser, comma-separated. Empty: any localhost in development, none in production.
+  CORS_ORIGINS: z
+    .string()
+    .transform((value) => value.split(',').map((origin) => origin.trim()).filter(Boolean))
+    .default([]),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 

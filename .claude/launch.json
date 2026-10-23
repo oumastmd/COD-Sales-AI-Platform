@@ -4,13 +4,28 @@
     {
       "name": "flutter-app",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "cd apps/app && flutter run -d web-server --web-port 8765 --web-hostname 0.0.0.0"],
+      "runtimeArgs": [
+        "-c",
+        "cd apps/app && flutter run -d web-server --web-port 8765 --web-hostname 0.0.0.0"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "flutter-app-live",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd apps/app && flutter run -d web-server --web-port 8765 --web-hostname 127.0.0.1 --dart-define=DATA_SOURCE=live"
+      ],
       "port": 8765
     },
     {
       "name": "prototype",
       "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "node tools/prototype-viewer/server.mjs"],
+      "runtimeArgs": [
+        "-c",
+        "node tools/prototype-viewer/server.mjs"
+      ],
       "port": 4173
     }
   ]
