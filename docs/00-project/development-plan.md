@@ -126,6 +126,8 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 ### M4 — Banc d'essai et choix du modèle
 
+> **Plan détaillé : [m4-evals-plan.md](../08-evals/m4-evals-plan.md)** (étapes 0 à 10).
+
 **Objectif :** choisir le modèle avec des mesures, pas des impressions.
 
 | Tâche | Détail |
