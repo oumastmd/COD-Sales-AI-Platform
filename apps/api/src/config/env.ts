@@ -11,6 +11,9 @@ const envSchema = z.object({
   QUEUE_ENABLED: z.stringbool().default(true),
   // Seconds the AI waits after the last message of a customer before it answers (messages sent in a row are read together).
   CONVERSATION_TURN_DELAY_SECONDS: z.coerce.number().min(0).max(60).default(6),
+  // WhatsApp (Meta). Without them the webhook answers 503: it never accepts a message it cannot verify.
+  WHATSAPP_APP_SECRET: z.string().min(1).optional(),
+  WHATSAPP_VERIFY_TOKEN: z.string().min(1).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 

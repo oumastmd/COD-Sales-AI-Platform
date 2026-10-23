@@ -10,11 +10,13 @@
     "outDir": "dist",
     "sourceMap": true,
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "emitDecoratorMetadata": true,
+    "allowImportingTsExtensions": true
   },
   "include": [
     "src",
     "test",
+    "scripts",
     "vitest.config.ts"
   ],
   "exclude": []

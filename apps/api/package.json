@@ -7,7 +7,8 @@
     "start": "node dist/main.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "db:types": "kysely-codegen --dialect postgres --url \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" --include-pattern \"public.*\" --out-file src/database/types.ts"
+    "db:types": "kysely-codegen --dialect postgres --url \"${DATABASE_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}\" --include-pattern \"public.*\" --out-file src/database/types.ts",
+    "sim": "node scripts/simulate.ts"
   },
   "type": "module",
   "private": true,
