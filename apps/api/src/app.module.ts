@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from './config/config.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { EventsModule } from './events/events.module.js';
@@ -12,7 +13,7 @@ import { OrdersModule } from './modules/orders/orders.module.js';
 import { WhatsappModule } from './modules/whatsapp/whatsapp.module.js';
 
 @Module({
-  imports: [ConfigModule, LoggingModule, DatabaseModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, ConversationsModule, WhatsappModule],
+  imports: [ConfigModule, LoggingModule, DatabaseModule, AuthModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, ConversationsModule, WhatsappModule],
   controllers: [HealthController],
 })
 export class AppModule {}

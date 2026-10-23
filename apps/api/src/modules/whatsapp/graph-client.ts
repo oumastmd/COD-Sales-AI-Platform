@@ -10,6 +10,19 @@ export class PermanentMediaError extends Error {
   }
 }
 
+/** Meta refused the message (invalid number, window closed, bad template...): sending again will not help. */
+export class PermanentSendError extends Error {
+  constructor(
+    message: string,
+    readonly code?: number,
+  ) {
+    super(message);
+    this.name = 'PermanentSendError';
+  }
+}
+
+export type MediaReference = { link: string; id?: never } | { id: string; link?: never };
+
 export interface MediaInfo {
   url: string;
   mimeType: string;
@@ -62,5 +75,50 @@ export class GraphClient {
     if (response.status === 404 || response.status === 410) throw new PermanentMediaError('the media no longer exists');
     if (!response.ok) throw new Error(`Graph API answered ${response.status}`);
     return response;
+  }
+
+  // -- Sending ---------------------------------------------------------------------------------------------------------
+
+  /** `POST /{version}/{phone-number-id}/messages`: returns the `wamid` Meta gives the message. */
+  async send(phoneNumberId: string, payload: Record<string, unknown>): Promise<string> {
+    const base = this.env.WHATSAPP_GRAPH_BASE_URL.replace(/\/$/, '');
+    const response = await fetch(`${base}/${this.env.WHATSAPP_GRAPH_VERSION}/${encodeURIComponent(phoneNumberId)}/messages`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${this.env.WHATSAPP_ACCESS_TOKEN}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', ...payload }),
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) {
+      const detail = (await response.json().catch(() => ({}))) as { error?: { message?: string; code?: number } };
+      const message = `Graph API answered ${response.status}${detail.error?.message ? `: ${detail.error.message}` : ''}`;
+      // 4xx other than « slow down » / « timeout »: the request itself is wrong. Anything else is worth another try.
+      if (response.status >= 400 && response.status < 500 && ![408, 429].includes(response.status)) throw new PermanentSendError(message, detail.error?.code);
+      throw new Error(message);
+    }
+    const json = (await response.json()) as { messages?: Array<{ id?: unknown }> };
+    const wamid = json.messages?.[0]?.id;
+    if (typeof wamid !== 'string') throw new Error('unexpected answer: no message id');
+    return wamid;
+  }
+
+  sendText(phoneNumberId: string, to: string, body: string): Promise<string> {
+    return this.send(phoneNumberId, { to, type: 'text', text: { body, preview_url: false } });
+  }
+
+  sendImage(phoneNumberId: string, to: string, media: MediaReference, caption?: string): Promise<string> {
+    return this.send(phoneNumberId, { to, type: 'image', image: { ...media, ...(caption ? { caption } : {}) } });
+  }
+
+  sendVideo(phoneNumberId: string, to: string, media: MediaReference, caption?: string): Promise<string> {
+    return this.send(phoneNumberId, { to, type: 'video', video: { ...media, ...(caption ? { caption } : {}) } });
+  }
+
+  /** An approved template: the only message allowed outside the 24-hour window. */
+  sendTemplate(phoneNumberId: string, to: string, name: string, language: string, components?: unknown[]): Promise<string> {
+    return this.send(phoneNumberId, {
+      to,
+      type: 'template',
+      template: { name, language: { code: language }, ...(components ? { components } : {}) },
+    });
   }
 }

@@ -68,6 +68,12 @@ export class OrdersService {
     }));
   }
 
+  /** The shop of an order, to check access before acting on it. Null when it does not exist. */
+  async shopOf(orderId: string): Promise<string | null> {
+    const row = await this.database.db.selectFrom('orders').select('shop_id').where('id', '=', orderId).executeTakeFirst();
+    return row?.shop_id ?? null;
+  }
+
   changeOrderStatus(command: OrderCommand & { to: OrderStatus; note?: string }): Promise<OrderSummary> {
     return this.committed(this.database.transaction((tx) => this.moveStatus(tx, command, command.to, 'status_changed')));
   }

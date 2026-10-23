@@ -30,12 +30,18 @@ export interface FakeGraph {
   requests: string[];
   /** Makes the next `count` requests for this media fail with a 500. */
   failNext(mediaId: string, count: number): void;
+  /** Messages the shop sent through `POST /{version}/{phone-number-id}/messages`. */
+  sent: Array<{ phoneNumberId: string; wamid: string; body: Record<string, any> }>;
+  /** Makes the next `count` sends fail with this HTTP status (400: refused for good; 500: worth retrying). */
+  failSends(count: number, status: number, message?: string): void;
   close(): Promise<void>;
 }
 
 export async function startFakeGraph(expectedToken: string): Promise<FakeGraph> {
   const requests: string[] = [];
   const failures = new Map<string, number>();
+  const sent: FakeGraph['sent'] = [];
+  let sendFailures: { count: number; status: number; message: string } = { count: 0, status: 500, message: '' };
   const server: Server = createServer((request, response) => {
     requests.push(`${request.method} ${request.url}`);
     if (request.headers.authorization !== `Bearer ${expectedToken}`) {
@@ -43,6 +49,25 @@ export async function startFakeGraph(expectedToken: string): Promise<FakeGraph> 
       return;
     }
     const url = new URL(request.url ?? '/', 'http://localhost');
+    const send = request.method === 'POST' ? /^\/v[0-9.]+\/([^/]+)\/messages$/.exec(url.pathname) : null;
+    if (send) {
+      const chunks: Buffer[] = [];
+      request.on('data', (chunk: Buffer) => chunks.push(chunk));
+      request.on('end', () => {
+        if (sendFailures.count > 0) {
+          sendFailures.count -= 1;
+          response.writeHead(sendFailures.status, { 'content-type': 'application/json' }).end(JSON.stringify({ error: { message: sendFailures.message, code: 131047 } }));
+          return;
+        }
+        const body = JSON.parse(Buffer.concat(chunks).toString('utf8')) as Record<string, any>;
+        const wamid = `wamid.FAKE${sent.length + 1}x${Date.now().toString(36)}`;
+        sent.push({ phoneNumberId: decodeURIComponent(send[1]!), wamid, body });
+        response.writeHead(200, { 'content-type': 'application/json' }).end(
+          JSON.stringify({ messaging_product: 'whatsapp', contacts: [{ input: body.to, wa_id: body.to }], messages: [{ id: wamid }] }),
+        );
+      });
+      return;
+    }
     const file = /^\/files\/(.+)$/.exec(url.pathname);
     const mediaId = decodeURIComponent((file ?? /^\/v[0-9.]+\/(.+)$/.exec(url.pathname))?.[1] ?? '');
     const remaining = failures.get(mediaId) ?? 0;
@@ -78,6 +103,8 @@ export async function startFakeGraph(expectedToken: string): Promise<FakeGraph> 
     baseUrl: `http://127.0.0.1:${port}`,
     requests,
     failNext: (mediaId, count) => void failures.set(mediaId, count),
+    sent,
+    failSends: (count, status, message = 'simulated failure') => void (sendFailures = { count, status, message }),
     close: () => new Promise<void>((resolve) => server.close(() => resolve())),
   };
 }

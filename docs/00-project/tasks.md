@@ -46,6 +46,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 23/10/2026 | **M2 étape 4** : webhook WhatsApp (réception) | Vérification de l'inscription, signature du corps brut, webhook gardé tel quel, réponse < 100 ms, simulateur Meta (`npm run sim`) ; 69 tests backend |
 | 23/10/2026 | **M2 étape 5** : enregistrement des messages entrants | Cliente, conversation, tous les types de messages une seule fois, pub d'origine et fenêtre gratuite, fenêtre de 24 h, événement ; 79 tests backend, 134 tests de base |
 | 23/10/2026 | **M2 étape 6** : médias entrants | Vocaux, photos et vidéos téléchargés depuis (faux) Meta vers `chat-media`, limites de type et de taille, échec visible sur le message ; 89 tests backend |
+| 23/10/2026 | **M2 étape 7** : envoi et routes de l'application | Jeton Supabase vérifié, appartenance et rôle contrôlés, message de la vendeuse envoyé avec son `wamid`, fenêtre de 24 h, prise de main, statut de commande ; 102 tests backend |
 | 20/10/2026 | Application (`apps/app`) | Flutter (web, Android, iOS), modèle vide ; `flutter analyze` OK |
 | 20/10/2026 | Dossiers Supabase et banc d'essai | `supabase/config.toml`, `supabase/migrations/`, `evals/scenarios/`, `evals/runner/` |
 | 20/10/2026 | Projet Supabase `cod-sales-ai-dev` | Créé (plan gratuit, Europe, RLS automatique, tables non exposées par défaut) |
@@ -91,7 +92,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 2 | ~~**Première migration**~~ **faite en local** (voir M1 ci-dessus), reste à la pousser sur le projet hébergé, avec ta validation : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
 | 3 | Tests de RLS faits en local ; reste la relecture des alertes de sécurité et de performance du projet hébergé après le transfert | Claude | M1 |
 | 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
-| 5 | **M2 — Backend** : plan prêt ([m2-backend-plan.md](../06-backend/m2-backend-plan.md)), branche `feat/m2-backend` ; **étapes 0 à 6 faites**, étape 7 (envoi et routes de l'application) ensuite | Claude | M2 |
+| 5 | **M2 — Backend** : plan prêt ([m2-backend-plan.md](../06-backend/m2-backend-plan.md)), branche `feat/m2-backend` ; **étapes 0 à 7 faites**, étape 8 (statuts et coût réel) ensuite | Claude | M2 |
 | 6 | **Créer l'application Meta** et récupérer le numéro de test WhatsApp (seulement pour l'étape 9 de M2) | Vendeur (guidé) | M2 |
 
 ### Ensuite (dans l'ordre)
