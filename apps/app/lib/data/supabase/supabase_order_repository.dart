@@ -1,3 +1,4 @@
+import '../api/api_client.dart';
 import '../models/order.dart';
 import '../repositories/order_repository.dart';
 import 'supabase_catalog_repository.dart';
@@ -53,19 +54,21 @@ Order orderFromRow(Row row) {
 }
 
 class SupabaseOrderRepository implements OrderRepository {
-  SupabaseOrderRepository(this._scope);
+  SupabaseOrderRepository(this._scope, this._api);
 
   final ShopScope _scope;
+  final ApiClient _api;
+
+  static const _columns =
+      'number, customer_id, status, created_at, ad_id, courier_id, note, address, delivery_fee_dh, total_dh, cost_dh, '
+      'order_items(position, product_id, metal, size_label, quantity), order_events(actor, kind, created_at, seq, courier_id, amount_dh, to_status, note)';
 
   /// The 500 newest orders with their lines and history.
   @override
   Stream<List<Order>> watchOrders() => watchQuery(_scope, ['orders', 'order_items', 'order_events'], () async {
     final rows = await _scope.client
         .from('orders')
-        .select(
-          'number, customer_id, status, created_at, ad_id, courier_id, note, address, delivery_fee_dh, total_dh, cost_dh, '
-          'order_items(position, product_id, metal, size_label, quantity), order_events(actor, kind, created_at, seq, courier_id, amount_dh, to_status, note)',
-        )
+        .select(_columns)
         .eq('is_sandbox', false)
         .order('created_at', ascending: false)
         .order('number', ascending: false)
@@ -74,17 +77,51 @@ class SupabaseOrderRepository implements OrderRepository {
   });
 
   @override
-  Future<void> validate(int orderId) => throw UnimplementedError('M5c step 4');
+  Future<void> validate(int orderId) async {
+    await _api.post('/orders/${await _uuidOf(orderId)}/validate');
+  }
 
   @override
-  Future<void> undoValidation(int orderId) => throw UnimplementedError('M5c step 4');
+  Future<void> undoValidation(int orderId) async {
+    await _api.post('/orders/${await _uuidOf(orderId)}/undo-validation');
+  }
 
   @override
-  Future<void> setStatus(int orderId, OrderStatus status) => throw UnimplementedError('M5c step 4');
+  Future<void> setStatus(int orderId, OrderStatus status) async {
+    await _api.post('/orders/${await _uuidOf(orderId)}/status', body: {'to': _sql(status)});
+  }
 
   @override
-  Future<void> assignCourier(int orderId, String courierId) => throw UnimplementedError('M5c step 4');
+  Future<void> assignCourier(int orderId, String courierId) async {
+    await _api.post('/orders/${await _uuidOf(orderId)}/courier', body: {'courierId': courierId});
+  }
 
   @override
-  Future<Order> createManualOrder(ManualOrder order) => throw UnimplementedError('M5c step 4');
+  Future<Order> createManualOrder(ManualOrder order) async {
+    final created = await _api.post(
+      '/orders',
+      body: {
+        'shopId': _scope.shopId,
+        'customerName': order.customerName,
+        'phone': order.phone,
+        'city': order.city,
+        'productId': order.productId,
+        'metal': order.metal.name,
+      },
+    );
+    final number = (created! as Map<String, dynamic>)['number'] as int;
+    final row = await _scope.client.from('orders').select(_columns).eq('number', number).eq('is_sandbox', false).single();
+    return orderFromRow(row);
+  }
+
+  /// The screens know an order by its number (`#1048`); the API by its uuid.
+  Future<String> _uuidOf(int number) async {
+    final row = await _scope.client.from('orders').select('id').eq('number', number).eq('is_sandbox', false).maybeSingle();
+    if (row == null) throw const ApiException(ApiErrorKind.rejected, status: 404, code: 'order_not_found');
+    return row['id'] as String;
+  }
+
+  /// `toValidate` → `to_validate`; the database calls a new order `new`.
+  static String _sql(OrderStatus status) =>
+      status == OrderStatus.newOrder ? 'new' : status.name.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
 }

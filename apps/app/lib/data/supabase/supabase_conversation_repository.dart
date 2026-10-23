@@ -1,3 +1,4 @@
+import '../api/api_client.dart';
 import '../models/conversation.dart';
 import '../models/escalation.dart';
 import '../models/message.dart';
@@ -97,9 +98,10 @@ Conversation conversationFromRow(Row row, List<Message> messages, int? orderNumb
 );
 
 class SupabaseConversationRepository implements ConversationRepository {
-  SupabaseConversationRepository(this._scope);
+  SupabaseConversationRepository(this._scope, this._api);
 
   final ShopScope _scope;
+  final ApiClient _api;
 
   /// The 100 most recent conversations, each with its latest messages.
   @override
@@ -143,14 +145,23 @@ class SupabaseConversationRepository implements ConversationRepository {
   });
 
   @override
-  Future<void> markRead(String conversationId) => throw UnimplementedError('M5c step 4');
+  Future<void> markRead(String conversationId) async {
+    await _api.post('/conversations/$conversationId/read');
+  }
+
+  /// Stored at once as « pending » and sent by the server; the conversation shows it through the realtime stream.
+  @override
+  Future<void> sendMessage(String conversationId, String text) async {
+    await _api.post('/conversations/$conversationId/messages', body: {'type': 'text', 'text': text});
+  }
 
   @override
-  Future<void> sendMessage(String conversationId, String text) => throw UnimplementedError('M5c step 4');
+  Future<void> takeOver(String conversationId) async {
+    await _api.post('/conversations/$conversationId/takeover');
+  }
 
   @override
-  Future<void> takeOver(String conversationId) => throw UnimplementedError('M5c step 4');
-
-  @override
-  Future<void> handBack(String conversationId) => throw UnimplementedError('M5c step 4');
+  Future<void> handBack(String conversationId) async {
+    await _api.post('/conversations/$conversationId/handback');
+  }
 }

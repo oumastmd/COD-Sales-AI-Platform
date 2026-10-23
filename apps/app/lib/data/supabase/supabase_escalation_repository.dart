@@ -1,3 +1,4 @@
+import '../api/api_client.dart';
 import '../models/escalation.dart';
 import '../repositories/escalation_repository.dart';
 import 'supabase_support.dart';
@@ -38,9 +39,10 @@ HumanRequest humanRequestFromRow(Row row) => HumanRequest(
 );
 
 class SupabaseEscalationRepository implements EscalationRepository {
-  SupabaseEscalationRepository(this._scope);
+  SupabaseEscalationRepository(this._scope, this._api);
 
   final ShopScope _scope;
+  final ApiClient _api;
 
   @override
   Stream<List<Escalation>> watchEscalations() => watchQuery(_scope, ['escalations'], () async {
@@ -63,8 +65,22 @@ class SupabaseEscalationRepository implements EscalationRepository {
   Future<void> addEscalation(Escalation escalation) => throw UnimplementedError('The sandbox raises its questions through the API (M5c step 5)');
 
   @override
-  Future<AnswerOutcome> answer(EscalationAnswer answer) => throw UnimplementedError('M5c step 4');
+  Future<AnswerOutcome> answer(EscalationAnswer answer) async {
+    final city = answer.cityToAdd;
+    final result = await _api.post(
+      '/escalations/${answer.escalationId}/answer',
+      body: {
+        'text': answer.text,
+        'scope': answer.scope.name,
+        if (city != null) 'city': {'name': city.name, 'altNames': city.altNames, 'feeDh': city.fee, 'deliveryHours': city.deliveryHours},
+      },
+    );
+    final outcome = result! as Map<String, dynamic>;
+    return AnswerOutcome(learnedId: outcome['learnedId'] as String?, addedCity: outcome['addedCity'] as String?);
+  }
 
   @override
-  Future<void> markHandled(String requestId) => throw UnimplementedError('M5c step 4');
+  Future<void> markHandled(String requestId) async {
+    await _api.post('/human-requests/$requestId/handled');
+  }
 }

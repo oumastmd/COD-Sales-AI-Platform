@@ -81,18 +81,21 @@ export class OrdersService {
 
   /** « À valider » → « Confirmée »: the seller's one-gesture validation. */
   validateOrder(command: OrderCommand): Promise<OrderSummary> {
-    return this.committed(this.database.transaction(async (tx) => {
-      const order = await this.moveStatus(tx, command, 'confirmed', 'validated', 'to_validate');
-      await this.events.record(tx, {
-        shopId: command.shopId,
-        type: 'OrderValidated',
-        actor: command.actor,
-        subjectType: 'order',
-        subjectId: command.orderId,
-        payload: { number: order.number },
-      });
-      return order;
-    }));
+    return this.committed(this.database.transaction((tx) => this.validateOrderIn(tx, command)));
+  }
+
+  /** The same validation inside a transaction of the caller, who then calls `events.requestDelivery()` after the commit. */
+  async validateOrderIn(tx: Db, command: OrderCommand): Promise<OrderSummary> {
+    const order = await this.moveStatus(tx, command, 'confirmed', 'validated', 'to_validate');
+    await this.events.record(tx, {
+      shopId: command.shopId,
+      type: 'OrderValidated',
+      actor: command.actor,
+      subjectType: 'order',
+      subjectId: command.orderId,
+      payload: { number: order.number },
+    });
+    return order;
   }
 
   /** Cancels an order with a reason (kept on the order and in its history). */

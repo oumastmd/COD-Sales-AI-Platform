@@ -81,13 +81,13 @@ final customerRepositoryProvider = Provider<CustomerRepository>(
   (ref) => _live(ref) ? SupabaseCustomerRepository(ref.watch(shopScopeProvider)) : MockCustomerRepository(ref.watch(mockStoreProvider)),
 );
 final conversationRepositoryProvider = Provider<ConversationRepository>(
-  (ref) => _live(ref) ? SupabaseConversationRepository(ref.watch(shopScopeProvider)) : MockConversationRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseConversationRepository(ref.watch(shopScopeProvider), ref.watch(apiClientProvider)) : MockConversationRepository(ref.watch(mockStoreProvider)),
 );
 final orderRepositoryProvider = Provider<OrderRepository>(
-  (ref) => _live(ref) ? SupabaseOrderRepository(ref.watch(shopScopeProvider)) : MockOrderRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseOrderRepository(ref.watch(shopScopeProvider), ref.watch(apiClientProvider)) : MockOrderRepository(ref.watch(mockStoreProvider)),
 );
 final escalationRepositoryProvider = Provider<EscalationRepository>(
-  (ref) => _live(ref) ? SupabaseEscalationRepository(ref.watch(shopScopeProvider)) : MockEscalationRepository(ref.watch(mockStoreProvider)),
+  (ref) => _live(ref) ? SupabaseEscalationRepository(ref.watch(shopScopeProvider), ref.watch(apiClientProvider)) : MockEscalationRepository(ref.watch(mockStoreProvider)),
 );
 final cityRepositoryProvider = Provider<CityRepository>(
   (ref) => _live(ref) ? SupabaseCityRepository(ref.watch(shopScopeProvider), _now(ref)) : MockCityRepository(ref.watch(mockStoreProvider)),

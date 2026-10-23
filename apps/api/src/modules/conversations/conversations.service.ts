@@ -30,6 +30,19 @@ export class ConversationsService {
     return row?.shop_id ?? null;
   }
 
+  /** The seller opened the conversation: nothing is left to read. */
+  async markRead(shopId: string, conversationId: string): Promise<void> {
+    const done = await this.database.db
+      .updateTable('conversations')
+      .set({ unread_count: 0 })
+      .where('id', '=', conversationId)
+      .where('shop_id', '=', shopId)
+      .where('unread_count', '>', 0)
+      .executeTakeFirst();
+    // Already read is fine; a conversation that does not exist was refused by the access check.
+    void done;
+  }
+
   /** The seller answers herself: the AI stops. A system line says so in the conversation. Nothing happens if she already has it. */
   takeover(shopId: string, conversationId: string, actor: EventActor = 'seller'): Promise<ConversationMode> {
     return this.switchMode(shopId, conversationId, actor, 'seller', 'taken_over', (mode) => mode === 'seller');

@@ -5306,6 +5306,42 @@ abstract class AppLocalizations {
   /// **'propulsé par COD Agent'**
   String get loginPowered;
 
+  /// No description provided for @apiErrorSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre session a expiré. Reconnectez-vous.'**
+  String get apiErrorSession;
+
+  /// No description provided for @apiErrorForbidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n’avez pas le droit de faire cela.'**
+  String get apiErrorForbidden;
+
+  /// No description provided for @apiErrorConflict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet élément a changé entre-temps. Il vient d’être rechargé, réessayez.'**
+  String get apiErrorConflict;
+
+  /// No description provided for @apiErrorServer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le serveur ne répond pas correctement. Réessayez dans un instant.'**
+  String get apiErrorServer;
+
+  /// No description provided for @apiErrorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion au serveur. Réessayez.'**
+  String get apiErrorOffline;
+
+  /// No description provided for @apiErrorRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action refusée par le serveur.'**
+  String get apiErrorRejected;
+
   /// No description provided for @loginErrorCredentials.
   ///
   /// In fr, this message translates to:

@@ -39,6 +39,14 @@ export class ConversationsController {
     return { id: messageId, status: 'pending' };
   }
 
+  @Post(':id/read')
+  @HttpCode(200)
+  async read(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {
+    const shopId = await this.shopFor(user, id);
+    await this.conversations.markRead(shopId, id);
+    return { unread: 0 };
+  }
+
   @Post(':id/takeover')
   @HttpCode(200)
   async takeover(@CurrentUser() user: AuthenticatedUser, @Param('id', ParseUUIDPipe) id: string) {

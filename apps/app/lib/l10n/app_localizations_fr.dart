@@ -3143,6 +3143,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get loginPowered => 'propulsé par COD Agent';
 
   @override
+  String get apiErrorSession => 'Votre session a expiré. Reconnectez-vous.';
+
+  @override
+  String get apiErrorForbidden => 'Vous n’avez pas le droit de faire cela.';
+
+  @override
+  String get apiErrorConflict =>
+      'Cet élément a changé entre-temps. Il vient d’être rechargé, réessayez.';
+
+  @override
+  String get apiErrorServer =>
+      'Le serveur ne répond pas correctement. Réessayez dans un instant.';
+
+  @override
+  String get apiErrorOffline => 'Pas de connexion au serveur. Réessayez.';
+
+  @override
+  String get apiErrorRejected => 'Action refusée par le serveur.';
+
+  @override
   String get loginErrorCredentials =>
       'Adresse e-mail ou mot de passe incorrect.';
 

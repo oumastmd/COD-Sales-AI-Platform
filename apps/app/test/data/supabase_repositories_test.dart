@@ -4,10 +4,12 @@
 //
 // Needs `npx supabase start` and `npx supabase db reset`; skipped when the local stack is not running.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cod_sales_app/app/config.dart';
 import 'package:cod_sales_app/core/clock.dart';
+import 'package:cod_sales_app/data/api/api_client.dart';
 import 'package:cod_sales_app/data/mock/mock_catalog_repository.dart';
 import 'package:cod_sales_app/data/mock/mock_conversation_repository.dart';
 import 'package:cod_sales_app/data/mock/mock_escalation_repository.dart';
@@ -22,6 +24,8 @@ import 'package:cod_sales_app/data/models/offer.dart';
 import 'package:cod_sales_app/data/models/order.dart';
 import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/models/settings.dart';
+import 'package:cod_sales_app/data/repositories/escalation_repository.dart';
+import 'package:cod_sales_app/data/repositories/order_repository.dart';
 import 'package:cod_sales_app/data/supabase/supabase_catalog_repository.dart';
 import 'package:cod_sales_app/data/supabase/supabase_conversation_repository.dart';
 import 'package:cod_sales_app/data/supabase/supabase_customer_repository.dart';
@@ -31,11 +35,16 @@ import 'package:cod_sales_app/data/supabase/supabase_places_repositories.dart';
 import 'package:cod_sales_app/data/supabase/supabase_shop_repositories.dart';
 import 'package:cod_sales_app/data/supabase/supabase_support.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 late SupabaseClient client;
 late ShopScope scope;
 late MockStore store;
+
+/// Reads never call the API.
+final noApi = ApiClient(baseUrl: 'http://api.invalid', accessToken: () => null);
 bool reachable = false;
 
 DateTime now() => referenceNow;
@@ -172,7 +181,7 @@ void main() {
     final customers = await firstOf(SupabaseCustomerRepository(scope).watchCustomers());
     final liveCustomerNames = {for (final c in customers) c.id: c.name};
     final mockCustomerNames = {for (final c in store.customers.value) c.id: c.name};
-    final conversations = await firstOf(SupabaseConversationRepository(scope).watchConversations());
+    final conversations = await firstOf(SupabaseConversationRepository(scope, noApi).watchConversations());
     final mockConversations = store.conversations.value;
     final liveConversationOwner = {for (final c in conversations) c.id: liveCustomerNames[c.customerId]};
     final mockConversationOwner = {for (final c in mockConversations) c.id: mockCustomerNames[c.customerId]};
@@ -208,7 +217,7 @@ void main() {
       [for (final i in o.items) [products[i.productId], i.metal, i.size, i.quantity]],
       [for (final e in o.events) [e.actor, e.kind, e.at, couriers[e.courierId], e.amount, e.status, e.note]],
     ];
-    final orders = await firstOf(SupabaseOrderRepository(scope).watchOrders());
+    final orders = await firstOf(SupabaseOrderRepository(scope, noApi).watchOrders());
     final mockOrders = await firstOf(MockOrderRepository(store).watchOrders());
     expectSame(
       'orders',
@@ -232,7 +241,7 @@ void main() {
       RecapMessage() => ['recap', m.id, m.at, [for (final l in m.lines) [l.label, l.amount]], m.total, m.address, m.question, m.why, m.status],
       SystemMessage() => ['system', m.id, m.at, m.event, ads[m.adId], m.reason, m.orderId, m.orderStatus, m.word, m.requestKind],
     };
-    final conversations = await firstOf(SupabaseConversationRepository(scope).watchConversations());
+    final conversations = await firstOf(SupabaseConversationRepository(scope, noApi).watchConversations());
     final mockConversations = await firstOf(MockConversationRepository(store).watchConversations());
     expectSame(
       'conversations',
@@ -243,7 +252,7 @@ void main() {
     // The questions and requests point to a conversation: compared through the customer it belongs to.
     final liveOwner = {for (final c in conversations) c.id: liveCustomers[c.customerId], Escalation.sandboxConversationId: 'sandbox'};
     final mockOwner = {for (final c in mockConversations) c.id: mockCustomers[c.customerId], Escalation.sandboxConversationId: 'sandbox'};
-    final liveEscalations = SupabaseEscalationRepository(scope);
+    final liveEscalations = SupabaseEscalationRepository(scope, noApi);
     final mockEscalations = MockEscalationRepository(store);
     List<Object?> question(Escalation e, Map<String, String?> owner) => [
       owner[e.conversationId], e.reason, e.at, e.question, e.translation, e.questionFr, e.summary,
@@ -403,6 +412,70 @@ void main() {
         await settingsRepository.saveSettings(settings);
       }
       expect((await firstOf(settingsRepository.watchSettings())).shopName, settings.shopName);
+    });
+  });
+
+  // Actions go through the API: here the API is a recorder, to check what the app asks for. (The real round trip is the
+  // end-to-end scenario of step 7.)
+  group('actions through the API', () {
+    late List<http.Request> sent;
+    late ApiClient api;
+    setUp(() {
+      sent = [];
+      api = ApiClient(
+        baseUrl: 'http://api.test',
+        accessToken: () => 'jwt',
+        client: MockClient((request) async {
+          sent.add(request);
+          return http.Response(jsonEncode({'number': 1048, 'messageId': null, 'learnedId': 'L', 'addedCity': 'Essaouira'}), 200);
+        }),
+      );
+    });
+    String path(int i) => sent[i].url.path;
+    Object? body(int i) => jsonDecode(sent[i].body);
+
+    parity('conversation actions', () async {
+      final repository = SupabaseConversationRepository(scope, api);
+      await repository.markRead('c1');
+      await repository.sendMessage('c1', 'Salam');
+      await repository.takeOver('c1');
+      await repository.handBack('c1');
+      expect([for (final r in sent) r.url.path], ['/conversations/c1/read', '/conversations/c1/messages', '/conversations/c1/takeover', '/conversations/c1/handback']);
+      expect(body(1), {'type': 'text', 'text': 'Salam'});
+      expect(sent.first.headers['Authorization'], 'Bearer jwt');
+    });
+
+    parity('order actions go by the uuid of the order the screens know by its number', () async {
+      final repository = SupabaseOrderRepository(scope, api);
+      final row = await client.from('orders').select('id').eq('number', 1043).single();
+      final id = row['id'] as String;
+      await repository.validate(1043);
+      await repository.undoValidation(1043);
+      await repository.setStatus(1043, OrderStatus.toValidate);
+      await repository.setStatus(1043, OrderStatus.newOrder);
+      await repository.assignCourier(1043, 'courier-id');
+      expect([for (final r in sent) r.url.path], ['/orders/$id/validate', '/orders/$id/undo-validation', '/orders/$id/status', '/orders/$id/status', '/orders/$id/courier']);
+      expect(body(2), {'to': 'to_validate'});
+      expect(body(3), {'to': 'new'});
+      expect(body(4), {'courierId': 'courier-id'});
+      await expectLater(repository.validate(99999), throwsA(isA<ApiException>()));
+      expect(sent.length, 5, reason: 'an unknown order never reaches the API');
+    });
+
+    parity('a manual order and an answer carry what the server needs', () async {
+      final orders = SupabaseOrderRepository(scope, api);
+      final order = await orders.createManualOrder(const ManualOrder(customerName: 'Salima', phone: '+212 661 99 88 77', city: 'Agadir', productId: 'p', metal: Metal.gold));
+      expect(path(0), '/orders');
+      expect(body(0), {'shopId': scope.shopId, 'customerName': 'Salima', 'phone': '+212 661 99 88 77', 'city': 'Agadir', 'productId': 'p', 'metal': 'gold'});
+      expect(order.id, 1048);
+
+      final escalations = SupabaseEscalationRepository(scope, api);
+      final outcome = await escalations.answer(const EscalationAnswer(escalationId: 'e1', text: 'Oui', scope: AnswerScope.general, cityToAdd: City(name: 'Essaouira', altNames: ['swira'], fee: 40, deliveryHours: 72)));
+      expect(path(1), '/escalations/e1/answer');
+      expect(body(1), {'text': 'Oui', 'scope': 'general', 'city': {'name': 'Essaouira', 'altNames': ['swira'], 'feeDh': 40, 'deliveryHours': 72}});
+      expect([outcome.learnedId, outcome.addedCity], ['L', 'Essaouira']);
+      await escalations.markHandled('h1');
+      expect(path(2), '/human-requests/h1/handled');
     });
   });
 }
