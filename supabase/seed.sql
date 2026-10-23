@@ -39,6 +39,10 @@ insert into public.profiles (user_id, display_name) values
 insert into public.shop_members (shop_id, user_id, role) values
   ('2a7580a3-8fcd-5cc1-8872-7365679750d3', '764b1a7b-cb9f-5177-9d69-19ccefcbceb9', 'owner');
 
+-- Fictitious WhatsApp channel of the demo shop (not a real Meta identifier): lets the local simulator find its shop.
+insert into public.whatsapp_channels (id, shop_id, phone_number_id, waba_id, display_phone) values
+  ('477156f0-7741-5faf-930a-868e7e9c2918', '2a7580a3-8fcd-5cc1-8872-7365679750d3', '100000000000001', '200000000000001', '+212600000000');
+
 -- The settings row was created with the shop (trigger); fill it in.
 update public.shop_settings set
   ai_tone = 'mirror', use_emojis = false, ai_paused = false, parcel_opening_allowed = true,

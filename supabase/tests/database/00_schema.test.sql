@@ -5,8 +5,8 @@ select plan(16);
 
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  27,
-  'the public schema has 27 tables'
+  31,
+  'the public schema has 31 tables'
 );
 
 select is(
@@ -57,9 +57,9 @@ select is(
 
 select is(
   (select count(*)::int from pg_attribute a join pg_class c on c.oid = a.attrelid join pg_namespace n on n.oid = c.relnamespace
-   where n.nspname = 'public' and c.relkind = 'r' and a.attname = 'shop_id' and not a.attnotnull),
+   where n.nspname = 'public' and c.relkind = 'r' and a.attname = 'shop_id' and not a.attnotnull and c.relname <> 'whatsapp_webhook_events'),
   0,
-  'every shop_id is NOT NULL'
+  'every shop_id is NOT NULL (a raw webhook of an unknown number has no shop yet)'
 );
 
 select is(
@@ -72,15 +72,15 @@ select is(
 select is(
   (select count(*)::int from pg_tables t where t.schemaname = 'public'
    and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = t.tablename and p.cmd in ('SELECT', 'ALL'))),
-  1,
-  'every table has a read policy, except the embeddings (backend only)'
+  4,
+  'every table has a read policy, except the four backend-only ones'
 );
 
 select is(
-  (select tablename::text from pg_tables t where t.schemaname = 'public'
+  (select array_agg(tablename::text order by tablename) from pg_tables t where t.schemaname = 'public'
    and not exists (select 1 from pg_policies p where p.schemaname = 'public' and p.tablename = t.tablename and p.cmd in ('SELECT', 'ALL'))),
-  'knowledge_embeddings',
-  'the table without a policy is knowledge_embeddings'
+  array['domain_events', 'knowledge_embeddings', 'whatsapp_channels', 'whatsapp_webhook_events'],
+  'the tables without a policy are the backend-only ones'
 );
 
 select is(

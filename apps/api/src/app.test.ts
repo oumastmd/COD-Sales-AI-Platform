@@ -1,12 +1,12 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { useTestEnv } from '../test/support/env.js';
 import { createApp } from './app.js';
 
 describe('GET /health', () => {
   let app: NestFastifyApplication;
   beforeAll(async () => {
-    process.env.NODE_ENV = 'test';
-    process.env.LOG_LEVEL = 'silent';
+    useTestEnv();
     app = await createApp();
     await app.init();
     await app.getHttpAdapter().getInstance().ready();

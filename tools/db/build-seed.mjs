@@ -175,6 +175,10 @@ line()
 insert('public.shops', ['id', 'name', 'timezone'], [{ values: [uuidLit(SHOP_ID), str(data.settings.shop_name), str(TIMEZONE)], note: 'last_order_number follows the orders below' }])
 insert('public.profiles', ['user_id', 'display_name'], [{ values: [uuidLit(USER_ID), str('Salma')] }])
 insert('public.shop_members', ['shop_id', 'user_id', 'role'], [{ values: [uuidLit(SHOP_ID), uuidLit(USER_ID), str('owner')] }])
+line('-- Fictitious WhatsApp channel of the demo shop (not a real Meta identifier): lets the local simulator find its shop.')
+insert('public.whatsapp_channels', ['id', 'shop_id', 'phone_number_id', 'waba_id', 'display_phone'], [
+  { values: [uuidLit(id('channel', 'demo')), uuidLit(SHOP_ID), str('100000000000001'), str('200000000000001'), str('+212600000000')] },
+])
 
 const s = data.settings
 const st = data.shop_stats

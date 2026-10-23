@@ -9,7 +9,7 @@
 
 | Sujet | État |
 |---|---|
-| Base **locale** (Supabase dans Docker, sur ce Mac seulement) | Créée : 8 migrations, 27 tables, données de démo chargées, tests au vert |
+| Base **locale** (Supabase dans Docker, sur ce Mac seulement) | Créée : 8 migrations, 31 tables, données de démo chargées, tests au vert |
 | Projet Supabase **hébergé** `cod-sales-ai-dev` | **Toujours vide** : rien n'y a été poussé. Le transfert est une étape à part, avec ta validation (voir §8) |
 | Application Flutter | Lit encore sa mémoire (`MockStore`). Elle sera branchée sur la base plus tard (voir §9) |
 | Backend (`apps/api`) | Pas encore branché : c'est M2 |
@@ -65,8 +65,9 @@ Une migration par domaine, dans l'ordre :
 | `…100500_escalations_and_knowledge` | `escalations`, `human_requests`, `knowledge_entries`, `knowledge_embeddings`, `banned_phrases` |
 | `…100600_costs_stats_activity` | `ai_runs`, `daily_stats`, `shop_metrics`, `activity_events` |
 | `…100700_storage_and_realtime` | Buckets `product-media` et `chat-media`, publication temps réel |
+| `20261023100000_m2_backend_foundations` | M2 : `whatsapp_channels`, `whatsapp_webhook_events`, `domain_events` (réservées au backend), `agent_actions` (lue par propriétaire et admins), `orders.version` (verrou optimiste) |
 
-### Les 27 tables
+### Les 31 tables
 
 | Table | Rôle |
 |---|---|
@@ -89,6 +90,10 @@ Une migration par domaine, dans l'ordre :
 | `ai_runs` | Journal des appels à l'IA (modèle, jetons, coût, outils, résultat du contrôle) |
 | `daily_stats`, `shop_metrics` | Coûts et activité par jour ; chiffres de l'accueil et des statistiques (recalculés par le backend) |
 | `activity_events` | Le fil « Ce qui s'est passé » |
+| `whatsapp_channels` | Le numéro WhatsApp de la boutique (`phone_number_id` : retrouve la boutique d'un webhook). Backend seulement |
+| `whatsapp_webhook_events` | Chaque webhook reçu, tel quel, gardé 30 jours. Backend seulement |
+| `domain_events` | Outbox : les événements écrits avec le changement qu'ils décrivent. Backend seulement |
+| `agent_actions` | Journal des actions des agents (raisons, niveau d'autonomie, annulable jusqu'à…). Lecture : propriétaire et admins |
 
 ### Conventions
 

@@ -5,6 +5,8 @@ const envSchema = z.object({
   // Local only by default: the server is never reachable from the network unless HOST says so.
   HOST: z.string().min(1).default('127.0.0.1'),
   PORT: z.coerce.number().int().positive().default(3000),
+  // PostgreSQL connection (local Supabase: 127.0.0.1:54322).
+  DATABASE_URL: z.string().min(1).refine((url) => /^postgres(ql)?:\/\//.test(url), 'must be a postgresql:// URL'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
