@@ -151,6 +151,24 @@ Chaque étape : un commit `M2 step N: …`, tous les contrôles du §9 au vert, 
 | Journal des actions | Service `AgentActionsService` (enregistrer, marquer exécutée ou annulée) ; pas encore d'agent qui l'appelle, mais testé |
 | Stock | `catalog.adjustStock` passe par la fonction SQL `adjust_stock` existante |
 
+**Passages autorisés** (`apps/api/src/modules/orders/order-state-machine.ts`, 29 sur 144 couples) :
+
+| De | Vers |
+|---|---|
+| Nouvelle | À valider, Annulée, Doublon |
+| À valider | Confirmée, Annulée, Doublon |
+| Confirmée | En préparation, Reportée, Annulée |
+| En préparation | Expédiée, Reportée, Annulée |
+| Expédiée | Livrée, Injoignable, Reportée, Retournée |
+| Livrée | Payée, Retournée |
+| Injoignable | Expédiée, Reportée, Annulée, Retournée |
+| Reportée | Confirmée, En préparation, Expédiée, Annulée |
+| Annulée | À valider (réouverture) |
+| Doublon | Nouvelle, Annulée |
+| Payée, Retournée | rien (état final) |
+
+L'application affiche encore les 12 statuts au choix (données simulées) ; une fois branchée à l'API, elle ne proposera que les passages ci-dessus. Le stock passe par une mise à jour relative en SQL côté API : la fonction `adjust_stock` vérifie `auth.uid()`, que l'API n'a pas.
+
 **Terminé quand :** un passage interdit (par exemple *Nouvelle* → *Expédiée*) est refusé ; un passage autorisé crée l'historique et l'événement ; deux modifications simultanées de la même commande → une seule réussit.
 
 ### Étape 3 — File d'attente pg-boss

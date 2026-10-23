@@ -41,6 +41,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 20/10/2026 | Backend (`apps/api`) | Fastify + TypeScript + Zod, `GET /health` ; typecheck, test et build OK |
 | 23/10/2026 | **M2 étape 0** : socle NestJS (`apps/api`) | NestJS 12 + adaptateur Fastify, config Zod (refuse de démarrer si une variable est fausse, écoute `127.0.0.1` par défaut), journaux pino sans clé ni contenu, `GET /health` ; typecheck, 5 tests et build OK |
 | 23/10/2026 | **M2 étape 1** : accès base et nouvelles tables | 4 tables + `orders.version`, 133 tests de base au vert, backend lit les 30 commandes de démo (Kysely, types générés) |
+| 23/10/2026 | **M2 étape 2** : fondations du Patron | Machine à états (29 passages sur 144), commandes de commande en une transaction avec historique et événement, verrou de version, outbox, journal des actions, stock ; 56 tests backend |
 | 20/10/2026 | Application (`apps/app`) | Flutter (web, Android, iOS), modèle vide ; `flutter analyze` OK |
 | 20/10/2026 | Dossiers Supabase et banc d'essai | `supabase/config.toml`, `supabase/migrations/`, `evals/scenarios/`, `evals/runner/` |
 | 20/10/2026 | Projet Supabase `cod-sales-ai-dev` | Créé (plan gratuit, Europe, RLS automatique, tables non exposées par défaut) |
@@ -86,7 +87,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 2 | ~~**Première migration**~~ **faite en local** (voir M1 ci-dessus), reste à la pousser sur le projet hébergé, avec ta validation : schéma complet avec `shop_id` et RLS, extension `vector`, correction de `rls_auto_enable()`, données de départ (Agadir 19 DH) | Claude | M1 |
 | 3 | Tests de RLS faits en local ; reste la relecture des alertes de sécurité et de performance du projet hébergé après le transfert | Claude | M1 |
 | 4 | Générer les types TypeScript (`supabase gen types`) et les modèles Dart depuis le schéma, quand l'API et l'application s'y branchent | Claude | M1 |
-| 5 | **M2 — Backend** : plan prêt ([m2-backend-plan.md](../06-backend/m2-backend-plan.md)), branche `feat/m2-backend` ; **étapes 0 et 1 faites**, étape 2 (fondations du Patron) ensuite | Claude | M2 |
+| 5 | **M2 — Backend** : plan prêt ([m2-backend-plan.md](../06-backend/m2-backend-plan.md)), branche `feat/m2-backend` ; **étapes 0 à 2 faites**, étape 3 (file pg-boss) ensuite | Claude | M2 |
 | 6 | **Créer l'application Meta** et récupérer le numéro de test WhatsApp (seulement pour l'étape 9 de M2) | Vendeur (guidé) | M2 |
 
 ### Ensuite (dans l'ordre)

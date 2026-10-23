@@ -1,0 +1,39 @@
+import { randomUUID } from 'node:crypto';
+import type { Kysely } from 'kysely';
+import type { DB, OrderStatus } from '../../src/database/types.js';
+
+/** A throw-away shop with a customer, a courier and orders; `cleanup` removes everything it created. */
+export async function createShop(db: Kysely<DB>) {
+  const shop = await db.insertInto('shops').values({ name: `Test ${randomUUID().slice(0, 8)}` }).returning('id').executeTakeFirstOrThrow();
+  const customer = await db
+    .insertInto('customers')
+    .values({ shop_id: shop.id, name: 'Cliente test', wa_id: `2126${Math.floor(10000000 + Math.random() * 89999999)}` })
+    .returning('id')
+    .executeTakeFirstOrThrow();
+  const courier = await db
+    .insertInto('couriers')
+    .values({ shop_id: shop.id, name: 'Livreur test', sort_order: 1 })
+    .returning('id')
+    .executeTakeFirstOrThrow();
+
+  let nextNumber = 1001;
+
+  return {
+    shopId: shop.id,
+    customerId: customer.id,
+    courierId: courier.id,
+    async order(status: OrderStatus = 'to_validate'): Promise<string> {
+      const row = await db
+        .insertInto('orders')
+        .values({ shop_id: shop.id, customer_id: customer.id, number: nextNumber++, status, subtotal_dh: '100', total_dh: '119', delivery_fee_dh: '19', city_name: 'Agadir' })
+        .returning('id')
+        .executeTakeFirstOrThrow();
+      return row.id;
+    },
+    async cleanup(): Promise<void> {
+      // Orders reference customers with ON DELETE RESTRICT: they go first.
+      await db.deleteFrom('orders').where('shop_id', '=', shop.id).execute();
+      await db.deleteFrom('shops').where('id', '=', shop.id).execute();
+    },
+  };
+}
