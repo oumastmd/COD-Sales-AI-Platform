@@ -69,12 +69,12 @@ export class OrdersService {
   }
 
   changeOrderStatus(command: OrderCommand & { to: OrderStatus; note?: string }): Promise<OrderSummary> {
-    return this.database.transaction((tx) => this.moveStatus(tx, command, command.to, 'status_changed'));
+    return this.committed(this.database.transaction((tx) => this.moveStatus(tx, command, command.to, 'status_changed')));
   }
 
   /** « À valider » → « Confirmée »: the seller's one-gesture validation. */
   validateOrder(command: OrderCommand): Promise<OrderSummary> {
-    return this.database.transaction(async (tx) => {
+    return this.committed(this.database.transaction(async (tx) => {
       const order = await this.moveStatus(tx, command, 'confirmed', 'validated', 'to_validate');
       await this.events.record(tx, {
         shopId: command.shopId,
@@ -85,7 +85,7 @@ export class OrdersService {
         payload: { number: order.number },
       });
       return order;
-    });
+    }));
   }
 
   /** Cancels an order with a reason (kept on the order and in its history). */
@@ -95,7 +95,7 @@ export class OrdersService {
 
   /** Chooses the courier of an order. Does not change its status. */
   assignCourier(command: OrderCommand & { courierId: string }): Promise<OrderSummary> {
-    return this.database.transaction(async (tx) => {
+    return this.committed(this.database.transaction(async (tx) => {
       const order = await this.load(tx, command);
       if (order.courier_id === command.courierId) return summary(order);
       const courier = await tx
@@ -125,7 +125,14 @@ export class OrdersService {
         payload: { number: order.number, courierId: command.courierId },
       });
       return summary(updated);
-    });
+    }));
+  }
+
+  /** Once the transaction has committed, ask for the events it recorded to be delivered. */
+  private async committed<T>(transaction: Promise<T>): Promise<T> {
+    const result = await transaction;
+    await this.events.requestDelivery();
+    return result;
   }
 
   private async moveStatus(

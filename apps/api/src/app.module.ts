@@ -4,12 +4,15 @@ import { DatabaseModule } from './database/database.module.js';
 import { EventsModule } from './events/events.module.js';
 import { HealthController } from './health/health.controller.js';
 import { LoggingModule } from './logging/logging.module.js';
+import { QueueModule } from './queue/queue.module.js';
 import { AgentsModule } from './modules/agents/agents.module.js';
 import { CatalogModule } from './modules/catalog/catalog.module.js';
+import { ConversationsModule } from './modules/conversations/conversations.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
+import { WhatsappModule } from './modules/whatsapp/whatsapp.module.js';
 
 @Module({
-  imports: [ConfigModule, LoggingModule, DatabaseModule, EventsModule, OrdersModule, CatalogModule, AgentsModule],
+  imports: [ConfigModule, LoggingModule, DatabaseModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, ConversationsModule, WhatsappModule],
   controllers: [HealthController],
 })
 export class AppModule {}

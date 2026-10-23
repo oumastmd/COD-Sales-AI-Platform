@@ -1,4 +1,4 @@
-import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
+import { Inject, Injectable, type OnApplicationShutdown } from '@nestjs/common';
 import { Kysely, PostgresDialect, type Transaction } from 'kysely';
 import pg from 'pg';
 import { ENV } from '../config/config.module.js';
@@ -9,7 +9,7 @@ import type { DB } from './types.js';
 export type Db = Kysely<DB> | Transaction<DB>;
 
 @Injectable()
-export class DatabaseService implements OnModuleDestroy {
+export class DatabaseService implements OnApplicationShutdown {
   readonly db: Kysely<DB>;
 
   constructor(@Inject(ENV) env: Env) {
@@ -23,7 +23,8 @@ export class DatabaseService implements OnModuleDestroy {
     return this.db.transaction().execute(work);
   }
 
-  async onModuleDestroy(): Promise<void> {
+  // After the queue has stopped (it runs in beforeApplicationShutdown): its running jobs still need the pool.
+  async onApplicationShutdown(): Promise<void> {
     await this.db.destroy();
   }
 }

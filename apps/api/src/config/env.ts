@@ -7,6 +7,10 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   // PostgreSQL connection (local Supabase: 127.0.0.1:54322).
   DATABASE_URL: z.string().min(1).refine((url) => /^postgres(ql)?:\/\//.test(url), 'must be a postgresql:// URL'),
+  // Starts the job queue (pg-boss) with the server. Off in tests that do not need it.
+  QUEUE_ENABLED: z.stringbool().default(true),
+  // Seconds the AI waits after the last message of a customer before it answers (messages sent in a row are read together).
+  CONVERSATION_TURN_DELAY_SECONDS: z.coerce.number().min(0).max(60).default(6),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
 });
 
