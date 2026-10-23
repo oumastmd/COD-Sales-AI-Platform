@@ -20,7 +20,10 @@ export function messageText(message: HistoryMessage): string | null {
     case 'text':
       return message.body;
     case 'voice':
-      return message.transcript ? `[Vocal] ${message.transcript}` : '[Vocal non transcrit : tu ne peux pas savoir ce qu\'elle a dit]';
+      if (message.transcript && message.payload.transcript_uncertain) {
+        return `[Vocal peu clair, la transcription est incertaine : « ${message.transcript} ». Ne devine pas ce qu'elle a dit : demande-lui gentiment de répéter ou d'écrire]`;
+      }
+      return message.transcript ? `[Vocal] ${message.transcript}` : "[Vocal que tu n'as pas pu écouter : ne devine pas ce qu'elle a dit, demande-lui gentiment de répéter ou d'écrire]";
     case 'image':
       if (message.sender === 'ai') return `[Photo envoyée : ${message.productName ?? 'bijou'}${message.metal ? ` · ${METAL_LABEL[message.metal]}` : ''}]`;
       return `[Photo envoyée par la cliente, que tu ne peux pas voir]${message.body ? ` Légende : ${message.body}` : ''}`;

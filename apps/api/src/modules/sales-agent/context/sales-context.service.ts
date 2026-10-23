@@ -107,7 +107,7 @@ export class SalesContextService {
     const customerTexts = history
       .filter((m) => m.sender === 'customer')
       .slice(-5)
-      .map((m) => (m.kind === 'voice' ? m.transcript : m.kind === 'text' ? m.body : null))
+      .map((m) => (m.kind === 'voice' ? (m.payload.transcript_uncertain ? null : m.transcript) : m.kind === 'text' ? m.body : null))
       .filter((t): t is string => !!t);
     const knownPhones = [conversation.customer_wa_id, conversation.customer_phone, order?.recipientPhone].filter((p): p is string => !!p).map((p) => p.replace(/\D/g, ''));
     const lastReadable = [...history].reverse().find((m) => m.kind !== 'system');

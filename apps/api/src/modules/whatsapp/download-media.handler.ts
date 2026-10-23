@@ -5,6 +5,7 @@ import type { JobHandler } from '../../queue/job-handler.js';
 import { QueueService } from '../../queue/queue.service.js';
 import { GraphClient, PermanentMediaError } from './graph-client.js';
 import { MediaStorageService } from './media-storage.service.js';
+import { TRANSCRIBE_QUEUE } from '../transcription/queues.js';
 import { MEDIA_LIMIT_BYTES, baseMimeType, extensionFor } from './media-types.js';
 
 export const DOWNLOAD_MEDIA_QUEUE = 'download-media';
@@ -69,6 +70,8 @@ export class DownloadMediaHandler implements JobHandler<MediaJob>, OnModuleInit 
         .set({ media_path: path, payload: sql`payload - 'media_error'` })
         .where('id', '=', message.id)
         .execute();
+      // A voice note is read as soon as it is stored (the agent waits for it).
+      if (message.kind === 'voice') await this.jobs.enqueue(TRANSCRIBE_QUEUE, { messageId: message.id });
     } catch (error) {
       if (!(error instanceof PermanentMediaError)) throw error; // retried, then handed to the failed queue
       this.logger.warn(`message ${messageId}: ${error.message}`);

@@ -1,5 +1,5 @@
 import type { ConversationLanguage } from '../../../database/types.js';
-import { latinLanguageOf, scriptOf } from './language.js';
+import { latinLanguageOf, scriptOf } from '../../../text/language.js';
 
 const WAITING: Record<ConversationLanguage, string> = {
   darija_arabic: 'لحظة من فضلك، غانتأكد وغنرجع ليك فأقرب وقت.',

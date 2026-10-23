@@ -128,6 +128,6 @@ describe('prompt context: cache and history (throw-away shop)', () => {
     await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'voice', sender: 'customer', created_at: new Date((clock += 1000)) }).execute();
     const turns = (await context.build(db(), shopId(), conversationId, { now: NOON })).messages.slice(1);
     expect(turns[0]?.content).toBe('[Vocal] bghit bague dyal dahab');
-    expect(String(turns[1]?.content)).toContain('Vocal non transcrit');
+    expect(String(turns[1]?.content)).toContain('Vocal que tu n');
   });
 });

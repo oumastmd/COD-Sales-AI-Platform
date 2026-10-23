@@ -6,7 +6,7 @@ import { QueueService } from '../../queue/queue.service.js';
 import { AiRunsService } from '../ai/ai-runs.service.js';
 import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
-import { conversationLanguageOf } from './checks/language.js';
+import { conversationLanguageOf } from '../../text/language.js';
 import { whyLines } from './explain.js';
 import type { TurnDraft } from './sales-agent.service.js';
 import { SummarizeConversationHandler } from './summarize-conversation.handler.js';

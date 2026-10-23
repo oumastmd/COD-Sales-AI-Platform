@@ -29,6 +29,13 @@ export class MediaStorageService {
     if (error && !/already exists|duplicate/i.test(error.message)) throw new Error(`storage copy failed: ${error.message}`);
   }
 
+  /** The bytes of a file of the conversation's media. */
+  async download(path: string): Promise<Buffer> {
+    const { data, error } = await this.storage().from(CHAT_MEDIA_BUCKET).download(path);
+    if (error || !data) throw new Error(`storage download failed: ${error?.message ?? 'no data'}`);
+    return Buffer.from(await data.arrayBuffer());
+  }
+
   /** A short-lived link Meta can fetch the file from (the bucket is private). */
   async signedUrl(path: string, seconds = 600): Promise<string> {
     const { data, error } = await this.storage().from(CHAT_MEDIA_BUCKET).createSignedUrl(path, seconds);

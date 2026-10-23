@@ -1,6 +1,6 @@
 import { normalizeText } from '../../../text/normalize.js';
 import { isAllowed, pricesIn } from './amounts.js';
-import { sameLanguage } from './language.js';
+import { sameLanguage } from '../../../text/language.js';
 
 export type CheckRule = 'banned_phrase' | 'amount' | 'script' | 'language' | 'form';
 

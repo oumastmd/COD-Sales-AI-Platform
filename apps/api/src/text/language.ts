@@ -1,4 +1,4 @@
-import { normalizeText } from '../../../text/normalize.js';
+import { normalizeText } from './normalize.js';
 
 export type Script = 'arabic' | 'latin' | 'none';
 export type LatinLanguage = 'french' | 'english' | 'darija_latin';

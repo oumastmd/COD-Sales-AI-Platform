@@ -1,0 +1,206 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { ENV } from '../src/config/config.module.js';
+import type { Env } from '../src/config/env.js';
+import { AiProvider } from '../src/modules/ai/ai-provider.js';
+import { AiRunsService } from '../src/modules/ai/ai-runs.service.js';
+import { AiService } from '../src/modules/ai/ai.service.js';
+import { BudgetService } from '../src/modules/ai/budget.service.js';
+import { SalesAgentService } from '../src/modules/sales-agent/sales-agent.service.js';
+import { SalesContextService } from '../src/modules/sales-agent/context/sales-context.service.js';
+import { TranscribeFailedHandler, TranscribeHandler, TranslateMessageHandler } from '../src/modules/transcription/transcribe.handler.js';
+import { TranslationService } from '../src/modules/transcription/translation.service.js';
+import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
+import { QueueService } from '../src/queue/queue.service.js';
+import { startBackend } from './support/app.js';
+import { FakeAiProvider } from './support/fake-ai.js';
+
+const NOON = new Date('2026-10-23T12:00:00Z');
+
+describe('voice notes and translations (fake models, local database)', () => {
+  const fake = new FakeAiProvider();
+  let backend: Awaited<ReturnType<typeof startBackend>>;
+  let transcribe: TranscribeHandler;
+  let translate: TranslateMessageHandler;
+  let failed: TranscribeFailedHandler;
+  let agent: SalesAgentService;
+  let conversationId: string;
+  const db = () => backend.database.db;
+  const shopId = () => backend.shop.shopId;
+  let clock = Date.parse('2026-10-23T11:00:00Z');
+  let tick = 0;
+
+  beforeAll(async () => {
+    backend = await startBackend({ overrides: [{ provide: AiProvider, useValue: fake }] });
+    const env = backend.get<Env>(ENV);
+    const ai = new AiService(env, fake, backend.get(BudgetService), backend.database, backend.get(AiRunsService));
+    const translation = new TranslationService(ai, backend.get(AiRunsService));
+    const storage = { configured: false, download: async () => Buffer.alloc(8000, 1) } as unknown as MediaStorageService;
+    transcribe = new TranscribeHandler(backend.database, ai, translation, storage, backend.get(QueueService));
+    translate = new TranslateMessageHandler(backend.database, translation, backend.get(QueueService));
+    failed = new TranscribeFailedHandler(backend.database, backend.get(QueueService));
+    agent = backend.get(SalesAgentService);
+    const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
+    await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).execute();
+  });
+  afterAll(async () => {
+    await db().deleteFrom('domain_events').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('escalations').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('ai_runs').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('conversations').where('shop_id', '=', shopId()).execute();
+    await backend.stop();
+  });
+  beforeEach(async () => {
+    fake.replies = [];
+    fake.calls = [];
+    fake.transcripts = [];
+    fake.transcribeCalls = 0;
+    await db().deleteFrom('escalations').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('ai_runs').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('daily_stats').where('shop_id', '=', shopId()).execute();
+    await db().deleteFrom('conversations').where('shop_id', '=', shopId()).execute();
+    await db().updateTable('shop_settings').set({ monthly_budget_dh: '1500' }).where('shop_id', '=', shopId()).execute();
+    conversationId = (await db().insertInto('conversations').values({ shop_id: shopId(), customer_id: backend.shop.customerId }).returning('id').executeTakeFirstOrThrow()).id;
+  });
+
+  /** A voice note already stored (the file is there), as the download job leaves it. */
+  async function voiceNote(options: { ageSeconds?: number; withFile?: boolean } = {}): Promise<string> {
+    const row = await db()
+      .insertInto('messages')
+      .values({
+        shop_id: shopId(),
+        conversation_id: conversationId,
+        kind: 'voice',
+        sender: 'customer',
+        media_path: options.withFile === false ? null : `${shopId()}/${conversationId}/voice-${clock}.ogg`,
+        created_at: new Date(Date.now() - (options.ageSeconds ?? 1) * 1000 + (tick += 1)),
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
+    return row.id;
+  }
+  const load = (id: string) => db().selectFrom('messages').selectAll().where('id', '=', id).executeTakeFirstOrThrow();
+  const runs = () => db().selectFrom('ai_runs').select(['purpose', 'model', 'cost_dh', 'input_tokens']).where('shop_id', '=', shopId()).orderBy('created_at').execute();
+
+  describe('transcription', () => {
+    it('writes what she said, translates it for the seller and prices both', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 });
+      fake.replies.push({ text: 'Salam, je souhaite une bague en or, quel est le prix ?', usage: { input: 80, output: 15 } });
+      await transcribe.handle({ messageId: id });
+      const message = await load(id);
+      expect(message).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', translation_fr: 'Salam, je souhaite une bague en or, quel est le prix ?', duration_seconds: 6 });
+      expect(message.payload).not.toHaveProperty('transcript_uncertain');
+      const journal = await runs();
+      expect(journal.map((r) => r.purpose)).toEqual(['transcription', 'translation']);
+      // 6.4 s at USD 0.003 per minute, 10 DH per USD
+      expect(Number(journal[0]?.cost_dh)).toBeCloseTo((6.4 / 60) * 0.003 * 10, 4);
+    });
+
+    it('does not translate French', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
+      await transcribe.handle({ messageId: id });
+      expect((await load(id)).translation_fr).toBeNull();
+      expect((await runs()).map((r) => r.purpose)).toEqual(['transcription']);
+    });
+
+    it('marks an inaudible voice note as doubtful instead of guessing', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'Thank you for watching!', durationInSeconds: 12 });
+      await transcribe.handle({ messageId: id });
+      const message = await load(id);
+      expect(message.payload).toMatchObject({ transcript_uncertain: 'known_noise' });
+      expect(message.translation_fr).toBeNull();
+    });
+
+    it('does it once: a replayed job changes nothing', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
+      await transcribe.handle({ messageId: id });
+      await transcribe.handle({ messageId: id });
+      expect(fake.transcribeCalls).toBe(1);
+    });
+
+    it('waits for the file, and ignores what is not a voice note', async () => {
+      const noFile = await voiceNote({ withFile: false });
+      await transcribe.handle({ messageId: noFile });
+      expect(fake.transcribeCalls).toBe(0);
+    });
+
+    it('does not transcribe when the monthly budget is used up, and says so', async () => {
+      const id = await voiceNote();
+      await db().updateTable('shop_settings').set({ monthly_budget_dh: '0' }).where('shop_id', '=', shopId()).execute();
+      await transcribe.handle({ messageId: id });
+      expect(fake.transcribeCalls).toBe(0);
+      expect((await load(id)).payload).toMatchObject({ transcript_failed: 'budget_exceeded' });
+    });
+
+    it('leaves a trace when all retries fail', async () => {
+      const id = await voiceNote();
+      await failed.handle({ messageId: id });
+      expect((await load(id)).payload).toMatchObject({ transcript_failed: expect.any(String) });
+    });
+  });
+
+  describe('translation of a text message', () => {
+    const text = async (body: string) =>
+      (await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender: 'customer', body, created_at: new Date((clock += 1000)) }).returning('id').executeTakeFirstOrThrow()).id;
+
+    it('translates darija for the seller, but not clear French', async () => {
+      const darija = await text('salam, bghit bague dyal dahab, chhal taman ?');
+      const arabic = await text('سلام بغيت خاتم');
+      const french = await text('Bonjour, je voudrais connaître le prix de la bague svp');
+      fake.replies.push({ text: 'Bonjour, je veux une bague en or, combien ?', usage: { input: 50, output: 10 } }, { text: 'Bonjour, je voudrais une bague', usage: { input: 50, output: 10 } });
+      for (const id of [darija, arabic, french]) await translate.handle({ messageId: id });
+      expect((await load(darija)).translation_fr).toBe('Bonjour, je veux une bague en or, combien ?');
+      expect((await load(arabic)).translation_fr).toBe('Bonjour, je voudrais une bague');
+      expect((await load(french)).translation_fr).toBeNull();
+      expect((await runs()).map((r) => r.purpose)).toEqual(['translation', 'translation']);
+    });
+  });
+
+  describe('the agent and voice notes', () => {
+    const say = (body: string) =>
+      db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender: 'customer', body, created_at: new Date((clock += 1000)) }).execute();
+
+    it('waits for the transcript of a voice note, then reads it', async () => {
+      const id = await voiceNote();
+      expect(await agent.runTurn(shopId(), conversationId, new Date())).toEqual({ status: 'skipped', reason: 'waiting_transcription' });
+      expect(fake.calls).toHaveLength(0);
+      fake.transcripts.push({ text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 });
+      fake.replies.push({ text: 'Bonjour, une bague en or, quel prix ?', usage: { input: 50, output: 10 } });
+      await transcribe.handle({ messageId: id });
+      fake.replies.push({ text: 'Salam ! Wach bghiti bague b 99 DH ?', usage: { input: 3000, output: 12 } });
+      const outcome = await agent.runTurn(shopId(), conversationId, new Date());
+      expect(outcome.status).toBe('replied');
+      expect(JSON.stringify(fake.calls.at(-1))).toContain('[Vocal] salam, bghit bague dyal dahab');
+    });
+
+    it('does not wait forever: after 90 seconds it answers and asks her to write', async () => {
+      await voiceNote({ ageSeconds: 120 });
+      fake.replies.push({ text: 'Salam ! Ma sma3tch mezyan, 3afak kteb liya.', usage: { input: 3000, output: 12 } });
+      const outcome = await agent.runTurn(shopId(), conversationId, new Date());
+      expect(outcome.status).toBe('replied');
+      expect(JSON.stringify(fake.calls.at(-1))).toContain('Vocal que tu n');
+    });
+
+    it('does not wait for a voice note that could not be downloaded', async () => {
+      const id = await voiceNote({ withFile: false });
+      await db().updateTable('messages').set({ payload: JSON.stringify({ media_error: 'the media is too large' }) }).where('id', '=', id).execute();
+      fake.replies.push({ text: 'Salam ! Kteb liya 3afak.', usage: { input: 3000, output: 12 } });
+      expect((await agent.runTurn(shopId(), conversationId, new Date())).status).toBe('replied');
+    });
+
+    it('tells the model a doubtful voice note is doubtful, and keeps it out of the language check', async () => {
+      const id = await voiceNote();
+      fake.transcripts.push({ text: 'Thank you for watching!', durationInSeconds: 12 });
+      await transcribe.handle({ messageId: id });
+      await say('salam');
+      fake.replies.push({ text: 'Salam ! Ma fhemtch lvocal, 3afak 3awd.', usage: { input: 3000, output: 12 } });
+      const context = await backend.get(SalesContextService).build(db(), shopId(), conversationId, { now: NOON });
+      const turns = JSON.stringify(context.messages);
+      expect(turns).toContain('Vocal peu clair');
+      expect(context.customerTexts).toEqual(['salam']);
+    });
+  });
+});

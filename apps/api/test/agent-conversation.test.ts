@@ -1,6 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { createClient } from '@supabase/supabase-js';
+import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { DatabaseService } from '../src/database/database.service.js';
@@ -17,6 +18,7 @@ const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(
 
 describe('a whole conversation, from the webhook to the fake Meta (queue, fake model, local storage)', () => {
   const fake = new FakeAiProvider();
+  fake.autoTranslate = true;
   let app: NestFastifyApplication;
   let graph: FakeGraph;
   let db: DatabaseService['db'];
@@ -75,10 +77,12 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
   async function waitForSent(count: number): Promise<void> {
     const start = Date.now();
     while (graph.sent.length < count) {
-      if (Date.now() - start > 30_000) {
+      if (Date.now() - start > 60_000) {
         const runs = await db.selectFrom('ai_runs').select(['check_result', 'check_detail', 'tools']).where('shop_id', '=', shop.shopId).execute();
         const escalations = await db.selectFrom('escalations').select(['reason', 'blocked_phrase', 'question_fr']).where('shop_id', '=', shop.shopId).execute();
-        throw new Error(`only ${graph.sent.length} message(s) reached the fake Meta, expected ${count}\n${JSON.stringify({ runs, escalations, replies: fake.replies.length }, null, 1)}`);
+        const jobs = await sql`select name, state, retry_count, left(output::text, 200) as output, start_after from pgboss.job where created_on > now() - interval '2 minutes' order by created_on`.execute(db);
+        const messages = await db.selectFrom('messages').select(['sender', 'kind', 'body']).where('shop_id', '=', shop.shopId).orderBy('created_at').orderBy('seq').execute();
+        throw new Error(`only ${graph.sent.length} message(s) reached the fake Meta, expected ${count}\n${JSON.stringify({ runs, escalations, replies: fake.replies.length, messages, jobs: jobs.rows }, null, 1)}`);
       }
       await new Promise((resolve) => setTimeout(resolve, 250));
     }
@@ -151,5 +155,5 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     expect(Number(conversation.cost_dh)).toBeGreaterThan(0);
     const day = await db.selectFrom('daily_stats').select('ai_cost_dh').where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(Number(day.ai_cost_dh)).toBeGreaterThan(0);
-  }, 120_000);
+  }, 300_000);
 });

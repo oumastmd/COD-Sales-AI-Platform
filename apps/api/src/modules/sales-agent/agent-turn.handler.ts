@@ -8,6 +8,8 @@ import { SalesAgentService } from './sales-agent.service.js';
 export const AGENT_TURN_QUEUE = 'agent-turn';
 /** Seconds before trying again a turn that found another one running on the same conversation. */
 const RETRY_DELAY_SECONDS = 10;
+/** Seconds before looking again for the transcript of a voice note. */
+const VOICE_RETRY_SECONDS = 3;
 
 interface AgentTurn {
   shopId: string;
@@ -34,8 +36,8 @@ export class AgentTurnHandler implements JobHandler<AgentTurn>, OnModuleInit {
   async handle({ shopId, conversationId }: AgentTurn): Promise<void> {
     const outcome = await this.agent.runTurn(shopId, conversationId);
     // Another turn is writing on this conversation: come back after it, to answer what arrived meanwhile.
-    if (outcome.status === 'skipped' && outcome.reason === 'turn_in_progress') {
-      await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId, conversationId }, { delaySeconds: RETRY_DELAY_SECONDS });
+    if (outcome.status === 'skipped' && (outcome.reason === 'turn_in_progress' || outcome.reason === 'waiting_transcription')) {
+      await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId, conversationId }, { delaySeconds: outcome.reason === 'turn_in_progress' ? RETRY_DELAY_SECONDS : VOICE_RETRY_SECONDS });
     }
   }
 }

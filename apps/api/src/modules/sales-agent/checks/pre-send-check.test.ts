@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allowedAmounts, pricesIn } from './amounts.js';
-import { latinLanguageOf, scriptOf } from './language.js';
+import { latinLanguageOf, scriptOf } from '../../../text/language.js';
 import { preSendCheck, type CheckInput } from './pre-send-check.js';
 
 const input = (text: string, overrides: Partial<CheckInput> = {}): CheckInput => ({

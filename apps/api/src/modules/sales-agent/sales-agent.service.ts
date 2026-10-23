@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { isStepCount } from 'ai';
+import { sql } from 'kysely';
 import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
 import { DatabaseService } from '../../database/database.service.js';
@@ -24,6 +25,8 @@ export type SkipReason =
   | 'not_ai_mode'
   | 'nothing_to_answer'
   | 'turn_in_progress'
+  /** A voice note of the burst is still being transcribed: the turn comes back shortly. */
+  | 'waiting_transcription'
   | 'budget_exceeded';
 
 export interface TurnDraft {
@@ -46,6 +49,8 @@ export type TurnOutcome = { status: 'skipped'; reason: SkipReason } | { status: 
 /** A claim on a conversation older than this was left by a crash. */
 const CLAIM_EXPIRES_MINUTES = 5;
 const MAX_OUTPUT_TOKENS = 500;
+/** How long a turn waits for a voice note to be transcribed. */
+const VOICE_WAIT_SECONDS = 90;
 
 /**
  * One turn of the sales agent: the customer stopped writing, the agent reads the conversation, uses its tools, and writes
@@ -70,12 +75,34 @@ export class SalesAgentService {
   async runTurn(shopId: string, conversationId: string, now = new Date()): Promise<TurnOutcome> {
     const guard = await this.guards(shopId, conversationId);
     if (guard) return { status: 'skipped', reason: guard };
+    if (await this.voiceNoteBeingRead(shopId, conversationId, now)) return { status: 'skipped', reason: 'waiting_transcription' };
     if (!(await this.claim(shopId, conversationId))) return { status: 'skipped', reason: 'turn_in_progress' };
     try {
       return await this.turn(shopId, conversationId, now);
     } finally {
       await this.release(shopId, conversationId);
     }
+  }
+
+  /**
+   * Is a voice note of the burst still to be transcribed? The agent waits for it (up to `VOICE_WAIT_SECONDS` after it arrived;
+   * after that it answers anyway and, seeing « non transcrit », asks the customer to write).
+   */
+  private async voiceNoteBeingRead(shopId: string, conversationId: string, now: Date): Promise<boolean> {
+    const row = await this.database.db
+      .selectFrom('messages')
+      .select('id')
+      .where('shop_id', '=', shopId)
+      .where('conversation_id', '=', conversationId)
+      .where('kind', '=', 'voice')
+      .where('sender', '=', 'customer')
+      .where('transcript', 'is', null)
+      .where(sql<boolean>`payload->>'media_error' is null and payload->>'transcript_failed' is null`)
+      .where('created_at', '>', new Date(now.getTime() - VOICE_WAIT_SECONDS * 1000))
+      .where(sql<boolean>`seq > coalesce((select max(m.seq) from public.messages m where m.conversation_id = messages.conversation_id and m.shop_id = messages.shop_id and m.sender in ('ai', 'seller')), 0)`)
+      .limit(1)
+      .executeTakeFirst();
+    return row !== undefined;
   }
 
   /** Why the agent must not answer now, if it must not. */

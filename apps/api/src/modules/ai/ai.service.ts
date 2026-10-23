@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { embedMany, generateText, type LanguageModelUsage } from 'ai';
+import { embedMany, generateText, transcribe, type LanguageModelUsage } from 'ai';
 import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
 import { DatabaseService } from '../../database/database.service.js';
@@ -88,6 +88,26 @@ export class AiService {
     const usage: AiUsage = { inputTokens: result.usage.tokens, cachedInputTokens: 0, outputTokens: 0 };
     const metered = { value: result.embeddings, model, usage, costDh: this.costDh(model, usage), durationMs: performance.now() - started };
     await this.runs.record({ ...context, purpose: 'embedding', model, usage, costDh: metered.costDh, durationMs: metered.durationMs });
+    return metered;
+  }
+
+  /**
+   * Speech to text. The price is per minute of audio; when the provider does not say how long it was, the length is
+   * estimated from the size of the file (a voice note is about 4 KB per second) rather than counted as free. Recorded in the
+   * journal as one `transcription` run.
+   */
+  async transcribe(context: AiContext, audio: Buffer, options: { hint?: string } = {}): Promise<Metered<{ text: string; durationSeconds: number | undefined }>> {
+    await this.assertBudget(context);
+    const model = this.provider.models.transcription;
+    const started = performance.now();
+    const result = await transcribe({
+      model: this.provider.transcriptionModel(),
+      audio,
+      ...(options.hint ? { providerOptions: { openai: { prompt: options.hint } } } : {}),
+    });
+    const usage: AiUsage = { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, audioSeconds: result.durationInSeconds ?? Math.max(1, audio.length / 4000) };
+    const metered = { value: { text: result.text, durationSeconds: result.durationInSeconds }, model, usage, costDh: this.costDh(model, usage), durationMs: performance.now() - started };
+    await this.runs.record({ ...context, purpose: 'transcription', model, usage, costDh: metered.costDh, durationMs: metered.durationMs });
     return metered;
   }
 }
