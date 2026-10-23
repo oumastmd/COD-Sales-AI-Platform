@@ -84,6 +84,8 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 ### M2 — Backend WhatsApp
 
+> **Plan détaillé : [m2-backend-plan.md](../06-backend/m2-backend-plan.md)** (étapes 0 à 9). M2 inclut aussi les **fondations du Patron** (étape A de [platform-core.md](../02-architecture/platform-core.md) §8) et le passage du backend à **NestJS**.
+
 **Objectif :** aucun message perdu, aucun message traité deux fois.
 
 | Tâche | Détail |

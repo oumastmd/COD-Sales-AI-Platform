@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- 2026-10-23 — `docs/06-backend/m2-backend-plan.md`: detailed M2 plan (NestJS + Fastify adapter, Kysely, pg-boss, WhatsApp webhook and sending, platform core foundations, local Meta simulator, steps 0 to 9); branch `feat/m2-backend`.
 - 2026-10-23 — `docs/02-architecture/platform-core.md`: platform core design (supervisor agent, autonomy levels, where each part lives, decisions T-11 to T-17); backend framework changed from Fastify to NestJS (Fastify adapter) in the docs.
 - 2026-10-23 — Docs reorganized into numbered folders (`docs/00-project` … `docs/05-database`), each with a short `README.md`; all links updated.
 - 2026-10-20 — Project docs (FR): specification v2.0, competitive analysis, technical study, architecture design, technical requirements, task list.

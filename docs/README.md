@@ -10,6 +10,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [03-design](03-design/) | Design | Ce qui a été demandé pour le design system et le prototype |
 | [04-flutter-app](04-flutter-app/) | Application Flutter (M5) | Comment le prototype a été porté en Flutter |
 | [05-database](05-database/) | Base de données (M1) | Schéma, sécurité, base locale, branchement de l'application |
+| [06-backend](06-backend/) | Backend (M2) | Plan détaillé : WhatsApp et fondations du Patron (pas encore commencé) |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 
