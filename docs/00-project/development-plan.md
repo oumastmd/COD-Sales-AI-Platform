@@ -1,7 +1,7 @@
 # Plan de Développement Technique — Comment on avance
 
 > Version 1.0 — 21 octobre 2026
-> Documents liés : [architecture.md](architecture.md) · [technical-requirements.md](technical-requirements.md) · [technical-study.md](technical-study.md) · [project-specification.md](project-specification.md) · [tasks.md](tasks.md)
+> Documents liés : [architecture.md](../02-architecture/architecture.md) · [technical-requirements.md](../02-architecture/technical-requirements.md) · [technical-study.md](../02-architecture/technical-study.md) · [project-specification.md](../01-product/project-specification.md) · [tasks.md](tasks.md)
 
 ---
 
@@ -10,8 +10,8 @@
 | Domaine | État |
 |---|---|
 | Cahier des charges, analyse des concurrents, étude technique, architecture | Terminés et validés |
-| Design system « COD Agent » ([`design-system/`](../design-system/)) | Terminé (tokens, composants, icônes, thème Flutter `cod_theme.dart`) |
-| Prototype interactif ([`prototype/`](../prototype/)) | Terminé et testé : mobile et bureau, démo guidée, thème sombre, arabe RTL |
+| Design system « COD Agent » ([`design-system/`](../../design-system/)) | Terminé (tokens, composants, icônes, thème Flutter `cod_theme.dart`) |
+| Prototype interactif ([`prototype/`](../../prototype/)) | Terminé et testé : mobile et bureau, démo guidée, thème sombre, arabe RTL |
 | Dépôt, backend (`apps/api`), application (`apps/app`), Supabase (projet dev relié, MCP installé) | Squelettes en place, **aucune logique métier encore** |
 | Base de données | **Vide** (aucune table) |
 | Clés OpenAI et Supabase | Dans `apps/api/.env` ; à régénérer car elles ont été collées dans le chat |
@@ -31,7 +31,7 @@
 | 4 | **Le prototype est le contrat visuel** : l'application Flutter reproduit les écrans et les parcours du prototype | Pas de redessin pendant le développement |
 | 5 | **Tout changement de base passe par une migration versionnée** | Reproductible, relu, annulable |
 | 6 | **Rien ne part en production sans tests, sans contrôle de sécurité et sans validation du vendeur** | Les vrais clients et le vrai argent sont en jeu |
-| 7 | **Petites étapes, commits fréquents, documentation à jour** | [tasks.md](tasks.md) et [CHANGELOG.md](../CHANGELOG.md) suivent chaque étape |
+| 7 | **Petites étapes, commits fréquents, documentation à jour** | [tasks.md](tasks.md) et [CHANGELOG.md](../../CHANGELOG.md) suivent chaque étape |
 
 ---
 
@@ -70,7 +70,7 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 |---|---|
 | Corriger l'alerte de sécurité | Retirer l'exécution de `public.rls_auto_enable()` aux rôles `anon` et `authenticated` |
 | Activer les extensions | `vector` (pgvector) |
-| Première migration : tables | Boutique, produits, variantes, packs, offres, villes, phrases interdites, correspondance pubs → produits, clientes, conversations, messages, commandes et lignes, historique de commande, livreurs, escalades, connaissances, journal des appels IA ([modèle de données](project-specification.md)) |
+| Première migration : tables | Boutique, produits, variantes, packs, offres, villes, phrases interdites, correspondance pubs → produits, clientes, conversations, messages, commandes et lignes, historique de commande, livreurs, escalades, connaissances, journal des appels IA ([modèle de données](../01-product/project-specification.md)) |
 | `shop_id` partout | Colonne obligatoire sur les tables métier |
 | RLS | Activé sur chaque table, avec une règle par boutique ; l'utilisateur ne voit que sa boutique |
 | Index | Sur `shop_id`, les identifiants WhatsApp (`wamid`, unique), les statuts de commande et les embeddings (HNSW) |
@@ -111,7 +111,7 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 | Couche IA | Vercel AI SDK, avec le modèle en paramètre de configuration |
 | Contexte en deux parties | Partie fixe mise en cache (instructions, ton, fiche qualité, catalogue, villes, offres) ; partie variable (connaissances trouvées, résumé, derniers messages, commande en cours, pub d'origine) |
 | Regroupement | Attendre environ 6 secondes sans nouveau message avant de répondre |
-| Outils | `check_stock`, `get_delivery_fee`, `compute_total`, `send_media`, `upsert_order_draft`, `request_confirmation`, `confirm_order`, `escalate`, `handoff_to_human` ([architecture](architecture.md)) |
+| Outils | `check_stock`, `get_delivery_fee`, `compute_total`, `send_media`, `upsert_order_draft`, `request_confirmation`, `confirm_order`, `escalate`, `handoff_to_human` ([architecture](../02-architecture/architecture.md)) |
 | Transcription | `gpt-4o-mini-transcribe`, avec une règle : transcription incertaine → demander de répéter |
 | Contrôle avant envoi | Phrases interdites, **chaque montant cité identique à une valeur calculée par le serveur**, langue de la cliente ; une nouvelle tentative, puis escalade |
 | Règles de conversation | Pas de négociation, aucune promesse sur les échanges et retours (escalade « À traiter par un humain »), ville inconnue = escalade |

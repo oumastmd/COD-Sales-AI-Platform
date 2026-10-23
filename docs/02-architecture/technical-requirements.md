@@ -74,8 +74,8 @@ Toutes les variables sont validées au démarrage (`src/config.ts`). Une variabl
 | Base de données | Uniquement par migrations SQL dans `supabase/migrations/` ; RLS sur toutes les tables ; `shop_id` sur les tables métier |
 | Idempotence | Webhooks WhatsApp dédupliqués par `wamid` |
 | Tests | `npm test` (backend) et `flutter test` (application) doivent passer avant chaque commit |
-| Changelog | Chaque changement notable est ajouté à [CHANGELOG.md](../CHANGELOG.md) |
-| Tâches | [tasks.md](tasks.md) mis à jour à chaque étape |
+| Changelog | Chaque changement notable est ajouté à [CHANGELOG.md](../../CHANGELOG.md) |
+| Tâches | [tasks.md](../00-project/tasks.md) mis à jour à chaque étape |
 
 ## 6. Commandes
 
@@ -88,7 +88,7 @@ Toutes les variables sont validées au démarrage (`src/config.ts`). Une variabl
 | Lancer l'application (web) | `cd apps/app && flutter run -d chrome` |
 | Analyse Flutter | `cd apps/app && flutter analyze` |
 | Supabase CLI | `npx supabase <commande>` |
-| Base locale | `npx supabase start`, `npx supabase db reset` (migrations + données de démo), `npx supabase test db` ; détails dans [database.md](database.md) |
+| Base locale | `npx supabase start`, `npx supabase db reset` (migrations + données de démo), `npx supabase test db` ; détails dans [database.md](../05-database/database.md) |
 | Données de démo | `node tools/db/build-seed.mjs` (écrit `supabase/seed.sql` depuis `supabase/seed-data/demo-data.json`) |
 
 ## 7. Exigences non fonctionnelles techniques

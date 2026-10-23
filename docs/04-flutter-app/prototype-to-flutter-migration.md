@@ -2,7 +2,7 @@
 
 > Version 1.0 — 21 octobre 2026
 > **Destinataire : un agent de développement (Claude Code).** Lis ce fichier en entier avant d'écrire la moindre ligne de code.
-> Branche de travail : `feat/m5-prototype-app` (créée depuis `develop`). Jalon : **M5** du [plan de développement](development-plan.md).
+> Branche de travail : `feat/m5-prototype-app` (créée depuis `develop`). Jalon : **M5** du [plan de développement](../00-project/development-plan.md).
 > Dossier de travail : `apps/app/` (Flutter : web, Android, iOS).
 
 ---
@@ -30,21 +30,21 @@ Ne commence à coder qu'après avoir lu les points 1 à 6.
 
 | # | Fichier | Pourquoi |
 |---|---|---|
-| 1 | [`docs/project-specification.md`](project-specification.md) | Le produit, les 28 décisions validées (§4), les exigences, les règles métier (villes, statuts, escalade, horaires calmes) |
-| 2 | [`docs/development-plan.md`](development-plan.md) | Le jalon M5, les principes, la méthode Git, les contrôles de qualité |
-| 3 | [`docs/architecture.md`](architecture.md) | Ce que le client Flutter a le droit de faire (lire, écouter, appeler l'API) et ne pas faire |
-| 4 | [`docs/technical-requirements.md`](technical-requirements.md) | Versions, règles de développement (code en anglais, secrets, tests) |
+| 1 | [`docs/01-product/project-specification.md`](../01-product/project-specification.md) | Le produit, les 28 décisions validées (§4), les exigences, les règles métier (villes, statuts, escalade, horaires calmes) |
+| 2 | [`docs/00-project/development-plan.md`](../00-project/development-plan.md) | Le jalon M5, les principes, la méthode Git, les contrôles de qualité |
+| 3 | [`docs/02-architecture/architecture.md`](../02-architecture/architecture.md) | Ce que le client Flutter a le droit de faire (lire, écouter, appeler l'API) et ne pas faire |
+| 4 | [`docs/02-architecture/technical-requirements.md`](../02-architecture/technical-requirements.md) | Versions, règles de développement (code en anglais, secrets, tests) |
 
 ### 2.2 Le prototype (la référence à reproduire)
 
 | # | Fichier | Contenu |
 |---|---|---|
-| 5 | [`prototype/README.md`](../prototype/README.md) | Écrans, données simulées, réglages, mode démo, limites connues |
-| 6 | [`prototype/canvas/Map.dc.html`](../prototype/canvas/Map.dc.html) | **La carte de navigation** et les **11 relations** entre écrans : c'est ta liste de parcours à implémenter et à tester |
-| 7 | [`prototype/canvas/Main.dc.html`](../prototype/canvas/Main.dc.html) | **Le prototype complet** (≈ 2 300 lignes) : le balisage de tous les écrans en première partie ; la logique, l'état et **toutes les données** dans le bloc `<script type="text/x-dc">` à partir d'environ la ligne 1300 |
-| 8 | [`prototype/canvas/Desktop.dc.html`](../prototype/canvas/Desktop.dc.html) | La version bureau : elle réutilise `Main` avec la mise en page `desktop` (les différences bureau/mobile sont dans `Main`, via `isDesk`) |
-| 9 | [`prototype/canvas/Components.dc.html`](../prototype/canvas/Components.dc.html) | Les **13 nouveaux composants** créés pour le prototype (rôle, variantes, états, tokens) |
-| 10 | [`prototype/screenshots/`](../prototype/screenshots/) | 10 captures de référence (mobile et bureau, thème sombre, arabe, démo, validation, Kanban) : ta **référence de comparaison visuelle** |
+| 5 | [`prototype/README.md`](../../prototype/README.md) | Écrans, données simulées, réglages, mode démo, limites connues |
+| 6 | [`prototype/canvas/Map.dc.html`](../../prototype/canvas/Map.dc.html) | **La carte de navigation** et les **11 relations** entre écrans : c'est ta liste de parcours à implémenter et à tester |
+| 7 | [`prototype/canvas/Main.dc.html`](../../prototype/canvas/Main.dc.html) | **Le prototype complet** (≈ 2 300 lignes) : le balisage de tous les écrans en première partie ; la logique, l'état et **toutes les données** dans le bloc `<script type="text/x-dc">` à partir d'environ la ligne 1300 |
+| 8 | [`prototype/canvas/Desktop.dc.html`](../../prototype/canvas/Desktop.dc.html) | La version bureau : elle réutilise `Main` avec la mise en page `desktop` (les différences bureau/mobile sont dans `Main`, via `isDesk`) |
+| 9 | [`prototype/canvas/Components.dc.html`](../../prototype/canvas/Components.dc.html) | Les **13 nouveaux composants** créés pour le prototype (rôle, variantes, états, tokens) |
+| 10 | [`prototype/screenshots/`](../../prototype/screenshots/) | 10 captures de référence (mobile et bureau, thème sombre, arabe, démo, validation, Kanban) : ta **référence de comparaison visuelle** |
 
 **Comment lire `Main.dc.html`** (les fichiers `.dc.html` ne s'ouvrent pas seuls dans un navigateur : ils ont besoin du moteur de Claude Design) :
 
@@ -63,14 +63,14 @@ Ne commence à coder qu'après avoir lu les points 1 à 6.
 
 | # | Fichier ou dossier | Contenu |
 |---|---|---|
-| 11 | [`design-system/README.md`](../design-system/README.md) | Règles d'usage, ton des textes, fondations visuelles |
-| 12 | [`design-system/guide/`](../design-system/guide/) | 14 sections. **À lire en priorité** : `08-composants.md`, `09-ecrans-navigation.md`, `11-accessibilite-rtl.md`, `12-principes.md`, `13-tokens.md` |
-| 13 | [`design-system/tokens.json`](../design-system/tokens.json) | Source des tokens |
-| 14 | [`design-system/assets/Export/cod_theme.dart`](../design-system/assets/Export/cod_theme.dart) | **Thème Flutter prêt à l'emploi** : `CodTheme.light()`, `CodTheme.dark()`, `CodColors` (ThemeExtension), `CodSpace`, `CodMotion`, `CodText`. Fichier **généré : ne pas éditer à la main** |
-| 15 | [`design-system/components/<Nom>/README.md`](../design-system/components/) et `preview.html` | Pour **chaque composant** (46) : le guide (variantes, états, tokens) et l'aperçu. `components/bundle.css` donne le détail du rendu (classes `cod-*`) |
-| 16 | [`design-system/assets/Icones/`](../design-system/assets/Icones/) | 73 icônes SVG (24 px, trait 1,75, `currentColor`) |
-| 17 | [`design-system/assets/Logos/`](../design-system/assets/Logos/) et [`Illustrations/`](../design-system/assets/Illustrations/) | Logo (10 variantes) et 6 illustrations d'états vides |
-| 18 | [`design-system/fonts/`](../design-system/fonts/) | Polices (OFL) : Instrument Sans, Newsreader, IBM Plex Sans Arabic, Noto Naskh Arabic, IBM Plex Mono |
+| 11 | [`design-system/README.md`](../../design-system/README.md) | Règles d'usage, ton des textes, fondations visuelles |
+| 12 | [`design-system/guide/`](../../design-system/guide/) | 14 sections. **À lire en priorité** : `08-composants.md`, `09-ecrans-navigation.md`, `11-accessibilite-rtl.md`, `12-principes.md`, `13-tokens.md` |
+| 13 | [`design-system/tokens.json`](../../design-system/tokens.json) | Source des tokens |
+| 14 | [`design-system/assets/Export/cod_theme.dart`](../../design-system/assets/Export/cod_theme.dart) | **Thème Flutter prêt à l'emploi** : `CodTheme.light()`, `CodTheme.dark()`, `CodColors` (ThemeExtension), `CodSpace`, `CodMotion`, `CodText`. Fichier **généré : ne pas éditer à la main** |
+| 15 | [`design-system/components/<Nom>/README.md`](../../design-system/components/) et `preview.html` | Pour **chaque composant** (46) : le guide (variantes, états, tokens) et l'aperçu. `components/bundle.css` donne le détail du rendu (classes `cod-*`) |
+| 16 | [`design-system/assets/Icones/`](../../design-system/assets/Icones/) | 73 icônes SVG (24 px, trait 1,75, `currentColor`) |
+| 17 | [`design-system/assets/Logos/`](../../design-system/assets/Logos/) et [`Illustrations/`](../../design-system/assets/Illustrations/) | Logo (10 variantes) et 6 illustrations d'états vides |
+| 18 | [`design-system/fonts/`](../../design-system/fonts/) | Polices (OFL) : Instrument Sans, Newsreader, IBM Plex Sans Arabic, Noto Naskh Arabic, IBM Plex Mono |
 
 **Règle d'or :** les composants Flutter se nomment comme dans le design system, préfixés `Cod` (`CodButton`, `CodStatusPill`, `CodMessageBubble`…). Lis le `README.md` et le `preview.html` du composant **avant** de l'écrire.
 
@@ -266,7 +266,7 @@ Travaille par **petites étapes**. Commite à la fin de chaque étape avec un me
 | **Photos** | Les bijoux utilisent des visuels de remplacement (icônes) comme dans le prototype ; les vraies photos viendront du vendeur. Prévois un seul endroit pour les remplacer |
 | **Qualité** | `flutter analyze` à zéro avertissement ; `flutter test` au vert ; pas de code mort ; pas de commentaire qui répète le code |
 | **Git** | Branche `feat/m5-prototype-app` uniquement ; pas de commit sur `main` ni `develop` ; scan des secrets avant chaque commit ; ne pousse que sur cette branche |
-| **Documentation** | Mets à jour [`docs/tasks.md`](tasks.md) et [`CHANGELOG.md`](../CHANGELOG.md) à chaque étape terminée |
+| **Documentation** | Mets à jour [`docs/00-project/tasks.md`](../00-project/tasks.md) et [`CHANGELOG.md`](../../CHANGELOG.md) à chaque étape terminée |
 | **Doute** | Si le prototype est ambigu : applique le comportement **visible dans le prototype**, note l'ambiguïté dans `apps/app/MIGRATION_NOTES.md`, continue. Ne bloque pas |
 
 ### Ce que contient `MIGRATION_NOTES.md`
@@ -298,4 +298,4 @@ Tes écarts par rapport au prototype (avec la raison), tes choix techniques non 
 
 Backend et API · Supabase (base, authentification, temps réel) · IA réelle et banc d'essai · WhatsApp · notifications push réelles (Firebase) · vraies photos · publication sur les magasins d'applications · nouvelles fonctionnalités.
 
-Tout cela vient dans les jalons suivants du [plan de développement](development-plan.md) (M1 à M4, M6 à M8), **sans changer les écrans**.
+Tout cela vient dans les jalons suivants du [plan de développement](../00-project/development-plan.md) (M1 à M4, M6 à M8), **sans changer les écrans**.

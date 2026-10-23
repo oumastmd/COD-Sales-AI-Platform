@@ -1,7 +1,7 @@
 # COD Sales AI Platform
 
-See [README.md](README.md) for the structure and [docs/tasks.md](docs/tasks.md) for the current status.
-Milestone M5 (Flutter migration of the prototype): read [docs/prototype-to-flutter-migration.md](docs/prototype-to-flutter-migration.md) before writing code.
+See [README.md](README.md) for the structure and [docs/00-project/tasks.md](docs/00-project/tasks.md) for the current status.
+Milestone M5 (Flutter migration of the prototype): read [docs/04-flutter-app/prototype-to-flutter-migration.md](docs/04-flutter-app/prototype-to-flutter-migration.md) before writing code.
 
 ## Flutter rules
 

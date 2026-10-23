@@ -1,4 +1,4 @@
-// The 11 flows of docs/prototype-to-flutter-migration.md §7, on the desktop layout (1280 × 800).
+// The 11 flows of docs/04-flutter-app/prototype-to-flutter-migration.md §7, on the desktop layout (1280 × 800).
 import { test, expect } from '@playwright/test';
 import { DESKTOP, trackErrors, open, shot } from './helpers.js';
 

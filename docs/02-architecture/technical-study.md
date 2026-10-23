@@ -2,7 +2,7 @@
 
 > Version 1.0 — 20 octobre 2026
 > Statut : **proposition à valider**
-> Documents liés : [project-specification.md](project-specification.md) · [competitive-analysis.md](competitive-analysis.md)
+> Documents liés : [project-specification.md](../01-product/project-specification.md) · [competitive-analysis.md](../01-product/competitive-analysis.md)
 
 ---
 
@@ -77,6 +77,8 @@ Critères, par ordre d'importance :
 | Express | Le plus connu | Vieillissant, typage et validation à ajouter soi-même |
 
 **Recommandation : Fastify** sur **Node.js LTS**, avec **Zod** pour valider toutes les données entrantes (webhooks, API, réponses de l'IA).
+
+> **Révisé le 23/10/2026 : NestJS** (avec l'adaptateur Fastify), pour structurer le cœur métier en modules et accueillir l'agent superviseur. Raisons et conséquences : [platform-core.md](platform-core.md) (T-11).
 
 ### 3.2 Base de données et services
 
@@ -313,7 +315,7 @@ Ces chiffres confirment l'estimation du cahier des charges (§10).
 
 | # | Proposition |
 |---|---|
-| T-01 | Backend **Fastify + TypeScript + Zod** sur Node.js LTS |
+| T-01 | Backend **Fastify + TypeScript + Zod** sur Node.js LTS — **remplacé par NestJS (adaptateur Fastify) le 23/10**, voir [platform-core.md](platform-core.md) |
 | T-02 | **Supabase** (gratuit en développement, Pro en production) |
 | T-03 | File d'attente **pg-boss** dans PostgreSQL |
 | T-04 | Couche IA **Vercel AI SDK** |

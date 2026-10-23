@@ -1,6 +1,6 @@
 # Notes de migration — prototype → Flutter (M5)
 
-> Tenu à jour à chaque étape du [brief](../../docs/prototype-to-flutter-migration.md) (§9). Écarts, choix techniques non triviaux, erreurs trouvées dans les sources, questions pour le vendeur.
+> Tenu à jour à chaque étape du [brief](../../docs/04-flutter-app/prototype-to-flutter-migration.md) (§9). Écarts, choix techniques non triviaux, erreurs trouvées dans les sources, questions pour le vendeur.
 
 ## Choix techniques
 

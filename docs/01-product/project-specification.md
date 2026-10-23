@@ -2,7 +2,7 @@
 
 > Version 2.0 — 20 octobre 2026
 > Statut : **validé** (décisions prises lors de la session de questions du 20/10/2026)
-> Documents liés : [competitive-analysis.md](competitive-analysis.md) · [technical-study.md](technical-study.md)
+> Documents liés : [competitive-analysis.md](competitive-analysis.md) · [technical-study.md](../02-architecture/technical-study.md)
 
 ---
 
@@ -77,7 +77,7 @@ Quand l'agent ne sait pas répondre, tu reçois une **notification push**. Ta r�
 | D-05 | **Nouveau numéro WhatsApp** | Numéro de test Meta pendant le développement, puis un numéro dédié. Le numéro actuel du vendeur ne change pas |
 | D-06 | **Statut auto-entrepreneur à créer** | Nécessaire pour la vérification Meta. Vérifier si un compte Meta Business existe déjà. Ne bloque pas le développement |
 | D-07 | **Code direct, sans n8n** | Backend TypeScript, frontend et application mobile en **Flutter** (un seul code pour le web, Android et iOS) |
-| D-08 | **Choix techniques détaillés dans l'étude technique** | Framework backend, base de données (Supabase en premier candidat), hébergement : voir [technical-study.md](technical-study.md) |
+| D-08 | **Choix techniques détaillés dans l'étude technique** | Framework backend, base de données (Supabase en premier candidat), hébergement : voir [technical-study.md](../02-architecture/technical-study.md) |
 | D-09 | **Modèle IA choisi par benchmark** | gpt-4o-mini, gpt-6-luna et d'autres modèles économiques, avec une couche d'abstraction pour changer de fournisseur |
 | D-10 | **Jeu de test créé de zéro** | 60 à 80 scénarios réalistes rédigés par Claude et relus par le vendeur ; les vraies conversations des tests sont ajoutées ensuite |
 | D-11 | **Validation humaine des commandes** | Statut « À valider » ; passage en automatique quand le système sera fiable |
@@ -424,7 +424,7 @@ Toutes les tables principales ont une colonne `shop_id`.
 - Demande du statut auto-entrepreneur ; vérifier l'existence d'un compte Meta Business.
 - Créer l'application Meta et récupérer le numéro de test WhatsApp.
 - Photos réelles par variante et vidéos portées.
-- **Étude technique** ([technical-study.md](technical-study.md)).
+- **Étude technique** ([technical-study.md](../02-architecture/technical-study.md)).
 
 ### Étape 1 — Agent IA et benchmark
 - Jeu de 60 à 80 scénarios (relu par le vendeur).
@@ -455,7 +455,7 @@ Toutes les tables principales ont une colonne `shop_id`.
 1. Choix du **livreur** (et de son API).
 2. Contenu exact de la **fiche « Qualité et garantie »** et de la liste de phrases interdites (à rédiger par le vendeur).
 3. **Nom de la boutique** (modifiable dans les réglages).
-4. Choix techniques : framework, base de données, hébergement → [technical-study.md](technical-study.md).
+4. Choix techniques : framework, base de données, hébergement → [technical-study.md](../02-architecture/technical-study.md).
 
 ---
 

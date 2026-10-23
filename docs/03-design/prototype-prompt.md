@@ -170,7 +170,7 @@ Si une information manque, fais le meilleur choix et dis-le. Ne me pose pas de q
 | Fichier | Obligatoire | Intérêt |
 |---|---|---|
 | Design system « COD Agent » ([`design-system/`](../../design-system/) ou l'artefact sur claude.ai) | Oui | Tokens, composants, icônes, logo, illustrations, ton |
-| [../project-specification.md](../project-specification.md) | Optionnel | Contexte métier complet, si Claude Design a besoin de détails |
+| [../project-specification.md](../01-product/project-specification.md) | Optionnel | Contexte métier complet, si Claude Design a besoin de détails |
 
 Ne pas joindre [features-and-components.md](features-and-components.md) : il associe déjà des composants à chaque écran, et le but de ce prompt est de laisser Claude Design imaginer la composition des écrans lui-même.
 

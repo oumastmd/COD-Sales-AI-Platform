@@ -6,6 +6,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- 2026-10-23 — `docs/02-architecture/platform-core.md`: platform core design (supervisor agent, autonomy levels, where each part lives, decisions T-11 to T-17); backend framework changed from Fastify to NestJS (Fastify adapter) in the docs.
+- 2026-10-23 — Docs reorganized into numbered folders (`docs/00-project` … `docs/05-database`), each with a short `README.md`; all links updated.
 - 2026-10-20 — Project docs (FR): specification v2.0, competitive analysis, technical study, architecture design, technical requirements, task list.
 - 2026-10-20 — Git repository and monorepo structure (`apps/`, `supabase/`, `evals/`, `docs/`).
 - 2026-10-20 — `apps/api`: TypeScript backend skeleton (Fastify 5, Zod env validation, `GET /health`, Vitest test).
@@ -16,13 +18,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-20 — Official Flutter plugin `dart-flutter` installed for Claude Code (skills and Dart MCP server).
 - 2026-10-20 — Git remote `origin` set to the GitHub repository (SSH); Supabase CLI linked to `cod-sales-ai-dev`.
 - 2026-10-20 — Supabase MCP server added (`.mcp.json`, scoped to the dev project).
-- 2026-10-20 — `docs/design/`: features/screens/components file and Claude Design prompt for the design system.
+- 2026-10-20 — `docs/03-design/`: features/screens/components file and Claude Design prompt for the design system.
 - 2026-10-21 — `design-system/`: design system v1.0 « COD Agent » — logo (3 routes, chosen « bague-bulle » with all variants), light/dark colors with verified contrast, 12 order statuses, typography (Instrument Sans, Newsreader, IBM Plex Sans Arabic, Noto Naskh Arabic; OFL font files), grid/spacing/radii/shadows, 73 custom icons, 6 illustrations, motion, 46 components with all states, 11 key screens mobile + desktop and one RTL screen, usage principles, token exports (`cod-tokens.css`, DTCG `cod-tokens.json`, Flutter `cod_theme.dart`).
-- 2026-10-21 — `docs/design/prototype-prompt.md`: Claude Design prompt for the interactive prototype and guided demo.
+- 2026-10-21 — `docs/03-design/prototype-prompt.md`: Claude Design prompt for the interactive prototype and guided demo.
 - 2026-10-21 — `prototype/`: interactive demo prototype « COD Agent » (Claude Design canvas) — mobile and desktop, 24 linked screens, simulated data (8 jewels, 25 customers, 30 orders on 12 statuses, 30 days of costs), guided 3-min demo, light/dark themes, Arabic RTL toggle, navigation map, 13 new components documented.
 - 2026-10-21 — `prototype/` tested locally (mobile and desktop flows, dark theme, Arabic RTL, quiet hours, guided demo); review fixes verified: two-pane order validation on desktop, neutral complaint reply, RTL number order, 7-column Kanban, smaller demo bar.
 - 2026-10-21 — `prototype/` merged into `main`; `main` pushed to GitHub.
-- 2026-10-21 — `docs/development-plan.md`: technical roadmap (milestones M1–M8, working method, checks, risks, MVP definition).
+- 2026-10-21 — `docs/00-project/development-plan.md`: technical roadmap (milestones M1–M8, working method, checks, risks, MVP definition).
 - 2026-10-21 — `CLAUDE.md`: entry points for the agent and the official Flutter hot-reload rule.
 - 2026-10-21 — `tools/prototype-viewer/`: local runtime replacing the Claude Design canvas (`support.js`), 127.0.0.1-only server, Playwright tests (render, 17 desktop screens, 11 flows, guided demo).
 - 2026-10-21 — M5 step 0 (`apps/app`): flutter_riverpod, go_router, flutter_svg, intl, flutter_localizations; `MaterialApp.router` on an empty page; `cod_theme.dart` copied unchanged; design-system icons, logos and illustrations; fonts converted to static TTF with OFL licenses; French ARB (Arabic partial); web title and manifest; `MIGRATION_NOTES.md`.
@@ -50,10 +52,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - 2026-10-22 — M5 step 9 (`apps/app`): Newsreader titles use the prototype's optical size (static instances of Google's variable font at `opsz` 28, same 262 characters, OFL); accepted differences documented in `MIGRATION_NOTES.md`.
 - 2026-10-22 — `tools/parity/`: Playwright suite comparing the prototype and the Flutter web build screen by screen (24 screens, mobile and desktop, light, dark, Arabic, simulated night and list states): pixel diff, visible text, text positions, per-screen comparison images and a report; 46 tests green (screens and variants, 16 sheets and gestures, the 32 demo steps). The Flutter app reads `theme`, `langue`, `heure` and `etat` from its address like the prototype's properties.
 - 2026-10-22 — `apps/app`: differences found by the parity suite fixed — order board colour bar collapses when a column overflows, wrapping stats delta, « Démo guidée » tile, question arrows keep their look when disabled, validation footer button 60 px, conversation spacing and 22 px meta line, fixed-height text areas, Arabic titles in Noto Naskh Arabic, left-to-right marks instead of isolates around whole figures.
-- 2026-10-22 — `docs/implementation-summary.md`: summary of what was built (database, Flutter app, demo, parity suite) and what remains.
+- 2026-10-22 — `docs/00-project/implementation-summary.md`: summary of what was built (database, Flutter app, demo, parity suite) and what remains.
 - 2026-10-22 — `apps/app`: demo fixes found by the step-by-step comparison (ad network line, address of order #1049, room under the demo bar on desktop, closing card title and button).
-- 2026-10-22 — M1 (local database): `supabase/migrations/` — 8 migrations, 27 tables (shops and members, catalog, cities and couriers, customers and orders, conversations and messages of every type, questions and learned answers, AI runs, daily costs, figures and activity feed), row level security on every table, composite keys `(id, shop_id)` between tables, column-level rights for the app, `adjust_stock()`, private Storage buckets `product-media` and `chat-media`, realtime on the live tables; `supabase/seed.sql` generated by `tools/db/build-seed.mjs` from `supabase/seed-data/demo-data.json`, itself exported by `apps/app/tool/export_demo_data.dart` from the app's demo data (same counts and figures as the prototype) with the local demo login; pgTAP tests in `supabase/tests/database/`; `docs/database.md` and `docs/database-app-mapping.md`. Nothing is pushed to the hosted Supabase project. Local Docker engine through Colima (no Docker Desktop), ports bound to 127.0.0.1.
+- 2026-10-22 — M1 (local database): `supabase/migrations/` — 8 migrations, 27 tables (shops and members, catalog, cities and couriers, customers and orders, conversations and messages of every type, questions and learned answers, AI runs, daily costs, figures and activity feed), row level security on every table, composite keys `(id, shop_id)` between tables, column-level rights for the app, `adjust_stock()`, private Storage buckets `product-media` and `chat-media`, realtime on the live tables; `supabase/seed.sql` generated by `tools/db/build-seed.mjs` from `supabase/seed-data/demo-data.json`, itself exported by `apps/app/tool/export_demo_data.dart` from the app's demo data (same counts and figures as the prototype) with the local demo login; pgTAP tests in `supabase/tests/database/`; `docs/05-database/database.md` and `docs/05-database/database-app-mapping.md`. Nothing is pushed to the hosted Supabase project. Local Docker engine through Colima (no Docker Desktop), ports bound to 127.0.0.1.
 
 ### Changed
-- 2026-10-21 — `docs/tasks.md` restructured around the milestones of the development plan.
-- 2026-10-21 — Git workflow: `main` = stable versions, `develop` = development (created from `main`); step branches start from `develop`. Documented in `docs/development-plan.md` and `README.md`.
+- 2026-10-21 — `docs/00-project/tasks.md` restructured around the milestones of the development plan.
+- 2026-10-21 — Git workflow: `main` = stable versions, `develop` = development (created from `main`); step branches start from `develop`. Documented in `docs/00-project/development-plan.md` and `README.md`.

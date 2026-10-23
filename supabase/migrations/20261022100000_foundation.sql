@@ -1,6 +1,6 @@
 -- Foundation: extensions, private helpers, and the tenancy tables (shops, members, profiles, settings).
 --
--- Rules every migration follows (docs/database.md):
+-- Rules every migration follows (docs/05-database/database.md):
 --   * every business table has `shop_id`, and row level security is enabled in the migration that creates it
 --     (a call to app.secure_table at its end);
 --   * a child row points to its parent with a composite key (parent_id, shop_id): a row can never reference another shop's data;

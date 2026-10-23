@@ -1,7 +1,7 @@
 # Base de données — conception, usage local, passage vers Supabase
 
 > Version 1.0 — 22 octobre 2026
-> Documents liés : [architecture.md](architecture.md) · [technical-requirements.md](technical-requirements.md) · [development-plan.md](development-plan.md) (jalon M1) · [database-app-mapping.md](database-app-mapping.md)
+> Documents liés : [architecture.md](../02-architecture/architecture.md) · [technical-requirements.md](../02-architecture/technical-requirements.md) · [development-plan.md](../00-project/development-plan.md) (jalon M1) · [database-app-mapping.md](database-app-mapping.md)
 
 ---
 
@@ -103,7 +103,7 @@ Une migration par domaine, dans l'ordre :
 
 ## 4. Sécurité
 
-Principe d'architecture ([architecture.md](architecture.md) §3) : l'application **lit** les données de sa boutique (RLS) et reçoit les mises à jour en temps réel ; toute **action** qui a un effet passe par l'API (`service_role`).
+Principe d'architecture ([architecture.md](../02-architecture/architecture.md) §3) : l'application **lit** les données de sa boutique (RLS) et reçoit les mises à jour en temps réel ; toute **action** qui a un effet passe par l'API (`service_role`).
 
 | Rôle | Droits |
 |---|---|

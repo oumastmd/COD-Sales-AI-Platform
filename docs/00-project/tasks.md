@@ -1,13 +1,13 @@
 # Suivi des Tâches
 
-> Mis à jour : 21 octobre 2026
+> Mis à jour : 23 octobre 2026
 > Plan détaillé : [development-plan.md](development-plan.md)
 
 ## 📍 Où on en est
 
-**La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données) : la **base locale existe** (8 migrations, 27 tables, sécurité par boutique, données de démo chargées, tests au vert), rien n'est encore poussé sur le projet Supabase hébergé ([database.md](database.md)).
+**La conception est terminée** (cahier des charges, analyse des concurrents, étude technique, architecture, design system, prototype testé). **On entre dans le développement**, à partir du jalon M1 (base de données) : la **base locale existe** (8 migrations, 27 tables, sécurité par boutique, données de démo chargées, tests au vert), rien n'est encore poussé sur le projet Supabase hébergé ([database.md](../05-database/database.md)).
 
-En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 6 terminées (Accueil, Conversations, Questions de l'IA, Validation, Commandes, Catalogue, Fiche bijou, Packs et offres, Villes, Réglages, Qualité et règles, Ce que l'IA a appris, À traiter par un humain, détail d'une commande, Livreurs et export, Bac à sable, Coûts, Statistiques, Notifications), étape 7 terminée : chiffres dans le bon ordre en arabe (7a), écrans bienvenue, connexion et verrouillage et parcours 8 (7b), parcours 10 et contrôle visuel mobile du thème sombre, de l'arabe et de la nuit (7c) ; étapes 8 (démo guidée de 3 minutes) et 9 (parité visuelle) terminées** ([brief](prototype-to-flutter-migration.md), [notes de migration](../apps/app/MIGRATION_NOTES.md)).
+En parallèle, le jalon **M5** (prototype → application Flutter, données simulées, sans réseau) avance sur la branche `feat/m5-prototype-app` : **étapes 0 à 6 terminées (Accueil, Conversations, Questions de l'IA, Validation, Commandes, Catalogue, Fiche bijou, Packs et offres, Villes, Réglages, Qualité et règles, Ce que l'IA a appris, À traiter par un humain, détail d'une commande, Livreurs et export, Bac à sable, Coûts, Statistiques, Notifications), étape 7 terminée : chiffres dans le bon ordre en arabe (7a), écrans bienvenue, connexion et verrouillage et parcours 8 (7b), parcours 10 et contrôle visuel mobile du thème sombre, de l'arabe et de la nuit (7c) ; étapes 8 (démo guidée de 3 minutes) et 9 (parité visuelle) terminées** ([brief](../04-flutter-app/prototype-to-flutter-migration.md), [notes de migration](../../apps/app/MIGRATION_NOTES.md)).
 
 ## ✅ Terminé
 
@@ -15,21 +15,23 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 
 | Date | Tâche | Résultat |
 |---|---|---|
-| 20/10/2026 | Cahier des charges | [project-specification.md](project-specification.md) v2.0 (28 décisions validées) |
-| 20/10/2026 | Analyse concurrentielle | [competitive-analysis.md](competitive-analysis.md) (Replyk, eGrow, Yanmo, Babliy) |
+| 20/10/2026 | Cahier des charges | [project-specification.md](../01-product/project-specification.md) v2.0 (28 décisions validées) |
+| 20/10/2026 | Analyse concurrentielle | [competitive-analysis.md](../01-product/competitive-analysis.md) (Replyk, eGrow, Yanmo, Babliy) |
 | 20/10/2026 | Session de questions (grill-me) | Décisions D-01 à D-28 |
 | 20/10/2026 | Estimation des coûts | Tarifs officiels Meta (Maroc) et OpenAI, ≈ 1 500 DH par mois en production |
-| 20/10/2026 | Étude technique | [technical-study.md](technical-study.md) (T-01 à T-10) |
-| 20/10/2026 | Architecture technique | [architecture.md](architecture.md) |
-| 20/10/2026 | Exigences techniques | [technical-requirements.md](technical-requirements.md) |
-| 20/10/2026 | Fichiers pour le system design | [features-and-components.md](design/features-and-components.md) et [design-system-prompt.md](design/design-system-prompt.md) |
-| 21/10/2026 | Design system « COD Agent » | [`design-system/`](../design-system/) : logo, couleurs, typographie, 73 icônes, composants, exports CSS / JSON / Flutter (`cod_theme.dart`) |
-| 21/10/2026 | Prompt du prototype et de la démo | [prototype-prompt.md](design/prototype-prompt.md) |
-| 21/10/2026 | Prototype interactif | [`prototype/`](../prototype/) : mobile et bureau, 24 écrans reliés, données simulées, démo guidée de 3 minutes, thème sombre, arabe RTL, carte de navigation, 13 nouveaux composants |
+| 20/10/2026 | Étude technique | [technical-study.md](../02-architecture/technical-study.md) (T-01 à T-10) |
+| 20/10/2026 | Architecture technique | [architecture.md](../02-architecture/architecture.md) |
+| 20/10/2026 | Exigences techniques | [technical-requirements.md](../02-architecture/technical-requirements.md) |
+| 20/10/2026 | Fichiers pour le system design | [features-and-components.md](../03-design/features-and-components.md) et [design-system-prompt.md](../03-design/design-system-prompt.md) |
+| 21/10/2026 | Design system « COD Agent » | [`design-system/`](../../design-system/) : logo, couleurs, typographie, 73 icônes, composants, exports CSS / JSON / Flutter (`cod_theme.dart`) |
+| 21/10/2026 | Prompt du prototype et de la démo | [prototype-prompt.md](../03-design/prototype-prompt.md) |
+| 21/10/2026 | Prototype interactif | [`prototype/`](../../prototype/) : mobile et bureau, 24 écrans reliés, données simulées, démo guidée de 3 minutes, thème sombre, arabe RTL, carte de navigation, 13 nouveaux composants |
 | 21/10/2026 | Test du prototype en local | Parcours vérifiés : question de l'IA, commande et validation, réponse bloquée (« or massif »), coûts, statistiques, thème sombre, arabe RTL, nuit |
 | 21/10/2026 | Corrections de la revue | Validation à deux volets sur bureau, réponse neutre à la réclamation, ordre des chiffres en arabe, Kanban sur 7 colonnes, barre de démo réduite (vérifiées) |
 | 21/10/2026 | Branche `develop` | Créée depuis `main` et poussée ; workflow : `main` = versions stables, `develop` = développement ([development-plan.md §5.1](development-plan.md)) |
 | 21/10/2026 | Plan de développement | [development-plan.md](development-plan.md) : jalons M1 à M8, méthode, contrôles, risques, définition du MVP |
+| 23/10/2026 | Cœur de la plateforme | [platform-core.md](../02-architecture/platform-core.md) : agent superviseur « Le Patron », niveaux d'autonomie, NestJS à la place de Fastify ; décisions S-01 à S-05 (validation seule jusqu'à 150 DH, relances limitées, bilan à 20 h, 1 conseil par jour) |
+| 23/10/2026 | Documentation réorganisée | Un dossier par étape dans `docs/`, chacun avec son `README.md` ([index](../README.md)) |
 
 ### Mise en place technique
 
@@ -45,7 +47,7 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 20/10/2026 | MCP Supabase | `.mcp.json` limité au projet de dev ; testé : base vide, extension `vector` disponible, 2 alertes sur `rls_auto_enable()` à corriger |
 | 20/10/2026 | Plugin Flutter officiel | `dart-flutter@dart-flutter` (skills et serveur MCP Dart) |
 | 21/10/2026 | Règle Flutter pour l'agent | `CLAUDE.md` : règle officielle de rechargement à chaud ([flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules)) |
-| 21/10/2026 | Visionneuse du prototype | [`tools/prototype-viewer/`](../tools/prototype-viewer/) : le prototype tourne dans Chrome sans le canvas Claude ; 15 tests Playwright au vert (17 écrans du bureau, 11 parcours, démo guidée) |
+| 21/10/2026 | Visionneuse du prototype | [`tools/prototype-viewer/`](../../tools/prototype-viewer/) : le prototype tourne dans Chrome sans le canvas Claude ; 15 tests Playwright au vert (17 écrans du bureau, 11 parcours, démo guidée) |
 | 21/10/2026 | M5 · étape 0 (mise en place) | `apps/app` : Riverpod, go_router, flutter_svg, intl ; thème `cod_theme.dart` copié ; 73 icônes, 10 logos, 6 illustrations ; polices converties en `.ttf` + licences OFL ; français (ARB) et arabe partiel ; `flutter analyze` à zéro, test et `flutter build web` OK ; Flutter 3.47.7 |
 | 21/10/2026 | M5 · étape 1 (fondations) | 17 composants de base (`lib/ui/components/`) : bouton, champ, puce, étiquette, badge, carte, liste, avatar, contrôle segmenté, interrupteur, feuille du bas, toast, bandeau, squelette, états vide et erreur, icônes, logo, illustrations ; galerie `/galerie` en clair et en sombre ; 14 tests au vert |
 | 21/10/2026 | M5 · étape 2 (données) | Modèles, 11 interfaces de dépôt (flux), base simulée en mémoire, horloge fixe (21/10, 21:42), port de `rnd` et de toutes les données du prototype (8 bijoux, 25 clientes, 24 conversations, 30 commandes sur 12 statuts, 30 jours de coûts…) ; actions simulées (valider et annuler, changer un statut, répondre à une question, ajouter une ville, prendre la main…) ; parité vérifiée valeur par valeur avec un export du prototype ; 46 tests au vert |
@@ -69,8 +71,8 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | 22/10/2026 | M5 · étape 7c (contrôle mobile, parcours 10) | Thème sombre, arabe et nuit comparés au prototype sur mobile : accueil, conversations, commandes, catalogue (identiques) ; corrections : les sous-titres de l'accueil, la question la plus ancienne et les noms de villes suivent la direction de leur texte comme `dir="auto"`, le bouton « Répondre » garde son avion dans le même sens en arabe (seuls trois boutons d'envoi le retournent), l'étiquette « En attente depuis … » d'une commande garde sa largeur ; parcours 10 testé (coût de la conversation, de la commande, part gratuite) ; 278 tests au vert |
 | 22/10/2026 | M5 · étape 8 (démo guidée) | Barre de la démo (chapitre, légende, pause, étape suivante, quitter, 5 segments) et carte de fin (« Rejouer », « Explorer librement ») ; les 32 pas de la démo du prototype rejoués avec les mêmes durées : Rania arrive de la pub « Bague Soleil » (notification, conversation, vocal transcrit, réponse de l'IA et vraie photo), une question inconnue arrive dans « Questions de l'IA » et la réponse est retenue, récapitulatif, commande #1049 à valider puis validée, préparée, expédiée, accueil et coûts ; passe par les mêmes actions que les écrans (annulation sur 5 s, toasts, surbrillance) ; relancer remet les données à zéro ; boutons de la barre latérale, de l'accueil et de « Plus » ; 7 tests (285 au total) au vert |
 | 22/10/2026 | M5 · étape 9 (parité) | Titres en Newsreader à la taille optique du prototype (largeur de « Bonsoir Salma » : 166 px contre 165 px, 170 px avant) ; écarts acceptés notés dans les notes de migration (phase du point qui pulse, lissage du texte clair sur fond sombre) |
-| 22/10/2026 | M5 · vérification Playwright prototype ↔ application | [`tools/parity/`](../tools/parity/) : 24 écrans × mobile et bureau × clair, sombre, arabe, nuit simulée et états de liste (chargement, vide, erreur) (plus de 250 comparaisons de captures, textes et positions) ; écarts trouvés et corrigés (barres des colonnes, retours à la ligne, hauteurs des champs et du pied de validation, espacements de la conversation, titres arabes, chiffres isolés) ; 46 tests au vert : écrans et variantes, 16 feuilles et gestes, démo guidée pas à pas (écarts de 0,9 % au plus pour la nuit et les états de liste) ; synthèse dans [implementation-summary.md](implementation-summary.md) ; écarts acceptés dans le README (lissage du texte, espaces insécables, contrôles natifs) |
-| 22/10/2026 | M1 · base de données locale | Supabase local dans Docker (Colima, sans Docker Desktop, ports sur 127.0.0.1 seulement) ; 8 migrations (27 tables, RLS partout, clés composées avec la boutique, droits par colonne, seaux de fichiers, temps réel) revues par quatre relectures indépendantes puis corrigées ; données de démo du prototype chargées (30 commandes, 24 conversations, 89 messages…) avec le compte `salma@boutique.ma` ; tests de la base (`supabase test db`) ; [database.md](database.md) |
+| 22/10/2026 | M5 · vérification Playwright prototype ↔ application | [`tools/parity/`](../../tools/parity/) : 24 écrans × mobile et bureau × clair, sombre, arabe, nuit simulée et états de liste (chargement, vide, erreur) (plus de 250 comparaisons de captures, textes et positions) ; écarts trouvés et corrigés (barres des colonnes, retours à la ligne, hauteurs des champs et du pied de validation, espacements de la conversation, titres arabes, chiffres isolés) ; 46 tests au vert : écrans et variantes, 16 feuilles et gestes, démo guidée pas à pas (écarts de 0,9 % au plus pour la nuit et les états de liste) ; synthèse dans [implementation-summary.md](implementation-summary.md) ; écarts acceptés dans le README (lissage du texte, espaces insécables, contrôles natifs) |
+| 22/10/2026 | M1 · base de données locale | Supabase local dans Docker (Colima, sans Docker Desktop, ports sur 127.0.0.1 seulement) ; 8 migrations (27 tables, RLS partout, clés composées avec la boutique, droits par colonne, seaux de fichiers, temps réel) revues par quatre relectures indépendantes puis corrigées ; données de démo du prototype chargées (30 commandes, 24 conversations, 89 messages…) avec le compte `salma@boutique.ma` ; tests de la base (`supabase test db`) ; [database.md](../05-database/database.md) |
 
 ## ⏳ À faire
 
@@ -122,4 +124,4 @@ En parallèle, le jalon **M5** (prototype → application Flutter, données simu
 | Arabe de droite à gauche | Seule une partie des écrans est traduite |
 | Filtre « Reportée » | Légèrement coupé à droite dans la barre de filtres des commandes |
 | Nom de la plateforme | « COD Agent » est un nom provisoire |
-| Questions du design system | [14-choix-et-questions.md](../design-system/guide/14-choix-et-questions.md) : nom, police des titres, statuts ajoutés, focus en or, écran d'ouverture |
+| Questions du design system | [14-choix-et-questions.md](../../design-system/guide/14-choix-et-questions.md) : nom, police des titres, statuts ajoutés, focus en or, écran d'ouverture |

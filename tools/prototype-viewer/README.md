@@ -28,7 +28,7 @@ npm test           # Playwright, avec le Chrome installé (canal « chrome »)
 
 - `tests/smoke.spec.js` : rendu mobile et bureau sans erreur.
 - `tests/explore-desktop.spec.js` : les 17 écrans de la barre latérale, capture de chacun dans `test-results/shots/`.
-- `tests/flows-desktop.spec.js` : les 11 parcours du [brief M5](../../docs/prototype-to-flutter-migration.md#7-les-11-parcours-à-faire-fonctionner-critères-de-réussite) et la démo guidée, sur le bureau.
+- `tests/flows-desktop.spec.js` : les 11 parcours du [brief M5](../../docs/04-flutter-app/prototype-to-flutter-migration.md#7-les-11-parcours-à-faire-fonctionner-critères-de-réussite) et la démo guidée, sur le bureau.
 
 ## Exporter les données du prototype
 

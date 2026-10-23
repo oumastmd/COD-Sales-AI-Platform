@@ -110,8 +110,8 @@ Si une information manque, fais le meilleur choix et dis-le. Ne me pose pas de q
 
 | Fichier | Intérêt |
 |---|---|
-| [../project-specification.md](../project-specification.md) | Contexte métier complet et décisions validées |
-| [../competitive-analysis.md](../competitive-analysis.md) | Ce que font les concurrents (Replyk, eGrow, Yanmo), pour s'en démarquer |
+| [../project-specification.md](../01-product/project-specification.md) | Contexte métier complet et décisions validées |
+| [../competitive-analysis.md](../01-product/competitive-analysis.md) | Ce que font les concurrents (Replyk, eGrow, Yanmo), pour s'en démarquer |
 
 ## Après le system design
 

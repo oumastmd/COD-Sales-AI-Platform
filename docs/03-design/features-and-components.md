@@ -2,7 +2,7 @@
 
 > Version 1.0 — 20 octobre 2026
 > Usage : ce fichier est joint au prompt [design-system-prompt.md](design-system-prompt.md) pour que Claude Design construise le system design, puis le prototype et la démo.
-> Sources : [project-specification.md](../project-specification.md) · [architecture.md](../architecture.md)
+> Sources : [project-specification.md](../01-product/project-specification.md) · [architecture.md](../02-architecture/architecture.md)
 
 ---
 
