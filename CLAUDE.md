@@ -3,6 +3,10 @@
 See [README.md](README.md) for the structure and [docs/00-project/tasks.md](docs/00-project/tasks.md) for the current status.
 Milestone M5 (Flutter migration of the prototype): read [docs/04-flutter-app/prototype-to-flutter-migration.md](docs/04-flutter-app/prototype-to-flutter-migration.md) before writing code.
 
+## Git workflow
+
+**No pull requests, no merge requests. Ever.** Anyone (the owner or any agent) commits and pushes directly to the branch, with no review step. Never run `gh pr create`, never open a PR on GitHub, never suggest one. To integrate a branch: merge it locally into `develop` (then `main` for a stable version) and push. Details: [development plan §5.1](docs/00-project/development-plan.md).
+
 ## Flutter rules
 
 Official rules from [flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules).
