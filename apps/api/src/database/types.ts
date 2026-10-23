@@ -33,6 +33,10 @@ export type EscalationStatus = "answered" | "dismissed" | "open";
 
 export type EventActor = "customer" | "sales_agent" | "seller" | "supervisor" | "system";
 
+export type FindingSeverity = "alert" | "info" | "warning";
+
+export type FindingStatus = "dismissed" | "open" | "resolved";
+
 export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
   ? ColumnType<S, I | undefined, U>
   : ColumnType<T, T | undefined, T>;
@@ -122,6 +126,29 @@ export interface AgentActions {
   undoable_until: Timestamp | null;
   updated_at: Generated<Timestamp>;
   why: Generated<string[]>;
+}
+
+export interface AgentFindings {
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  kind: string;
+  severity: Generated<FindingSeverity>;
+  shop_id: string;
+  status: Generated<FindingStatus>;
+  target_id: string;
+  target_type: string;
+  title: string;
+  updated_at: Generated<Timestamp>;
+  why: Generated<string[]>;
+}
+
+export interface AgentPolicies {
+  action_type: string;
+  autonomy: Generated<AgentAutonomy>;
+  daily_limit: number | null;
+  max_amount_dh: Numeric | null;
+  shop_id: string;
+  updated_at: Generated<Timestamp>;
 }
 
 export interface AiRuns {
@@ -567,6 +594,8 @@ export interface DB {
   activity_events: ActivityEvents;
   ads: Ads;
   agent_actions: AgentActions;
+  agent_findings: AgentFindings;
+  agent_policies: AgentPolicies;
   ai_runs: AiRuns;
   banned_phrases: BannedPhrases;
   cities: Cities;

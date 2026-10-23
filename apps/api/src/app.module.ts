@@ -13,11 +13,12 @@ import { ConversationsModule } from './modules/conversations/conversations.modul
 import { KnowledgeModule } from './modules/knowledge/knowledge.module.js';
 import { OrdersModule } from './modules/orders/orders.module.js';
 import { SalesAgentModule } from './modules/sales-agent/sales-agent.module.js';
+import { SupervisorModule } from './modules/supervisor/supervisor.module.js';
 import { TranscriptionModule } from './modules/transcription/transcription.module.js';
 import { WhatsappModule } from './modules/whatsapp/whatsapp.module.js';
 
 @Module({
-  imports: [ConfigModule, LoggingModule, DatabaseModule, AuthModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, AiModule, SalesAgentModule, KnowledgeModule, TranscriptionModule, ConversationsModule, WhatsappModule],
+  imports: [ConfigModule, LoggingModule, DatabaseModule, AuthModule, QueueModule, EventsModule, OrdersModule, CatalogModule, AgentsModule, AiModule, SalesAgentModule, KnowledgeModule, SupervisorModule, TranscriptionModule, ConversationsModule, WhatsappModule],
   controllers: [HealthController],
 })
 export class AppModule {}

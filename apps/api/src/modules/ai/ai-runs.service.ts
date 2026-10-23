@@ -16,7 +16,7 @@ export interface AiRunInput {
   conversationId?: string | null;
   /** The message the run produced, when one was sent. */
   messageId?: string | null;
-  purpose: 'agent' | 'transcription' | 'embedding' | 'translation' | 'summary';
+  purpose: 'agent' | 'transcription' | 'embedding' | 'translation' | 'summary' | 'supervisor';
   model: string;
   promptVersion?: string;
   sandbox?: boolean;
