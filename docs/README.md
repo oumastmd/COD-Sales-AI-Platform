@@ -12,7 +12,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [05-database](05-database/) | Base de données (M1) | Schéma, sécurité, base locale, branchement de l'application |
 | [06-backend](06-backend/) | Backend (M2) | WhatsApp et fondations du Patron : étapes 0 à 8 faites, étape 9 reportée |
 | [07-ai-agent](07-ai-agent/) | Agent de vente IA (M3) | Outils, contrôle avant envoi, vocaux, bac à sable, le Patron observe : terminé et fusionné |
-| [08-evals](08-evals/) | Banc d'essai (M4) | Plan détaillé : scénarios relus par la vendeuse, notation, choix du modèle (pas encore commencé) |
+| [08-evals](08-evals/) | Banc d'essai (M4) | **Non retenu** : `gpt-4o-mini` gardé (validé en M3) ; plan gardé comme référence |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 

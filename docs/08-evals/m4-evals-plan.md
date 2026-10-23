@@ -2,7 +2,7 @@
 
 > Version 1.0 — 23 octobre 2026
 > Branche : `feat/m4-evals` (créée depuis `develop`) · un commit par étape, poussé directement (pas de pull request)
-> Statut : **prêt, pas encore commencé** : le travail démarre seulement sur le feu vert de la vendeuse
+> Statut : **non retenu (décision de la vendeuse, 23/10/2026)** : `gpt-4o-mini` est gardé, validé par les essais en direct de M3. Ce plan reste comme référence si le choix du modèle doit être revu (coût, qualité de la darija, nouveau modèle)
 > Documents liés : [m3-ai-agent-plan.md](../07-ai-agent/m3-ai-agent-plan.md) · [development-plan.md](../00-project/development-plan.md) §M4 · [project-specification.md](../01-product/project-specification.md) (F-IA, F-ESC, D-09) · [pending-log.md](../00-project/pending-log.md)
 
 ---

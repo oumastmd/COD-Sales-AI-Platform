@@ -8,6 +8,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - 2026-10-23 — `supabase/config.toml`: `[auth.email] enable_signup` set back to `true`. With Supabase CLI 2.122, `false` turned off the email provider itself: nobody could sign in (demo account included) and the API route tests failed. Public signup stays closed by `[auth] enable_signup = false` (checked: demo sign-in works, a public signup is refused).
 
+### Changed
+- 2026-10-23 — M4 (evaluation bench) not done, owner's decision: `gpt-4o-mini` is kept (validated by the M3 live tests). The M4 plan stays as a reference; the M3 live tests are the regression guard after any prompt/tool change (rule added to CLAUDE.md).
+
 ### Added
 - 2026-10-23 — `docs/08-evals/m4-evals-plan.md`: detailed M4 plan (YAML scenarios validated by Zod, ~70 scenarios in 10 categories, seller review, runner on the M3 sandbox, rule-based scoring + validated AI judge, thresholds, candidate models listed from the test key, budget cap, critical scenarios before each prompt/tool change, steps 0 to 10); branch `feat/m4-evals`.
 - 2026-10-23 — M3 AI sales agent (steps 0 to 9) reviewed and fixed after live-model tests: voice transcription no longer invents text from the hint on near-silence (two-pass transcription, `sameTranscript`); fixed phrases (order recap intro, thanks) are chosen by the server in the customer's language instead of written by the model; the pre-send check names the expected language; a live cache test no longer reuses OpenAI's server-side cache across runs. Prompt version v1.2. 319 unit tests (fake model) + 158 database tests + 14 live tests (real OpenAI), all green; `apps/api` typecheck and build OK, `flutter analyze`/`flutter test` unaffected.

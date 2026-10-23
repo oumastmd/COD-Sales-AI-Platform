@@ -319,6 +319,7 @@ Ces chiffres confirment l'estimation du cahier des charges (§10).
 | T-02 | **Supabase** (gratuit en développement, Pro en production) |
 | T-03 | File d'attente **pg-boss** dans PostgreSQL |
 | T-04 | Couche IA **Vercel AI SDK** |
+| T-04b | **Modèle de l'agent : `gpt-4o-mini`** (décision du 23/10/2026, sans banc d'essai M4 : validé par les tests en direct de M3) |
 | T-05 | Transcription **gpt-4o-mini-transcribe**, comparée sur le jeu de test |
 | T-06 | Notifications **Firebase Cloud Messaging** ; **Android + web d'abord**, iOS ensuite |
 | T-07 | Hébergement : **local + tunnel** en développement, **Railway** en production |

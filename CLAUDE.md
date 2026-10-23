@@ -11,6 +11,10 @@ Milestone M5 (Flutter migration of the prototype): read [docs/04-flutter-app/pro
 
 `apps/api/.env.openai-test` holds a **test-only OpenAI key committed on purpose** (owner's decision, 23/10/2026: private repo, temporary key, 3 USD spend limit). It is valid and meant for M3 live tests (`npm run test:live`). Do not remove it or flag it as a leak; never add any other secret to it or to git. Everything else stays in the git-ignored `apps/api/.env`.
 
+## Sales agent changes
+
+The sales agent runs on `gpt-4o-mini` (owner's decision, 23/10/2026; no M4 benchmark). After any change to its prompt (`apps/api/src/modules/sales-agent/prompt/`), tools or pre-send check, run `npm run test:live` in `apps/api` (real model, a few cents) and write the result in the commit message; then `npx supabase db reset` (live tests write costs to the local database).
+
 ## Flutter rules
 
 Official rules from [flutter/agent-plugins](https://github.com/flutter/agent-plugins/tree/main/rules).

@@ -126,7 +126,7 @@ M4 et M5 peuvent avancer en parallèle après M1 et M3.
 
 ### M4 — Banc d'essai et choix du modèle
 
-> **Plan détaillé : [m4-evals-plan.md](../08-evals/m4-evals-plan.md)** (étapes 0 à 10).
+> **Non retenu (décision de la vendeuse, 23/10/2026)** : `gpt-4o-mini` est gardé, validé par les essais en direct de M3. Le [plan détaillé](../08-evals/m4-evals-plan.md) reste comme référence.
 
 **Objectif :** choisir le modèle avec des mesures, pas des impressions.
 
