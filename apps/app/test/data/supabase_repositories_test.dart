@@ -1,4 +1,4 @@
-// The Supabase repositories read the local database (loaded with the demo data) and must give the screens exactly what
+// Reads: the Supabase repositories read the local database (loaded with the demo data) and must give the screens exactly what
 // the in-memory repositories give: same values, same order. Ids differ (uuid against `k1`, `p1`…) so references are
 // compared through the names they point to.
 //
@@ -15,9 +15,13 @@ import 'package:cod_sales_app/data/mock/mock_order_repository.dart';
 import 'package:cod_sales_app/data/mock/mock_shop_repositories.dart';
 import 'package:cod_sales_app/data/mock/mock_store.dart';
 import 'package:cod_sales_app/data/models/activity.dart';
+import 'package:cod_sales_app/data/models/city.dart';
 import 'package:cod_sales_app/data/models/escalation.dart';
 import 'package:cod_sales_app/data/models/message.dart';
+import 'package:cod_sales_app/data/models/offer.dart';
 import 'package:cod_sales_app/data/models/order.dart';
+import 'package:cod_sales_app/data/models/product.dart';
+import 'package:cod_sales_app/data/models/settings.dart';
 import 'package:cod_sales_app/data/supabase/supabase_catalog_repository.dart';
 import 'package:cod_sales_app/data/supabase/supabase_conversation_repository.dart';
 import 'package:cod_sales_app/data/supabase/supabase_customer_repository.dart';
@@ -278,5 +282,127 @@ void main() {
     } finally {
       await client.from('cities').update({'fee_dh': original}).eq('name', 'Agadir');
     }
+  });
+
+  // Writes: each test undoes what it did, so the reads above stay true whatever the order.
+  group('writes', () {
+    Future<List<T>> all<T>(Stream<List<T>> stream) => firstOf(stream);
+
+    parity('cities and couriers', () async {
+      final cities = SupabaseCityRepository(scope, now);
+      final agadir = (await all(cities.watchCities())).firstWhere((c) => c.name == 'Agadir');
+      try {
+        await cities.setFee('Agadir', agadir.fee + 5);
+        await cities.setServed('Agadir', false);
+        final changed = (await all(cities.watchCities())).firstWhere((c) => c.name == 'Agadir');
+        expect([changed.fee, changed.served], [agadir.fee + 5, false]);
+        await cities.addCity(const City(name: 'Essaouira', altNames: ['swira'], fee: 40, deliveryHours: 72, isNew: true));
+        final added = (await all(cities.watchCities())).last;
+        expect([added.name, added.altNames, added.fee, added.deliveryHours, added.served, added.isNew], ['Essaouira', ['swira'], 40, 72, true, true]);
+      } finally {
+        await client.from('cities').delete().eq('name', 'Essaouira');
+        await client.from('cities').update({'fee_dh': agadir.fee, 'served': agadir.served}).eq('name', 'Agadir');
+      }
+
+      final couriers = SupabaseCourierRepository(scope);
+      try {
+        await couriers.addCourier(name: 'Test Express', phone: '661 99 88 77');
+        final created = (await all(couriers.watchCouriers())).last;
+        expect([created.name, created.phone, created.cities, created.active], ['Test Express', '+212 661 99 88 77', ['Agadir'], true]);
+        await couriers.setActive(created.id, false);
+        expect((await all(couriers.watchCouriers())).last.active, isFalse);
+      } finally {
+        await client.from('couriers').delete().eq('name', 'Test Express');
+      }
+    });
+
+    parity('catalog: jewel, variant, stock, offers and packs', () async {
+      final catalog = SupabaseCatalogRepository(scope, now);
+      final before = await all(catalog.watchProducts());
+      String? productId;
+      try {
+        final created = await catalog.createProduct(name: 'Bague Test', points: ['Un', 'Deux']);
+        productId = created.id;
+        expect([created.name, created.category, created.price, created.points, created.variants.length], ['Bague Test', ProductCategory.ring, 99, ['Un', 'Deux'], 1]);
+        // A new jewel goes to the top of the catalog.
+        expect((await all(catalog.watchProducts())).first.id, created.id);
+
+        await catalog.addVariant(created.id, Metal.silver);
+        var product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
+        expect([for (final v in product.variants) [v.metal, v.size, v.stock]], [[Metal.gold, null, 0], [Metal.silver, '54', 0]]);
+
+        final silver = product.variants.last.id;
+        await catalog.adjustStock(created.id, silver, 5);
+        await catalog.adjustStock(created.id, silver, -2);
+        await catalog.adjustStock(created.id, silver, -99);
+        product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
+        expect(product.variants.last.stock, 0, reason: 'stock never goes below 0');
+        await catalog.adjustStock(created.id, silver, 4);
+        await catalog.saveProduct(product.copyWith(name: 'Bague Test 2', price: 149, description: 'Jolie', altNames: ['test']));
+        product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
+        expect([product.name, product.price, product.description, product.altNames, product.variants.last.stock], ['Bague Test 2', 149, 'Jolie', ['test'], 4]);
+
+        for (final kind in OfferKind.values) {
+          await catalog.createOffer(kind: kind, name: 'Offre test ${kind.name}', from: DateTime.utc(2026, 11), to: DateTime.utc(2026, 11, 30));
+        }
+        final offers = (await all(catalog.watchOffers())).where((o) => o.name.startsWith('Offre test')).toList();
+        expect(offers.length, 3);
+        final special = offers.firstWhere((o) => o.kind == OfferKind.specialPrice);
+        expect(special.active, isFalse, reason: 'a special price needs its jewel and price first');
+        await catalog.setOfferActive(offers.firstWhere((o) => o.kind == OfferKind.freeShipping).id, false);
+        expect((await all(catalog.watchOffers())).firstWhere((o) => o.name == 'Offre test freeShipping').active, isFalse);
+
+        await catalog.createPack(name: 'Pack test', productIds: [created.id, created.id, before.first.id], price: 200);
+        final pack = (await all(catalog.watchPacks())).firstWhere((p) => p.name == 'Pack test');
+        expect([pack.composition, pack.price, pack.separatePrice, pack.isNew], ['Bague Test 2 + Bague Test 2 + ${before.first.name}', 200, 149 * 2 + before.first.price, true]);
+      } finally {
+        await client.from('packs').delete().eq('name', 'Pack test');
+        await client.from('offers').delete().like('name', 'Offre test%');
+        if (productId != null) await client.from('products').delete().eq('id', productId);
+      }
+    });
+
+    parity('learned answers, rules and settings', () async {
+      final knowledge = SupabaseKnowledgeRepository(scope, now);
+      final first = (await all(knowledge.watchLearned())).first;
+      try {
+        await knowledge.updateAnswer(first.id, 'Réponse modifiée');
+        expect((await all(knowledge.watchLearned())).firstWhere((a) => a.id == first.id).answer, 'Réponse modifiée');
+        final removed = await knowledge.deleteAnswer(first.id);
+        expect(removed?.question, first.question);
+        expect((await all(knowledge.watchLearned())).any((a) => a.id == first.id), isFalse);
+        await knowledge.restoreAnswer(removed!);
+        expect((await all(knowledge.watchLearned())).any((a) => a.id == first.id), isTrue);
+        expect(await knowledge.deleteAnswer('00000000-0000-0000-0000-000000000000'), isNull);
+      } finally {
+        await client.from('knowledge_entries').update({'answer': first.answer, 'active': true}).eq('id', first.id);
+      }
+
+      final rules = await firstOf(knowledge.watchRules());
+      try {
+        await knowledge.saveRules(rules.copyWith(banned: [...rules.banned.skip(1), 'phrase test'], quality: 'Fiche test', returnPolicy: 'Échange test'));
+        final saved = await firstOf(knowledge.watchRules());
+        expect(saved.banned.toSet(), {...rules.banned.skip(1), 'phrase test'});
+        expect([saved.quality, saved.returnPolicy], ['Fiche test', 'Échange test']);
+      } finally {
+        await knowledge.saveRules(rules);
+        // The original order is the order of insertion: put the first phrase back where it was.
+        await client.from('banned_phrases').delete().neq('phrase', '');
+        for (final (i, phrase) in rules.banned.indexed) {
+          await client.from('banned_phrases').insert({'shop_id': scope.shopId, 'phrase': phrase, 'created_at': DateTime.utc(2026, 9, 1, 9, 0, i).toIso8601String()});
+        }
+      }
+
+      final settingsRepository = SupabaseSettingsRepository(scope);
+      final settings = await firstOf(settingsRepository.watchSettings());
+      try {
+        await settingsRepository.saveSettings(settings.copyWith(shopName: 'Boutique Test', tone: AiTone.warm, emojis: !settings.emojis, quietStartHour: 22, fallbackMinutes: 30, paused: true));
+        final saved = await firstOf(settingsRepository.watchSettings());
+        expect([saved.shopName, saved.tone, saved.emojis, saved.quietStartHour, saved.fallbackMinutes, saved.paused], ['Boutique Test', AiTone.warm, !settings.emojis, 22, 30, true]);
+      } finally {
+        await settingsRepository.saveSettings(settings);
+      }
+      expect((await firstOf(settingsRepository.watchSettings())).shopName, settings.shopName);
+    });
   });
 }

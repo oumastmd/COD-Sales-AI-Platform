@@ -39,7 +39,26 @@ class SupabaseSettingsRepository implements SettingsRepository {
   });
 
   @override
-  Future<void> saveSettings(AiSettings settings) => throw UnimplementedError('M5c step 3');
+  Future<void> saveSettings(AiSettings settings) async {
+    await _scope.client.from('shops').update({'name': settings.shopName.trim()}).eq('id', _scope.shopId);
+    // Written last: it is the table the stream follows, so the new name comes with it.
+    await _scope.client.from('shop_settings').update({
+      'ai_tone': settings.tone.name,
+      'use_emojis': settings.emojis,
+      'ai_paused': settings.paused,
+      'parcel_opening_allowed': settings.parcelOpeningAllowed,
+      'quiet_hours_enabled': settings.quietHoursOn,
+      'quiet_start': _hour(settings.quietStartHour),
+      'quiet_end': _hour(settings.quietEndHour),
+      'fallback_minutes': settings.fallbackMinutes,
+      'notify_questions': settings.notifyQuestions,
+      'notify_orders': settings.notifyOrders,
+      'notify_budget': settings.notifyBudget,
+      'notify_evening_recap': settings.notifyEveningRecap,
+    }).eq('shop_id', _scope.shopId);
+  }
+
+  static String _hour(int hour) => '${hour.toString().padLeft(2, '0')}:00';
 }
 
 LearnedAnswer learnedFromRow(Row row, DateTime now) {
@@ -78,13 +97,24 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
   });
 
   @override
-  Future<void> updateAnswer(String learnedId, String answer) => throw UnimplementedError('M5c step 3');
+  Future<void> updateAnswer(String learnedId, String answer) => _scope.client.from('knowledge_entries').update({'answer': answer}).eq('id', learnedId);
+
+  /// An answer is never deleted: it is switched off, so the undo can switch it back on.
+  @override
+  Future<LearnedAnswer?> deleteAnswer(String learnedId) async {
+    final row = await _scope.client
+        .from('knowledge_entries')
+        .select('id, question, answer, uses, created_at, source:customers(name)')
+        .eq('id', learnedId)
+        .eq('active', true)
+        .maybeSingle();
+    if (row == null) return null;
+    await _scope.client.from('knowledge_entries').update({'active': false}).eq('id', learnedId);
+    return learnedFromRow(row, _now());
+  }
 
   @override
-  Future<LearnedAnswer?> deleteAnswer(String learnedId) => throw UnimplementedError('M5c step 3');
-
-  @override
-  Future<void> restoreAnswer(LearnedAnswer answer) => throw UnimplementedError('M5c step 3');
+  Future<void> restoreAnswer(LearnedAnswer answer) => _scope.client.from('knowledge_entries').update({'active': true}).eq('id', answer.id);
 
   @override
   Stream<ShopRules> watchRules() => watchQuery(_scope, ['shop_settings', 'banned_phrases'], () async {
@@ -98,7 +128,18 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
   });
 
   @override
-  Future<void> saveRules(ShopRules rules) => throw UnimplementedError('M5c step 3');
+  Future<void> saveRules(ShopRules rules) async {
+    final current = await _scope.client.from('banned_phrases').select('id, phrase');
+    String key(String phrase) => phrase.trim().toLowerCase();
+    final wanted = {for (final phrase in rules.banned) key(phrase): phrase.trim()};
+    final removed = [for (final row in current) if (!wanted.containsKey(key(row['phrase'] as String))) row['id'] as String];
+    final known = {for (final row in current) key(row['phrase'] as String)};
+    if (removed.isNotEmpty) await _scope.client.from('banned_phrases').delete().inFilter('id', removed);
+    final added = [for (final entry in wanted.entries) if (!known.contains(entry.key)) {'shop_id': _scope.shopId, 'phrase': entry.value}];
+    if (added.isNotEmpty) await _scope.client.from('banned_phrases').insert(added);
+    // Written last: it is the table the rules stream follows with the phrases.
+    await _scope.client.from('shop_settings').update({'quality_sheet': rules.quality, 'return_policy': rules.returnPolicy}).eq('shop_id', _scope.shopId);
+  }
 }
 
 DayStats dayFromRow(Row row) => DayStats(

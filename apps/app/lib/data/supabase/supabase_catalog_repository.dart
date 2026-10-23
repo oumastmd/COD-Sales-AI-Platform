@@ -109,27 +109,97 @@ class SupabaseCatalogRepository implements CatalogRepository {
   });
 
   @override
-  Future<void> saveProduct(Product product) => throw UnimplementedError('M5c step 3');
+  Future<void> saveProduct(Product product) => _scope.client.from('products').update({
+    'name': product.name,
+    'category': _sql(product.category.name),
+    'price_dh': product.price,
+    'description': product.description,
+    'alt_names': product.altNames,
+  }).eq('id', product.id);
+
+  // A relative change, so it cannot undo what the API just took off the stock when an order was validated.
+  @override
+  Future<void> adjustStock(String productId, String variantId, int delta) => _scope.client.rpc('adjust_stock', params: {'p_variant': variantId, 'p_delta': delta});
 
   @override
-  Future<void> adjustStock(String productId, String variantId, int delta) => throw UnimplementedError('M5c step 3');
+  Future<void> addPhoto(String productId, String variantId) => throw UnimplementedError('M5c step 5: the photo comes from the picker');
 
   @override
-  Future<void> addPhoto(String productId, String variantId) => throw UnimplementedError('M5c step 3');
+  Future<void> addVariant(String productId, Metal metal) async {
+    final product = await _scope.client.from('products').select('category').eq('id', productId).single();
+    final size = switch (product['category'] as String) {
+      'ring' => '54',
+      'necklace' => '45 cm',
+      _ => null,
+    };
+    await _scope.client.from('variants').insert({'shop_id': _scope.shopId, 'product_id': productId, 'metal': metal.name, 'size_label': size});
+  }
 
   @override
-  Future<void> addVariant(String productId, Metal metal) => throw UnimplementedError('M5c step 3');
+  Future<Product> createProduct({required String name, required List<String> points}) async {
+    final created = await _scope.client
+        .from('products')
+        .insert({'shop_id': _scope.shopId, 'name': name, 'category': 'ring', 'price_dh': 99, 'description': '', 'selling_points': points})
+        .select('id')
+        .single();
+    final id = created['id'] as String;
+    await _scope.client.from('variants').insert({'shop_id': _scope.shopId, 'product_id': id, 'metal': 'gold'});
+    final row = await _scope.client.from('products').select('*, variants(id, metal, size_label, stock, photo_path)').eq('id', id).single();
+    return productFromRow(row);
+  }
 
   @override
-  Future<Product> createProduct({required String name, required List<String> points}) => throw UnimplementedError('M5c step 3');
+  Future<void> setOfferActive(String offerId, bool active) => _scope.client.from('offers').update({'active': active}).eq('id', offerId);
 
-  @override
-  Future<void> setOfferActive(String offerId, bool active) => throw UnimplementedError('M5c step 3');
-
+  /// An offer is only active when it carries what the server needs to compute with it: the quantity, the discount of the
+  /// second piece (half price), the jewel and its price (a special price, which the seller sets afterwards, so it starts off).
   @override
   Future<void> createOffer({required OfferKind kind, required String name, required DateTime from, required DateTime to}) =>
-      throw UnimplementedError('M5c step 3');
+      _scope.client.from('offers').insert({
+        'shop_id': _scope.shopId,
+        'name': name,
+        'kind': _sql(kind.name),
+        'starts_on': _day(from),
+        'ends_on': _day(to),
+        'active': kind != OfferKind.specialPrice,
+        if (kind != OfferKind.specialPrice) 'min_quantity': 2,
+        if (kind == OfferKind.secondHalfPrice) 'discount_percent': 50,
+      });
 
   @override
-  Future<void> createPack({required String name, required List<String> productIds, required int price}) => throw UnimplementedError('M5c step 3');
+  Future<void> createPack({required String name, required List<String> productIds, required int price}) async {
+    final jewels = await _scope.client.from('products').select('id, name').inFilter('id', productIds.toSet().toList());
+    final names = {for (final row in jewels) row['id'] as String: row['name'] as String};
+    final created = await _scope.client
+        .from('packs')
+        .insert({
+          'shop_id': _scope.shopId,
+          'name': name.trim(),
+          'composition': [for (final id in productIds) ?names[id]].join(' + '),
+          'price_dh': price,
+          'category': 'jewelry_set',
+          'masculine_name': false,
+        })
+        .select('id')
+        .single();
+    final packId = created['id'] as String;
+    final quantities = <String, int>{};
+    for (final id in productIds) {
+      if (names.containsKey(id)) quantities[id] = (quantities[id] ?? 0) + 1;
+    }
+    try {
+      await _scope.client.from('pack_items').insert([
+        for (final entry in quantities.entries) {'shop_id': _scope.shopId, 'pack_id': packId, 'product_id': entry.key, 'quantity': entry.value},
+      ]);
+    } on Object {
+      // A pack without its jewels would sell for nothing: take it back.
+      await _scope.client.from('packs').delete().eq('id', packId);
+      rethrow;
+    }
+  }
+
+  static String _day(DateTime t) => t.toIso8601String().substring(0, 10);
+
+  /// `jewelrySet` → `jewelry_set`, `freeShipping` → `free_shipping`.
+  static String _sql(String camel) => camel.replaceAllMapped(RegExp(r'[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
 }

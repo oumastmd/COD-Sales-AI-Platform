@@ -37,13 +37,21 @@ class SupabaseCityRepository implements CityRepository {
   });
 
   @override
-  Future<void> addCity(City city) => throw UnimplementedError('M5c step 3');
+  Future<void> addCity(City city) => _scope.client.from('cities').insert({
+    'shop_id': _scope.shopId,
+    'name': city.name.trim(),
+    'alt_names': city.altNames,
+    'fee_dh': city.fee,
+    'delivery_hours': city.deliveryHours,
+    'served': true,
+  });
+
+  // The app knows a city by its name (unique, whatever the capitals).
+  @override
+  Future<void> setServed(String cityName, bool served) => _scope.client.from('cities').update({'served': served}).eq('name', cityName);
 
   @override
-  Future<void> setServed(String cityName, bool served) => throw UnimplementedError('M5c step 3');
-
-  @override
-  Future<void> setFee(String cityName, int fee) => throw UnimplementedError('M5c step 3');
+  Future<void> setFee(String cityName, int fee) => _scope.client.from('cities').update({'fee_dh': fee}).eq('name', cityName);
 }
 
 class SupabaseCourierRepository implements CourierRepository {
@@ -58,8 +66,19 @@ class SupabaseCourierRepository implements CourierRepository {
   });
 
   @override
-  Future<void> setActive(String courierId, bool active) => throw UnimplementedError('M5c step 3');
+  Future<void> setActive(String courierId, bool active) => _scope.client.from('couriers').update({'active': active}).eq('id', courierId);
 
   @override
-  Future<void> addCourier({required String name, required String phone}) => throw UnimplementedError('M5c step 3');
+  Future<void> addCourier({required String name, required String phone}) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    // New couriers start on Agadir, like in the demo; the seller edits the list later.
+    await _scope.client.from('couriers').insert({
+      'shop_id': _scope.shopId,
+      'name': trimmed,
+      'contact_name': trimmed,
+      'phone': '+212${phone.replaceAll(RegExp(r'\D'), '')}',
+      'served_cities': ['Agadir'],
+    });
+  }
 }
