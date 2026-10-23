@@ -11,6 +11,8 @@ import '../../ui/components/cod_app_mark.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_text_field.dart';
 import '../../ui/components/cod_toast.dart';
+import '../../data/auth/auth_repository.dart';
+import '../../data/providers.dart';
 import 'auth_page.dart';
 import 'welcome_state.dart';
 
@@ -23,8 +25,12 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _email = TextEditingController(text: demoEmail);
-  final _password = TextEditingController(text: demoPassword);
+  late final _live = ref.read(appConfigProvider).isLive;
+  // The demo pre-fills the simulated account; the real sign-in starts empty.
+  late final _email = TextEditingController(text: _live ? '' : demoEmail);
+  late final _password = TextEditingController(text: _live ? '' : demoPassword);
+  bool _busy = false;
+  AuthFailureKind? _failure;
 
   @override
   void dispose() {
@@ -33,10 +39,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final l = AppLocalizations.of(context);
-    context.openTab(AppScreen.home);
-    ref.read(codToastProvider.notifier).show(CodToastData(l.loginDone));
+    if (!_live) {
+      context.openTab(AppScreen.home);
+      ref.read(codToastProvider.notifier).show(CodToastData(l.loginDone));
+      return;
+    }
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failure = null;
+    });
+    try {
+      // The router opens the app as soon as the session exists.
+      await ref.read(authRepositoryProvider).signIn(_email.text, _password.text);
+    } on AuthFailure catch (e) {
+      if (mounted) setState(() => _failure = e.kind);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -77,6 +99,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             CodTextField(label: l.loginEmail, controller: _email, keyboardType: TextInputType.emailAddress),
                             CodTextField(label: l.loginPassword, controller: _password, obscureText: true, onSubmitted: (_) => _submit()),
+                            if (_failure != null)
+                              Text(
+                                switch (_failure!) {
+                                  AuthFailureKind.invalidCredentials => l.loginErrorCredentials,
+                                  AuthFailureKind.offline => l.loginErrorOffline,
+                                  AuthFailureKind.noShop => l.loginErrorNoShop,
+                                  AuthFailureKind.other => l.loginErrorOther,
+                                },
+                                style: CodText.body.copyWith(color: c.danger),
+                              ),
                             Align(
                               alignment: AlignmentDirectional.centerStart,
                               child: CodButton(label: l.loginForgot, variant: CodButtonVariant.ghost, horizontalPadding: 0, onPressed: () {}),
@@ -95,7 +127,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Column(
               spacing: CodSpace.space3,
               children: [
-                CodButton(label: l.loginSubmit, size: CodButtonSize.large, block: true, onPressed: _submit),
+                CodButton(label: l.loginSubmit, size: CodButtonSize.large, block: true, loading: _busy, onPressed: _submit),
                 Text(l.loginPowered, textAlign: TextAlign.center, style: CodText.caption.copyWith(color: c.textMuted)),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../data/providers.dart';
 import '../features/catalog/catalog_screen.dart';
 import '../features/catalog/product_screen.dart';
 import '../features/cities/cities_screen.dart';
@@ -34,8 +35,26 @@ import 'shell/app_shell.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   // Screens opened with push() also get their own address and browser history entry on the web.
   GoRouter.optionURLReflectsImperativeAPIs = true;
+  // Live mode: without a session every address leads to the sign-in, and a signed-in seller never sees it again.
+  final live = ref.watch(appConfigProvider).isLive;
+  final authChanged = ValueNotifier(0);
+  ref.listen(membershipProvider, (_, _) => authChanged.value++);
+  ref.onDispose(authChanged.dispose);
   final router = GoRouter(
     initialLocation: AppScreen.home.path,
+    refreshListenable: authChanged,
+    redirect: (context, state) {
+      if (!live) return null;
+      final membership = ref.read(membershipProvider);
+      // The stored session is still being checked: stay where we are rather than flash the sign-in.
+      if (membership.isLoading) return null;
+      final signedIn = membership.value != null;
+      final location = state.matchedLocation;
+      final welcome = location == AppScreen.intro.path || location == AppScreen.login.path;
+      if (!signedIn && !welcome) return AppScreen.login.path;
+      if (signedIn && welcome) return AppScreen.home.path;
+      return null;
+    },
     routes: [
       ShellRoute(
         builder: (context, state, child) => AppShell(child: child),

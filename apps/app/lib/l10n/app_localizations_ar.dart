@@ -3143,6 +3143,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginPowered => 'propulsé par COD Agent';
 
   @override
+  String get loginErrorCredentials =>
+      'Adresse e-mail ou mot de passe incorrect.';
+
+  @override
+  String get loginErrorOffline =>
+      'Pas de connexion. Vérifiez votre réseau et réessayez.';
+
+  @override
+  String get loginErrorNoShop => 'Ce compte n’est rattaché à aucune boutique.';
+
+  @override
+  String get loginErrorOther =>
+      'Connexion impossible pour le moment. Réessayez dans un instant.';
+
+  @override
   String get loginDone =>
       'Connectée. L’IA travaille depuis 3 h sans interruption.';
 

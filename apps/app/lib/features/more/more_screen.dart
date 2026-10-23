@@ -6,6 +6,7 @@ import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../app/shell/nav_badges.dart';
 import '../../app/shell/nav_entry.dart';
+import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../demo/demo_host.dart';
 import '../../theme/cod_theme.dart';
@@ -105,7 +106,14 @@ class MoreScreen extends ConsumerWidget {
               CodListItem(
                 leading: CodIcon(CodIcons.logout, color: c.danger),
                 title: l.moreLogout,
-                onTap: () => context.openTab(AppScreen.login),
+                onTap: () async {
+                  if (ref.read(appConfigProvider).isLive) {
+                    // The router sends the seller back to the sign-in as soon as the session is gone.
+                    await ref.read(authRepositoryProvider).signOut();
+                  } else {
+                    context.openTab(AppScreen.login);
+                  }
+                },
               ),
             ],
           ),

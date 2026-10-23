@@ -5306,6 +5306,30 @@ abstract class AppLocalizations {
   /// **'propulsé par COD Agent'**
   String get loginPowered;
 
+  /// No description provided for @loginErrorCredentials.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail ou mot de passe incorrect.'**
+  String get loginErrorCredentials;
+
+  /// No description provided for @loginErrorOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion. Vérifiez votre réseau et réessayez.'**
+  String get loginErrorOffline;
+
+  /// No description provided for @loginErrorNoShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce compte n’est rattaché à aucune boutique.'**
+  String get loginErrorNoShop;
+
+  /// No description provided for @loginErrorOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion impossible pour le moment. Réessayez dans un instant.'**
+  String get loginErrorOther;
+
   /// No description provided for @loginDone.
   ///
   /// In fr, this message translates to:

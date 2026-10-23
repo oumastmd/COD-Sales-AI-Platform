@@ -2121,6 +2121,10 @@
   "loginForgot": "Mot de passe oublié\u00a0?",
   "loginSubmit": "Se connecter",
   "loginPowered": "propulsé par COD Agent",
+  "loginErrorCredentials": "Adresse e-mail ou mot de passe incorrect.",
+  "loginErrorOffline": "Pas de connexion. Vérifiez votre réseau et réessayez.",
+  "loginErrorNoShop": "Ce compte n’est rattaché à aucune boutique.",
+  "loginErrorOther": "Connexion impossible pour le moment. Réessayez dans un instant.",
   "loginDone": "Connectée. L’IA travaille depuis 3\u00a0h sans interruption.",
   "lockQuiet": "Horaires calmes\u00a0: COD Agent vous préviendra à {time}",
   "@lockQuiet": {

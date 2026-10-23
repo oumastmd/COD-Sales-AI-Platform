@@ -5,6 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../app/config.dart';
 import '../core/clock.dart';
 import 'api/api_client.dart';
+import 'auth/auth_repository.dart';
+import 'mock/mock_auth_repository.dart';
+import 'supabase/supabase_auth_repository.dart';
 import 'mock/mock_catalog_repository.dart';
 import 'mock/mock_conversation_repository.dart';
 import 'mock/mock_demo_server.dart';
@@ -38,6 +41,20 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   );
   ref.onDispose(client.close);
   return client;
+});
+
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => ref.watch(appConfigProvider).isLive ? SupabaseAuthRepository(Supabase.instance.client) : MockAuthRepository(),
+);
+
+/// The shop of the signed-in seller (null: signed out). Loading while the stored session is being checked.
+final membershipProvider = StreamProvider<ShopMembership?>((ref) => ref.watch(authRepositoryProvider).watchMembership());
+
+/// The shop the app works on. Only read once the seller is signed in.
+final currentShopProvider = Provider<ShopMembership>((ref) {
+  final membership = ref.watch(membershipProvider).value;
+  if (membership == null) throw StateError('No signed-in shop');
+  return membership;
 });
 
 /// The in-memory backend. Screens never read it: they only see the repository interfaces below,
