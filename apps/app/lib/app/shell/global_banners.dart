@@ -20,7 +20,7 @@ class GlobalBanners extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final settings = ref.watch(settingsProvider).value;
     final quiet = ref.watch(quietHoursActiveProvider);
-    final offline = ref.watch(listDisplayProvider) == ListDisplay.error;
+    final offline = ref.watch(listDisplayProvider) == ListDisplay.error || ref.watch(dataStateProvider).failing;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

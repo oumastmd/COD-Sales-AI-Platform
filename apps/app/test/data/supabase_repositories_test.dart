@@ -417,6 +417,26 @@ void main() {
     });
   });
 
+  parity('a read that fails is tried again by itself and the stream recovers', () async {
+    var calls = 0;
+    final events = <String>[];
+    final done = Completer<void>();
+    final subscription = watchQuery<int>(scope, ['cities'], () async {
+      calls++;
+      if (calls < 3) throw Exception('network down');
+      return calls;
+    }, retryAfter: const Duration(milliseconds: 100)).listen(
+      (value) {
+        events.add('value $value');
+        if (!done.isCompleted) done.complete();
+      },
+      onError: (Object _) => events.add('error'),
+    );
+    addTearDown(subscription.cancel);
+    await done.future.timeout(const Duration(seconds: 10));
+    expect(events, ['error', 'error', 'value 3']);
+  });
+
   group('photos', () {
     parity('a photo chosen by the seller is stored and shown through a signed link', () async {
       final catalog = SupabaseCatalogRepository(scope, now, picker: _FakePicker(PickedPhoto(bytes: Uint8List.fromList(_tinyPng), extension: 'png', mimeType: 'image/png')));

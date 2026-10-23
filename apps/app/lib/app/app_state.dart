@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/value_controller.dart';
+import 'config.dart';
 import '../data/streams.dart';
 import '../ui/components/cod_list_state.dart';
 
@@ -18,13 +19,63 @@ final localeProvider = valueProvider(Locale(_start['langue'] == 'arabe' ? 'ar' :
 /// « Simuler la nuit (01:12) »: shows what happens during quiet hours.
 final simulatedNightProvider = valueProvider(_start['heure'] == 'nuit');
 
-/// How lists are shown, to review the loading, empty and error states (`etat` in the prototype).
-final listDisplayProvider = valueProvider(switch (_start['etat']) {
-  'chargement' => ListDisplay.loading,
-  'vide' => ListDisplay.empty,
-  'erreur' => ListDisplay.error,
-  _ => ListDisplay.normal,
+/// The collections whose state says whether the app can reach its data.
+final _watched = <StreamProvider<Object?>>[
+  conversationsProvider,
+  ordersProvider,
+  productsProvider,
+  escalationsProvider,
+  humanRequestsProvider,
+  citiesProvider,
+  couriersProvider,
+  learnedProvider,
+  settingsProvider,
+  customersProvider,
+];
+
+/// Whether the data is reachable (live mode): still loading for the first time, failing right now, or already shown once.
+final dataStateProvider = Provider<({bool loading, bool failing, bool anyShown})>((ref) {
+  if (!ref.watch(appConfigProvider).isLive) return (loading: false, failing: false, anyShown: true);
+  final states = [for (final provider in _watched) ref.watch(provider)];
+  return (
+    loading: states.any((s) => !s.hasValue && !s.hasError),
+    failing: states.any((s) => s.hasError),
+    anyShown: states.any((s) => s.hasValue),
+  );
 });
+
+/// How lists are shown. Demo: the state forced from the address, to review loading, empty and error (`etat` in the prototype).
+/// Live: what the network says — skeletons until the data arrives, the error state with « Réessayer » when nothing could be
+/// read, the lists as usual otherwise. « Réessayer » reads everything again.
+class ListDisplayController extends Notifier<ListDisplay> {
+  @override
+  ListDisplay build() {
+    if (!ref.watch(appConfigProvider).isLive) return _forced;
+    final data = ref.watch(dataStateProvider);
+    if (data.failing && !data.anyShown) return ListDisplay.error;
+    if (data.loading && !data.anyShown) return ListDisplay.loading;
+    return ListDisplay.normal;
+  }
+
+  static final _forced = switch (_start['etat']) {
+    'chargement' => ListDisplay.loading,
+    'vide' => ListDisplay.empty,
+    'erreur' => ListDisplay.error,
+    _ => ListDisplay.normal,
+  };
+
+  void set(ListDisplay value) {
+    if (ref.read(appConfigProvider).isLive) {
+      for (final provider in _watched) {
+        ref.invalidate(provider);
+      }
+    } else {
+      state = value;
+    }
+  }
+}
+
+final listDisplayProvider = NotifierProvider<ListDisplayController, ListDisplay>(ListDisplayController.new);
 
 /// The guided demo bar is on screen: the tab bar leaves, toasts rise and screens leave room for it (`demo-on`).
 final demoBarVisibleProvider = valueProvider(false);

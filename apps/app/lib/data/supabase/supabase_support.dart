@@ -48,11 +48,21 @@ int _channelCounter = 0;
 /// one of [tables] changes in the shop (and when the connection comes back after a break). The list is read again
 /// instead of patching the rows received: simple, and always what the database holds.
 ///
-/// A failed read is sent as an error, and the next change or reconnection tries again.
-Stream<T> watchQuery<T>(ShopScope scope, List<String> tables, Future<T> Function() fetch, {Duration debounce = const Duration(milliseconds: 120)}) {
+/// A failed read is sent as an error and tried again by itself — after [retryAfter], then twice as long each time, up to
+/// [maxRetry] — and also at the next change or reconnection. So the screens recover alone when the network comes back.
+Stream<T> watchQuery<T>(
+  ShopScope scope,
+  List<String> tables,
+  Future<T> Function() fetch, {
+  Duration debounce = const Duration(milliseconds: 120),
+  Duration retryAfter = const Duration(seconds: 3),
+  Duration maxRetry = const Duration(seconds: 30),
+}) {
   late final StreamController<T> controller;
   RealtimeChannel? channel;
   Timer? timer;
+  Timer? retryTimer;
+  var delay = retryAfter;
   var running = false;
   var again = false;
   var firstSubscription = true;
@@ -68,9 +78,14 @@ Stream<T> watchQuery<T>(ShopScope scope, List<String> tables, Future<T> Function
         again = false;
         try {
           final value = await fetch();
+          delay = retryAfter;
           if (!controller.isClosed) controller.add(value);
         } on Object catch (error, stack) {
-          if (!controller.isClosed) controller.addError(error, stack);
+          if (controller.isClosed) continue;
+          controller.addError(error, stack);
+          retryTimer?.cancel();
+          retryTimer = Timer(delay, read);
+          delay = delay * 2 > maxRetry ? maxRetry : delay * 2;
         }
       } while (again && !controller.isClosed);
     } finally {
@@ -109,6 +124,7 @@ Stream<T> watchQuery<T>(ShopScope scope, List<String> tables, Future<T> Function
     },
     onCancel: () async {
       timer?.cancel();
+      retryTimer?.cancel();
       final open = channel;
       if (open != null) await scope.client.removeChannel(open);
     },
