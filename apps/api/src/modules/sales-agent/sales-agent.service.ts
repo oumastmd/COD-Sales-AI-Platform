@@ -11,6 +11,7 @@ import { AiService } from '../ai/ai.service.js';
 import { EscalationsService } from '../escalations/escalations.service.js';
 import { localClock } from './context/clock.js';
 import { AgentDeliveryService } from './agent-delivery.service.js';
+import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { allowedAmounts } from './checks/amounts.js';
 import { preSendCheck, type CheckFailure } from './checks/pre-send-check.js';
 import { waitingMessage } from './checks/waiting-message.js';
@@ -70,6 +71,7 @@ export class SalesAgentService {
     private readonly delivery: AgentDeliveryService,
     private readonly events: EventsService,
     private readonly escalations: EscalationsService,
+    private readonly knowledge: KnowledgeService,
   ) {}
 
   async runTurn(shopId: string, conversationId: string, now = new Date()): Promise<TurnOutcome> {
@@ -123,7 +125,10 @@ export class SalesAgentService {
   private async turn(shopId: string, conversationId: string, now: Date): Promise<TurnOutcome> {
     const timeZone = (await this.database.db.selectFrom('shops').select('timezone').where('id', '=', shopId).executeTakeFirstOrThrow()).timezone;
     const today = localClock(now, timeZone).date;
-    const context = await this.context.build(this.database.db, shopId, conversationId, { now });
+    const context = await this.context.build(this.database.db, shopId, conversationId, {
+      now,
+      findLearnedAnswers: (customerTexts) => this.knowledge.search(shopId, customerTexts, { conversationId }),
+    });
     // Replayed turn, or the seller answered first: the last word is not the customer's.
     if (!context.awaitingReply) return { status: 'skipped', reason: 'nothing_to_answer' };
 

@@ -7,6 +7,7 @@ import { AiRunsService } from '../ai/ai-runs.service.js';
 import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
 import { conversationLanguageOf } from '../../text/language.js';
+import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { whyLines } from './explain.js';
 import type { TurnDraft } from './sales-agent.service.js';
 import { SummarizeConversationHandler } from './summarize-conversation.handler.js';
@@ -34,6 +35,7 @@ export class AgentDeliveryService {
     private readonly jobs: QueueService,
     private readonly storage: MediaStorageService,
     private readonly summaries: SummarizeConversationHandler,
+    private readonly knowledge: KnowledgeService,
   ) {}
 
   async deliver(draft: TurnDraft): Promise<Delivery> {
@@ -97,6 +99,7 @@ export class AgentDeliveryService {
         .where('id', '=', conversationId)
         .where('shop_id', '=', shopId)
         .execute();
+      if (!blocked) await this.knowledge.markUsed(tx, shopId, draft.context.learnedAnswers.map((a) => a.id));
       const recorded = await this.runs.recordIn(tx, { ...run, messageId: textId ?? messageIds[0] ?? null, checkResult: draft.check.result, checkDetail: Object.keys(detail).length > 0 ? detail : undefined });
       if (!blocked) {
         await this.events.record(tx, { shopId, type: 'AgentReplySent', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { messageIds, tools: draft.state.calls.map((c) => c.name), sandbox: draft.sandbox } });

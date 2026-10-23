@@ -58,7 +58,7 @@ describe('prompt context on the demo data', () => {
 
   it('is byte for byte the same fixed part from one call to the next', async () => {
     const a = await context.build(db(), DEMO_SHOP, KHADIJA, { now: NOON });
-    const b = await context.build(db(), DEMO_SHOP, KHADIJA, { now: new Date('2026-10-23T18:45:00Z'), learnedAnswers: [{ question: 'q', answer: 'a' }] });
+    const b = await context.build(db(), DEMO_SHOP, KHADIJA, { now: new Date('2026-10-23T18:45:00Z'), findLearnedAnswers: async () => [{ id: 'x', question: 'q', answer: 'a', similarity: 0.9 }] });
     expect(b.system).toBe(a.system);
     expect(b.messages[0]?.content).not.toBe(a.messages[0]?.content);
   });

@@ -1,5 +1,6 @@
 import { MockEmbeddingModelV4, MockLanguageModelV4, MockTranscriptionModelV4 } from 'ai/test';
 import type { EmbeddingModel, LanguageModel, TranscriptionModel } from 'ai';
+import { normalizeText } from '../../src/text/normalize.js';
 import type { Env } from '../../src/config/env.js';
 import { AiProvider } from '../../src/modules/ai/ai-provider.js';
 
@@ -25,6 +26,18 @@ function usageOf({ input, cached = 0, output }: FakeUsage) {
  */
 const DEFAULT_MODELS = { AI_MODEL: 'gpt-4o-mini', AI_TRANSCRIBE_MODEL: 'gpt-4o-mini-transcribe', AI_EMBEDDING_MODEL: 'text-embedding-3-small' };
 
+/** A text as a unit vector of 1536 dimensions: each word lights up one dimension (hashed). */
+export function bagOfWords(text: string): number[] {
+  const vector = new Array<number>(1536).fill(0);
+  for (const word of normalizeText(text).split(' ').filter(Boolean)) {
+    let hash = 2166136261;
+    for (const char of word) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    vector[Math.abs(hash) % 1536] = (vector[Math.abs(hash) % 1536] ?? 0) + 1;
+  }
+  const norm = Math.sqrt(vector.reduce((sum, v) => sum + v * v, 0)) || 1;
+  return vector.map((v) => v / norm);
+}
+
 export class FakeAiProvider extends AiProvider {
   constructor(env: Pick<Env, 'AI_MODEL' | 'AI_TRANSCRIBE_MODEL' | 'AI_EMBEDDING_MODEL'> = DEFAULT_MODELS) {
     super(env as Env);
@@ -40,8 +53,9 @@ export class FakeAiProvider extends AiProvider {
   embeddingTokens = 10;
   /** Runs before each model call (to simulate the world moving while the model thinks). */
   beforeReply: (() => Promise<void>) | undefined;
-  /** Vector of a text; the default is a unit vector made from its length, enough to count calls. */
-  embed: (value: string) => number[] = (value) => [value.length, 1];
+  embedCalls = 0;
+  /** Vector of a text (1536 dimensions, like the database): a bag of its words, so texts that share words are close. */
+  embed: (value: string) => number[] = bagOfWords;
   private model: MockLanguageModelV4 | undefined;
 
   override languageModel(): LanguageModel {
@@ -83,7 +97,7 @@ export class FakeAiProvider extends AiProvider {
   override embeddingModel(): EmbeddingModel {
     return new MockEmbeddingModelV4({
       maxEmbeddingsPerCall: 100,
-      doEmbed: async ({ values }) => ({ embeddings: values.map((v) => this.embed(v)), usage: { tokens: this.embeddingTokens }, warnings: [] }),
+      doEmbed: async ({ values }) => (this.embedCalls++, { embeddings: values.map((v) => this.embed(v)), usage: { tokens: this.embeddingTokens }, warnings: [] }),
     });
   }
 }

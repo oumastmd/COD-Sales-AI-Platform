@@ -49,6 +49,9 @@ const envSchema = z.object({
   AI_TRANSCRIBE_MODEL: z.string().min(1).default('gpt-4o-mini-transcribe'),
   // 1536 dimensions, like the database column.
   AI_EMBEDDING_MODEL: z.string().min(1).default('text-embedding-3-small'),
+  // Learned answers (the seller's « remember for all customers »): how close a question must be, and how many answers go in the prompt.
+  KNOWLEDGE_MIN_SIMILARITY: z.coerce.number().min(0).max(1).default(0.35),
+  KNOWLEDGE_MAX_RESULTS: z.coerce.number().int().min(1).max(10).default(4),
   // Most steps (model call + tools) the agent may take to write one answer.
   AI_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
   // Price of a model when it is not in the built-in table, or to correct one: USD per million tokens (or per minute of audio).

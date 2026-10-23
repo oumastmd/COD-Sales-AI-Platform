@@ -4,6 +4,7 @@ import { CatalogModule } from '../catalog/catalog.module.js';
 import { DeliveryModule } from '../delivery/delivery.module.js';
 import { EscalationsModule } from '../escalations/escalations.module.js';
 import { GraphModule } from '../whatsapp/graph.module.js';
+import { KnowledgeModule } from '../knowledge/knowledge.module.js';
 import { OrdersModule } from '../orders/orders.module.js';
 import { AgentDeliveryService } from './agent-delivery.service.js';
 import { AgentTurnHandler, AgentTurnTrigger } from './agent-turn.handler.js';
@@ -13,7 +14,7 @@ import { SummarizeConversationHandler } from './summarize-conversation.handler.j
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
 
 @Module({
-  imports: [AiModule, CatalogModule, DeliveryModule, EscalationsModule, GraphModule, OrdersModule],
+  imports: [AiModule, CatalogModule, DeliveryModule, EscalationsModule, GraphModule, KnowledgeModule, OrdersModule],
   providers: [SalesContextService, SummarizeConversationHandler, SalesToolsFactory, SalesAgentService, AgentDeliveryService, AgentTurnHandler, AgentTurnTrigger],
   exports: [SalesContextService, SummarizeConversationHandler, SalesToolsFactory, SalesAgentService],
 })

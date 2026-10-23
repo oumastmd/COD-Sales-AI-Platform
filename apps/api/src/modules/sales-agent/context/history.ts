@@ -9,6 +9,8 @@ export interface HistoryMessage {
   sender: MessageSender;
   body: string | null;
   transcript: string | null;
+  /** French translation of her words (darija, Arabic), when it is ready. */
+  translationFr?: string | null;
   productName: string | null;
   metal: Metal | null;
   payload: Record<string, unknown>;

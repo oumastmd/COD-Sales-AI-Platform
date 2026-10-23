@@ -4,6 +4,7 @@ import type { Db } from '../../../database/database.service.js';
 import type { ConversationLanguage } from '../../../database/types.js';
 import { CatalogService, type ShopCatalog } from '../../catalog/catalog.service.js';
 import { DeliveryService, type DeliveryCity } from '../../delivery/delivery.service.js';
+import type { LearnedAnswer } from '../../knowledge/knowledge.service.js';
 import { isQuietTime, localClock } from './clock.js';
 import { buildFixedPart } from './fixed-part.js';
 import { toModelMessages, type HistoryMessage } from './history.js';
@@ -30,6 +31,8 @@ export interface SalesContext {
   /** `messages.seq` of the customer's last message read for this turn, and whether it is the last message of the conversation. */
   lastCustomerSeq: string | null;
   awaitingReply: boolean;
+  /** Answers the seller asked the AI to remember that fit this question (they are in the prompt). */
+  learnedAnswers: LearnedAnswer[];
   /** The ad the customer came from, if any. */
   ad: { name: string; productName: string | null } | null;
   /** What the pre-send check needs. */
@@ -42,7 +45,8 @@ export interface SalesContext {
 
 export interface BuildContextOptions {
   now?: Date;
-  learnedAnswers?: { question: string; answer: string }[];
+  /** Finds the learned answers for what the customer just wrote (called once the burst is known). */
+  findLearnedAnswers?: (customerTexts: string[]) => Promise<LearnedAnswer[]>;
 }
 
 @Injectable()
@@ -92,7 +96,7 @@ export class SalesContextService {
     const rows = await db
       .selectFrom('messages')
       .leftJoin('products', (join) => join.onRef('products.id', '=', 'messages.product_id').onRef('products.shop_id', '=', 'messages.shop_id'))
-      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.metal', 'messages.payload', 'products.name as product_name'])
+      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.translation_fr', 'messages.metal', 'messages.payload', 'products.name as product_name'])
       .where('messages.conversation_id', '=', conversationId)
       .where('messages.shop_id', '=', shopId)
       .orderBy('messages.created_at', 'desc')
@@ -101,7 +105,7 @@ export class SalesContextService {
       .execute();
     const history: HistoryMessage[] = rows
       .reverse()
-      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> }));
+      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, translationFr: r.translation_fr, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> }));
 
     const banned = await db.selectFrom('banned_phrases').select('phrase').where('shop_id', '=', shopId).orderBy('phrase').execute();
     const customerTexts = history
@@ -113,6 +117,14 @@ export class SalesContextService {
     const lastReadable = [...history].reverse().find((m) => m.kind !== 'system');
     const lastCustomer = [...history].reverse().find((m) => m.sender === 'customer');
 
+    // Learned answers are found on her words and, when ready, their French translation (darija in Latin letters matches poorly).
+    const searchTexts = history
+      .filter((m) => m.sender === 'customer' && !m.payload.transcript_uncertain)
+      .slice(-5)
+      .flatMap((m) => [m.kind === 'voice' ? m.transcript : m.kind === 'text' ? m.body : null, m.translationFr ?? null])
+      .filter((t): t is string => !!t);
+    const learnedAnswers = options.findLearnedAnswers && searchTexts.length > 0 ? await options.findLearnedAnswers(searchTexts) : [];
+
     const variable = buildVariablePart({
       clock,
       timeZone: shop.timezone,
@@ -122,7 +134,7 @@ export class SalesContextService {
       ad: ad ? { name: ad.name, productName: ad.product_name, metal: ad.metal ? METAL_LABEL[ad.metal] : null } : null,
       order,
       summary: conversation.summary,
-      learnedAnswers: options.learnedAnswers ?? [],
+      learnedAnswers,
     });
 
     return {
@@ -135,6 +147,7 @@ export class SalesContextService {
       quietHours: quiet,
       lastCustomerSeq: lastCustomer?.seq ?? null,
       awaitingReply: lastReadable?.sender === 'customer',
+      learnedAnswers,
       ad: ad ? { name: ad.name, productName: ad.product_name } : null,
       bannedPhrases: banned.map((b) => b.phrase),
       customerTexts,

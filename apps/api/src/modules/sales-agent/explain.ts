@@ -54,6 +54,7 @@ export function whyLines(draft: TurnDraft): string[] {
         break;
     }
   }
+  if (draft.check.result !== 'blocked') for (const learned of draft.context.learnedAnswers) lines.push(`Réponse apprise utilisée : « ${learned.question.slice(0, 120)} »`);
   const ad = draft.context.ad;
   if (ad?.productName && products.has(ad.productName)) lines.push(`Pub d'origine : ${ad.name}`);
   if (draft.check.result === 'retried') lines.push('Réponse corrigée après le contrôle avant envoi');
