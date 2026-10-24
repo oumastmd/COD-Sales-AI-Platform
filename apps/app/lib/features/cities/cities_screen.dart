@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/app_state.dart';
 import '../../core/bidi.dart';
 import '../../core/formats.dart';
+import '../../app/config.dart';
+import '../../core/debouncer.dart';
+import 'alt_name_sheet.dart';
 import '../../data/models/city.dart';
 import '../../data/models/escalation.dart';
 import '../../data/providers.dart';
@@ -132,15 +135,30 @@ class _RequestCard extends ConsumerWidget {
 }
 
 /// A city (`li`): its name and spellings, its fee (editable), its delay, and whether it is served.
-class _CityRow extends ConsumerWidget {
+class _CityRow extends ConsumerStatefulWidget {
   const _CityRow({super.key, required this.city});
 
   final City city;
 
+  @override
+  ConsumerState<_CityRow> createState() => _CityRowState();
+}
+
+class _CityRowState extends ConsumerState<_CityRow> {
+  final _fee = Debouncer();
+
+  City get city => widget.city;
+
   static TextStyle _tagStyle() => CodText.labelSm.copyWith(letterSpacing: 0);
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void dispose() {
+    _fee.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
     final delay = deliveryLabel(city.deliveryHours);
@@ -159,6 +177,9 @@ class _CityRow extends ConsumerWidget {
       children: [
         for (final alt in city.altNames)
           Directionality(textDirection: autoDirection(alt, fallback: Directionality.of(context)), child: CodTag(label: alt)),
+        // Not in the guided demo: the prototype has no such button.
+        if (ref.watch(appConfigProvider).isLive)
+          CodButton(label: l.citiesAddAlt, variant: CodButtonVariant.ghost, size: CodButtonSize.small, onPressed: () => showAltNameSheet(context, city.name)),
       ],
     );
     final delayWidth = TextPainter(
@@ -197,7 +218,11 @@ class _CityRow extends ConsumerWidget {
                   suffix: 'DH',
                   height: 44,
                   keyboardType: TextInputType.number,
-                  onChanged: (text) => ref.read(cityRepositoryProvider).setFee(city.name, int.tryParse(text.trim()) ?? 0),
+                  onChanged: (text) {
+                    final fee = int.tryParse(text.trim()) ?? 0;
+                    final repository = ref.read(cityRepositoryProvider);
+                    _fee.run(() => repository.setFee(city.name, fee));
+                  },
                 ),
               ),
             ),

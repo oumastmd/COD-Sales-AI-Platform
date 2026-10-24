@@ -43,6 +43,10 @@ class MockCityRepository implements CityRepository {
 
   @override
   Future<void> setFee(String cityName, int fee) async => _db.updateList(_db.cities, (c) => c.name == cityName, (c) => c.copyWith(fee: fee));
+
+  @override
+  Future<void> addAltName(String cityName, String altName) async =>
+      _db.updateList(_db.cities, (c) => c.name == cityName, (c) => c.copyWith(altNames: [...c.altNames, altName]));
 }
 
 class MockCourierRepository implements CourierRepository {
@@ -58,11 +62,10 @@ class MockCourierRepository implements CourierRepository {
       _db.updateList(_db.couriers, (c) => c.id == courierId, (c) => c.copyWith(active: active));
 
   @override
-  Future<void> addCourier({required String name, required String phone}) async {
+  Future<void> addCourier({required String name, required String phone, required List<String> cities}) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
-    // New couriers start on Agadir, like in the prototype; the seller edits the list later.
-    final courier = Courier(id: _db.nextId('cr'), name: trimmed, contact: trimmed, phone: '+212 $phone', cities: const ['Agadir']);
+    final courier = Courier(id: _db.nextId('cr'), name: trimmed, contact: trimmed, phone: '+212 $phone', cities: cities);
     _db.couriers.update((list) => List.unmodifiable([...list, courier]));
   }
 }
@@ -106,7 +109,11 @@ class MockSettingsRepository implements SettingsRepository {
   Stream<AiSettings> watchSettings() => _db.settings.watch();
 
   @override
-  Future<void> saveSettings(AiSettings settings) async => _db.settings.value = settings;
+  Future<void> saveSettings(AiSettings settings) async {
+    _db.settings.value = settings;
+    // The cost screens read the budget from the figures of the shop.
+    _db.shopStats.value = _db.shopStats.value.withBudget(settings.monthlyBudget, settings.budgetAlertPercent);
+  }
 }
 
 class MockStatsRepository implements StatsRepository {

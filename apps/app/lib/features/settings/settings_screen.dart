@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,17 +34,40 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final _shop = TextEditingController();
+  final _budget = TextEditingController();
   bool _loaded = false;
 
   @override
   void dispose() {
+    _flush();
     _shop.dispose();
+    _budget.dispose();
     super.dispose();
   }
 
   void _save(AiSettings Function(AiSettings settings) change) {
     final settings = ref.read(settingsProvider).value;
     if (settings != null) ref.read(settingsRepositoryProvider).saveSettings(change(settings));
+  }
+
+  Timer? _typing;
+  Future<void> Function()? _pendingWrite;
+
+  /// Text typed in a field is written once the seller pauses: a write per key could land out of order (« 90 » after « 900 »).
+  void _saveTyped(AiSettings Function(AiSettings settings) change) {
+    final settings = ref.read(settingsProvider).value;
+    if (settings == null) return;
+    final repository = ref.read(settingsRepositoryProvider);
+    _typing?.cancel();
+    _pendingWrite = () => repository.saveSettings(change(settings));
+    _typing = Timer(const Duration(milliseconds: 600), _flush);
+  }
+
+  void _flush() {
+    _typing?.cancel();
+    final write = _pendingWrite;
+    _pendingWrite = null;
+    write?.call();
   }
 
   @override
@@ -53,6 +78,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (settings == null) return const SizedBox.shrink();
     if (!_loaded) {
       _shop.text = settings.shopName;
+      _budget.text = '${settings.monthlyBudget}';
       _loaded = true;
     }
     final paused = settings.paused;
@@ -66,7 +92,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             label: l.settingsShopName,
             controller: _shop,
             help: l.settingsShopHint,
-            onChanged: (text) => _save((s) => s.copyWith(shopName: text)),
+            onChanged: (text) => _saveTyped((s) => s.copyWith(shopName: text)),
           ),
           _Field(
             label: l.settingsTone,
@@ -141,6 +167,31 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 for (final minutes in const [5, 15, 30, 60])
                   CodSegment(value: minutes, label: minutes == 60 ? l.durationHours(1) : l.durationMinutes(minutes)),
               ],
+            ),
+          ),
+        ],
+      ),
+      CodSectionHeader(title: l.settingsSectionBudget),
+      _Card(
+        children: [
+          CodTextField(
+            label: l.settingsBudget,
+            controller: _budget,
+            help: l.settingsBudgetHint,
+            keyboardType: TextInputType.number,
+            suffix: l.unitDh,
+            onChanged: (text) {
+              final budget = int.tryParse(text.trim());
+              if (budget != null && budget >= 0) _saveTyped((s) => s.copyWith(monthlyBudget: budget));
+            },
+          ),
+          _Field(
+            label: l.settingsBudgetAlert,
+            hint: l.settingsBudgetAlertSub,
+            child: CodSegmented<int>(
+              selected: settings.budgetAlertPercent,
+              onChanged: (percent) => _save((s) => s.copyWith(budgetAlertPercent: percent)),
+              segments: [for (final percent in const [50, 70, 80, 90]) CodSegment(value: percent, label: '$percent\u00a0%')],
             ),
           ),
         ],

@@ -37,7 +37,8 @@ class SupabaseCityRepository implements CityRepository {
   });
 
   @override
-  Future<void> addCity(City city) => _scope.client.from('cities').insert({
+  Future<void> addCity(City city) async {
+    await _scope.client.from('cities').insert({
     'shop_id': _scope.shopId,
     'name': city.name.trim(),
     'alt_names': city.altNames,
@@ -45,13 +46,26 @@ class SupabaseCityRepository implements CityRepository {
     'delivery_hours': city.deliveryHours,
     'served': true,
   });
+  }
 
   // The app knows a city by its name (unique, whatever the capitals).
   @override
-  Future<void> setServed(String cityName, bool served) => _scope.client.from('cities').update({'served': served}).eq('name', cityName);
+  Future<void> setServed(String cityName, bool served) async {
+    await _scope.client.from('cities').update({'served': served}).eq('name', cityName);
+  }
 
   @override
-  Future<void> setFee(String cityName, int fee) => _scope.client.from('cities').update({'fee_dh': fee}).eq('name', cityName);
+  Future<void> addAltName(String cityName, String altName) async {
+    final row = await _scope.client.from('cities').select('id, alt_names').eq('name', cityName).single();
+    final names = asStrings(row['alt_names']);
+    if (names.any((name) => name.toLowerCase() == altName.toLowerCase())) return;
+    await _scope.client.from('cities').update({'alt_names': [...names, altName]}).eq('id', row['id'] as String);
+  }
+
+  @override
+  Future<void> setFee(String cityName, int fee) async {
+    await _scope.client.from('cities').update({'fee_dh': fee}).eq('name', cityName);
+  }
 }
 
 class SupabaseCourierRepository implements CourierRepository {
@@ -66,19 +80,20 @@ class SupabaseCourierRepository implements CourierRepository {
   });
 
   @override
-  Future<void> setActive(String courierId, bool active) => _scope.client.from('couriers').update({'active': active}).eq('id', courierId);
+  Future<void> setActive(String courierId, bool active) async {
+    await _scope.client.from('couriers').update({'active': active}).eq('id', courierId);
+  }
 
   @override
-  Future<void> addCourier({required String name, required String phone}) async {
+  Future<void> addCourier({required String name, required String phone, required List<String> cities}) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
-    // New couriers start on Agadir, like in the demo; the seller edits the list later.
     await _scope.client.from('couriers').insert({
       'shop_id': _scope.shopId,
       'name': trimmed,
       'contact_name': trimmed,
       'phone': '+212${phone.replaceAll(RegExp(r'\D'), '')}',
-      'served_cities': ['Agadir'],
+      'served_cities': cities,
     });
   }
 }

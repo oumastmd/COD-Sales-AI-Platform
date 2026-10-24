@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/value_controller.dart';
+import '../core/clock.dart';
 import 'config.dart';
 import '../data/streams.dart';
 import '../ui/components/cod_list_state.dart';
@@ -81,8 +82,14 @@ final listDisplayProvider = NotifierProvider<ListDisplayController, ListDisplay>
 final demoBarVisibleProvider = valueProvider(false);
 
 /// Quiet hours are on: night is simulated and the setting is enabled.
+/// Demo mode: the night is simulated. Live mode: the clock is inside the range of the settings (which may cross midnight).
 final quietHoursActiveProvider = Provider<bool>((ref) {
-  final night = ref.watch(simulatedNightProvider);
-  final quietOn = ref.watch(settingsProvider).value?.quietHoursOn ?? true;
-  return night && quietOn;
+  final settings = ref.watch(settingsProvider).value;
+  final quietOn = settings?.quietHoursOn ?? true;
+  if (!ref.watch(appConfigProvider).isLive) return ref.watch(simulatedNightProvider) && quietOn;
+  if (settings == null || !quietOn) return false;
+  final hour = ref.watch(clockProvider).hour;
+  final (start, end) = (settings.quietStartHour, settings.quietEndHour);
+  if (start == end) return false;
+  return start < end ? hour >= start && hour < end : hour >= start || hour < end;
 });

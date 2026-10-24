@@ -317,9 +317,9 @@ void main() {
 
       final couriers = SupabaseCourierRepository(scope);
       try {
-        await couriers.addCourier(name: 'Test Express', phone: '661 99 88 77');
+        await couriers.addCourier(name: 'Test Express', phone: '661 99 88 77', cities: const ['Agadir', 'Tiznit']);
         final created = (await all(couriers.watchCouriers())).last;
-        expect([created.name, created.phone, created.cities, created.active], ['Test Express', '+212 661 99 88 77', ['Agadir'], true]);
+        expect([created.name, created.phone, created.cities, created.active], ['Test Express', '+212 661 99 88 77', ['Agadir', 'Tiznit'], true]);
         await couriers.setActive(created.id, false);
         expect((await all(couriers.watchCouriers())).last.active, isFalse);
       } finally {

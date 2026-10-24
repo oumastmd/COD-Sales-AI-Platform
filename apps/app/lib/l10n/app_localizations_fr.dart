@@ -2136,6 +2136,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get citySheetTitle => 'Ajouter une ville';
 
   @override
+  String cityAltSheetTitle(String city) {
+    return 'Autre écriture de $city';
+  }
+
+  @override
+  String get cityAltAdd => 'Ajouter l’écriture';
+
+  @override
+  String get citiesAddAlt => '+ Écriture';
+
+  @override
+  String toastCityAltAdded(String alt, String city) {
+    return '« $alt » reconnue pour $city.';
+  }
+
+  @override
   String get cityName => 'Ville';
 
   @override
@@ -2256,6 +2272,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsFallbackSub =>
       'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).';
+
+  @override
+  String get settingsSectionBudget => 'Budget';
+
+  @override
+  String get settingsBudget => 'Budget mensuel de l’IA';
+
+  @override
+  String get settingsBudgetHint =>
+      'L’écran Coûts compare le mois à ce montant.';
+
+  @override
+  String get settingsBudgetAlert => 'Seuil d’alerte';
+
+  @override
+  String get settingsBudgetAlertSub =>
+      'Vous êtes prévenue quand le mois atteint ce pourcentage du budget.';
 
   @override
   String get settingsSectionPush => 'Notifications push';
@@ -2679,6 +2712,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get courierPhone => 'Téléphone';
+
+  @override
+  String get courierCities => 'Villes desservies';
 
   @override
   String get courierSave => 'Ajouter le livreur';

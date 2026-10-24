@@ -8,11 +8,14 @@ import 'app/api_errors.dart';
 import 'app/app.dart';
 import 'app/config.dart';
 import 'app/intro_seen.dart';
+import 'core/clock.dart';
 import 'data/api/api_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final config = AppConfig.fromEnvironment();
+  // The app shows the seller's clock: the instants of the database are moved by the offset of the device.
+  if (config.isLive) wallClockOffset = DateTime.now().timeZoneOffset;
   final introSeen = config.isLive ? await readIntroSeen() : true;
   // Supabase only exists in live mode: the demo mode needs no connection at all.
   if (config.isLive) {

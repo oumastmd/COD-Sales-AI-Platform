@@ -53,14 +53,15 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
 
   /// Applies [edit] to the product as it is now and saves it.
   void _edit(Product Function(Product product) edit) {
-    final product = _find(ref.read(productsProvider).value ?? const <Product>[]);
+    // Only this jewel: while it is not in the list yet (just created), the screen shows another one and must not write to it.
+    final product = (ref.read(productsProvider).value ?? const <Product>[]).where((p) => p.id == widget.productId).firstOrNull;
     if (product != null) ref.read(catalogRepositoryProvider).saveProduct(edit(product));
   }
 
   void _addAltName() {
     final name = _newAlt.text.trim();
     if (name.isEmpty) return;
-    _edit((p) => p.copyWith(altNames: [...p.altNames, name]));
+    _edit((p) => p.altNames.any((alt) => alt.toLowerCase() == name.toLowerCase()) ? p : p.copyWith(altNames: [...p.altNames, name]));
     _newAlt.clear();
   }
 

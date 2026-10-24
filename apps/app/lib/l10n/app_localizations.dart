@@ -3632,6 +3632,30 @@ abstract class AppLocalizations {
   /// **'Ajouter une ville'**
   String get citySheetTitle;
 
+  /// No description provided for @cityAltSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre écriture de {city}'**
+  String cityAltSheetTitle(String city);
+
+  /// No description provided for @cityAltAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter l’écriture'**
+  String get cityAltAdd;
+
+  /// No description provided for @citiesAddAlt.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Écriture'**
+  String get citiesAddAlt;
+
+  /// No description provided for @toastCityAltAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {alt} » reconnue pour {city}.'**
+  String toastCityAltAdded(String alt, String city);
+
   /// No description provided for @cityName.
   ///
   /// In fr, this message translates to:
@@ -3847,6 +3871,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).'**
   String get settingsFallbackSub;
+
+  /// No description provided for @settingsSectionBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get settingsSectionBudget;
+
+  /// No description provided for @settingsBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget mensuel de l’IA'**
+  String get settingsBudget;
+
+  /// No description provided for @settingsBudgetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’écran Coûts compare le mois à ce montant.'**
+  String get settingsBudgetHint;
+
+  /// No description provided for @settingsBudgetAlert.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuil d’alerte'**
+  String get settingsBudgetAlert;
+
+  /// No description provided for @settingsBudgetAlertSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes prévenue quand le mois atteint ce pourcentage du budget.'**
+  String get settingsBudgetAlertSub;
 
   /// No description provided for @settingsSectionPush.
   ///
@@ -4495,6 +4549,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Téléphone'**
   String get courierPhone;
+
+  /// No description provided for @courierCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Villes desservies'**
+  String get courierCities;
 
   /// No description provided for @courierSave.
   ///

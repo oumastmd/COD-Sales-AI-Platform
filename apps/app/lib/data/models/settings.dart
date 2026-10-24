@@ -15,6 +15,8 @@ class AiSettings {
     this.notifyOrders = true,
     this.notifyBudget = true,
     this.notifyEveningRecap = false,
+    this.monthlyBudget = 1500,
+    this.budgetAlertPercent = 80,
     this.paused = false,
   });
 
@@ -37,6 +39,10 @@ class AiSettings {
   final bool notifyBudget;
   final bool notifyEveningRecap;
 
+  /// What the AI may cost in a month, in dirhams, and the share of it that raises the alert.
+  final int monthlyBudget;
+  final int budgetAlertPercent;
+
   /// Global pause: the AI sends nothing.
   final bool paused;
 
@@ -53,6 +59,8 @@ class AiSettings {
     bool? notifyOrders,
     bool? notifyBudget,
     bool? notifyEveningRecap,
+    int? monthlyBudget,
+    int? budgetAlertPercent,
     bool? paused,
   }) => AiSettings(
     shopName: shopName ?? this.shopName,
@@ -67,6 +75,8 @@ class AiSettings {
     notifyOrders: notifyOrders ?? this.notifyOrders,
     notifyBudget: notifyBudget ?? this.notifyBudget,
     notifyEveningRecap: notifyEveningRecap ?? this.notifyEveningRecap,
+    monthlyBudget: monthlyBudget ?? this.monthlyBudget,
+    budgetAlertPercent: budgetAlertPercent ?? this.budgetAlertPercent,
     paused: paused ?? this.paused,
   );
 }

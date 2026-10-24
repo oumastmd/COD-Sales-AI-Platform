@@ -113,17 +113,21 @@ class SupabaseCatalogRepository implements CatalogRepository {
   });
 
   @override
-  Future<void> saveProduct(Product product) => _scope.client.from('products').update({
+  Future<void> saveProduct(Product product) async {
+    await _scope.client.from('products').update({
     'name': product.name,
     'category': _sql(product.category.name),
     'price_dh': product.price,
     'description': product.description,
     'alt_names': product.altNames,
   }).eq('id', product.id);
+  }
 
   // A relative change, so it cannot undo what the API just took off the stock when an order was validated.
   @override
-  Future<void> adjustStock(String productId, String variantId, int delta) => _scope.client.rpc('adjust_stock', params: {'p_variant': variantId, 'p_delta': delta});
+  Future<void> adjustStock(String productId, String variantId, int delta) async {
+    await _scope.client.rpc('adjust_stock', params: {'p_variant': variantId, 'p_delta': delta});
+  }
 
   @override
   Future<void> addPhoto(String productId, String variantId) async {
@@ -160,13 +164,15 @@ class SupabaseCatalogRepository implements CatalogRepository {
   }
 
   @override
-  Future<void> setOfferActive(String offerId, bool active) => _scope.client.from('offers').update({'active': active}).eq('id', offerId);
+  Future<void> setOfferActive(String offerId, bool active) async {
+    await _scope.client.from('offers').update({'active': active}).eq('id', offerId);
+  }
 
   /// An offer is only active when it carries what the server needs to compute with it: the quantity, the discount of the
   /// second piece (half price), the jewel and its price (a special price, which the seller sets afterwards, so it starts off).
   @override
-  Future<void> createOffer({required OfferKind kind, required String name, required DateTime from, required DateTime to}) =>
-      _scope.client.from('offers').insert({
+  Future<void> createOffer({required OfferKind kind, required String name, required DateTime from, required DateTime to}) async {
+    await _scope.client.from('offers').insert({
         'shop_id': _scope.shopId,
         'name': name,
         'kind': _sql(kind.name),
@@ -176,6 +182,7 @@ class SupabaseCatalogRepository implements CatalogRepository {
         if (kind != OfferKind.specialPrice) 'min_quantity': 2,
         if (kind == OfferKind.secondHalfPrice) 'discount_percent': 50,
       });
+  }
 
   @override
   Future<void> createPack({required String name, required List<String> productIds, required int price}) async {

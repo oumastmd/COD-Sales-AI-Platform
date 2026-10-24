@@ -104,4 +104,28 @@ class ShopStats {
   final int costPerOrderGoal;
   final int lastReplySeconds;
   final int aiUptimeHours;
+
+  /// The same figures with another monthly budget and alert threshold.
+  ShopStats withBudget(int budget, int alertPercent) => ShopStats(
+    firstResponseSeconds: firstResponseSeconds,
+    aiHandledPercent: aiHandledPercent,
+    conversionPercent: conversionPercent,
+    confirmationPercent: confirmationPercent,
+    deliveryPercent: deliveryPercent,
+    returnPercent: returnPercent,
+    conversationsDeltaPercent: conversationsDeltaPercent,
+    ordersDeltaVsYesterday: ordersDeltaVsYesterday,
+    revenueToday: revenueToday,
+    freeSharePercent: freeSharePercent,
+    monthlyBudget: budget,
+    budgetAlertPercent: alertPercent,
+    blockedThisWeek: blockedThisWeek,
+    blockedTopWordCount: blockedTopWordCount,
+    blockedTopWord: blockedTopWord,
+    questionsAskedBefore: questionsAskedBefore,
+    voiceNotesTranscribed: voiceNotesTranscribed,
+    costPerOrderGoal: costPerOrderGoal,
+    lastReplySeconds: lastReplySeconds,
+    aiUptimeHours: aiUptimeHours,
+  );
 }

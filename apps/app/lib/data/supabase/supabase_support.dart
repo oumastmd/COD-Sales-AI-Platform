@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/clock.dart';
+
 /// What every Supabase repository needs: the client and the shop it reads (the seller's shop, from `currentShopProvider`).
 class ShopScope {
   const ShopScope({required this.client, required this.shopId});
@@ -27,8 +29,8 @@ int asInt(Object? value) => (value as num).round();
 double asDouble(Object? value) => (value as num).toDouble();
 int? asIntOrNull(Object? value) => value == null ? null : asInt(value);
 
-/// A `timestamptz` column: an instant, in UTC.
-DateTime asTime(Object? value) => DateTime.parse(value as String).toUtc();
+/// A `timestamptz` column: an instant, as the seller's wall clock shows it (see [wallClockOffset]).
+DateTime asTime(Object? value) => toWallClock(DateTime.parse(value as String));
 DateTime? asTimeOrNull(Object? value) => value == null ? null : asTime(value);
 
 /// A `date` column (`2026-10-21`) as midnight UTC.

@@ -19,6 +19,6 @@ class City {
   final bool served;
   final bool isNew;
 
-  City copyWith({int? fee, bool? served}) =>
-      City(name: name, altNames: altNames, fee: fee ?? this.fee, deliveryHours: deliveryHours, served: served ?? this.served, isNew: isNew);
+  City copyWith({int? fee, bool? served, List<String>? altNames}) =>
+      City(name: name, altNames: altNames ?? this.altNames, fee: fee ?? this.fee, deliveryHours: deliveryHours, served: served ?? this.served, isNew: isNew);
 }

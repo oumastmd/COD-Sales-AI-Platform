@@ -54,10 +54,12 @@ void main() {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/villes');
       await tester.enterText(find.byType(TextField).first, '25');
+      await tester.pump(const Duration(seconds: 1)); // the fee is written once the seller paused typing
       await settle(tester);
       var cities = await latest(tester, container, citiesProvider);
       expect(cities.first.fee, 25);
       await tester.enterText(find.byType(TextField).first, '');
+      await tester.pump(const Duration(seconds: 1));
       await settle(tester);
       cities = await latest(tester, container, citiesProvider);
       expect(cities.first.fee, 0);

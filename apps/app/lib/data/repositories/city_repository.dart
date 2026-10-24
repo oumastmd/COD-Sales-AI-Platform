@@ -6,4 +6,7 @@ abstract interface class CityRepository {
   Future<void> addCity(City city);
   Future<void> setServed(String cityName, bool served);
   Future<void> setFee(String cityName, int fee);
+
+  /// Another spelling customers use for the city (`casa` for Casablanca); the AI recognises it from then on.
+  Future<void> addAltName(String cityName, String altName);
 }

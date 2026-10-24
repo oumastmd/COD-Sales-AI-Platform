@@ -23,6 +23,8 @@ AiSettings settingsFromRows(String shopName, Row row) => AiSettings(
   notifyOrders: row['notify_orders'] as bool,
   notifyBudget: row['notify_budget'] as bool,
   notifyEveningRecap: row['notify_evening_recap'] as bool,
+  monthlyBudget: asInt(row['monthly_budget_dh']),
+  budgetAlertPercent: row['budget_alert_percent'] as int,
   paused: row['ai_paused'] as bool,
 );
 
@@ -55,6 +57,8 @@ class SupabaseSettingsRepository implements SettingsRepository {
       'notify_orders': settings.notifyOrders,
       'notify_budget': settings.notifyBudget,
       'notify_evening_recap': settings.notifyEveningRecap,
+      'monthly_budget_dh': settings.monthlyBudget,
+      'budget_alert_percent': settings.budgetAlertPercent,
     }).eq('shop_id', _scope.shopId);
   }
 
@@ -97,7 +101,9 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
   });
 
   @override
-  Future<void> updateAnswer(String learnedId, String answer) => _scope.client.from('knowledge_entries').update({'answer': answer}).eq('id', learnedId);
+  Future<void> updateAnswer(String learnedId, String answer) async {
+    await _scope.client.from('knowledge_entries').update({'answer': answer}).eq('id', learnedId);
+  }
 
   /// An answer is never deleted: it is switched off, so the undo can switch it back on.
   @override
@@ -114,7 +120,9 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
   }
 
   @override
-  Future<void> restoreAnswer(LearnedAnswer answer) => _scope.client.from('knowledge_entries').update({'active': true}).eq('id', answer.id);
+  Future<void> restoreAnswer(LearnedAnswer answer) async {
+    await _scope.client.from('knowledge_entries').update({'active': true}).eq('id', answer.id);
+  }
 
   @override
   Stream<ShopRules> watchRules() => watchQuery(_scope, ['shop_settings', 'banned_phrases'], () async {

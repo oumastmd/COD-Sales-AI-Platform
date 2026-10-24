@@ -23,22 +23,22 @@
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| B1 | | | |
-| B2 | | | |
-| B3 | | | |
-| B4 | | | |
-| B5 | | | |
-| B6 | | | |
-| B7 | | | |
-| B8 | | | |
-| B9 | | | |
-| B10 | | | |
-| B11 | | | |
-| B12 | | | |
-| B13 | | | |
-| B14 | | | |
-| B15 | | | |
-| B16 | | | |
+| B1 | OK | 24/10/2026 | Ton, émojis, ouverture du colis, délai de secours : gardés en base (shop_settings) et après rechargement. |
+| B2 | OK | 24/10/2026 | Horaires calmes 15 h–17 h : gardés ; le bandeau « Horaires calmes… » n’apparaissait jamais en mode réel (défaut 11), il suit maintenant l’horloge. |
+| B3 | OK | 24/10/2026 | Aucun champ pour le budget (défaut 10) : ajouté (budget mensuel + seuil 50/70/80/90 %), gardé en base, repris par l’écran Coûts (« sur un budget de 90 DH » vu en test). |
+| B4 | OK | 24/10/2026 | Interrupteurs de notifications gardés en base. |
+| B5 | OK | 24/10/2026 | Fiche qualité et politique de retour gardées (quality_sheet, return_policy). |
+| B6 | OK | 24/10/2026 | Phrase interdite ajoutée puis retirée : banned_phrases suit. |
+| B7 | OK | 24/10/2026 | 3 villes (Casablanca 25 DH, Agadir 19 DH, Tiznit 35 DH / 48 h) ; Tiznit rendue non desservie. KO corrigé : les interrupteurs et tarifs ne s’écrivaient pas (défaut 12). |
+| B8 | OK | 24/10/2026 | Tarif Casablanca 25→30 gardé ; autre écriture « Gadir » ajoutée à Agadir (bouton « + Écriture », défaut 13). |
+| B9 | OK | 24/10/2026 | 2 livreurs avec leurs villes (Amana : Casablanca+Agadir, Atlas : Casablanca) ; Atlas désactivé. Les villes étaient figées sur Agadir (défaut 14). |
+| B10 | OK | 24/10/2026 | 4 bijoux créés (Bague Soleil, Collier Lune, Bracelet Étoile, Boucles Perle) avec catégorie, prix, description, autres noms. |
+| B11 | OK | 24/10/2026 | Variantes (Doré/Argenté/Or rose) et stock gardés. Observation : les tailles (54, 45 cm) sont posées automatiquement, sans champ pour les modifier. |
+| B12 | OK | 24/10/2026 | Photo ajoutée depuis l’ordinateur : fichier dans le seau product-media, vignette affichée dans la fiche. |
+| B13 | OK | 24/10/2026 | « 1 variante en rupture · 3 photos manquantes » affiché, onglets Ruptures 1 / Photos manquantes 3. |
+| B14 | OK | 24/10/2026 | Prix de la Bague Soleil 129→139 gardé (l’IA est testée en phase C). |
+| B15 | OK | 24/10/2026 | Parure Soleil et Lune (2 bijoux, 249 DH au lieu de 288) et offre « Livraison offerte » créées. |
+| B16 | OK | 24/10/2026 | 4 bijoux (dont 2 avec photo), 1 pack, 3 villes, 2 livreurs. |
 
 ## 6.3 Le bac à sable (phase C)
 
@@ -152,3 +152,18 @@
 | 8 | E8 | Commande à la main : ville « Agadir » et bijou « p1 » en dur dans le formulaire | Valeurs de la démo (trouvé à la lecture, à rejouer en E8) | Première ville desservie / premier bijou du catalogue | À rejouer en E8 |
 | 9 | A5 | Écran Qualité et règles : « dont 0 pour «  » » sans phrase bloquée | Phrase de statistique écrite pour un cas non vide | Message « Aucune réponse bloquée cette semaine. » | OK |
 | 10 | A5 | Écran Notifications vide sans état vide | Liste sans message | « Aucune notification. » avec une phrase | OK |
+| 11 | B3 | Aucun champ pour le budget mensuel ni le seuil d’alerte | Fonction absente de l’écran Réglages | Section Budget (champ DH + seuil 50/70/80/90 %), écrite dans shop_settings | OK |
+| 12 | B2 | Le bandeau des horaires calmes n’apparaît jamais en mode réel | Il suivait seulement la « nuit simulée » de la démo | Bandeau selon l’horloge et la plage des réglages (plage à cheval sur minuit gérée) ; test quiet_hours_test | OK |
+| 13 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et addAltName | OK |
+| 14 | B1 | Texte tapé écrit à chaque touche (nom de boutique, budget, tarif) : « 90 » écrasait « 900 », valeurs intermédiaires réelles | Une requête par frappe, arrivées dans le désordre | Écriture 600 ms après la dernière frappe (Debouncer), envoyée aussi à la fermeture | OK |
+| 15 | B8 | Interrupteur « desservie », tarif, stock, offre, livreur actif : rien n’était écrit en base | Requêtes Supabase construites mais jamais lancées (méthodes non attendues par l’écran) | 10 méthodes d’écriture rendues async/await ; test à ajouter en fin de campagne | OK |
+| 16 | B9 | Livreur ajouté toujours sur « Agadir » | Valeur du prototype en dur | Choix des villes desservies dans le formulaire (première ville par défaut) | OK |
+| 17 | B10 | Une fiche de bijou en cours de création pouvait écrire sur un autre bijou ; alias en double acceptés | La fiche retombait sur le premier bijou de la liste tant que le nouveau n’était pas chargé | Écriture seulement sur le bijou de la fiche ; alias dédoublonnés | OK |
+| 18 | H1 | Un fuseau horaire : heures affichées en UTC | Horloge en UTC | Décalage de l’appareil appliqué aux heures (wallClockOffset) | Vu à l’accueil (Mac en UTC : sans effet visible) |
+| 19 | B3 | Pas de champ pour le budget mensuel ni le seuil d’alerte | Fonction absente de l’écran Réglages | Section « Budget » ajoutée (champ + seuil), lue par Coûts | OK |
+| 20 | B2 | Bandeau des horaires calmes jamais affiché en mode réel | Il ne suivait que la « nuit simulée » de la démo | Bandeau selon l’heure de l’appareil et la plage des réglages ; test quiet_hours_test | OK |
+| 21 | B7 | Interrupteur « desservie » et tarif de ville jamais écrits en base | Les méthodes renvoyaient la requête sans l’exécuter (promesse jamais attendue) : 10 méthodes concernées (villes, livreurs, offres, produit, stock, réponses apprises) | Méthodes async avec await | OK |
+| 22 | B1 | Saisie au clavier écrite à chaque touche : « 90 » pouvait arriver après « 900 », « 3 » enregistré en route vers « 30 » | Une écriture par caractère | Attente de 600 ms (Debouncer) pour le nom, le budget et le tarif de ville | OK |
+| 23 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et feuille de saisie | OK |
+| 24 | B9 | Livreurs créés avec la seule ville Agadir | Valeur de la démo en dur | Choix des villes desservies dans la feuille (par défaut la première) | OK |
+| 25 | B10 | Une fiche bijou pas encore chargée écrivait sur un autre bijou ; noms en double acceptés | Repli sur le premier bijou de la liste | Écriture seulement sur le bon identifiant ; doublons d’autres noms refusés | OK |
