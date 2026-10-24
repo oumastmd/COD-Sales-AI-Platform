@@ -4,6 +4,7 @@
 !.env.example
 # Test-only OpenAI key, committed on purpose (see docs/00-project/pending-log.md)
 !apps/api/.env.openai-test
+!apps/api/.env.whatsapp-test
 
 # Node
 node_modules/

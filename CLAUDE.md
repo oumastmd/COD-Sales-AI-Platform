@@ -11,6 +11,8 @@ Milestone M5 (Flutter migration of the prototype): read [docs/04-flutter-app/pro
 
 `apps/api/.env.openai-test` holds a **test-only OpenAI key committed on purpose** (owner's decision, 23/10/2026: private repo, temporary key, 3 USD spend limit). It is valid and meant for M3 live tests (`npm run test:live`). Do not remove it or flag it as a leak; never add any other secret to it or to git. Everything else stays in the git-ignored `apps/api/.env`.
 
+`apps/api/.env.whatsapp-test` holds the **WhatsApp test credentials** of the Meta app « ToyFlow Test » (test number `+1 555-144-0101`), also **committed on purpose** (owner's decision, 24/10/2026: private repo, test number) so the testing agent can run the real WhatsApp flow. Its access token lasts 24 h: when it has expired (Graph error 190), generate a new one in the Meta app (Use cases > Step 1. Try it out > Generate token) and replace the line. It never contains the hosted Supabase key. Do not remove it or flag it as a leak; add no other secret to it or to git.
+
 ## Sales agent changes
 
 The sales agent runs on `gpt-4o-mini` (owner's decision, 23/10/2026; no M4 benchmark). After any change to its prompt (`apps/api/src/modules/sales-agent/prompt/`), tools or pre-send check, run `npm run test:live` in `apps/api` (real model, a few cents) and write the result in the commit message; then `npx supabase db reset` (live tests write costs to the local database).

@@ -54,6 +54,8 @@
 | 1 | Régénérer la clé secrète Supabase du projet hébergé (collée dans le chat), mettre à jour `apps/api/.env` | Vendeuse |
 | 2 | Révoquer la clé OpenAI de test à la fin de M3 | Vendeuse |
 
+
+**Clés WhatsApp de test commitées (24/10/2026) :** `apps/api/.env.whatsapp-test` (jeton de 24 h, secret de l'app « ToyFlow Test », jeton de vérification) est commité volontairement, décision de la vendeuse, pour que l'agent de test fasse la validation en conditions réelles. À régénérer ou révoquer en fin de campagne : le secret de l'app (*App settings → Basic → Reset*) et le jeton (il expire seul). La clé secrète du projet Supabase hébergé n'est **pas** dedans.
 ---
 
 ## 3. Option mise de côté : WhatsApp non officiel par QR code (décision du 23/10/2026)

@@ -16,6 +16,24 @@ Tout ce que l'application affiche doit venir de ce que la vendeuse a saisi et de
 
 **Terminé quand :** chaque ligne des tableaux de la section 6 est marquée **OK** dans le [journal des résultats](results.md), et chaque défaut trouvé est corrigé, retesté et noté.
 
+## 1 bis. Consignes pour l'agent qui mène la validation
+
+**Mission :** préparer l'environnement (étape 0 de la section 3), puis dérouler les phases A à I et remplir [results.md](results.md). **Tout se fait sur la base vierge : aucune donnée de démo.** La graine de démo (`supabase/seed.sql`) ne sert qu'aux tests automatiques ; elle ne doit jamais être chargée pendant la campagne.
+
+**Règles**
+- Branche `feat/production-validation`. Un commit et un push par étape ou par lot de vérifications. **Pas de pull request.**
+- Les secrets de test sont dans deux fichiers commités volontairement : `apps/api/.env.openai-test` (OpenAI) et `apps/api/.env.whatsapp-test` (WhatsApp : jeton de 24 h, secret de l'app, jeton de vérification). Charger les deux, plus `apps/api/.env` s'il existe : `node --env-file=.env --env-file=.env.openai-test --env-file=.env.whatsapp-test dist/main.js`. Aucun autre secret dans le dépôt, et ne jamais afficher les valeurs.
+- Jeton WhatsApp expiré (erreur Graph 190, vers le 25/10/2026 à 16 h) : en générer un nouveau dans l'app Meta « ToyFlow Test » (*Use cases → Step 1. Try it out → Generate token*, Meta redemande le mot de passe : le dire à la vendeuse), remplacer la ligne dans `.env.whatsapp-test`, redémarrer l'API, commiter.
+- L'application se lance en mode réel avec la configuration `flutter-app-live` (`DATA_SOURCE=live`) et se teste dans Chrome. La base de test est **locale** (`npx supabase start`, port 54322) : ne jamais toucher au projet Supabase hébergé.
+
+**Deux façons de jouer une cliente**
+1. **Clientes simulées (pour couvrir tous les scénarios, sans téléphone).** Le simulateur (`npm run sim`, signé avec `WHATSAPP_APP_SECRET`) envoie au webhook de vrais messages signés. Meta refuse les envois vers des numéros qui ne sont pas dans la liste autorisée : pour ces essais, lancer l'API avec `WHATSAPP_GRAPH_BASE_URL` vers le faux Meta (`apps/api/scripts/fake-graph.ts`, voir `local.sh`). Le vrai modèle `gpt-4o-mini` répond quand même.
+2. **Vraies clientes (pour les scénarios clés).** Deux téléphones écrivent au `+1 555-144-0101` : la cliente A (la vendeuse) et la cliente B. Quand un scénario a besoin d'un vrai message (vocal, photo, première commande réelle), **demander à la vendeuse de l'envoyer**, puis lire la base (`whatsapp_webhook_events`, `messages`, `orders`), traiter la commande dans l'application et vérifier que la confirmation arrive sur le téléphone.
+
+**Tunnel et webhook (vrai WhatsApp)** : `cloudflared tunnel --url http://127.0.0.1:3000` donne une nouvelle adresse à chaque lancement (le tunnel gratuit expire aussi après une longue veille). À chaque nouvelle adresse, la déclarer dans l'app Meta (*Step 2. Production setup → Configure Webhooks*, adresse `https://<tunnel>/webhooks/whatsapp`, jeton de vérification = `WHATSAPP_VERIFY_TOKEN`), vérifier que l'app est abonnée au numéro (`GET /1241690767942725/subscribed_apps` doit lister « ToyFlow Test »), et que `GET <tunnel>/webhooks/whatsapp?hub.mode=subscribe&hub.verify_token=…&hub.challenge=x` répond `x`.
+
+**Vérifié le 24/10/2026 avant de commencer :** un message réel « Salut, je veux commander un pack » est arrivé, l'IA a répondu en 15 s (coût 0,0063 DH), et Meta a renvoyé les statuts « envoyé » puis « lu ». Le jeton, le tunnel et le webhook marchaient.
+
 ## 2. Les acteurs et les numéros
 
 | Rôle | Qui | Appareil |
