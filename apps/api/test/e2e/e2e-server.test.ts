@@ -7,6 +7,7 @@ import { Test } from '@nestjs/testing';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { describe, it } from 'vitest';
 import { AppModule } from '../../src/app.module.js';
+import { DatabaseService } from '../../src/database/database.service.js';
 import { AiProvider } from '../../src/modules/ai/ai-provider.js';
 import * as meta from '../fake-meta/payloads.js';
 import { startFakeGraph } from '../fake-meta/graph-server.js';
@@ -24,6 +25,7 @@ describe.skipIf(!process.env.E2E_SERVER)('end-to-end server', () => {
     const graph = await startFakeGraph('t');
     Object.assign(process.env, { WHATSAPP_ACCESS_TOKEN: 't', WHATSAPP_GRAPH_BASE_URL: graph.baseUrl, SUPABASE_URL: supabase.url, SUPABASE_SECRET_KEY: supabase.secretKey, USD_TO_DH: '10', CORS_ORIGINS: '' });
     const fake = new FakeAiProvider();
+    fake.autoTone = true; // the background tone check must not take the replies scripted for the agent
     // Embeddings of the learned answers: a bag of words, so a question that shares words with the learned one is close to it.
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).overrideProvider(AiProvider).useValue(fake).compile();
     const app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter(), { rawBody: true });
@@ -43,10 +45,24 @@ describe.skipIf(!process.env.E2E_SERVER)('end-to-end server', () => {
       return reply.code(response.statusCode).send({ status: response.statusCode });
     });
     // What reached the fake Meta, and what the model was last asked.
+    const database = app.get(DatabaseService);
     http.get('/__e2e/state', async () => ({
+      // Learned answers a job has not yet turned into a vector.
+      unembedded: Number(
+        (
+          await database.db
+            .selectFrom('knowledge_entries as e')
+            .leftJoin('knowledge_embeddings as m', (join) => join.onRef('m.entry_id', '=', 'e.id').onRef('m.shop_id', '=', 'e.shop_id'))
+            .select((eb) => eb.fn.countAll().as('n'))
+            .where('e.active', '=', true)
+            .where('m.entry_id', 'is', null)
+            .executeTakeFirstOrThrow()
+        ).n,
+      ),
       sent: graph.sent.map((s) => s.body),
       modelCalls: fake.calls.length,
-      lastPrompt: fake.calls.length > 0 ? JSON.stringify((fake.calls.at(-1) as { prompt: unknown }).prompt) : '',
+      // Every prompt the agent was given: background calls (the one-word tone check, summaries) may land after the last one.
+      agentPrompts: fake.calls.map((call) => JSON.stringify((call as { prompt: unknown }).prompt)).filter((prompt) => prompt.includes('assistante de vente')),
       repliesLeft: fake.replies.length,
     }));
     await http.ready();

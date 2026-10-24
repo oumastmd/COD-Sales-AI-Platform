@@ -170,7 +170,7 @@ void main() {
       await until('the order « À valider »', () => orderList.any((o) => o.status == OrderStatus.toValidate && o.total == 148), detail: () => 'orders seen: ${orderList.length}, newest: ${orderList.take(3).map((o) => '#${o.id} ${o.status.name} ${o.total}').join(', ')}');
       final order = orderList.firstWhere((o) => o.status == OrderStatus.toValidate && o.total == 148);
       expect(order.items.single.metal.name, 'gold');
-      expect(thread(conversationId).whereType<SystemMessage>().any((m) => m.event == SystemEvent.orderCreated), isTrue);
+      await until('the « order created » line in the conversation', () => thread(conversationId).whereType<SystemMessage>().any((m) => m.event == SystemEvent.orderCreated));
 
       // -- 3. The seller validates, takes it back, validates again ----------------------------------------------------
       await orders.validate(order.id);
@@ -202,20 +202,20 @@ void main() {
       await until('the answer to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['text']?['body'] == answer));
 
       // -- 5. The next turn uses what was learned ----------------------------------------------------------------------
-      await Future<void>.delayed(const Duration(seconds: 4)); // the answer is turned into a vector by a job
+      await until('the answer to be turned into a vector by a job', () async => (await control('GET', '/state'))['unembedded'] == 0);
       await script([say(answer)]);
       await customerWrites('Livrez-vous le dimanche à Agadir ?');
       await until('the model to be asked again', () async => (await control('GET', '/state'))['repliesLeft'] == 0);
-      final prompt = (await control('GET', '/state'))['lastPrompt'] as String;
-      expect(prompt, contains('Réponses déjà validées par la vendeuse'));
-      expect(prompt, contains('Oui, nous livrons le dimanche à Agadir.'));
+      final prompts = ((await control('GET', '/state'))['agentPrompts'] as List).cast<String>();
+      expect(prompts.any((p) => p.contains('Réponses déjà validées par la vendeuse') && p.contains('Oui, nous livrons le dimanche à Agadir.')), isTrue, reason: 'the learned answer reaches the next prompt');
 
       // -- 6. The seller changes a delivery fee: the AI quotes the new one --------------------------------------------
       await cities.setFee('Agadir', 25);
       await script([call('get_delivery_fee', {'city_text': 'Agadir'}), say('La livraison à Agadir coûte 25 DH, en 24 h.')]);
       await customerWrites('Quel est le tarif de livraison à Agadir ?');
       await until('the AI\'s answer with the new fee', () => aiSaid(conversationId, 'La livraison à Agadir coûte 25 DH, en 24 h.'));
-      expect(((await control('GET', '/state'))['lastPrompt'] as String), matches(RegExp(r'feeDh\\*"?:25')));
+      final feePrompts = ((await control('GET', '/state'))['agentPrompts'] as List).cast<String>();
+      expect(feePrompts.any((p) => RegExp(r'feeDh\\*"?:25').hasMatch(p)), isTrue, reason: 'the new fee reaches the model through the tool');
 
       // And what the catalog shows is what the database holds.
       expect((await firstOf(catalog.watchProducts())).firstWhere((p) => p.name == 'Bague Soleil').variants.length, greaterThan(0));

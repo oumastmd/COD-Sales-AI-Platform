@@ -50,6 +50,8 @@ export class FakeAiProvider extends AiProvider {
   transcribeCalls = 0;
   /** Answer translation requests on its own, without using the scripted replies (for tests that run the real queue). */
   autoTranslate = false;
+  /** Answer the supervisor's one-word tone check on its own (« calme »), without using the scripted replies. */
+  autoTone = false;
   embeddingTokens = 10;
   /** Runs before each model call (to simulate the world moving while the model thinks). */
   beforeReply: (() => Promise<void>) | undefined;
@@ -63,6 +65,9 @@ export class FakeAiProvider extends AiProvider {
       doGenerate: async (options) => {
         if (this.autoTranslate && JSON.stringify(options.prompt).includes('Tu traduis en français')) {
           return { content: [{ type: 'text', text: '[traduction]' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 5 }), warnings: [] };
+        }
+        if (this.autoTone && JSON.stringify(options.prompt).includes('Réponds par UN seul mot')) {
+          return { content: [{ type: 'text', text: 'calme' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 2 }), warnings: [] };
         }
         this.calls.push(options);
         await this.beforeReply?.();
