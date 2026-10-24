@@ -1,6 +1,6 @@
 # Validation de la plateforme en conditions réelles
 
-> Statut : **à faire** (branche `feat/production-validation`, créée le 24/10/2026).
+> Statut : **en cours** (branche `feat/production-validation`, créée le 24/10/2026) : étape 0 et phases A à G faites avec des clientes simulées, H et I, les vrais téléphones et la passe finale de tests restent. Voir le [résumé](summary.md).
 > Pas de pull request : un commit et un push par étape, directement sur la branche (règle du dépôt).
 
 ## 1. Objectif

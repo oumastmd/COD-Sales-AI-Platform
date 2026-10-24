@@ -5,7 +5,7 @@
 
 | Séance | Date | Jeton Meta régénéré | Adresse du tunnel déclarée | Remarques |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | 24/10/2026 | non (jeton du 24/10 inchangé) | aucune : pas de tunnel, clientes simulées (faux Meta, vrai modèle) | Base vierge locale ; phases A à G faites, H et I par la seconde session, vrais téléphones à faire |
 
 ## 6.1 Premier lancement et écrans vides (phase A)
 
@@ -143,41 +143,34 @@
 
 | # | ID | Défaut | Cause | Correctif (commit) | Retesté |
 |---|---|---|---|---|---|
-| 2 | A5 | Notifications, Coûts, Statistiques et Accueil vides ou plantés sur une boutique neuve (« Bad state: No element ») | CostLedger.today lisait le dernier jour d’une liste vide ; divisions par zéro (budget, commandes) ; colonnes null de daily_stats lues comme int | Le dépôt complète les 30 jours à zéro ; CostsSummary et HomeState protégés ; colonnes null tolérées. Test empty_shop_test | OK |
-| 3 | A5 | « 1 parure · 1 offre active » affiché avec 0 parure et 0 offre | En français le pluriel de 0 est « un » : la forme =1 était choisie pour 0 (11 messages) | Branche =0 ajoutée à 11 messages de app_fr.arb ; test empty_shop_test | OK |
-| 4 | A5 | POST /conversations/c1/read en 400 à l’ouverture de Conversations (bureau) | La conversation sélectionnée par défaut était « c1 » (celle de la démo) | Sans conversation connue : la première de la liste, ou rien | OK |
-| 5 | A1 | Le mode réel saute l’introduction | Le garde de routes envoyait tout visiteur vers la connexion | Écran d’introduction au premier lancement (indicateur gardé sur l’appareil, shared_preferences) | OK |
-| 6 | A3 | Salutation figée « Bonsoir Salma » | Texte écrit en dur dans les traductions | « Bonjour/Bonsoir » selon l’heure, avec le nom du profil (display_name) | OK |
-| 7 | A7 | « Démo guidée » et « Simuler la nuit » visibles dans l’application réelle | Boutons de la démo jamais masqués en mode réel | Masqués quand DATA_SOURCE=live (barre latérale, Plus, Accueil) | OK |
-| 8 | E8 | Commande à la main : ville « Agadir » et bijou « p1 » en dur dans le formulaire | Valeurs de la démo (trouvé à la lecture, à rejouer en E8) | Première ville desservie / premier bijou du catalogue | À rejouer en E8 |
-| 9 | A5 | Écran Qualité et règles : « dont 0 pour «  » » sans phrase bloquée | Phrase de statistique écrite pour un cas non vide | Message « Aucune réponse bloquée cette semaine. » | OK |
-| 10 | A5 | Écran Notifications vide sans état vide | Liste sans message | « Aucune notification. » avec une phrase | OK |
-| 11 | B3 | Aucun champ pour le budget mensuel ni le seuil d’alerte | Fonction absente de l’écran Réglages | Section Budget (champ DH + seuil 50/70/80/90 %), écrite dans shop_settings | OK |
-| 12 | B2 | Le bandeau des horaires calmes n’apparaît jamais en mode réel | Il suivait seulement la « nuit simulée » de la démo | Bandeau selon l’horloge et la plage des réglages (plage à cheval sur minuit gérée) ; test quiet_hours_test | OK |
-| 13 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et addAltName | OK |
-| 14 | B1 | Texte tapé écrit à chaque touche (nom de boutique, budget, tarif) : « 90 » écrasait « 900 », valeurs intermédiaires réelles | Une requête par frappe, arrivées dans le désordre | Écriture 600 ms après la dernière frappe (Debouncer), envoyée aussi à la fermeture | OK |
-| 15 | B8 | Interrupteur « desservie », tarif, stock, offre, livreur actif : rien n’était écrit en base | Requêtes Supabase construites mais jamais lancées (méthodes non attendues par l’écran) | 10 méthodes d’écriture rendues async/await ; test à ajouter en fin de campagne | OK |
-| 16 | B9 | Livreur ajouté toujours sur « Agadir » | Valeur du prototype en dur | Choix des villes desservies dans le formulaire (première ville par défaut) | OK |
-| 17 | B10 | Une fiche de bijou en cours de création pouvait écrire sur un autre bijou ; alias en double acceptés | La fiche retombait sur le premier bijou de la liste tant que le nouveau n’était pas chargé | Écriture seulement sur le bijou de la fiche ; alias dédoublonnés | OK |
-| 18 | H1 | Un fuseau horaire : heures affichées en UTC | Horloge en UTC | Décalage de l’appareil appliqué aux heures (wallClockOffset) | Vu à l’accueil (Mac en UTC : sans effet visible) |
-| 19 | B3 | Pas de champ pour le budget mensuel ni le seuil d’alerte | Fonction absente de l’écran Réglages | Section « Budget » ajoutée (champ + seuil), lue par Coûts | OK |
-| 20 | B2 | Bandeau des horaires calmes jamais affiché en mode réel | Il ne suivait que la « nuit simulée » de la démo | Bandeau selon l’heure de l’appareil et la plage des réglages ; test quiet_hours_test | OK |
-| 21 | B7 | Interrupteur « desservie » et tarif de ville jamais écrits en base | Les méthodes renvoyaient la requête sans l’exécuter (promesse jamais attendue) : 10 méthodes concernées (villes, livreurs, offres, produit, stock, réponses apprises) | Méthodes async avec await | OK |
-| 22 | B1 | Saisie au clavier écrite à chaque touche : « 90 » pouvait arriver après « 900 », « 3 » enregistré en route vers « 30 » | Une écriture par caractère | Attente de 600 ms (Debouncer) pour le nom, le budget et le tarif de ville | OK |
-| 23 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et feuille de saisie | OK |
-| 24 | B9 | Livreurs créés avec la seule ville Agadir | Valeur de la démo en dur | Choix des villes desservies dans la feuille (par défaut la première) | OK |
-| 25 | B10 | Une fiche bijou pas encore chargée écrivait sur un autre bijou ; noms en double acceptés | Repli sur le premier bijou de la liste | Écriture seulement sur le bon identifiant ; doublons d’autres noms refusés | OK |
-| 26 | D2 | Réponse en darija bloquée comme « française » | Les noms de produits français (bague, commande, prix) comptaient comme du français | Mots de la boutique retirés des listes de langue ; test language.test | OK |
-| 27 | D4 | Question en arabe après des messages latins : réponse en lettres latines acceptée | Le contrôle comparait avec les 5 derniers messages réunis | Le dernier message de la cliente décide ; test | OK |
-| 28 | D10 | Ville du tableau transmise à la vendeuse comme question | Le modèle appelait escalate au lieu de get_delivery_fee | escalate renvoie le tarif quand la ville est dans le tableau ; test | OK |
-| 29 | E2 | Commande « Nouvelle » alors que la cliente est informée qu’elle est enregistrée | Le modèle avait oublié request_confirmation | Le serveur met le récapitulatif en file quand la commande est complète ; test | OK |
-| 30 | E1 | Listes de conversations et écran commande sans la ville de la cliente (« Karim, . », délai 48 h) | La fiche cliente n’apprenait pas la ville ni le numéro donnés dans la commande | La commande renseigne la ville et le téléphone de la cliente ; test | OK |
-| 31 | E7 | Statuts proposés puis refusés (422) par le serveur | La feuille listait les 12 statuts | Feuille limitée aux transitions permises (mode réel) | OK |
-| 32 | E11 | Export des commandes simulé (toast sans fichier) | Fonction non branchée | Fichier CSV téléchargé (navigateur) ; test order_export_test | OK |
-| 33 | F1 | L’IA invente une règle de la boutique (« pas de livraison le dimanche ») | gpt-4o-mini répond sans source | Règle ajoutée au prompt (rien hors catalogue/tableau/fiche) ; vérification par test:live en fin de campagne | Partiel : voir F1 |
-| 34 | F1 | L’IA dit « je vérifie » sans poser la question à la vendeuse : personne ne répond jamais | Appel à escalate oublié | Le serveur crée la question quand la réponse annonce une vérification ; test agent-turn | OK |
-| 35 | F7 | « #0 » et « Voir la commande » sur une demande sans commande ; « L’IA a répondu : «  » » vide | Affichage sans cas « pas de commande » | Éléments masqués | OK |
-| 36 | F8 | Échange/retour/réclamation promis à la vendeuse mais jamais créé | Appel à handoff_to_human oublié | Le serveur crée la demande à partir des mots de la cliente ; test agent-turn | OK |
-| 37 | F9 | Raison du blocage affichée comme « Phrase interdite : « language » » | Le nom de la règle était présenté comme une phrase | « Bloquée par le contrôle : … » pour les autres raisons | OK |
-| 38 | D1 | Quand deux clientes écrivent en même temps, l’une n’est jamais servie | File des tours de l’agent à la politique « short » sans clé : un seul tour peut attendre pour toute la file | Une clé par conversation (et par commande pour le Patron) ; test queue.test | OK |
-| 39 | G7 | Un type de notification désactivé dans les réglages restait affiché | Les réglages n’étaient pas lus par les écrans de notifications | Centre et écran verrouillé filtrent par réglage ; test notifications_test | OK |
+| 1 | A5 | Notifications, Coûts, Statistiques et Accueil vides ou plantés sur une boutique neuve (« Bad state: No element ») | CostLedger.today lisait le dernier jour d’une liste vide ; divisions par zéro (budget, commandes) ; colonnes null de daily_stats lues comme int | Le dépôt complète les 30 jours à zéro ; CostsSummary et HomeState protégés ; colonnes null tolérées. Test empty_shop_test (5ef13f6) | OK |
+| 2 | A5 | « 1 parure · 1 offre active » affiché avec 0 parure et 0 offre | En français le pluriel de 0 est « un » : la forme =1 était choisie pour 0 (11 messages) | Branche =0 ajoutée à 11 messages de app_fr.arb ; test empty_shop_test (5ef13f6) | OK |
+| 3 | A5 | POST /conversations/c1/read en 400 à l’ouverture de Conversations (bureau) | La conversation sélectionnée par défaut était « c1 » (celle de la démo) | Sans conversation connue : la première de la liste, ou rien (5ef13f6) | OK |
+| 4 | A1 | Le mode réel saute l’introduction | Le garde de routes envoyait tout visiteur vers la connexion | Écran d’introduction au premier lancement (indicateur gardé sur l’appareil, shared_preferences) (5ef13f6) | OK |
+| 5 | A3 | Salutation figée « Bonsoir Salma » | Texte écrit en dur dans les traductions | « Bonjour/Bonsoir » selon l’heure, avec le nom du profil (display_name) (5ef13f6) | OK |
+| 6 | A7 | « Démo guidée » et « Simuler la nuit » visibles dans l’application réelle | Boutons de la démo jamais masqués en mode réel | Masqués quand DATA_SOURCE=live (barre latérale, Plus, Accueil) (5ef13f6) | OK |
+| 7 | E8 | Commande à la main : ville « Agadir » et bijou « p1 » en dur dans le formulaire | Valeurs de la démo (trouvé à la lecture, à rejouer en E8) | Première ville desservie / premier bijou du catalogue (5ef13f6) | À rejouer en E8 |
+| 8 | A5 | Écran Qualité et règles : « dont 0 pour «  » » sans phrase bloquée | Phrase de statistique écrite pour un cas non vide | Message « Aucune réponse bloquée cette semaine. » (5ef13f6) | OK |
+| 9 | A5 | Écran Notifications vide sans état vide | Liste sans message | « Aucune notification. » avec une phrase (5ef13f6) | OK |
+| 10 | B3 | Aucun champ pour le budget mensuel ni le seuil d’alerte | Fonction absente de l’écran Réglages | Section Budget (champ DH + seuil 50/70/80/90 %), écrite dans shop_settings (b3bf81f) | OK |
+| 11 | B2 | Le bandeau des horaires calmes n’apparaît jamais en mode réel | Il suivait seulement la « nuit simulée » de la démo | Bandeau selon l’horloge et la plage des réglages (plage à cheval sur minuit gérée) ; test quiet_hours_test (b3bf81f) | OK |
+| 12 | B8 | Interrupteur « desservie », tarif, stock, offre, livreur actif : rien n’était écrit en base | Requêtes Supabase construites mais jamais lancées (méthodes non attendues par l’écran) | 10 méthodes d’écriture rendues async/await ; test à ajouter en fin de campagne (b3bf81f) | OK |
+| 13 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et addAltName (b3bf81f) | OK |
+| 14 | B9 | Livreur ajouté toujours sur « Agadir » | Valeur du prototype en dur | Choix des villes desservies dans le formulaire (première ville par défaut) (b3bf81f) | OK |
+| 15 | D2 | Réponse en darija bloquée comme « française » | Les noms de produits français (bague, commande, prix) comptaient comme du français | Mots de la boutique retirés des listes de langue ; test language.test (9bf063f) | OK |
+| 16 | D4 | Question en arabe après des messages latins : réponse en lettres latines acceptée | Le contrôle comparait avec les 5 derniers messages réunis | Le dernier message de la cliente décide ; test (b6393f0) | OK |
+| 17 | D10 | Ville du tableau transmise à la vendeuse comme question | Le modèle appelait escalate au lieu de get_delivery_fee | escalate renvoie le tarif quand la ville est dans le tableau ; test (fe0d75b) | OK |
+| 18 | E2 | Commande « Nouvelle » alors que la cliente est informée qu’elle est enregistrée | Le modèle avait oublié request_confirmation | Le serveur met le récapitulatif en file quand la commande est complète ; test (fd11ad8) | OK |
+| 19 | E7 | Statuts proposés puis refusés (422) par le serveur | La feuille listait les 12 statuts | Feuille limitée aux transitions permises (mode réel) (fe0d75b) | OK |
+| 20 | E11 | Export des commandes simulé (toast sans fichier) | Fonction non branchée | Fichier CSV téléchargé (navigateur) ; test order_export_test (b6393f0) | OK |
+| 21 | F1 | L’IA invente une règle de la boutique (« pas de livraison le dimanche ») | gpt-4o-mini répond sans source | Règle ajoutée au prompt (rien hors catalogue/tableau/fiche) ; vérification par test:live en fin de campagne (d02a2a0) | Partiel : voir F1 |
+| 22 | F1 | L’IA dit « je vérifie » sans poser la question à la vendeuse : personne ne répond jamais | Appel à escalate oublié | Le serveur crée la question quand la réponse annonce une vérification ; test agent-turn (d02a2a0) | OK |
+| 23 | F7 | « #0 » et « Voir la commande » sur une demande sans commande ; « L’IA a répondu : «  » » vide | Affichage sans cas « pas de commande » | Éléments masqués (deaad1d) | OK |
+| 24 | F8 | Échange/retour/réclamation promis à la vendeuse mais jamais créé | Appel à handoff_to_human oublié | Le serveur crée la demande à partir des mots de la cliente ; test agent-turn (deaad1d) | OK |
+| 25 | F9 | Raison du blocage affichée comme « Phrase interdite : « language » » | Le nom de la règle était présenté comme une phrase | « Bloquée par le contrôle : … » pour les autres raisons (deaad1d) | OK |
+| 26 | G7 | Un type de notification désactivé dans les réglages restait affiché | Les réglages n’étaient pas lus par les écrans de notifications | Centre et écran verrouillé filtrent par réglage ; test notifications_test (3cccd2b) | OK |
+| 27 | B1 | Texte tapé écrit à chaque touche (nom de boutique, budget, tarif) : « 90 » écrasait « 900 », valeurs intermédiaires réelles | Une requête par frappe, arrivées dans le désordre | Écriture 600 ms après la dernière frappe (Debouncer), envoyée aussi à la fermeture (b3bf81f) | OK |
+| 28 | B10 | Une fiche de bijou en cours de création pouvait écrire sur un autre bijou ; alias en double acceptés | La fiche retombait sur le premier bijou de la liste tant que le nouveau n’était pas chargé | Écriture seulement sur le bijou de la fiche ; alias dédoublonnés (b3bf81f) | OK |
+| 29 | E1 | Listes de conversations et écran commande sans la ville de la cliente (« Karim, . », délai 48 h) | La fiche cliente n’apprenait pas la ville ni le numéro donnés dans la commande | La commande renseigne la ville et le téléphone de la cliente ; test (fe0d75b) | OK |
+| 30 | D1 | Quand deux clientes écrivent en même temps, l’une n’est jamais servie | File des tours de l’agent à la politique « short » sans clé : un seul tour peut attendre pour toute la file | Une clé par conversation (et par commande pour le Patron) ; test queue.test (d02a2a0) | OK |
+| 31 | H1 | Un fuseau horaire : heures affichées en UTC | Horloge en UTC | Décalage de l’appareil appliqué aux heures (wallClockOffset) (seconde session) | Vu à l’accueil (Mac en UTC : sans effet visible) |
