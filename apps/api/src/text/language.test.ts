@@ -15,6 +15,10 @@ describe('replyLanguageFor', () => {
 });
 
 describe('sameLanguage', () => {
+  it('accepts a darija reply that uses French shop words (bague, commande), validation 24/10/2026', () => {
+    expect(sameLanguage(['Bch7al l bague soleil ?'], "Bghit n'3awd lik, la bague soleil katji 139 DH. Bghiti n'khdem lik commande ?").ok).toBe(true);
+  });
+
   it('refuses French to a customer writing darija in Latin letters', () => {
     expect(sameLanguage(['smiyti Khadija, ana f agadir', 'iyeh, confirmi'], 'Merci Khadija, votre commande est bien confirmée, la boutique va vous contacter.').ok).toBe(false);
   });

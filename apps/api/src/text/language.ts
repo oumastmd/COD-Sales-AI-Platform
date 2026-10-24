@@ -12,14 +12,16 @@ export function scriptOf(text: string): Script {
 
 const words = (list: string): Set<string> => new Set(list.split(/\s+/).filter(Boolean));
 
+// Product and shop nouns (bague, commande, prix, livraison, ville…) are left out of every list: Moroccan customers and shops write
+// them in French inside darija sentences, so they say nothing about the language of the sentence.
 const FRENCH = words(
-  'je tu il elle nous vous ils bonjour bonsoir merci est sont pas des les une un avec pour voudrais voudrai combien prix livraison svp oui non quel quelle quels votre vos ma mon mes le la de du ce cet cette ces suis ai avez avoir être comment pourquoi quand où dans sur sans très aussi mais ou et donc bague collier bracelet parure disponible stock commande adresse ville taille couleur doré argenté pouvez peut puis voila voilà salut',
+  'je tu il elle nous vous ils bonjour bonsoir merci est sont pas des les une un avec pour voudrais voudrai combien svp oui non quel quelle quels votre vos ma mon mes le la de du ce cet cette ces suis ai avez avoir être comment pourquoi quand où dans sur sans très aussi mais ou et donc pouvez peut puis voila voilà salut',
 );
 const ENGLISH = words(
   'the is are you your how much price hello hi hey thanks thank please delivery ring necklace do does what can could would like want need have has i my me we with for and not yes no ok order address city size color available stock where when why which this that it of to in on at',
 );
 const DARIJA_LATIN = words(
-  'salam slm salamu bghit bghina bghiti wach wash kayn kayna kayen chhal shhal chal b9addach bch7al bsh7al bshhal dyal dial diali dyali mzyan mzyana afak 3afak safi iyeh iyah wah ghadi fin fine kifach kifash ana nta nti hadi hada had mn f l ou w bzaf shukran choukran mrhba merhba lhamdulillah inchallah machi mashi daba bla ghir ila ma3endi 3andi 3andek andek 3ndk wakha wkha nn lla la3 zwin zwina n9der t9der nconfirmi nconfirmiw sift 3tini 3titi khassni khasni hna temma tema chno shno cho ach aji jibi',
+  'salam slm salamu bghit bghina bghiti wach wash kayn kayna kayen chhal shhal chal b9addach bch7al bsh7al bshhal dyal dial diali dyali mzyan mzyana afak 3afak safi iyeh iyah wah ghadi fin fine kifach kifash ana nta nti hadi hada had mn f l ou w bzaf shukran choukran mrhba merhba lhamdulillah inchallah machi mashi daba bla ghir ila ma3endi 3andi 3andek andek 3ndk wakha wkha nn lla la3 zwin zwina n9der t9der nconfirmi nconfirmiw sift 3tini 3titi khassni khasni hna temma tema chno shno cho ach aji jibi lik lek katji kayji kat ka khdem n3awd 3awd nkhdem katkhdem kaykhdem',
 );
 
 const tokens = (text: string): string[] => normalizeText(text).split(' ').filter(Boolean);
