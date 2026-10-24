@@ -170,6 +170,36 @@ describe('routes of the app (local Supabase Auth, fake Graph API)', () => {
       expect(failed.payload).toMatchObject({ send_error: expect.stringContaining('not in allowed list') });
     });
 
+    it('sends from the number of the conversation when the shop has two active numbers', async () => {
+      const handler = app.get(SendMessageHandler);
+      const secondNumber = `second-${Date.now()}`;
+      const channel = await db.insertInto('whatsapp_channels').values({ shop_id: shop.shopId, phone_number_id: secondNumber }).returning('id').executeTakeFirstOrThrow();
+      const customer = await db
+        .insertInto('customers')
+        .values({ shop_id: shop.shopId, wa_id: `2126${Date.now()}`.slice(0, 12), name: 'Deuxième', avatar_hue: 1 })
+        .returning('id')
+        .executeTakeFirstOrThrow();
+      const conversation = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: customer.id, channel_id: channel.id }).returning('id').executeTakeFirstOrThrow();
+      const send = async (conversation_id: string, body: string) => {
+        const row = await db.insertInto('messages').values({ shop_id: shop.shopId, conversation_id, kind: 'text', sender: 'seller', body }).returning('id').executeTakeFirstOrThrow();
+        await handler.handle({ messageId: row.id });
+        expect((await message(row.id)).status).toBe('sent');
+      };
+      await send(conversation.id, 'Par le deuxième numéro');
+      expect(graph.sent.find((s) => s.body.text?.body === 'Par le deuxième numéro')?.phoneNumberId).toBe(secondNumber);
+
+      // A conversation without a number (never reached by a webhook) uses the first active number of the shop.
+      await send(conversationId, 'Par le numéro par défaut');
+      expect(graph.sent.find((s) => s.body.text?.body === 'Par le numéro par défaut')?.phoneNumberId).toBe(phoneNumberId);
+
+      // A conversation whose number was turned off is not sent from another number.
+      await db.updateTable('whatsapp_channels').set({ active: false }).where('id', '=', channel.id).execute();
+      const row = await db.insertInto('messages').values({ shop_id: shop.shopId, conversation_id: conversation.id, kind: 'text', sender: 'seller', body: 'Numéro éteint' }).returning('id').executeTakeFirstOrThrow();
+      await handler.handle({ messageId: row.id });
+      expect(await message(row.id)).toMatchObject({ status: 'failed', wa_message_id: null });
+      expect(graph.sent.some((s) => s.body.text?.body === 'Numéro éteint')).toBe(false);
+    });
+
     it('retries a server error, and marks the message failed when the retries are over', async () => {
       const handler = app.get(SendMessageHandler);
       const failedHandler = app.get(SendMessageFailedHandler);

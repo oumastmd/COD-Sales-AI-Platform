@@ -64,6 +64,8 @@ describe('recording of inbound messages (simulator, local database)', () => {
     expect(customer).toMatchObject({ name: 'Rania', wa_id: rania.from });
     expect(conversation).toMatchObject({ mode: 'ai', unread_count: 1 });
     expect(conversation.last_customer_message_at).not.toBeNull();
+    const channel = await db.selectFrom('whatsapp_channels').select('id').where('phone_number_id', '=', phoneNumberId).executeTakeFirstOrThrow();
+    expect(conversation.channel_id).toBe(channel.id); // replies leave from the number she wrote to
     expect(messages).toMatchObject([{ kind: 'text', sender: 'customer', body: 'Salam, bch7al hadi ?', status: null }]);
     expect(messages[0]?.wa_message_id).toMatch(/^wamid\./);
     const event = await db.selectFrom('whatsapp_webhook_events').select('processed_at').where('id', '=', eventId).executeTakeFirstOrThrow();

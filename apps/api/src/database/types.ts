@@ -205,6 +205,10 @@ export interface Conversations {
    * Set while the AI is writing a reply on this conversation; a claim older than 5 minutes is ignored.
    */
   agent_turn_claimed_at: Timestamp | null;
+  /**
+   * The WhatsApp number the customer wrote to; replies are sent from it.
+   */
+  channel_id: string | null;
   cost_dh: Generated<Numeric>;
   created_at: Generated<Timestamp>;
   customer_id: string;

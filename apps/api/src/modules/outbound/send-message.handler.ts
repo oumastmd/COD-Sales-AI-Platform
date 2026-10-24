@@ -57,18 +57,15 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
       .selectFrom('messages')
       .innerJoin('conversations', (join) => join.onRef('conversations.id', '=', 'messages.conversation_id').onRef('conversations.shop_id', '=', 'messages.shop_id'))
       .innerJoin('customers', (join) => join.onRef('customers.id', '=', 'conversations.customer_id').onRef('customers.shop_id', '=', 'conversations.shop_id'))
-      .select(['messages.id', 'messages.shop_id', 'messages.kind', 'messages.body', 'messages.media_path', 'messages.is_template', 'messages.payload', 'messages.wa_message_id', 'messages.status', 'customers.wa_id'])
+      .select(['messages.id', 'messages.shop_id', 'messages.kind', 'messages.body', 'messages.media_path', 'messages.is_template', 'messages.payload', 'messages.wa_message_id', 'messages.status', 'customers.wa_id', 'conversations.channel_id'])
       .where('messages.id', '=', messageId)
       .where('messages.sender', 'in', ['seller', 'ai'])
       .executeTakeFirst();
     if (!message || message.wa_message_id || message.status === 'failed') return;
 
-    const channel = await this.database.db
-      .selectFrom('whatsapp_channels')
-      .select('phone_number_id')
-      .where('shop_id', '=', message.shop_id)
-      .where('active', '=', true)
-      .executeTakeFirst();
+    // The number the customer wrote to; a conversation without one (never reached by a webhook) uses the shop's active number.
+    const channels = this.database.db.selectFrom('whatsapp_channels').select('phone_number_id').where('shop_id', '=', message.shop_id).where('active', '=', true);
+    const channel = await (message.channel_id ? channels.where('id', '=', message.channel_id) : channels.orderBy('created_at')).executeTakeFirst();
     if (!channel || !message.wa_id) {
       await markFailed(this.database, messageId, 'no WhatsApp number to send from or to');
       return;

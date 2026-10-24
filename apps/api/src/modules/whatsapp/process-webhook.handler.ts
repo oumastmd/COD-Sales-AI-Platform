@@ -62,7 +62,7 @@ export class ProcessWebhookHandler implements JobHandler<{ eventId: string }>, O
               continue;
             }
             const profile = value.data.contacts?.find((contact) => contact.wa_id === message.data.from)?.profile?.name;
-            const recorded = await this.inbound.record(tx, event.shop_id, profile, message.data);
+            const recorded = await this.inbound.record(tx, event.shop_id, profile, message.data, value.data.metadata?.phone_number_id);
             if (recorded.created) touchedConversations.set(recorded.conversationId, event.shop_id);
             if (recorded.hasMedia && recorded.messageId) mediaMessages.push(recorded.messageId);
           }

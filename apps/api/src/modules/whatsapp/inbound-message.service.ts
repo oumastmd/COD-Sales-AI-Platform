@@ -24,9 +24,9 @@ export class InboundMessageService {
 
   constructor(private readonly events: EventsService) {}
 
-  async record(tx: Db, shopId: string, profileName: string | undefined, message: InboundMessage): Promise<RecordedMessage> {
+  async record(tx: Db, shopId: string, profileName: string | undefined, message: InboundMessage, phoneNumberId?: string): Promise<RecordedMessage> {
     const customerId = await this.customer(tx, shopId, message.from, profileName);
-    const conversationId = await this.conversation(tx, shopId, customerId);
+    const conversationId = await this.conversation(tx, shopId, customerId, phoneNumberId);
     const sentAt = new Date(Number(message.timestamp ?? Date.now() / 1000) * 1000);
 
     const row = await tx
@@ -93,18 +93,25 @@ export class InboundMessageService {
     return row.id;
   }
 
-  private async conversation(tx: Db, shopId: string, customerId: string): Promise<string> {
+  /** The conversation of the customer, tied to the number she wrote to (the replies leave from it). */
+  private async conversation(tx: Db, shopId: string, customerId: string, phoneNumberId: string | undefined): Promise<string> {
+    const channel = phoneNumberId
+      ? await tx.selectFrom('whatsapp_channels').select('id').where('shop_id', '=', shopId).where('phone_number_id', '=', phoneNumberId).executeTakeFirst()
+      : undefined;
     await tx
       .insertInto('conversations')
-      .values({ shop_id: shopId, customer_id: customerId })
+      .values({ shop_id: shopId, customer_id: customerId, channel_id: channel?.id ?? null })
       .onConflict((conflict) => conflict.columns(['shop_id', 'customer_id']).doNothing())
       .execute();
     const row = await tx
       .selectFrom('conversations')
-      .select('id')
+      .select(['id', 'channel_id'])
       .where('shop_id', '=', shopId)
       .where('customer_id', '=', customerId)
       .executeTakeFirstOrThrow();
+    if (channel && row.channel_id !== channel.id) {
+      await tx.updateTable('conversations').set({ channel_id: channel.id }).where('id', '=', row.id).execute();
+    }
     return row.id;
   }
 
