@@ -14,7 +14,7 @@ import { localClock } from './context/clock.js';
 import { AgentDeliveryService } from './agent-delivery.service.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { allowedAmounts } from './checks/amounts.js';
-import { preSendCheck, type CheckFailure } from './checks/pre-send-check.js';
+import { preSendCheck, type CheckFailure, type CheckRule } from './checks/pre-send-check.js';
 import { waitingMessage } from './checks/waiting-message.js';
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
@@ -59,6 +59,15 @@ const VOICE_WAIT_SECONDS = 90;
  * ONE reply for the whole burst. It does not send anything by itself: its reply is a draft that the pre-send check and the
  * sending step take over.
  */
+/** What the seller reads where a banned phrase would be, when the reply was refused for another reason. */
+const RULE_LABEL: Record<CheckRule, string> = {
+  banned_phrase: 'phrase interdite',
+  amount: 'montant incorrect',
+  script: 'écriture différente de la cliente',
+  language: 'langue différente de la cliente',
+  form: 'forme de la réponse',
+};
+
 @Injectable()
 export class SalesAgentService {
   private readonly logger = new Logger(SalesAgentService.name);
@@ -214,7 +223,7 @@ export class SalesAgentService {
       question: last.slice(0, 1000),
       questionFr: `La réponse de l'IA a été bloquée par le contrôle (${draft.check.failures.map((f) => f.detail).join(' ; ')}). À vous de répondre à la cliente.`,
       blockedDraft: draft.blockedText?.slice(0, 4000),
-      blockedPhrase: failure?.phrase ?? failure?.rule ?? 'contrôle',
+      blockedPhrase: failure?.phrase ?? (failure ? RULE_LABEL[failure.rule] : 'contrôle'),
     });
     await this.database.transaction((tx) =>
       this.events.record(tx, { shopId, type: 'AgentReplyBlocked', actor: 'sales_agent', subjectType: 'conversation', subjectId: conversationId, payload: { reason: 'check', rules: draft.check.failures.map((f) => f.rule) } }),
