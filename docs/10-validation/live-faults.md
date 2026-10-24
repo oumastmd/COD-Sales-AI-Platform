@@ -28,6 +28,14 @@
 | S2 | B | Messages vers `…676` en échec | Erreur Meta #131030 : numéro absent de la liste des destinataires du numéro de test | Numéro ajouté (24/10 vers 21 h). L'application devrait **afficher la raison** d'un échec d'envoi, pas seulement « échec » | Numéro réglé ; affichage de la raison à faire |
 | S3 | B | Le jeton Meta expire toutes les 24 h : les réponses cessent sans signal | Limite du numéro de test | Alerte visible dans l'application quand Meta répond 190 (jeton invalide) | À décider |
 
+### Application de la vendeuse
+
+| # | Gravité | Constat | Cause (journal de l'API) | Correctif prévu | État |
+|---|---|---|---|---|---|
+| U1 | A | Écran « Questions de l'IA », bouton **« Envoyer à la cliente »** : le message part, mais le bouton ne réagit pas (pas d'état appuyé ni de chargement), aucune notification (toast) d'information, et il **reste actif** : on clique plusieurs fois | 4 clics = 4 requêtes `POST /escalations/:id/answer` : 1 réponse 200 et 3 réponses 409 (« déjà répondu »). Le serveur a protégé la cliente (aucun doublon), l'application non | Au premier clic : désactiver le bouton, afficher un état de chargement, puis un toast « Réponse envoyée à la cliente » ou le message d'erreur. Traiter un 409 comme « déjà envoyée » sans erreur | À corriger |
+| U2 | A | La même requête **met 20 secondes** à répondre (13 à 17 s pour les clics suivants, qui attendent la première) | `responseTime` 20 394 ms pour la réponse 200 : la reformulation dans la langue de la cliente, l'envoi et l'apprentissage se font avant de répondre | Mesurer chaque étape ; répondre vite et faire le reste en tâche de fond (file), ou afficher une progression | À mesurer puis corriger |
+| U3 | B | **À contrôler sur tous les boutons d'action** : valider, annuler la validation, changer de statut, choisir un livreur, prendre ou rendre la main, marquer comme traité, envoyer un message. Même défaut probable | — | Un composant bouton commun : état de chargement, désactivation pendant l'appel, toast de succès ou d'erreur | À auditer |
+
 ### À ajouter pendant la séance
 
 | # | Gravité | Ce qui s'est passé | Attendu | État |
