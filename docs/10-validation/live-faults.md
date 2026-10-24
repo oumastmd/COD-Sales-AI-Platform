@@ -19,6 +19,7 @@
 | L7 | A | « Bouskoura diar izdihar » | Garde « Casablanca » dans le récapitulatif ; Bouskoura n'est pas dans le tableau des villes | Ville inconnue : poser une question à la vendeuse | À corriger |
 | L8 | C | « Salam » (client « Mohamed », a écrit « khouya ») | « Kif **dayra** » (féminin) | Ne pas supposer le genre | À corriger |
 | L9 | C | « Salam » juste après une commande | Ne se souvient pas de la commande #1001 | Rappeler la commande en cours | À corriger |
+| L10 | B | Question « كفاش مطلية بالذهب شحال من عيار » (arabe) ; la vendeuse répond en darija latine | La réponse part **telle quelle, en lettres latines** (« hadi 9ilada chabiha b deheb… ») à une cliente qui écrit en lettres arabes | La réponse est reformulée dans la langue **et l'écriture** de la cliente (ici lettres arabes). À vérifier si la reformulation a échoué ou a été sautée (voir U2) | À corriger |
 
 ### Envoi WhatsApp et serveur
 
@@ -35,6 +36,7 @@
 | U1 | A | Écran « Questions de l'IA », bouton **« Envoyer à la cliente »** : le message part, mais le bouton ne réagit pas (pas d'état appuyé ni de chargement), aucune notification (toast) d'information, et il **reste actif** : on clique plusieurs fois | 4 clics = 4 requêtes `POST /escalations/:id/answer` : 1 réponse 200 et 3 réponses 409 (« déjà répondu »). Le serveur a protégé la cliente (aucun doublon), l'application non | Au premier clic : désactiver le bouton, afficher un état de chargement, puis un toast « Réponse envoyée à la cliente » ou le message d'erreur. Traiter un 409 comme « déjà envoyée » sans erreur | À corriger |
 | U2 | A | La même requête **met 20 secondes** à répondre (13 à 17 s pour les clics suivants, qui attendent la première) | `responseTime` 20 394 ms pour la réponse 200 : la reformulation dans la langue de la cliente, l'envoi et l'apprentissage se font avant de répondre | Mesurer chaque étape ; répondre vite et faire le reste en tâche de fond (file), ou afficher une progression | À mesurer puis corriger |
 | U3 | B | **À contrôler sur tous les boutons d'action** : valider, annuler la validation, changer de statut, choisir un livreur, prendre ou rendre la main, marquer comme traité, envoyer un message. Même défaut probable | — | Un composant bouton commun : état de chargement, désactivation pendant l'appel, toast de succès ou d'erreur | À auditer |
+| U4 | A | Après avoir répondu à une question, **elle reste affichée** dans l'écran « Questions de l'IA » (et la commande liée, si elle existe, ne doit pas rester non plus dans les files « à traiter ») | En base la question est bien `answered` (`answered_at` 20:06:12) : le serveur a fini, l'application n'a pas retiré la carte ni mis à jour le badge | Dès la réponse du serveur (ou 409 « déjà répondu »), retirer la question de la pile, baisser le badge du menu, passer à la suivante ; vérifier que la mise à jour en temps réel couvre le changement de statut | À corriger |
 
 ### À ajouter pendant la séance
 
