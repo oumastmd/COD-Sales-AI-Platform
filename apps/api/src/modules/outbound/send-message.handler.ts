@@ -72,11 +72,11 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
     }
 
     try {
-      const template = (message.payload as { template?: { name: string; language: string } }).template;
+      const template = (message.payload as { template?: { name: string; language: string; params?: string[] } }).template;
       const phoneNumberId = channel.phone_number_id;
       let wamid: string;
       if (message.is_template && template) {
-        wamid = await this.graph.sendTemplate(phoneNumberId, message.wa_id, template.name, template.language);
+        wamid = await this.graph.sendTemplate(phoneNumberId, message.wa_id, template.name, template.language, template.params ? [{ type: 'body', parameters: template.params.map((text) => ({ type: 'text', text })) }] : undefined);
       } else if ((message.kind === 'image' || message.kind === 'video') && message.media_path) {
         const media = { link: await this.media.signedUrl(message.media_path) };
         wamid = message.kind === 'image' ? await this.graph.sendImage(phoneNumberId, message.wa_id, media, message.body ?? undefined) : await this.graph.sendVideo(phoneNumberId, message.wa_id, media, message.body ?? undefined);

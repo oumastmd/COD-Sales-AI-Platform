@@ -7,6 +7,7 @@ import { QueueService } from '../../queue/queue.service.js';
 import { EMBED_KNOWLEDGE_QUEUE } from '../knowledge/embed-knowledge.handler.js';
 import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { AnswerAdapterService } from './answer-adapter.service.js';
+import { RELAY_ANSWER_QUEUE } from './relay-answer.handler.js';
 
 export interface CityToAdd {
   name: string;
@@ -73,9 +74,12 @@ export class EscalationAnswerService {
     // What the customer receives: the AI's own wording when the seller picked one of its suggestions, otherwise a rewording.
     const suggestions = (escalation.suggestions ?? []) as { text: string; adapted: string }[];
     const suggested = suggestions.find((s) => s.text === command.text);
+    // A real customer gets the rewording in the background (a model call takes seconds, the seller must not wait on a button): the
+    // message is stored now with the seller's words, and sent once reworded. The sandbox reaches nobody and shows the rewording.
+    const later = !!conversation && !conversation.is_sandbox && !suggested;
     const adapted = conversation
       ? (suggested?.adapted ??
-        (await this.adapter.adapt({ shopId, conversationId: conversation.id, sandbox: conversation.is_sandbox }, command.text, escalation.question, conversation.language)))
+        (later ? command.text : await this.adapter.adapt({ shopId, conversationId: conversation.id, sandbox: conversation.is_sandbox }, command.text, escalation.question, conversation.language)))
       : null;
 
     const outcome = await this.database.transaction(async (tx) => {
@@ -100,6 +104,7 @@ export class EscalationAnswerService {
             body: adapted,
             relayed: true,
             original_body: command.text,
+            payload: JSON.stringify(later ? { relay_pending: true, question: escalation.question.slice(0, 1000) } : {}),
             why: ['Réponse de la vendeuse, reformulée dans la langue de la cliente'],
           })
           .returning('id')
@@ -159,7 +164,10 @@ export class EscalationAnswerService {
       return { messageId, learnedId, addedCity };
     });
 
-    if (outcome.messageId && conversation && !conversation.is_sandbox) await this.jobs.enqueue(SEND_MESSAGE_QUEUE, { messageId: outcome.messageId });
+    if (outcome.messageId && conversation && !conversation.is_sandbox) {
+      if (later) await this.jobs.enqueue(RELAY_ANSWER_QUEUE, { messageId: outcome.messageId }, { singletonKey: outcome.messageId });
+      else await this.jobs.enqueue(SEND_MESSAGE_QUEUE, { messageId: outcome.messageId });
+    }
     if (outcome.learnedId) await this.jobs.enqueue(EMBED_KNOWLEDGE_QUEUE);
     await this.events.requestDelivery();
     return outcome;

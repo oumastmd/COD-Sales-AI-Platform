@@ -1,16 +1,16 @@
 import { sql } from 'kysely';
-import { ConflictException, Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
+import { ConflictException, Injectable, Logger, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DatabaseService, type Db } from '../../database/database.service.js';
 import type { Metal, OrderStatus } from '../../database/types.js';
 import { EventsService } from '../../events/events.service.js';
 import { QueueService } from '../../queue/queue.service.js';
 import { CatalogService } from '../catalog/catalog.service.js';
-import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
+import { CUSTOMER_SERVICE_WINDOW_MS, SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
+import { NOTICE_TEMPLATES, noticeTemplateParams, noticeText, type NoticeKind } from './order-notices.js';
 import { OrdersService, type OrderCommand, type OrderSummary } from './orders.service.js';
 
 /** The seller has this long to take a validation back (the app shows 5 seconds; the rest absorbs the network). */
 const UNDO_WINDOW_MS = 60_000;
-export const CONFIRMATION_TEMPLATE = { name: 'order_confirmation', language: 'fr' } as const;
 
 /** The first active courier serving the city, else the last active one (the same rule as the demo). */
 export function courierFor(couriers: { id: string; served_cities: string[] }[], cityName: string | null): string | null {
@@ -42,6 +42,8 @@ export interface ManualOrderInput {
  */
 @Injectable()
 export class OrderActionsService {
+  private readonly logger = new Logger(OrderActionsService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly orders: OrdersService,
@@ -73,25 +75,7 @@ export class OrderActionsService {
         .where('customer_id', '=', current.customer_id)
         .where('is_sandbox', '=', false)
         .executeTakeFirst();
-      let messageId: string | null = null;
-      if (conversation) {
-        const text = `Commande #${current.number} confirmée. Total : ${Number(current.total_dh)} DH. Le livreur vous appellera avant de passer. Merci !`;
-        const message = await tx
-          .insertInto('messages')
-          .values({
-            shop_id: command.shopId,
-            conversation_id: conversation.id,
-            kind: 'text',
-            sender: 'ai',
-            body: text,
-            is_template: true,
-            payload: JSON.stringify({ template: CONFIRMATION_TEMPLATE, order_number: current.number }),
-            why: ['Modèle WhatsApp « confirmation » approuvé par Meta', 'Envoyé juste après votre validation'],
-          })
-          .returning('id')
-          .executeTakeFirstOrThrow();
-        messageId = message.id;
-      }
+      const messageId = conversation ? await this.noticeIn(tx, command.shopId, current.id, 'confirmed') : null;
       await tx
         .insertInto('activity_events')
         .values({ shop_id: command.shopId, kind: 'seller_validated', customer_id: current.customer_id, order_id: current.id })
@@ -126,8 +110,7 @@ export class OrderActionsService {
         .selectFrom('messages')
         .select(['id', 'wa_message_id'])
         .where('shop_id', '=', command.shopId)
-        .where('is_template', '=', true)
-        .where(sql<boolean>`payload ->> 'order_number' = ${String(order.number)}`)
+        .where(sql<boolean>`payload ->> 'order_number' = ${String(order.number)} and coalesce(payload ->> 'notice', 'confirmed') = 'confirmed' and sender = 'ai'`)
         .orderBy('created_at', 'desc')
         .executeTakeFirst();
       let confirmationSent = false;
@@ -146,10 +129,84 @@ export class OrderActionsService {
   }
 
   /**
+   * The message the shop writes to the customer when her order moves (confirmed, shipped), in the language and script she writes
+   * in. Inside the 24-hour window it is a plain text; outside, only an approved WhatsApp template may be sent (with the order
+   * filled in). Returns the id of the stored message, or null when there is nothing to send (no conversation, already sent).
+   */
+  private async noticeIn(tx: Db, shopId: string, orderId: string, kind: NoticeKind, now = new Date()): Promise<string | null> {
+    const order = await tx
+      .selectFrom('orders')
+      .leftJoin('couriers', (join) => join.onRef('couriers.id', '=', 'orders.courier_id').onRef('couriers.shop_id', '=', 'orders.shop_id'))
+      .select(['orders.number', 'orders.total_dh', 'orders.customer_id', 'couriers.name as courier_name'])
+      .where('orders.id', '=', orderId)
+      .where('orders.shop_id', '=', shopId)
+      .executeTakeFirst();
+    if (!order) return null;
+    const conversation = await tx
+      .selectFrom('conversations')
+      .select(['id', 'language', 'last_customer_message_at'])
+      .where('shop_id', '=', shopId)
+      .where('customer_id', '=', order.customer_id)
+      .where('is_sandbox', '=', false)
+      .executeTakeFirst();
+    if (!conversation) return null;
+    const already = await tx
+      .selectFrom('messages')
+      .select('id')
+      .where('shop_id', '=', shopId)
+      .where('conversation_id', '=', conversation.id)
+      .where(sql<boolean>`payload ->> 'order_number' = ${String(order.number)} and payload ->> 'notice' = ${kind}`)
+      .executeTakeFirst();
+    if (already) return null;
+
+    const notice = { number: order.number, totalDh: Number(order.total_dh), courierName: order.courier_name };
+    const open = conversation.last_customer_message_at !== null && now.getTime() - conversation.last_customer_message_at.getTime() < CUSTOMER_SERVICE_WINDOW_MS;
+    const template = { ...NOTICE_TEMPLATES[kind], params: noticeTemplateParams(kind, notice) };
+    const message = await tx
+      .insertInto('messages')
+      .values({
+        shop_id: shopId,
+        conversation_id: conversation.id,
+        kind: 'text',
+        sender: 'ai',
+        // In the window the customer reads this very text; outside, the seller reads it while Meta sends the French template.
+        body: noticeText(kind, open ? conversation.language : 'french', notice),
+        is_template: !open,
+        payload: JSON.stringify({ notice: kind, order_number: order.number, ...(open ? {} : { template }) }),
+        why: open
+          ? [kind === 'confirmed' ? 'Confirmation envoyée juste après votre validation' : 'Prévenue que sa commande est expédiée', 'Dans sa langue et son écriture']
+          : [`Fenêtre de 24 h fermée : modèle WhatsApp « ${template.name} » approuvé par Meta`, 'Envoyé juste après votre action'],
+      })
+      .returning('id')
+      .executeTakeFirstOrThrow();
+    return message.id;
+  }
+
+  /**
    * A change of status by the seller. Leaving for preparation or shipping without a courier gives the order the one that serves
    * its city, first, and writes that in its history.
    */
   async changeStatus(command: OrderCommand & { to: OrderStatus; note?: string }): Promise<OrderSummary> {
+    const summary = await this.moveWithCourier(command);
+    // The customer is told once, when her order leaves; a failure to tell her never undoes the seller's change.
+    if (command.to === 'shipped') await this.tell(command.shopId, summary.id, 'shipped');
+    return summary;
+  }
+
+  /** Writes the notice in its own transaction and queues it. Never throws: the order has already moved. */
+  private async tell(shopId: string, orderId: string, kind: NoticeKind): Promise<void> {
+    try {
+      const messageId = await this.database.transaction((tx) => this.noticeIn(tx, shopId, orderId, kind));
+      if (messageId) {
+        await this.jobs.enqueue(SEND_MESSAGE_QUEUE, { messageId });
+        await this.events.requestDelivery();
+      }
+    } catch (error) {
+      this.logger.warn({ orderId, kind, err: error }, 'the notice could not be written');
+    }
+  }
+
+  private async moveWithCourier(command: OrderCommand & { to: OrderStatus; note?: string }): Promise<OrderSummary> {
     const needsCourier = command.to === 'preparing' || command.to === 'shipped';
     if (needsCourier) {
       const order = await this.database.db.selectFrom('orders').select(['courier_id', 'city_name', 'version']).where('id', '=', command.orderId).where('shop_id', '=', command.shopId).executeTakeFirst();

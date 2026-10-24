@@ -1,10 +1,12 @@
 import { Test } from '@nestjs/testing';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { createClient } from '@supabase/supabase-js';
+import { sql } from 'kysely';
 import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from '../src/app.module.js';
 import { DatabaseService } from '../src/database/database.service.js';
+import { RelayAnswerHandler } from '../src/modules/escalations/relay-answer.handler.js';
 import { AiProvider } from '../src/modules/ai/ai-provider.js';
 import { useTestEnv } from './support/env.js';
 import { createShop } from './support/fixtures.js';
@@ -63,7 +65,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
   const call = (url: string, token: string | null, payload?: unknown) =>
     app.inject({ method: 'POST', url, headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), 'content-type': 'application/json' }, payload: JSON.stringify(payload ?? {}) });
 
-  async function conversation(values: Partial<{ mode: 'ai' | 'waiting' | 'to_handle' | 'seller'; unread_count: number; language: 'darija_latin' | 'french' }> = {}) {
+  async function conversation(values: Partial<{ mode: 'ai' | 'waiting' | 'to_handle' | 'seller'; unread_count: number; language: 'darija_latin' | 'darija_arabic' | 'french' }> = {}) {
     const customer = await db.insertInto('customers').values({ shop_id: shop.shopId, name: 'Rania Test', wa_id: `2126${Math.floor(10000000 + Math.random() * 89999999)}` }).returning('id').executeTakeFirstOrThrow();
     const row = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: customer.id, ...values }).returning('id').executeTakeFirstOrThrow();
     return { id: row.id, customerId: customer.id };
@@ -96,20 +98,43 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
   });
 
   describe('answer a question', () => {
-    it('rewords the answer for the customer, sends it, remembers it for all, and gives the conversation back to the AI', async () => {
+    it('answers at once, then rewords the answer for the customer in the background, remembers it for all, and gives the conversation back to the AI', async () => {
+      fake.calls = [];
       const c = await conversation({ mode: 'waiting', language: 'darija_latin' });
       const q = await question(c.id);
-      fake.replies.push({ text: 'Iyeh, kanwsslou nhar l7ed.', usage: { input: 80, output: 10 } });
       const response = await call(`/escalations/${q.id}/answer`, tokens.agent, { text: 'Oui, nous livrons le dimanche.', scope: 'general' });
       expect(response.statusCode).toBe(200);
       const outcome = response.json() as { messageId: string; learnedId: string };
-      const message = await db.selectFrom('messages').selectAll().where('id', '=', outcome.messageId).executeTakeFirstOrThrow();
-      expect(message).toMatchObject({ sender: 'ai', body: 'Iyeh, kanwsslou nhar l7ed.', relayed: true, original_body: 'Oui, nous livrons le dimanche.' });
+      // The seller got her answer without waiting for the model: the message holds her words, waiting to be reworded and sent.
+      const pending = await db.selectFrom('messages').selectAll().where('id', '=', outcome.messageId).executeTakeFirstOrThrow();
+      expect(pending).toMatchObject({ sender: 'ai', body: 'Oui, nous livrons le dimanche.', relayed: true, original_body: 'Oui, nous livrons le dimanche.' });
+      expect(pending.payload).toMatchObject({ relay_pending: true });
+      expect(fake.calls).toHaveLength(0);
       expect(await db.selectFrom('escalations').select(['status', 'answer_text', 'answer_scope']).where('id', '=', q.id).executeTakeFirstOrThrow()).toEqual({ status: 'answered', answer_text: 'Oui, nous livrons le dimanche.', answer_scope: 'general' });
       expect(await db.selectFrom('knowledge_entries').select(['question', 'answer', 'active']).where('id', '=', outcome.learnedId).executeTakeFirstOrThrow()).toEqual({ question: 'Livrez-vous le dimanche ?', answer: 'Oui, nous livrons le dimanche.', active: true });
       expect((await db.selectFrom('conversations').select('mode').where('id', '=', c.id).executeTakeFirstOrThrow()).mode).toBe('ai');
       expect(await db.selectFrom('activity_events').select(['kind', 'remembered']).where('escalation_id', '=', q.id).executeTakeFirstOrThrow()).toEqual({ kind: 'seller_answered', remembered: true });
+
+      // The background job: reworded in her language, then sent, once.
+      fake.replies.push({ text: 'Iyeh, kanwsslou nhar l7ed.', usage: { input: 80, output: 10 } });
+      await app.get(RelayAnswerHandler).handle({ messageId: outcome.messageId });
+      const sent = await db.selectFrom('messages').select(['body', 'payload']).where('id', '=', outcome.messageId).executeTakeFirstOrThrow();
+      expect(sent.body).toBe('Iyeh, kanwsslou nhar l7ed.');
+      expect(sent.payload).not.toHaveProperty('relay_pending');
       expect(await db.selectFrom('ai_runs').select('purpose').where('conversation_id', '=', c.id).executeTakeFirstOrThrow()).toEqual({ purpose: 'translation' });
+      await app.get(RelayAnswerHandler).handle({ messageId: outcome.messageId });
+      expect(fake.calls).toHaveLength(1);
+    });
+
+    it('asks again, once, when the rewording is in the wrong script (Latin letters to a customer who writes in Arabic letters)', async () => {
+      fake.calls = [];
+      const c = await conversation({ mode: 'waiting', language: 'darija_arabic' });
+      const q = await question(c.id);
+      const { messageId } = (await call(`/escalations/${q.id}/answer`, tokens.owner, { text: 'hadi 9ilada chabiha b deheb', scope: 'particular' })).json() as { messageId: string };
+      fake.replies.push({ text: 'hadi 9ilada chabiha b deheb', usage: { input: 80, output: 10 } }, { text: 'هاد القلادة شبيهة بالذهب', usage: { input: 80, output: 10 } });
+      await app.get(RelayAnswerHandler).handle({ messageId });
+      expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('هاد القلادة شبيهة بالذهب');
+      expect(fake.calls).toHaveLength(2);
     });
 
     it('uses the AI\'s own wording when the seller picks one of its suggestions (no model call)', async () => {
@@ -127,6 +152,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       const q = await question(c.id);
       // The fake model has no reply left: the call fails.
       const { messageId } = (await call(`/escalations/${q.id}/answer`, tokens.owner, { text: 'Oui.', scope: 'particular' })).json() as { messageId: string };
+      await app.get(RelayAnswerHandler).handle({ messageId });
       expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('Oui.');
     });
 
@@ -215,6 +241,42 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       await db.updateTable('messages').set({ wa_message_id: `wamid.${randomUUID()}`, status: 'sent' }).where('id', '=', confirmationMessageId).execute();
       const undone = await call(`/orders/${id}/undo-validation`, tokens.owner);
       expect(undone.json()).toMatchObject({ status: 'to_validate', confirmationSent: true });
+      await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
+    });
+
+    it('writes the confirmation as a plain text, in her language and script, while the 24-hour window is open', async () => {
+      const id = await toValidateOrder(1);
+      const c = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: shop.customerId, language: 'darija_latin', last_customer_message_at: new Date() }).returning('id').executeTakeFirst();
+      const { confirmationMessageId } = (await call(`/orders/${id}/validate`, tokens.owner)).json() as { confirmationMessageId: string };
+      const message = await db.selectFrom('messages').select(['body', 'is_template', 'payload']).where('id', '=', confirmationMessageId).executeTakeFirstOrThrow();
+      expect(message.is_template).toBe(false);
+      expect(message.body).toMatch(/^Tlabek #\d+ t2ekked/);
+      expect(message.payload).toMatchObject({ notice: 'confirmed' });
+      expect(message.payload).not.toHaveProperty('template');
+      await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
+    });
+
+    it('sends the template, with the order filled in, when the window is closed', async () => {
+      const id = await toValidateOrder(1);
+      const c = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: shop.customerId, language: 'darija_latin', last_customer_message_at: new Date(Date.now() - 30 * 3600_000) }).returning('id').executeTakeFirst();
+      const { confirmationMessageId } = (await call(`/orders/${id}/validate`, tokens.owner)).json() as { confirmationMessageId: string };
+      const message = await db.selectFrom('messages').select(['body', 'is_template', 'payload']).where('id', '=', confirmationMessageId).executeTakeFirstOrThrow();
+      expect(message.is_template).toBe(true);
+      expect(message.body).toContain('confirmée');
+      expect(message.payload).toMatchObject({ notice: 'confirmed', template: { name: 'order_confirmation', language: 'fr', params: [expect.any(String), expect.any(String)] } });
+      await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
+    });
+
+    it('tells the customer once when her order is shipped, with the courier', async () => {
+      const id = await shop.order('confirmed');
+      const c = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: shop.customerId, language: 'french', last_customer_message_at: new Date() }).returning('id').executeTakeFirst();
+      expect((await call(`/orders/${id}/status`, tokens.owner, { to: 'preparing' })).statusCode).toBe(200);
+      expect(await db.selectFrom('messages').select('id').where('conversation_id', '=', c!.id).where(sql<boolean>`payload ->> 'notice' = 'shipped'`).execute()).toHaveLength(0);
+      expect((await call(`/orders/${id}/status`, tokens.owner, { to: 'shipped' })).statusCode).toBe(200);
+      const notices = await db.selectFrom('messages').select(['body', 'sender']).where('conversation_id', '=', c!.id).where(sql<boolean>`payload ->> 'notice' = 'shipped'`).execute();
+      expect(notices).toHaveLength(1);
+      expect(notices[0]).toMatchObject({ sender: 'ai' });
+      expect(notices[0]?.body).toContain('expédiée');
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
     });
 
