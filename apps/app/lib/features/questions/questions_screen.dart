@@ -129,6 +129,7 @@ class _SendButton extends ConsumerWidget {
       icon: CodIcons.send,
       mirrorIcon: true,
       size: CodButtonSize.large,
+      loading: ref.watch(sendingAnswerProvider),
       onPressed: () => sendAnswer(context, ref, question),
     );
   }

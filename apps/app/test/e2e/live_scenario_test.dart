@@ -176,13 +176,13 @@ void main() {
       await orders.validate(order.id);
       await until('the order « Confirmée » everywhere', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.confirmed);
       expect(await stock(), stockAtStart - 1, reason: 'the stock goes down when the order is validated');
-      await until('the confirmation in the conversation', () => thread(conversationId).any((m) => m is TextMessage && m.template && m.text.contains('confirmée')));
+      await until('the confirmation in the conversation (a plain text: her 24-hour window is open)', () => thread(conversationId).any((m) => m is TextMessage && !m.template && m.text.contains('confirmée')));
       await orders.undoValidation(order.id);
       await until('the order back to « À valider »', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.toValidate);
       expect(await stock(), stockAtStart, reason: 'taking the validation back gives the stock back');
       await orders.validate(order.id);
       await until('the order « Confirmée » again', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.confirmed);
-      await until('the confirmation template to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['type'] == 'template'));
+      await until('the confirmation (plain text, inside her 24-hour window) to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['type'] == 'text' && ('${b['text']?['body']}').contains('confirmée')));
       await expectLater(orders.validate(99999), throwsA(isA<ApiException>()), reason: 'an unknown order is refused before it reaches the API');
 
       // -- 4. The AI does not know: the seller answers, and the answer is kept for everyone ---------------------------

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'send_failure.dart';
 import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
@@ -136,6 +137,7 @@ class _MessageView extends ConsumerWidget {
         template: text?.template ?? false,
         time: clockOrDay(l, m.at, now),
         status: m.sender == MessageSender.ai || m.sender == MessageSender.seller ? status : null,
+        failure: m is TextMessage && m.status == DeliveryStatus.failed ? sendFailureReason(l, m.sendError) : null,
       ),
       below: reasons.isEmpty
           ? null
@@ -242,12 +244,15 @@ class _PhotoBody extends StatelessWidget {
 
 /// Delivery line under a bubble: free window, template, time and ticks.
 class _Meta extends StatelessWidget {
-  const _Meta({required this.free, required this.template, required this.time, required this.status});
+  const _Meta({required this.free, required this.template, required this.time, required this.status, this.failure});
 
   final bool free;
   final bool template;
   final String time;
   final DeliveryStatus? status;
+
+  /// Why the message did not leave, when it failed.
+  final String? failure;
 
   @override
   Widget build(BuildContext context) {
@@ -283,6 +288,7 @@ class _Meta extends StatelessWidget {
             DeliveryStatus.sent => l.deliverySent,
           }, style: style),
         ],
+        if (failure != null) Text(failure!, style: style.copyWith(color: c.danger)),
       ],
     );
   }

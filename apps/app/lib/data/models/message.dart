@@ -31,9 +31,13 @@ class TextMessage extends Message {
     this.relayed = false,
     this.original,
     this.template = false,
+    this.sendError,
   });
 
   final String text;
+
+  /// Why WhatsApp refused the message (stored by the server when it is `failed`).
+  final String? sendError;
 
   /// French translation of a darija or Arabic message.
   final String? translation;

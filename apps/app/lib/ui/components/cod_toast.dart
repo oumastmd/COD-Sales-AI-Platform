@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/app_state.dart';
+import '../../data/providers.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import 'cod_icon.dart';
+import 'cod_progress_bar.dart';
 import 'cod_pressable.dart';
 
 @immutable
@@ -71,6 +73,8 @@ class CodToastHost extends ConsumerWidget {
     return Stack(
       children: [
         child,
+        // Waiting for the server: a bar along the top, so a slow action never looks like a button that does nothing.
+        PositionedDirectional(start: 0, end: 0, top: 0, child: CodProgressBar(pending: ref.watch(apiPendingProvider))),
         PositionedDirectional(
           start: desktop ? null : CodSpace.space4,
           end: desktop ? CodSpace.space8 : CodSpace.space4,

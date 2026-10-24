@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -46,6 +47,9 @@ final apiClientProvider = Provider<ApiClient>((ref) {
   ref.onDispose(client.close);
   return client;
 });
+
+/// How many requests are on their way to the API (always 0 in the demo): drives the progress bar along the top.
+final apiPendingProvider = Provider<ValueListenable<int>>((ref) => ref.watch(appConfigProvider).isLive ? ref.watch(apiClientProvider).pending : ValueNotifier<int>(0));
 
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => ref.watch(appConfigProvider).isLive ? SupabaseAuthRepository(Supabase.instance.client) : MockAuthRepository(),

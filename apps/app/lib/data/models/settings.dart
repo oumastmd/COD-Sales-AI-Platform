@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 enum AiTone { mirror, warm, sober }
 
 /// « Réglages de l’IA » and the global pause.
@@ -17,6 +19,8 @@ class AiSettings {
     this.notifyEveningRecap = false,
     this.monthlyBudget = 1500,
     this.budgetAlertPercent = 80,
+    this.negotiationMaxPercent = 10,
+    this.freeDeliveryFromDh,
     this.paused = false,
   });
 
@@ -43,6 +47,13 @@ class AiSettings {
   final int monthlyBudget;
   final int budgetAlertPercent;
 
+  /// How far the AI may haggle: the most it takes off the goods, in percent (0 = the price is firm). It resists first, then gives by
+  /// steps up to this limit; beyond it, it asks the seller.
+  final int negotiationMaxPercent;
+
+  /// Delivery is free from this basket, in dirhams (null = never).
+  final int? freeDeliveryFromDh;
+
   /// Global pause: the AI sends nothing.
   final bool paused;
 
@@ -61,6 +72,8 @@ class AiSettings {
     bool? notifyEveningRecap,
     int? monthlyBudget,
     int? budgetAlertPercent,
+    int? negotiationMaxPercent,
+    ValueGetter<int?>? freeDeliveryFromDh,
     bool? paused,
   }) => AiSettings(
     shopName: shopName ?? this.shopName,
@@ -77,6 +90,8 @@ class AiSettings {
     notifyEveningRecap: notifyEveningRecap ?? this.notifyEveningRecap,
     monthlyBudget: monthlyBudget ?? this.monthlyBudget,
     budgetAlertPercent: budgetAlertPercent ?? this.budgetAlertPercent,
+    negotiationMaxPercent: negotiationMaxPercent ?? this.negotiationMaxPercent,
+    freeDeliveryFromDh: freeDeliveryFromDh == null ? this.freeDeliveryFromDh : freeDeliveryFromDh(),
     paused: paused ?? this.paused,
   );
 }

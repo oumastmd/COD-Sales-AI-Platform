@@ -85,6 +85,30 @@ void main() {
     expect((await settingsOf(tester, container)).notifyBudget, isFalse);
   });
 
+  testWidgets('negotiation: how far the AI may haggle, and the basket from which delivery is free', (tester) async {
+    final container = await pumpCodApp(tester);
+    await goTo(tester, container, '/reglages');
+    expect(find.text('Négociation'), findsOneWidget);
+    expect(find.text('Remise maximale que l’IA peut accorder'), findsOneWidget);
+    expect((await settingsOf(tester, container)).negotiationMaxPercent, 10);
+    expect((await settingsOf(tester, container)).freeDeliveryFromDh, isNull);
+
+    await tapVisible(tester, find.text('Aucune'));
+    expect((await settingsOf(tester, container)).negotiationMaxPercent, 0);
+    await tapVisible(tester, find.text(fr('15 %')));
+    expect((await settingsOf(tester, container)).negotiationMaxPercent, 15);
+
+    await tester.ensureVisible(find.text('Livraison offerte dès'));
+    await tester.enterText(find.byType(TextField).last, '350');
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect((await settingsOf(tester, container)).freeDeliveryFromDh, 350);
+    await tester.enterText(find.byType(TextField).last, '');
+    await tester.pump(const Duration(seconds: 1));
+    await settle(tester);
+    expect((await settingsOf(tester, container)).freeDeliveryFromDh, isNull);
+  });
+
   testWidgets('the quiet hours are picked from a list of hours', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/reglages');

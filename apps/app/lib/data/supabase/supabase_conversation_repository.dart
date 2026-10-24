@@ -32,6 +32,7 @@ Message messageFromRow(Row row) {
         relayed: row['relayed'] as bool,
         original: row['original_body'] as String?,
         template: row['is_template'] as bool,
+        sendError: payload['send_error'] as String?,
       );
     case 'voice':
       return VoiceMessage(

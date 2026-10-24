@@ -1290,6 +1290,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deliveryFailed => 'Échec';
 
   @override
+  String get sendFailNotAllowed =>
+      'Ce numéro n’est pas dans la liste des destinataires autorisés du numéro de test Meta.';
+
+  @override
+  String get sendFailToken =>
+      'Le jeton d’accès WhatsApp a expiré : il faut le renouveler chez Meta.';
+
+  @override
+  String get sendFailTemplate =>
+      'Le modèle de message n’existe pas encore chez Meta (ou n’est pas approuvé).';
+
+  @override
+  String get sendFailWindow =>
+      'Plus de 24 h depuis son dernier message : seul un modèle approuvé peut lui être envoyé.';
+
+  @override
+  String get sendFailNoNumber =>
+      'Aucun numéro WhatsApp actif pour envoyer ce message.';
+
+  @override
+  String get sendFailOther => 'WhatsApp a refusé ce message.';
+
+  @override
   String get deliverySent => 'Envoyé';
 
   @override
@@ -1469,6 +1492,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get questionSentParticular => 'Réponse envoyée à la cliente.';
+
+  @override
+  String get questionAlreadyAnswered =>
+      'Cette question a déjà reçu une réponse.';
 
   @override
   String questionCityAdded(String city) {
@@ -2294,6 +2321,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsBudgetAlertSub =>
       'Vous êtes prévenue quand le mois atteint ce pourcentage du budget.';
+
+  @override
+  String get settingsSectionNegotiation => 'Négociation';
+
+  @override
+  String get settingsNegotiationMax => 'Remise maximale que l’IA peut accorder';
+
+  @override
+  String get settingsNegotiationMaxSub =>
+      'L’IA marchande comme une vraie vendeuse : elle résiste d’abord, puis lâche par paliers jusqu’à cette limite. Au-delà, elle vous pose la question. « Aucune » : prix ferme.';
+
+  @override
+  String get settingsNegotiationNone => 'Aucune';
+
+  @override
+  String get settingsFreeDelivery => 'Livraison offerte dès';
+
+  @override
+  String get settingsFreeDeliveryHint =>
+      'Montant d’achat à partir duquel la livraison est offerte. Laissez vide pour ne jamais l’offrir.';
 
   @override
   String get settingsSectionPush => 'Notifications push';

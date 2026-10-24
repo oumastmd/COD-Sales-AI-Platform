@@ -2306,6 +2306,42 @@ abstract class AppLocalizations {
   /// **'Échec'**
   String get deliveryFailed;
 
+  /// No description provided for @sendFailNotAllowed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce numéro n’est pas dans la liste des destinataires autorisés du numéro de test Meta.'**
+  String get sendFailNotAllowed;
+
+  /// No description provided for @sendFailToken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le jeton d’accès WhatsApp a expiré : il faut le renouveler chez Meta.'**
+  String get sendFailToken;
+
+  /// No description provided for @sendFailTemplate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le modèle de message n’existe pas encore chez Meta (ou n’est pas approuvé).'**
+  String get sendFailTemplate;
+
+  /// No description provided for @sendFailWindow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de 24 h depuis son dernier message : seul un modèle approuvé peut lui être envoyé.'**
+  String get sendFailWindow;
+
+  /// No description provided for @sendFailNoNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun numéro WhatsApp actif pour envoyer ce message.'**
+  String get sendFailNoNumber;
+
+  /// No description provided for @sendFailOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'WhatsApp a refusé ce message.'**
+  String get sendFailOther;
+
   /// No description provided for @deliverySent.
   ///
   /// In fr, this message translates to:
@@ -2611,6 +2647,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Réponse envoyée à la cliente.'**
   String get questionSentParticular;
+
+  /// No description provided for @questionAlreadyAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette question a déjà reçu une réponse.'**
+  String get questionAlreadyAnswered;
 
   /// No description provided for @questionCityAdded.
   ///
@@ -3907,6 +3949,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous êtes prévenue quand le mois atteint ce pourcentage du budget.'**
   String get settingsBudgetAlertSub;
+
+  /// No description provided for @settingsSectionNegotiation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Négociation'**
+  String get settingsSectionNegotiation;
+
+  /// No description provided for @settingsNegotiationMax.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise maximale que l’IA peut accorder'**
+  String get settingsNegotiationMax;
+
+  /// No description provided for @settingsNegotiationMaxSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA marchande comme une vraie vendeuse : elle résiste d’abord, puis lâche par paliers jusqu’à cette limite. Au-delà, elle vous pose la question. « Aucune » : prix ferme.'**
+  String get settingsNegotiationMaxSub;
+
+  /// No description provided for @settingsNegotiationNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get settingsNegotiationNone;
+
+  /// No description provided for @settingsFreeDelivery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison offerte dès'**
+  String get settingsFreeDelivery;
+
+  /// No description provided for @settingsFreeDeliveryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant d’achat à partir duquel la livraison est offerte. Laissez vide pour ne jamais l’offrir.'**
+  String get settingsFreeDeliveryHint;
 
   /// No description provided for @settingsSectionPush.
   ///

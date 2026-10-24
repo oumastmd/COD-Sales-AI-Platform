@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cod_sales_app/app/config.dart';
@@ -82,5 +83,39 @@ void main() {
     final config = AppConfig.fromEnvironment();
     expect(config.dataSource, DataSource.demo);
     expect(config.apiUrl, startsWith('http://127.0.0.1'));
+  });
+
+  test('sends the same POST once while it is on its way (a double tap on a slow button), and counts what is pending', () async {
+    var requests = 0;
+    final release = Completer<void>();
+    final api = _client((request) async {
+      requests++;
+      await release.future;
+      return http.Response(jsonEncode({'ok': true}), 200);
+    });
+    expect(api.pending.value, 0);
+    final first = api.post('/escalations/e1/answer', body: {'text': 'Oui'});
+    final second = api.post('/escalations/e1/answer', body: {'text': 'Oui'});
+    final third = api.post('/escalations/e1/answer', body: {'text': 'Oui'});
+    await Future<void>.delayed(Duration.zero);
+    expect(api.pending.value, 1);
+    release.complete();
+    expect(await Future.wait([first, second, third]), [
+      {'ok': true},
+      {'ok': true},
+      {'ok': true},
+    ]);
+    expect(requests, 1);
+    expect(api.pending.value, 0);
+    // Once finished, the same action may be sent again; another body is another request.
+    await api.post('/escalations/e1/answer', body: {'text': 'Oui'});
+    await api.post('/escalations/e1/answer', body: {'text': 'Non'});
+    expect(requests, 3);
+  });
+
+  test('the counter goes back to zero when a request fails', () async {
+    final api = _client((request) async => http.Response('{}', 500));
+    await expectLater(api.post('/x'), throwsA(isA<ApiException>()));
+    expect(api.pending.value, 0);
   });
 }

@@ -25,6 +25,8 @@ AiSettings settingsFromRows(String shopName, Row row) => AiSettings(
   notifyEveningRecap: row['notify_evening_recap'] as bool,
   monthlyBudget: asInt(row['monthly_budget_dh']),
   budgetAlertPercent: row['budget_alert_percent'] as int,
+  negotiationMaxPercent: row['negotiation_max_percent'] as int,
+  freeDeliveryFromDh: row['free_delivery_from_dh'] == null ? null : asInt(row['free_delivery_from_dh']),
   paused: row['ai_paused'] as bool,
 );
 
@@ -59,6 +61,8 @@ class SupabaseSettingsRepository implements SettingsRepository {
       'notify_evening_recap': settings.notifyEveningRecap,
       'monthly_budget_dh': settings.monthlyBudget,
       'budget_alert_percent': settings.budgetAlertPercent,
+      'negotiation_max_percent': settings.negotiationMaxPercent,
+      'free_delivery_from_dh': settings.freeDeliveryFromDh,
     }).eq('shop_id', _scope.shopId);
   }
 

@@ -35,6 +35,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final _shop = TextEditingController();
   final _budget = TextEditingController();
+  final _freeDelivery = TextEditingController();
   bool _loaded = false;
 
   @override
@@ -42,6 +43,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _flush();
     _shop.dispose();
     _budget.dispose();
+    _freeDelivery.dispose();
     super.dispose();
   }
 
@@ -79,6 +81,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (!_loaded) {
       _shop.text = settings.shopName;
       _budget.text = '${settings.monthlyBudget}';
+      _freeDelivery.text = settings.freeDeliveryFromDh == null ? '' : '${settings.freeDeliveryFromDh}';
       _loaded = true;
     }
     final paused = settings.paused;
@@ -193,6 +196,37 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onChanged: (percent) => _save((s) => s.copyWith(budgetAlertPercent: percent)),
               segments: [for (final percent in const [50, 70, 80, 90]) CodSegment(value: percent, label: '$percent\u00a0%')],
             ),
+          ),
+        ],
+      ),
+      CodSectionHeader(title: l.settingsSectionNegotiation),
+      _Card(
+        children: [
+          _Field(
+            label: l.settingsNegotiationMax,
+            hint: l.settingsNegotiationMaxSub,
+            child: CodSegmented<int>(
+              selected: settings.negotiationMaxPercent,
+              onChanged: (percent) => _save((s) => s.copyWith(negotiationMaxPercent: percent)),
+              segments: [
+                for (final percent in const [0, 5, 10, 15, 20]) CodSegment(value: percent, label: percent == 0 ? l.settingsNegotiationNone : '$percent\u00a0%'),
+              ],
+            ),
+          ),
+          CodTextField(
+            label: l.settingsFreeDelivery,
+            controller: _freeDelivery,
+            help: l.settingsFreeDeliveryHint,
+            keyboardType: TextInputType.number,
+            suffix: l.unitDh,
+            onChanged: (text) {
+              final amount = int.tryParse(text.trim());
+              if (text.trim().isEmpty) {
+                _saveTyped((s) => s.copyWith(freeDeliveryFromDh: () => null));
+              } else if (amount != null && amount > 0) {
+                _saveTyped((s) => s.copyWith(freeDeliveryFromDh: () => amount));
+              }
+            },
           ),
         ],
       ),
