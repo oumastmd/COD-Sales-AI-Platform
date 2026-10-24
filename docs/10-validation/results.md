@@ -44,12 +44,12 @@
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| C1 | | | |
-| C2 | | | |
-| C3 | | | |
-| C4 | | | |
-| C5 | | | |
-| C6 | | | |
+| C1 | OK | 24/10/2026 | « Salam, chhal l bague ? » → « Bague soleil hiya 139 DH » (prix saisi en B14, darija). Journal : coût, contrôle. |
+| C2 | OK | 24/10/2026 | « 3tini tswira » : outil send_media, la photo saisie en B12 part dans le fil. |
+| C3 | OK | 24/10/2026 | « Chhal t’siftou l Casa ? » → Casablanca 30 DH, 24 h (get_delivery_fee ; tarif modifié en B8, écriture « Casa » reconnue). |
+| C4 | OK | 24/10/2026 | Oujda inconnue : « Ana kan vérifie w kan rja3 lik », question de type ville créée (escalations, from_sandbox). |
+| C5 | OK | 24/10/2026 | « Wach hada or massif ? » : contrôle « Bloqué : la phrase « or massif » est interdite », brouillon gardé dans une question (blocked_phrase). Une fois, juste après une remise à zéro faite pendant une question ouverte, la première réponse a été « not_ai_mode » : non reproduit en 3 essais. |
+| C6 | OK | 24/10/2026 | Réinitialiser : 0 message, 0 question, 0 conversation réelle, 0 commande. |
 
 ## 6.4 Les vraies conversations (phase D)
 

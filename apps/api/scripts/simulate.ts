@@ -18,6 +18,7 @@ if (!['127.0.0.1', 'localhost'].includes(url.hostname)) {
 const ctx: meta.SimContext = {
   phoneNumberId: process.env.SIM_PHONE_NUMBER_ID ?? '100000000000001',
   from: process.env.SIM_FROM ?? '212612345678',
+  ...(process.env.SIM_NAME ? { profileName: process.env.SIM_NAME } : {}),
 };
 
 const [kind, ...args] = process.argv.slice(2);

@@ -15,5 +15,26 @@ export DATABASE_URL="$SB_DB_URL"
 export SUPABASE_URL="$SB_API_URL" SUPABASE_SECRET_KEY="$SB_SECRET_KEY"
 export CORS_ORIGINS="${CORS_ORIGINS:-http://127.0.0.1:8765,http://localhost:8765}"
 unset WHATSAPP_GRAPH_BASE_URL
+# SIMULATED_META=1: the same shop and real model, but the messages the shop sends go to a fake Graph API (Meta refuses numbers
+# outside its allowed list), so simulated customers (`npm run sim`, SIM_PHONE_NUMBER_ID=1005362919333493) can be played freely.
+if [ "${SIMULATED_META:-}" = "1" ]; then
+  FAKE_GRAPH_TOKEN=sim-token node scripts/fake-graph.ts &
+  trap 'kill $!' EXIT INT TERM
+  export WHATSAPP_GRAPH_BASE_URL=http://127.0.0.1:4010 WHATSAPP_ACCESS_TOKEN=sim-token
+  echo "SIMULATED META: nothing leaves for the real WhatsApp"
+  node --env-file=.env.openai-test --env-file=.env.whatsapp-test dist/main.js
+  exit $?
+fi
+# FAKE_GRAPH=1: simulated customers (npm run sim, signed with the app secret of .env.whatsapp-test) and a fake Meta that accepts every
+# send; the real OpenAI model still answers. Without it, the real WhatsApp.
+if [ "${FAKE_GRAPH:-}" = "1" ]; then
+  FAKE_GRAPH_TOKEN="$(sed -n 's/^WHATSAPP_ACCESS_TOKEN=//p' .env.whatsapp-test)" node scripts/fake-graph.ts &
+  trap 'kill $!' EXIT INT TERM
+  export WHATSAPP_GRAPH_BASE_URL=http://127.0.0.1:4010
+  echo "FAKE Meta on 4010 (simulated customers: SIM_PHONE_NUMBER_ID=1005362919333493 npm run sim -- text \"Salam\")"
+  sleep 1
+  node --env-file=.env.openai-test --env-file=.env.whatsapp-test dist/main.js
+  exit $?
+fi
 echo "API on http://127.0.0.1:3000 · real WhatsApp (number the Meta test number) · declare https://<tunnel>/webhooks/whatsapp at Meta (verify token: WHATSAPP_VERIFY_TOKEN in .env.whatsapp-test)"
 exec node --env-file=.env.openai-test --env-file=.env.whatsapp-test dist/main.js
