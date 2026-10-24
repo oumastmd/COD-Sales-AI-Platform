@@ -37,8 +37,10 @@ class LockScreen extends ConsumerWidget {
     final endHour = ref.watch(settingsProvider).value?.quietEndHour ?? 8;
     final customers = ref.watch(customersByIdProvider);
     final conversations = ref.watch(conversationsByIdProvider);
-    final questions = [...(ref.watch(escalationsProvider).value ?? const <Escalation>[])].take(2);
-    final orders = [for (final o in ref.watch(ordersProvider).value ?? const <Order>[]) if (o.status == OrderStatus.toValidate) o].take(1);
+    // A kind of notification the seller turned off in the settings is not shown.
+    final settings = ref.watch(settingsProvider).value;
+    final questions = [...(settings?.notifyQuestions == false ? const <Escalation>[] : ref.watch(escalationsProvider).value ?? const <Escalation>[])].take(2);
+    final orders = [for (final o in settings?.notifyOrders == false ? const <Order>[] : ref.watch(ordersProvider).value ?? const <Order>[]) if (o.status == OrderStatus.toValidate) o].take(1);
 
     // At night the picture shows Thursday 01:12, as the rest of the app does.
     final moment = night ? DateTime.utc(referenceNow.year, referenceNow.month, referenceNow.day + 1, 1, 12) : now;

@@ -19,6 +19,16 @@ final l = lookupAppLocalizations(const Locale('fr'));
 String question(String customer, String text) => l.notifsQuestionBody(customer, text);
 
 void main() {
+  testWidgets('a kind of notification turned off in the settings is not shown', (tester) async {
+    final container = await pumpCodApp(tester);
+    final settings = await latest(tester, container, settingsProvider);
+    await container.read(settingsRepositoryProvider).saveSettings(settings.copyWith(notifyQuestions: false, notifyBudget: false));
+    await goTo(tester, container, '/notifications');
+    expect(find.text('L’IA a une question'), findsNothing);
+    expect(find.text('Budget du mois'), findsNothing);
+    expect(find.text('Commande à valider'), findsNWidgets(3));
+  });
+
   testWidgets('desktop: every waiting question and order, then the budget', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/notifications');

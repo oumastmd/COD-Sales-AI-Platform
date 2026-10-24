@@ -47,8 +47,10 @@ class NotificationsScreen extends ConsumerWidget {
     final now = ref.watch(clockProvider);
     final customers = ref.watch(customersByIdProvider);
     final conversations = ref.watch(conversationsByIdProvider);
-    final questions = ref.watch(escalationsProvider).value ?? const <Escalation>[];
-    final orders = [for (final o in ref.watch(ordersProvider).value ?? const <Order>[]) if (o.status == OrderStatus.toValidate) o];
+    // A kind of notification the seller turned off in the settings is not shown (their badges and screens stay).
+    final settings = ref.watch(settingsProvider).value;
+    final questions = settings?.notifyQuestions == false ? const <Escalation>[] : ref.watch(escalationsProvider).value ?? const <Escalation>[];
+    final orders = [for (final o in settings?.notifyOrders == false ? const <Order>[] : ref.watch(ordersProvider).value ?? const <Order>[]) if (o.status == OrderStatus.toValidate) o];
     final ledger = ref.watch(costsProvider).value;
     final stats = ref.watch(shopStatsProvider).value;
 
@@ -76,7 +78,7 @@ class NotificationsScreen extends ConsumerWidget {
           time: timeAgo(l, order.createdAt, now),
           onOpen: () => context.push('${AppScreen.validation.location()}?order=${order.id}'),
         ),
-      if (ledger != null && stats != null && ledger.monthTotal > 0)
+      if (ledger != null && stats != null && ledger.monthTotal > 0 && settings?.notifyBudget != false)
         _Notice(
           icon: CodIcons.coin,
           fg: c.ai,

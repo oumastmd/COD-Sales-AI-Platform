@@ -106,13 +106,13 @@
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| G1 | | | |
-| G2 | | | |
-| G3 | | | |
-| G4 | | | |
-| G5 | | | |
-| G6 | | | |
-| G7 | | | |
+| G1 | OK | 24/10/2026 | Nouvelle question et commande à valider : elles apparaissent dans Notifications (centre) et les badges du menu (Questions 1, Validation 2, Conversations 16) se mettent à jour. Il n’existe pas de table « notifications » : le centre est calculé à partir des questions, commandes et du budget. |
+| G2 | OK | 24/10/2026 | Question → #/questions?id=…, commande → #/validation?order=1004. |
+| G3 | OK | 24/10/2026 | Écran verrouillé : la question et la commande en attente, boutons « Répondre » / « Valider ». |
+| G4 | OK | 24/10/2026 | Pause (avec confirmation « Mettre l’IA en pause ») : le message du client arrive dans Conversations, l’IA ne répond pas, bandeau rouge. |
+| G5 | OK | 24/10/2026 | « Réactiver » : l’IA répond au message en attente. |
+| G6 | OK | 24/10/2026 | Plage 18 h–20 h : bandeau « Horaires calmes · … jusqu’à 20:00 » (défaut 11). L’IA répond quand même aux questions auxquelles elle sait répondre ; la phrase « réponse le matin » ne vaut que pour ce qui attend la vendeuse. |
+| G7 | OK | 24/10/2026 | Interrupteur « Questions de l’IA » coupé : la question disparaît du centre et de l’écran verrouillé (défaut 26 : elle y restait). |
 
 ## 6.8 Coûts, statistiques, accueil (phase H)
 
@@ -180,3 +180,4 @@
 | 36 | F8 | Échange/retour/réclamation promis à la vendeuse mais jamais créé | Appel à handoff_to_human oublié | Le serveur crée la demande à partir des mots de la cliente ; test agent-turn | OK |
 | 37 | F9 | Raison du blocage affichée comme « Phrase interdite : « language » » | Le nom de la règle était présenté comme une phrase | « Bloquée par le contrôle : … » pour les autres raisons | OK |
 | 38 | D1 | Quand deux clientes écrivent en même temps, l’une n’est jamais servie | File des tours de l’agent à la politique « short » sans clé : un seul tour peut attendre pour toute la file | Une clé par conversation (et par commande pour le Patron) ; test queue.test | OK |
+| 39 | G7 | Un type de notification désactivé dans les réglages restait affiché | Les réglages n’étaient pas lus par les écrans de notifications | Centre et écran verrouillé filtrent par réglage ; test notifications_test | OK |
