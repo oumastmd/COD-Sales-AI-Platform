@@ -6,6 +6,7 @@
 |---|---|
 | [production-validation-plan.md](production-validation-plan.md) | Le plan : objectif, acteurs, préparation (graine vierge, lancement réel), procédure de chaque séance, et les vérifications écran par écran (phases A à I) |
 | [phone-scenario.md](phone-scenario.md) | Le scénario à jouer depuis un téléphone sur la boutique de test connue (`tools/validation/catalog-test.sql`) : ce qu'on écrit, les faits attendus, ce qu'on vérifie dans l'application |
+| [live-faults.md](live-faults.md) | Les fautes relevées pendant les essais sur le vrai WhatsApp (agent de vente et envoi), à corriger en un lot après la séance |
 | [results.md](results.md) | Le journal : une ligne par vérification (OK, KO, N/A), les séances et les défauts trouvés |
 | [summary.md](summary.md) | Le résumé détaillé de ce qui a été fait, testé, corrigé et poussé (étape 0 et phases A à G), et de ce qui reste |
 
