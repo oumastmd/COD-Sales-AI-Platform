@@ -26,15 +26,14 @@ const WITH = { french: 'avec', english: 'with', darija_latin: 'm3a', darija_arab
  * The notice in her language and script (written in advance: no AI call, nothing unchecked reaches her). Inside the 24-hour
  * window this is the message itself; outside, it is what the seller reads while Meta sends the template.
  */
-export function noticeText(kind: NoticeKind, language: ConversationLanguage, order: NoticeOrder): string {
+export function noticeText(kind: NoticeKind, wanted: ConversationLanguage, order: NoticeOrder): string {
+  const language: ConversationLanguage = wanted === 'darija_latin' ? 'darija_arabic' : wanted;
   const n = order.number;
   const courier = order.courierName ? ` ${WITH[language]} ${order.courierName}` : '';
   if (kind === 'confirmed') {
     switch (language) {
       case 'darija_arabic':
         return `الطلب ديالك #${n} تأكد. المجموع: ${order.totalDh} درهم. الموزع غادي يتصل بيك قبل ما يدوز. شكرا !`;
-      case 'darija_latin':
-        return `Tlabek #${n} t2ekked. L'total: ${order.totalDh} DH. L'livreur ghadi ytsel bik qbel ma ydouz. Choukran !`;
       case 'english':
         return `Order #${n} confirmed. Total: ${order.totalDh} DH. The courier will call you before delivery. Thank you!`;
       default:
@@ -44,8 +43,6 @@ export function noticeText(kind: NoticeKind, language: ConversationLanguage, ord
   switch (language) {
     case 'darija_arabic':
       return `الطلب ديالك #${n} تصيفط${courier}. الموزع غادي يتصل بيك قبل ما يدوز.`;
-    case 'darija_latin':
-      return `Tlabek #${n} tsifet${courier}. L'livreur ghadi ytsel bik qbel ma ydouz.`;
     case 'english':
       return `Your order #${n} has been shipped${courier}. The courier will call you before delivery.`;
     default:

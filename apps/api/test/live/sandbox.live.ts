@@ -1,6 +1,7 @@
 import { createOpenAI } from '@ai-sdk/openai';
 import { generateSpeech } from 'ai';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { DatabaseService } from '../../src/database/database.service.js';
 import { SandboxService, type SandboxResult } from '../../src/modules/sales-agent/sandbox/sandbox.service.js';
 import { scriptOf } from '../../src/text/language.js';
 import { localSupabase } from '../support/supabase.js';
@@ -18,6 +19,8 @@ describe('real OpenAI: the sandbox scenarios of the prototype', () => {
     process.env.SUPABASE_SECRET_KEY = localSupabase().secretKey;
     backend = await startBackend();
     sandbox = backend.get(SandboxService);
+    // The scenarios must not depend on the hour they run at (quiet hours make the agent answer « tomorrow morning »).
+    await backend.get(DatabaseService).db.updateTable('shop_settings').set({ quiet_hours_enabled: false }).where('shop_id', '=', DEMO_SHOP).execute();
   });
   afterEach(async () => sandbox.reset(DEMO_SHOP));
   afterAll(async () => {

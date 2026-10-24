@@ -44,7 +44,7 @@ export function buildVariablePart(input: VariablePartInput): string {
   );
   lines.push(`Cliente : ${input.customer.name}${input.customer.city ? ` · ville indiquée : ${input.customer.city}` : ''} · langue détectée : ${input.language}.`);
   if (input.replyLanguage) {
-    lines.push(`Écris ta réponse ${input.replyLanguage}, d'après ses messages ÉCRITS. Un vocal est transcrit en lettres arabes même si elle écrit en lettres latines : ne change pas d'écriture à cause d'un vocal.`);
+    lines.push(`Écris ta réponse ${input.replyLanguage}, d'après ses messages ÉCRITS. La darija est toujours écrite en lettres arabes, même quand elle l'écrit en lettres latines.`);
   }
   if (input.ad) lines.push(`Elle vient de la pub « ${input.ad.name} »${input.ad.productName ? ` (bijou : ${input.ad.productName}${input.ad.metal ? ` · ${input.ad.metal}` : ''})` : ''} : sans autre précision, elle parle de ce bijou.`);
   if (input.order) {

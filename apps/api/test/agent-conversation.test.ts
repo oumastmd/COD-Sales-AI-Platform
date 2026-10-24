@@ -94,37 +94,37 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     fake.replies.push(
       // 1. price + photo
       { toolCalls: [{ name: 'send_media', input: { variant, kind: 'photo' } }], usage: { input: 3000, cached: 0, output: 30 } },
-      { text: 'Salam ! Bague Soleil b 99 DH. Hadi tswira dyalha.', usage: { input: 3100, cached: 2900, output: 25 } },
+      { text: 'سلام ! الخاتم ب 99 درهم. هادي الصورة ديالو.', usage: { input: 3100, cached: 2900, output: 25 } },
       // 2. delivery + total
       { toolCalls: [{ name: 'get_delivery_fee', input: { city_text: 'agadir' } }, { name: 'compute_total', input: { items: [{ variant, quantity: 1 }], city_text: 'agadir' } }], usage: { input: 3300, cached: 2900, output: 40 } },
-      { text: 'Livraison l Agadir b 19 DH, total 118 DH.', usage: { input: 3500, cached: 2900, output: 20 } },
+      { text: 'التوصيل لأكادير ب 19 درهم، المجموع 118 درهم.', usage: { input: 3500, cached: 2900, output: 20 } },
       // 3. the customer gives her details: draft + summary
       { toolCalls: [{ name: 'upsert_order_draft', input: { items: [{ variant, quantity: 1 }], recipient_name: 'Khadija Elalami', recipient_phone: '0662481973', city_text: 'agadir', address: 'Hay Salam, bloc C, n° 14' } }], usage: { input: 3600, cached: 2900, output: 60 } },
-      { toolCalls: [{ name: 'request_confirmation', input: { question: 'Wach nconfirmi lik ?' } }], usage: { input: 3900, cached: 3000, output: 15 } },
-      { text: 'Choukran Khadija, hak l-molakhass.', usage: { input: 4000, cached: 3000, output: 15 } },
+      { toolCalls: [{ name: 'request_confirmation', input: { question: 'واش نأكد ليك الطلب؟' } }], usage: { input: 3900, cached: 3000, output: 15 } },
+      { text: 'شكرا خديجة، هاك الملخص.', usage: { input: 4000, cached: 3000, output: 15 } },
       // 4. her « oui »
       { toolCalls: [{ name: 'confirm_order', input: {} }], usage: { input: 4100, cached: 3000, output: 5 } },
-      { text: 'Choukran ! Talabek wsel, ghadi n3ayto lik bach nconfirmiw l-livraison.', usage: { input: 4200, cached: 3000, output: 25 } },
+      { text: 'شكرا ! الطلب وصل، غادي نتصلو بيك باش نأكدو التوصيل.', usage: { input: 4200, cached: 3000, output: 25 } },
     );
 
     await customerWrites('salam, chhal taman dyal bague soleil ?');
     await waitForSent(2);
     expect(graph.sent[0]?.body).toMatchObject({ type: 'image', image: { link: expect.stringContaining('/chat-media/') } });
-    expect(graph.sent[1]?.body).toMatchObject({ type: 'text', text: { body: 'Salam ! Bague Soleil b 99 DH. Hadi tswira dyalha.' } });
+    expect(graph.sent[1]?.body).toMatchObject({ type: 'text', text: { body: 'سلام ! الخاتم ب 99 درهم. هادي الصورة ديالو.' } });
 
     await customerWrites('ana f agadir, b9addach l livraison ?');
     await waitForSent(3);
-    expect(graph.sent[2]?.body.text.body).toBe('Livraison l Agadir b 19 DH, total 118 DH.');
+    expect(graph.sent[2]?.body.text.body).toBe('التوصيل لأكادير ب 19 درهم، المجموع 118 درهم.');
 
     await customerWrites('bghit bague soleil doré 54, smiyti Khadija Elalami, 0662481973, hay salam, bloc C, n° 14, agadir');
     await waitForSent(5);
-    expect(graph.sent[3]?.body.text.body).toBe('Choukran Khadija, hak l-molakhass.');
+    expect(graph.sent[3]?.body.text.body).toBe('شكرا خديجة، هاك الملخص.');
     expect(graph.sent[4]?.body.text.body).toContain('Total : 118 DH');
-    expect(graph.sent[4]?.body.text.body).toContain('Wach nconfirmi lik ?');
+    expect(graph.sent[4]?.body.text.body).toContain('واش نأكد ليك الطلب؟');
 
     await customerWrites('iyeh confirmi');
     await waitForSent(6);
-    expect(graph.sent[5]?.body.text.body).toContain('Talabek wsel');
+    expect(graph.sent[5]?.body.text.body).toContain('الطلب وصل');
 
     // The order is with the seller, and its history says who did it.
     const order = await db.selectFrom('orders').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
@@ -149,7 +149,7 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     // Four turns, four journal lines, each pointing at its message, and their cost is on the conversation and the day.
     const runs = await db.selectFrom('ai_runs').select(['purpose', 'check_result', 'message_id', 'prompt_version', 'cost_dh', 'tools']).where('shop_id', '=', shop.shopId).where('purpose', '=', 'agent').execute();
     expect(runs).toHaveLength(4);
-    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v1.3' && Number(r.cost_dh) > 0)).toBe(true);
+    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v1.4' && Number(r.cost_dh) > 0)).toBe(true);
     const conversation = await db.selectFrom('conversations').select(['language', 'cost_dh', 'active_order_id']).where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(conversation).toMatchObject({ language: 'darija_latin', active_order_id: order.id });
     expect(Number(conversation.cost_dh)).toBeGreaterThan(0);

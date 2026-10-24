@@ -48,4 +48,6 @@
 
 | # | Gravité | Ce qui s'est passé | Attendu | État |
 |---|---|---|---|---|
+| L16 | A | La darija en lettres latines donne des phrases peu claires (« mawad7insh ») | Décision : la darija est TOUJOURS répondue en lettres arabes, même si elle écrit en latin | Corrigé (prompt v1.4, contrôle avant envoi, messages fixes) |
+| L17 | B | La conversation s'éternise hors sujet et consomme des tokens | Le prompt ramène vers la commande en une phrase, puis n'entretient plus le bavardage ; un remerciement après commande confirmée = un mot | Corrigé (prompt v1.4) |
 | | | | | |

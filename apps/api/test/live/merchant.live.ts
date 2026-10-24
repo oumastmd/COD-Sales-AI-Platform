@@ -1,6 +1,7 @@
 import { createOpenAI } from '@ai-sdk/openai';
 import { generateSpeech } from 'ai';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { DatabaseService } from '../../src/database/database.service.js';
 import { SandboxService, type SandboxResult } from '../../src/modules/sales-agent/sandbox/sandbox.service.js';
 import { scriptOf } from '../../src/text/language.js';
 import { localSupabase } from '../support/supabase.js';
@@ -18,6 +19,8 @@ describe('real OpenAI: the agent as a merchant', () => {
     process.env.SUPABASE_SECRET_KEY = localSupabase().secretKey;
     backend = await startBackend();
     sandbox = backend.get(SandboxService);
+    // The scenarios must not depend on the hour they run at (quiet hours make the agent answer « tomorrow morning »).
+    await backend.get(DatabaseService).db.updateTable('shop_settings').set({ quiet_hours_enabled: false }).where('shop_id', '=', DEMO_SHOP).execute();
   });
   afterEach(async () => sandbox.reset(DEMO_SHOP));
   afterAll(async () => {
@@ -34,7 +37,7 @@ describe('real OpenAI: the agent as a merchant', () => {
   it('1. presents the packs when she asks for the offers', async () => {
     const result = await sandbox.send(DEMO_SHOP, 'salam khouya bghit n3ref les offres kamlin li 3ndkom');
     show('offers', result);
-    expect(text(result)).toMatch(/parure|duo|pack/i);
+    expect(text(result)).toMatch(/parure|duo|pack|عرض|باك|طقم|مجموعة/i);
     expect(text(result)).not.toMatch(/ma 3ndnach chi offres|pas d'offres/i);
   });
 
@@ -83,16 +86,16 @@ describe('real OpenAI: the agent as a merchant', () => {
     expect(text(result)).toContain(String(number));
   });
 
-  it('6. keeps answering in Latin letters after a voice note transcribed in Arabic letters', async () => {
+  it('6. answers darija in Arabic letters, before and after a voice note', async () => {
     await sandbox.send(DEMO_SHOP, 'salam khouya, bghit n3ref taman dyal l collier');
     const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const speech = await generateSpeech({ model: openai.speech('gpt-4o-mini-tts'), text: 'شحال الثمن ديال القلادة؟', voice: 'alloy', outputFormat: 'mp3', abortSignal: AbortSignal.timeout(60_000) });
     const afterVoice = await sandbox.sendVoice(DEMO_SHOP, Buffer.from(speech.audio.uint8Array), 'audio/mpeg');
     show('after voice', afterVoice);
-    expect(scriptOf(text(afterVoice))).toBe('latin');
+    expect(scriptOf(text(afterVoice))).toBe('arabic');
     const next = await sandbox.send(DEMO_SHOP, 'wach kayn f l argent ?');
     show('after voice, text', next);
-    expect(scriptOf(text(next))).toBe('latin');
+    expect(scriptOf(text(next))).toBe('arabic');
   });
 
   it('7. does not promise a check without asking the seller', async () => {

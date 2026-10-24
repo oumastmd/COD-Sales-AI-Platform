@@ -93,26 +93,26 @@ describe('the sandbox (fake model, local database and Auth)', () => {
   });
 
   it('1. the price of a jewel', async () => {
-    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, cached: 2800, output: 12 } });
+    fake.replies.push({ text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, cached: 2800, output: 12 } });
     const result = await ask('salam, chhal taman dyal bague soleil ?');
     expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
-    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Salam ! Bague Soleil b 99 DH.']);
+    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['سلام ! الخاتم ب 99 درهم.']);
     expect(result.messages[0].why).toContain('Montants vérifiés : catalogue et tableau des villes');
-    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1.3', inputTokens: 3000, cachedInputTokens: 2800 });
+    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1.4', inputTokens: 3000, cachedInputTokens: 2800 });
     expect(result.cost.dh).toBeGreaterThan(0);
   });
 
   it('2. a known city: Agadir, 19 DH', async () => {
-    fake.replies.push({ toolCalls: [call('get_delivery_fee', { city_text: 'agadir' })], usage: { input: 3000, output: 20 } }, { text: 'Livraison l Agadir b 19 DH, f 24 h.', usage: { input: 3100, output: 12 } });
+    fake.replies.push({ toolCalls: [call('get_delivery_fee', { city_text: 'agadir' })], usage: { input: 3000, output: 20 } }, { text: 'التوصيل لأكادير ب 19 درهم، فـ 24 ساعة.', usage: { input: 3100, output: 12 } });
     const result = await ask('b9addach l livraison l agadir ?');
     expect(result.tools).toEqual([{ name: 'get_delivery_fee', input: { city_text: 'agadir' }, output: expect.objectContaining({ status: 'found', feeDh: 19 }) }]);
-    expect(result.messages[0].body).toBe('Livraison l Agadir b 19 DH, f 24 h.');
+    expect(result.messages[0].body).toBe('التوصيل لأكادير ب 19 درهم، فـ 24 ساعة.');
   });
 
   it('3. an unknown city: the question goes to the seller, the customer waits', async () => {
     fake.replies.push(
       { toolCalls: [call('get_delivery_fee', { city_text: 'Ouarzazate' }), call('escalate', { reason: 'city', customer_words: 'wach kat7ato l Ouarzazate ?', question_fr: 'Livrez-vous à Ouarzazate ?', city: 'Ouarzazate' })], usage: { input: 3000, output: 30 } },
-      { text: 'Chwiya afak, ghadi nt2ekked w nrje3 lik.', usage: { input: 3100, output: 12 } },
+      { text: 'لحظة من فضلك، غانتأكد وغنرجع ليك.', usage: { input: 3100, output: 12 } },
     );
     const result = await ask('wach kat7ato l Ouarzazate ?');
     expect(result.status).toBe('replied');
@@ -144,15 +144,15 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     const lines = { items: [{ variant, quantity: 1 }], recipient_name: 'Khadija Elalami', recipient_phone: '0662481973', city_text: 'agadir', address: 'Hay Salam, bloc C, n° 14' };
     fake.replies.push(
       { toolCalls: [call('upsert_order_draft', lines)], usage: { input: 3000, output: 40 } },
-      { toolCalls: [call('request_confirmation', { question: 'Wach nconfirmi lik ?' })], usage: { input: 3100, output: 10 } },
-      { text: 'Choukran Khadija !', usage: { input: 3200, output: 8 } },
+      { toolCalls: [call('request_confirmation', { question: 'واش نأكد ليك الطلب؟' })], usage: { input: 3100, output: 10 } },
+      { text: 'شكرا خديجة !', usage: { input: 3200, output: 8 } },
     );
     const summary = await ask('bghit bague soleil 54, smiyti Khadija Elalami, 0662481973, hay salam bloc C n 14 agadir');
     expect(summary.order).toMatchObject({ number: 10000000, status: 'new', totalDh: 118 });
     expect(summary.messages.map((m: { kind: string }) => m.kind)).toEqual(['text', 'recap']);
     expect(summary.messages[1].payload.total).toBe('118 DH');
 
-    fake.replies.push({ toolCalls: [call('confirm_order', {})], usage: { input: 3300, output: 5 } }, { text: 'Choukran ! Talabek wsel.', usage: { input: 3400, output: 8 } });
+    fake.replies.push({ toolCalls: [call('confirm_order', {})], usage: { input: 3300, output: 5 } }, { text: 'شكرا ! الطلب وصل.', usage: { input: 3400, output: 8 } });
     const done = await ask('iyeh confirmi');
     expect(done.order).toMatchObject({ number: 10000000, status: 'to_validate', totalDh: 118 });
     expect(done.tools[0]).toMatchObject({ name: 'confirm_order', output: expect.objectContaining({ ok: true }) });
@@ -168,7 +168,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     const result = await ask('wach l bague dyal dahab massif ?');
     expect(result).toMatchObject({ status: 'replied', mode: 'waiting', check: { result: 'blocked' } });
     expect(result.check.failures[0]).toMatchObject({ rule: 'banned_phrase', phrase: 'or massif' });
-    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Chwiya afak, ghadi nt2ekked w nrje3 lik f aqrab wa9t.']);
+    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['لحظة من فضلك، غانتأكد وغنرجع ليك فأقرب وقت.']);
     const escalation = await db.selectFrom('escalations').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(escalation).toMatchObject({ reason: 'blocked', blocked_phrase: 'or massif', from_sandbox: true });
     expect(escalation.blocked_draft).toContain('or massif');
@@ -177,7 +177,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
   it('7. an exchange goes to a human, with no promise', async () => {
     fake.replies.push(
       { toolCalls: [call('handoff_to_human', { kind: 'exchange', summary: 'Veut échanger sa bague', ai_said: 'La vendeuse va vous répondre' })], usage: { input: 3000, output: 25 } },
-      { text: "Mohim, l'bayi3a ghadi tjawbek.", usage: { input: 3100, output: 10 } },
+      { text: "مرحبا، البائعة غادي تجاوبك.", usage: { input: 3100, output: 10 } },
     );
     const result = await ask("Bghit nbeddel l'bague");
     expect(result).toMatchObject({ status: 'replied', mode: 'to_handle', handoff: { kind: 'exchange' } });
@@ -186,7 +186,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
 
   it('answers while the AI is paused and the budget is used up, and costs the shop nothing', async () => {
     await db.updateTable('shop_settings').set({ ai_paused: true, monthly_budget_dh: '0' }).where('shop_id', '=', shop.shopId).execute();
-    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
+    fake.replies.push({ text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, output: 12 } });
     const result = await ask('salam, chhal taman dyal bague soleil ?');
     expect(result.status).toBe('replied');
     expect(result.cost.dh).toBeGreaterThan(0);
@@ -196,7 +196,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
   });
 
   it('sends nothing to WhatsApp', async () => {
-    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
+    fake.replies.push({ text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, output: 12 } });
     await ask('salam, chhal taman dyal bague soleil ?');
     const messages = await db.selectFrom('messages').select(['sender', 'wa_message_id', 'status']).where('shop_id', '=', shop.shopId).execute();
     expect(messages.every((m) => m.wa_message_id === null && m.status === null)).toBe(true);
@@ -204,7 +204,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
 
   it('reset erases the test conversation, its orders and its journal, and nothing else', async () => {
     await db.insertInto('orders').values({ shop_id: shop.shopId, number: 1001, customer_id: shop.customerId, subtotal_dh: '100', total_dh: '100', status: 'to_validate', city_name: 'Agadir' }).execute();
-    fake.replies.push({ toolCalls: [call('upsert_order_draft', { items: [{ variant, quantity: 1 }] })], usage: { input: 3000, output: 40 } }, { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3100, output: 12 } });
+    fake.replies.push({ toolCalls: [call('upsert_order_draft', { items: [{ variant, quantity: 1 }] })], usage: { input: 3000, output: 40 } }, { text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3100, output: 12 } });
     await ask('bghit bague soleil');
     expect(await db.selectFrom('orders').select('id').where('shop_id', '=', shop.shopId).execute()).toHaveLength(2);
     expect((await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId })).statusCode).toBe(200);
@@ -214,7 +214,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect(await db.selectFrom('ai_runs').select('id').where('shop_id', '=', shop.shopId).execute()).toEqual([]);
     expect((await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId })).statusCode).toBe(200);
     // And it can start again.
-    fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3000, output: 12 } });
-    expect((await ask('salam')).status).toBe('replied');
+    fake.replies.push({ text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, output: 12 } });
+    expect((await ask('salam, chhal taman dyal bague soleil ?')).status).toBe('replied');
   });
 });

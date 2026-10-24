@@ -5,13 +5,13 @@ import { scriptOf } from '../../text/language.js';
 import { AiService } from '../ai/ai.service.js';
 
 const LANGUAGE_NAME: Record<ConversationLanguage, string> = {
-  darija_latin: 'en darija marocaine écrite en lettres latines (comme on écrit sur WhatsApp : « salam », « 3afak », « merci bzzaf »)',
+  darija_latin: 'en darija marocaine écrite en lettres arabes',
   darija_arabic: 'en darija marocaine écrite en lettres arabes',
   french: 'en français',
   english: 'en anglais',
 };
 
-const SCRIPT: Record<ConversationLanguage, 'arabic' | 'latin'> = { darija_arabic: 'arabic', darija_latin: 'latin', french: 'latin', english: 'latin' };
+const SCRIPT: Record<ConversationLanguage, 'arabic' | 'latin'> = { darija_arabic: 'arabic', darija_latin: 'arabic', french: 'latin', english: 'latin' };
 
 /**
  * The seller writes her answer in French; the customer gets it in her own language. The model only rewords: the meaning, the

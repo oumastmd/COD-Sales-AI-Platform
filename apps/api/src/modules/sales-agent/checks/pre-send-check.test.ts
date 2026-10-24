@@ -56,7 +56,7 @@ describe('language detection', () => {
 
 describe('the check before sending', () => {
   it('lets right replies through', () => {
-    expect(preSendCheck(input('Salam ! Bague Soleil b 99 DH, w livraison l Agadir b 19 DH. Total : 118 DH.', { allowedAmounts: new Set([99, 19, 118]) })).passed).toBe(true);
+    expect(preSendCheck(input('سلام ! الخاتم ب 99 درهم، والتوصيل لأكادير ب 19 درهم. المجموع : 118 درهم.', { allowedAmounts: new Set([99, 19, 118]) })).passed).toBe(true);
     expect(rules('Salam ! La bague est disponible en taille 54, livraison en 24 h.', { customerTexts: ['salam'] })).toEqual([]);
     expect(rules('Le total est de 218 DH, livraison comprise.', { customerTexts: ['bonjour, je voudrais la parure svp'] })).toEqual([]);
     expect(preSendCheck(input('مرحبا ! ثمن الخاتم 99 درهم.', { customerTexts: ['سلام بغيت خاتم'] })).passed).toBe(true);
@@ -92,7 +92,7 @@ describe('the check before sending', () => {
 
   it('blocks a reply in the wrong script', () => {
     expect(rules('Salam ! La bague est disponible.', { customerTexts: ['سلام بغيت خاتم'] })).toContain('script');
-    expect(rules('مرحبا بك في المتجر', { customerTexts: ['salam bghit bague'] })).toContain('script');
+    expect(rules('Salam, wach bghiti hadi 3afak, hadi mzyan bzaf w ghadi tjik ?', { customerTexts: ['salam bghit bague'] })).toContain('script');
   });
 
   it('blocks a reply in the wrong language when both are clear', () => {
@@ -132,10 +132,10 @@ describe('the fixed phrases of the order', () => {
     }
   });
   it('follow her last message when she switches from French to darija', () => {
-    expect(fixedPhraseLanguage(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'], 'french')).toBe('darija_latin');
+    expect(fixedPhraseLanguage(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'], 'french')).toBe('darija_arabic');
   });
   it('say what they are for', () => {
-    expect(recapLeadPhrase(darija, 'french')).toMatch(/recap/i);
-    expect(orderThanksPhrase(darija, 'french')).toMatch(/choukran/i);
+    expect(recapLeadPhrase(darija, 'french')).toMatch(/[؀-ۿ]/);
+    expect(orderThanksPhrase(darija, 'french')).toMatch(/شكرا/);
   });
 });

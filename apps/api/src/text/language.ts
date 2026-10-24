@@ -64,17 +64,28 @@ export function sameLanguage(customerTexts: string[], reply: string): LanguageVe
   const customerScript = scriptOf(last) === 'none' ? scriptOf(all) : scriptOf(last);
   const replyScript = scriptOf(reply);
   if (customerScript === 'none' || replyScript === 'none') return { ok: true };
-  if (customerScript !== replyScript) return { ok: false, detail: `la cliente écrit en lettres ${customerScript === 'arabic' ? 'arabes' : 'latines'}, la réponse est en lettres ${replyScript === 'arabic' ? 'arabes' : 'latines'}` };
-  if (customerScript === 'latin') {
-    const wanted = latinLanguageOf(last) ?? latinLanguageOf(all);
+  // Darija is always answered in Arabic letters, whatever the script she writes it in (owner's decision 25/10/2026: darija in Latin
+  // letters gives unclear sentences). So a darija written in Latin letters wants an Arabic-letter reply.
+  const wanted = customerScript === 'latin' ? (latinLanguageOf(last) ?? latinLanguageOf(all)) : null;
+  if (wanted === 'darija_latin') {
+    if (replyScript === 'arabic') return { ok: true };
     const got = latinLanguageOf(reply);
-    if (wanted && got && wanted !== got) return { ok: false, detail: `la cliente écrit en ${wanted.replace('_', ' ')}, la réponse est en ${got.replace('_', ' ')}` };
+    if (got === 'darija_latin') return { ok: false, detail: 'la darija doit être écrite en lettres arabes, la réponse est en lettres latines' };
+    if (got) return { ok: false, detail: `la cliente écrit en darija, la réponse est en ${got}` };
+    return { ok: true };
+  }
+  // Latin letters that tell no language (« bghit bague soleil »): an Arabic-letter reply is the darija policy, not an error.
+  if (customerScript === 'latin' && wanted === null && replyScript === 'arabic') return { ok: true };
+  if (customerScript !== replyScript) return { ok: false, detail: `la cliente écrit en lettres ${customerScript === 'arabic' ? 'arabes' : 'latines'}, la réponse est en lettres ${replyScript === 'arabic' ? 'arabes' : 'latines'}` };
+  if (customerScript === 'latin' && wanted) {
+    const got = latinLanguageOf(reply);
+    if (got && wanted !== got) return { ok: false, detail: `la cliente écrit en ${wanted.replace('_', ' ')}, la réponse est en ${got.replace('_', ' ')}` };
   }
   return { ok: true };
 }
 
 const LANGUAGE_NAMES: Record<'darija_arabic' | LatinLanguage, string> = {
-  darija_latin: 'en darija marocaine écrite en lettres latines (comme « iyeh, mzyan, ghadi nconfirmi lik »)',
+  darija_latin: 'en darija marocaine écrite en lettres ARABES (même si elle écrit en lettres latines)',
   darija_arabic: 'en darija écrite en lettres arabes',
   french: 'en français',
   english: 'en anglais',

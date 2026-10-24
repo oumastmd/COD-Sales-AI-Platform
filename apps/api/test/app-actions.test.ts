@@ -116,10 +116,10 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       expect(await db.selectFrom('activity_events').select(['kind', 'remembered']).where('escalation_id', '=', q.id).executeTakeFirstOrThrow()).toEqual({ kind: 'seller_answered', remembered: true });
 
       // The background job: reworded in her language, then sent, once.
-      fake.replies.push({ text: 'Iyeh, kanwsslou nhar l7ed.', usage: { input: 80, output: 10 } });
+      fake.replies.push({ text: 'ايه، كنوصلو نهار الأحد.', usage: { input: 80, output: 10 } });
       await app.get(RelayAnswerHandler).handle({ messageId: outcome.messageId });
       const sent = await db.selectFrom('messages').select(['body', 'payload']).where('id', '=', outcome.messageId).executeTakeFirstOrThrow();
-      expect(sent.body).toBe('Iyeh, kanwsslou nhar l7ed.');
+      expect(sent.body).toBe('ايه، كنوصلو نهار الأحد.');
       expect(sent.payload).not.toHaveProperty('relay_pending');
       expect(await db.selectFrom('ai_runs').select('purpose').where('conversation_id', '=', c.id).executeTakeFirstOrThrow()).toEqual({ purpose: 'translation' });
       await app.get(RelayAnswerHandler).handle({ messageId: outcome.messageId });
@@ -250,7 +250,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       const { confirmationMessageId } = (await call(`/orders/${id}/validate`, tokens.owner)).json() as { confirmationMessageId: string };
       const message = await db.selectFrom('messages').select(['body', 'is_template', 'payload']).where('id', '=', confirmationMessageId).executeTakeFirstOrThrow();
       expect(message.is_template).toBe(false);
-      expect(message.body).toMatch(/^Tlabek #\d+ t2ekked/);
+      expect(message.body).toMatch(/^الطلب ديالك #\d+ تأكد/);
       expect(message.payload).toMatchObject({ notice: 'confirmed' });
       expect(message.payload).not.toHaveProperty('template');
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();

@@ -198,7 +198,7 @@ describe('voice notes and translations (fake models, local database)', () => {
       fake.transcripts.push({ text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 }, { text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 });
       fake.replies.push({ text: 'Bonjour, une bague en or, quel prix ?', usage: { input: 50, output: 10 } });
       await transcribe.handle({ messageId: id });
-      fake.replies.push({ text: 'Salam ! Wach bghiti bague b 99 DH ?', usage: { input: 3000, output: 12 } });
+      fake.replies.push({ text: 'سلام ! بغيتي الخاتم ب 99 درهم ؟', usage: { input: 3000, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, new Date());
       expect(outcome.status).toBe('replied');
       expect(JSON.stringify(fake.calls.at(-1))).toContain('[Vocal] salam, bghit bague dyal dahab');

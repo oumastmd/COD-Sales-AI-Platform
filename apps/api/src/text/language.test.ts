@@ -3,7 +3,7 @@ import { replyLanguageFor, sameLanguage } from './language.js';
 
 describe('replyLanguageFor', () => {
   it('follows her last message when she switches from French to darija', () => {
-    expect(replyLanguageFor(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'])).toContain('darija marocaine écrite en lettres latines');
+    expect(replyLanguageFor(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'])).toContain('lettres ARABES');
   });
   it('names Arabic letters and French', () => {
     expect(replyLanguageFor(['سلام، بغيت خاتم ديال الذهب'])).toBe('en darija écrite en lettres arabes');
@@ -23,7 +23,11 @@ describe('sameLanguage', () => {
   });
 
   it('accepts a darija reply that uses French shop words (bague, commande), validation 24/10/2026', () => {
-    expect(sameLanguage(['Bch7al l bague soleil ?'], "Bghit n'3awd lik, la bague soleil katji 139 DH. Bghiti n'khdem lik commande ?").ok).toBe(true);
+    expect(sameLanguage(['Bch7al l bague soleil ?'], 'البيگ سوليل كاتجي 139 درهم، بغيتي نديرليك الطلب ؟').ok).toBe(true);
+  });
+
+  it('answers darija written in Latin letters in Arabic letters, never in Latin letters (owner, 25/10/2026)', () => {
+    expect(sameLanguage(['Bch7al l bague soleil ?'], "Bghit n'3awd lik, la bague soleil katji 139 DH. Bghiti n'khdem lik commande ?").ok).toBe(false);
   });
 
   it('refuses French to a customer writing darija in Latin letters', () => {
