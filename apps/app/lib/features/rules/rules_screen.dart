@@ -217,7 +217,9 @@ class _BannedPhrases extends ConsumerWidget {
         const SizedBox(height: 6),
         if (stats != null)
           Text(
-            l.rulesBlockedStat(stats.blockedThisWeek, stats.blockedTopWordCount, stats.blockedTopWord),
+            stats.blockedThisWeek == 0 || stats.blockedTopWord.isEmpty
+                ? l.rulesBlockedNone
+                : l.rulesBlockedStat(stats.blockedThisWeek, stats.blockedTopWordCount, stats.blockedTopWord),
             style: CodText.caption.copyWith(color: c.textMuted),
           ),
       ],

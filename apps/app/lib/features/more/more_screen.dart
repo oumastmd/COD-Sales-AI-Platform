@@ -31,6 +31,7 @@ class MoreScreen extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final arabic = ref.watch(localeProvider).languageCode == 'ar';
     final night = ref.watch(simulatedNightProvider);
+    final live = ref.watch(appConfigProvider).isLive;
 
     Widget over(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
@@ -55,7 +56,7 @@ class MoreScreen extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _DemoTile(onTap: () => startDemo(ref)),
+          if (!live) _DemoTile(onTap: () => startDemo(ref)),
           for (final MapEntry(key: section, value: screens) in moreSections.entries) ...[
             over(section.label(l)),
             CodList(
@@ -92,13 +93,14 @@ class MoreScreen extends ConsumerWidget {
                 () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark),
               ),
               toggle(CodIcons.globe, l.moreArabic, arabic, () => ref.read(localeProvider.notifier).set(Locale(arabic ? 'fr' : 'ar'))),
-              toggle(
-                CodIcons.clock,
-                l.nightSimulate,
-                night,
-                () => ref.read(simulatedNightProvider.notifier).set(!night),
-                subtitle: l.moreNightSubtitle,
-              ),
+              if (!live)
+                toggle(
+                  CodIcons.clock,
+                  l.nightSimulate,
+                  night,
+                  () => ref.read(simulatedNightProvider.notifier).set(!night),
+                  subtitle: l.moreNightSubtitle,
+                ),
             ],
           ),
           const SizedBox(height: CodSpace.space5),

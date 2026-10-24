@@ -42,9 +42,26 @@ class NewOrderForm extends ConsumerStatefulWidget {
 class _NewOrderFormState extends ConsumerState<NewOrderForm> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
-  String _city = 'Agadir';
-  String _productId = 'p1';
-  Metal _metal = Metal.gold;
+  // What the seller picked; null until she picks, then the first one of her own cities, jewels and colors is used.
+  String? _pickedCity;
+  String? _pickedProductId;
+  Metal? _pickedMetal;
+
+  List<City> get _servedCities => [for (final city in ref.read(citiesProvider).value ?? const <City>[]) if (city.served) city];
+  Product? get _product {
+    final products = ref.read(productsProvider).value ?? const <Product>[];
+    return products.where((p) => p.id == _pickedProductId).firstOrNull ?? products.firstOrNull;
+  }
+
+  String get _city {
+    final served = _servedCities;
+    return served.any((city) => city.name == _pickedCity) ? _pickedCity! : (served.firstOrNull?.name ?? '');
+  }
+
+  Metal get _metal {
+    final product = _product;
+    return product != null && product.metals.contains(_pickedMetal) ? _pickedMetal! : (product?.metals.firstOrNull ?? Metal.gold);
+  }
 
   @override
   void dispose() {
@@ -66,9 +83,11 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
       toast.show(CodToastData(l.toastOrderPhoneInvalid));
       return;
     }
+    final product = _product;
+    if (product == null || _city.isEmpty) return;
     final order = await ref
         .read(orderRepositoryProvider)
-        .createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, productId: _productId, metal: _metal));
+        .createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, productId: product.id, metal: _metal));
     ref.read(orderTabProvider.notifier).set(const OrderTab.of(OrderStatus.confirmed));
     ref.read(highlightedOrderProvider.notifier).set(order.id);
     if (mounted) Navigator.of(context).pop();
@@ -91,7 +110,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
     final allCities = ref.watch(citiesProvider).value ?? const <City>[];
     final products = ref.watch(productsProvider).value ?? const <Product>[];
     if (products.isEmpty) return const SizedBox.shrink();
-    final product = products.where((p) => p.id == _productId).firstOrNull ?? products.first;
+    final product = _product ?? products.first;
     final fee = allCities.where((city) => city.name == _city).firstOrNull?.fee ?? 0;
 
     return Column(
@@ -119,7 +138,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           label: l.newOrderCity,
           chips: [
             for (final city in allCities.where((city) => city.served))
-              CodChip(label: city.name, selected: city.name == _city, onTap: () => setState(() => _city = city.name)),
+              CodChip(label: city.name, selected: city.name == _city, onTap: () => setState(() => _pickedCity = city.name)),
           ],
         ),
         const SizedBox(height: CodChoiceField.gapAfter),
@@ -131,8 +150,8 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 label: p.name,
                 selected: p.id == product.id,
                 onTap: () => setState(() {
-                  _productId = p.id;
-                  _metal = p.metals.first;
+                  _pickedProductId = p.id;
+                  _pickedMetal = null;
                 }),
               ),
           ],
@@ -142,7 +161,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
           label: l.newOrderColor,
           chips: [
             for (final metal in product.metals)
-              CodChip(label: metal.label(l), leading: CodMetalDot(metal), selected: metal == _metal, onTap: () => setState(() => _metal = metal)),
+              CodChip(label: metal.label(l), leading: CodMetalDot(metal), selected: metal == _metal, onTap: () => setState(() => _pickedMetal = metal)),
           ],
         ),
         const SizedBox(height: CodChoiceField.gapAfter),

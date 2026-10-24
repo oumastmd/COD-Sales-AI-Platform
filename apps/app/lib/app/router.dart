@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'config.dart';
+import 'intro_seen.dart';
 import '../data/providers.dart';
 import '../features/catalog/catalog_screen.dart';
 import '../features/catalog/product_screen.dart';
@@ -52,7 +53,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       final signedIn = membership.value != null;
       final location = state.matchedLocation;
       final welcome = location == AppScreen.intro.path || location == AppScreen.login.path;
-      if (!signedIn && !welcome) return AppScreen.login.path;
+      // A seller who never saw the introduction starts with it; afterwards every address leads to the sign-in.
+      if (!signedIn && !welcome) return ref.read(introSeenProvider) ? AppScreen.login.path : AppScreen.intro.path;
       if (signedIn && welcome) return AppScreen.home.path;
       return null;
     },

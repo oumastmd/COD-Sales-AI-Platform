@@ -142,6 +142,9 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
   }
 }
 
+DayStats emptyDay(DateTime day) =>
+    DayStats(date: day, aiCost: 0, whatsappCost: 0, hostingCost: 0, total: 0, conversations: 0, orders: 0, freePercent: 0, firstResponseSeconds: 0, autoPercent: 0);
+
 DayStats dayFromRow(Row row) => DayStats(
   date: asDate(row['day']),
   aiCost: asDouble(row['ai_cost_dh']),
@@ -150,9 +153,9 @@ DayStats dayFromRow(Row row) => DayStats(
   total: asDouble(row['total_cost_dh']),
   conversations: row['conversations'] as int,
   orders: row['orders'] as int,
-  freePercent: row['free_percent'] as int,
-  firstResponseSeconds: row['first_response_seconds'] as int,
-  autoPercent: row['auto_percent'] as int,
+  freePercent: (row['free_percent'] as int?) ?? 0,
+  firstResponseSeconds: (row['first_response_seconds'] as int?) ?? 0,
+  autoPercent: (row['auto_percent'] as int?) ?? 0,
 );
 
 ShopStats shopStatsFromRows(List<Row> metrics, Row settings) {
@@ -198,7 +201,13 @@ class SupabaseStatsRepository implements StatsRepository {
     final monthStart = DateTime.utc(now.year, now.month);
     final from = monthStart.isBefore(today.subtract(const Duration(days: 29))) ? monthStart : today.subtract(const Duration(days: 29));
     final rows = await _scope.client.from('daily_stats').select().gte('day', from.toIso8601String().substring(0, 10)).order('day', ascending: true);
-    return CostLedger(days: [for (final row in rows) dayFromRow(row)]);
+    // One entry per day up to today, so a shop that just started (or a quiet day) still has its days at zero.
+    final byDay = {for (final row in rows) (row['day'] as String).substring(0, 10): dayFromRow(row)};
+    final days = <DayStats>[];
+    for (var day = DateTime.utc(from.year, from.month, from.day); !day.isAfter(today); day = DateTime.utc(day.year, day.month, day.day + 1)) {
+      days.add(byDay[day.toIso8601String().substring(0, 10)] ?? emptyDay(day));
+    }
+    return CostLedger(days: days);
   });
 
   @override

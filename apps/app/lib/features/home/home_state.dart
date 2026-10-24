@@ -55,9 +55,9 @@ class HomeState {
   Order? get oldestToValidate => toValidate.isEmpty ? null : toValidate.reduce((a, b) => a.createdAt.isBefore(b.createdAt) ? a : b);
 
   double get dayCost => ledger.todayTotal;
-  double get costPerOrder => dayCost / ordersToday;
+  double get costPerOrder => ordersToday == 0 ? 0 : dayCost / ordersToday;
   double get monthCost => ledger.monthTotal;
-  double get budgetShare => monthCost / stats.monthlyBudget;
+  double get budgetShare => stats.monthlyBudget == 0 ? 0 : monthCost / stats.monthlyBudget;
 }
 
 final homeStateProvider = Provider<HomeState?>((ref) {

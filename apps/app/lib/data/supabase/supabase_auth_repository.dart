@@ -49,6 +49,7 @@ class SupabaseAuthRepository implements AuthRepository {
       shopName: (row['shops'] as Map<String, dynamic>)['name'] as String,
       role: MemberRole.values.byName(row['role'] as String),
       email: user.email ?? '',
+      displayName: (user.userMetadata?['display_name'] as String?)?.trim() ?? '',
     );
   }
 

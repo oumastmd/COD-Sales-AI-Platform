@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/models/conversation.dart';
+import '../../data/streams.dart';
 import '../../theme/cod_tokens.dart';
 import 'conversation_detail_pane.dart';
 import 'conversation_list_pane.dart';
@@ -43,7 +45,10 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
   @override
   Widget build(BuildContext context) {
     final id = widget.conversationId;
-    final String selected = id ?? ref.watch(selectedConversationIdProvider);
+    final stored = ref.watch(selectedConversationIdProvider);
+    final all = ref.watch(conversationsProvider).value ?? const <Conversation>[];
+    // The remembered conversation may not exist (a shop with its own data): the first one is shown, or nothing while there is none.
+    final String? selected = id ?? (all.any((c) => c.id == stored) ? stored : all.firstOrNull?.id);
     if (!context.isDesktop) {
       return id == null ? ConversationListPane(selectedId: selected) : ConversationDetailPane(conversationId: id);
     }
@@ -57,7 +62,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
           ),
           child: ConversationListPane(selectedId: selected),
         ),
-        Expanded(child: ConversationDetailPane(conversationId: selected)),
+        Expanded(child: selected == null ? const SizedBox.shrink() : ConversationDetailPane(conversationId: selected)),
       ],
     );
   }

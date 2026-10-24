@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/intro_seen.dart';
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../l10n/app_localizations.dart';
@@ -36,7 +37,12 @@ class IntroScreen extends ConsumerWidget {
     final body = [l.introBody1, l.introBody2, l.introBody3][page];
     final last = page == _slideCount - 1;
 
-    void next() => last ? context.openTab(AppScreen.login) : ref.read(introPageProvider.notifier).set(page + 1);
+    void toLogin() {
+      ref.read(introSeenProvider.notifier).markSeen();
+      context.openTab(AppScreen.login);
+    }
+
+    void next() => last ? toLogin() : ref.read(introPageProvider.notifier).set(page + 1);
 
     return AuthPage(
       child: Column(
@@ -53,7 +59,7 @@ class IntroScreen extends ConsumerWidget {
                     Text(l.appTitle, style: CodText.subheading.copyWith(color: c.text)),
                   ],
                 ),
-                CodButton(label: l.introSkip, variant: CodButtonVariant.ghost, onPressed: () => context.openTab(AppScreen.login)),
+                CodButton(label: l.introSkip, variant: CodButtonVariant.ghost, onPressed: toLogin),
               ],
             ),
           ),

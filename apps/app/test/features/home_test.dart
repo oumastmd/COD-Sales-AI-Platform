@@ -102,7 +102,7 @@ void main() {
     final container = await pumpCodApp(tester);
     container.read(localeProvider.notifier).set(const Locale('ar'));
     await settle(tester);
-    expect(find.text('مساء الخير سلمى'), findsOneWidget);
+    expect(find.text('مساء الخير Salma'), findsOneWidget);
     expect(find.text('MERCREDI 21 OCTOBRE · 21:42'), findsOneWidget);
   });
 

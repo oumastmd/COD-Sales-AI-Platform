@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/streams.dart';
+import '../config.dart';
 import '../../features/demo/demo_host.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -59,13 +60,10 @@ class SideNav extends ConsumerWidget {
       ],
       const SizedBox(height: CodSpace.space4),
     ];
+    // The guided demo and the simulated night only exist on the demo data: a real shop has its real clock.
+    final live = ref.watch(appConfigProvider).isLive;
     final footer = [
-      _NavItem(
-        icon: CodIcons.playCircle,
-        label: l.demoGuided,
-        rail: rail,
-        onTap: () => startDemo(ref),
-      ),
+      if (!live) _NavItem(icon: CodIcons.playCircle, label: l.demoGuided, rail: rail, onTap: () => startDemo(ref)),
       _NavItem(
         icon: dark ? CodIcons.sun : CodIcons.moon,
         label: dark ? l.themeLight : l.themeDark,
@@ -78,12 +76,13 @@ class SideNav extends ConsumerWidget {
         rail: rail,
         onTap: () => ref.read(localeProvider.notifier).set(Locale(arabic ? 'fr' : 'ar')),
       ),
-      _NavItem(
-        icon: CodIcons.moon,
-        label: night ? l.nightBack : l.nightSimulate,
-        rail: rail,
-        onTap: () => ref.read(simulatedNightProvider.notifier).set(!night),
-      ),
+      if (!live)
+        _NavItem(
+          icon: CodIcons.moon,
+          label: night ? l.nightBack : l.nightSimulate,
+          rail: rail,
+          onTap: () => ref.read(simulatedNightProvider.notifier).set(!night),
+        ),
     ];
 
     return Semantics(

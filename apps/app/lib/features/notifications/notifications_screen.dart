@@ -18,6 +18,7 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_icon_avatar.dart';
 import '../../ui/components/cod_list.dart';
 import '../../ui/components/cod_pressable.dart';
+import '../../ui/components/cod_states.dart';
 import '../../ui/labels/time_labels.dart';
 import '../costs/costs_state.dart';
 
@@ -75,7 +76,7 @@ class NotificationsScreen extends ConsumerWidget {
           time: timeAgo(l, order.createdAt, now),
           onOpen: () => context.push('${AppScreen.validation.location()}?order=${order.id}'),
         ),
-      if (ledger != null && stats != null)
+      if (ledger != null && stats != null && ledger.monthTotal > 0)
         _Notice(
           icon: CodIcons.coin,
           fg: c.ai,
@@ -103,7 +104,10 @@ class NotificationsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  CodList(children: [for (final notice in notices) _NoticeRow(notice: notice)]),
+                  if (notices.isEmpty)
+                    CodEmptyState(icon: CodIcons.bell, title: l.notifsEmptyTitle, message: l.notifsEmptyHint)
+                  else
+                    CodList(children: [for (final notice in notices) _NoticeRow(notice: notice)]),
                   const SizedBox(height: CodSpace.space3),
                   Align(
                     alignment: AlignmentDirectional.centerStart,

@@ -49,15 +49,18 @@ class CostsSummary {
   final double ai;
   final double hosting;
 
-  int get percent => (month / budget * 100).round();
+  int get percent => _ratio(month, budget.toDouble(), 100).round();
   bool get alerting => percent >= alertPercent;
 
   /// The month at the pace of the days so far.
-  int get projection => (month / daysElapsed * daysInMonth).round();
+  int get projection => _ratio(month, daysElapsed.toDouble(), daysInMonth.toDouble()).round();
   bool get projectionWithinBudget => projection <= budget;
-  double get perOrder => month / orders;
-  double get perConversation => month / conversations;
+  double get perOrder => _ratio(month, orders.toDouble(), 1);
+  double get perConversation => _ratio(month, conversations.toDouble(), 1);
 
   /// A part of the month, in percent (`pct` of the split bars).
-  int share(double part) => (part / month * 100).round();
+  int share(double part) => _ratio(part, month, 100).round();
 }
+
+/// `part / whole * scale`, and 0 while there is nothing yet (a new shop has no cost, no order, no day behind it).
+double _ratio(double part, double whole, double scale) => whole == 0 ? 0 : part / whole * scale;

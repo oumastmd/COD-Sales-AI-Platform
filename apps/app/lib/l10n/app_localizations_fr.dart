@@ -948,7 +948,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeGreeting => 'Bonsoir Salma';
+  String homeGreetingDay(String name) {
+    return 'Bonjour $name';
+  }
+
+  @override
+  String homeGreetingEvening(String name) {
+    return 'Bonsoir $name';
+  }
 
   @override
   String homeDate(String date, String time) {
@@ -968,6 +975,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count conversations en cours',
       one: '1 conversation en cours',
+      zero: '0 conversation en cours',
     );
     return '$_temp0 · dernière réponse il y a $seconds s';
   }
@@ -1033,6 +1041,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count demandes à traiter par un humain',
       one: '1 demande à traiter par un humain',
+      zero: '0 demande à traiter par un humain',
     );
     return '$_temp0';
   }
@@ -1471,6 +1480,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count restantes',
       one: '1 restante',
+      zero: '0 restante',
     );
     return '$_temp0';
   }
@@ -1610,6 +1620,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count commandes à valider',
       one: '1 commande à valider',
+      zero: '0 commande à valider',
     );
     return '$_temp0';
   }
@@ -1755,6 +1766,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count parures',
       one: '1 parure',
+      zero: '0 parure',
     );
     return '$_temp0';
   }
@@ -1766,6 +1778,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count offres actives',
       one: '1 offre active',
+      zero: '0 offre active',
     );
     return '$_temp0';
   }
@@ -1777,6 +1790,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count variantes en rupture',
       one: '1 variante en rupture',
+      zero: '0 variante en rupture',
     );
     return '$_temp0';
   }
@@ -1788,6 +1802,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count photos manquantes (l’IA ne peut pas l’envoyer)',
       one: '1 photo manquante (l’IA ne peut pas l’envoyer)',
+      zero: '0 photo manquante (l’IA ne peut pas l’envoyer)',
     );
     return '$_temp0';
   }
@@ -1828,6 +1843,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count variantes',
       one: '1 variante',
+      zero: '0 variante',
     );
     return '$_temp0';
   }
@@ -1839,6 +1855,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count pièces',
       one: '1 pièce',
+      zero: '0 pièce',
     );
     return '$_temp0';
   }
@@ -2015,6 +2032,7 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count bijoux',
       one: '1 bijou',
+      zero: '0 bijou',
     );
     return '$_temp0 · $sum séparément';
   }
@@ -3071,6 +3089,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get notifsChoose => 'Choisir les notifications';
+
+  @override
+  String get notifsEmptyTitle => 'Aucune notification.';
+
+  @override
+  String get notifsEmptyHint =>
+      'Les questions de l’IA et les commandes à valider apparaîtront ici.';
+
+  @override
+  String get rulesBlockedNone => 'Aucune réponse bloquée cette semaine.';
 
   @override
   String get introSkip => 'Passer';

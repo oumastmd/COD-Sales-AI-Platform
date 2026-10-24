@@ -581,7 +581,10 @@
       }
     }
   },
-  "homeGreeting": "Bonsoir Salma",
+  "homeGreetingDay": "Bonjour {name}",
+  "@homeGreetingDay": {"placeholders": {"name": {"type": "String"}}},
+  "homeGreetingEvening": "Bonsoir {name}",
+  "@homeGreetingEvening": {"placeholders": {"name": {"type": "String"}}},
   "homeDate": "{date} · {time}",
   "@homeDate": {
     "placeholders": {
@@ -595,7 +598,7 @@
   },
   "homeDemoLabel": "Lancer la démo guidée",
   "homePulseTitle": "L’IA répond en ce moment",
-  "homePulseSub": "{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s",
+  "homePulseSub": "{count, plural, =0{0 conversation en cours} =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s",
   "@homePulseSub": {
     "placeholders": {
       "count": {
@@ -652,7 +655,7 @@
     }
   },
   "homeAllValidated": "Tout est validé",
-  "homeHumanTitle": "{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}",
+  "homeHumanTitle": "{count, plural, =0{0 demande à traiter par un humain} =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}",
   "@homeHumanTitle": {
     "placeholders": {
       "count": {
@@ -970,7 +973,7 @@
     }
   },
   "actionSee": "Voir",
-  "validationLeft": "{count, plural, =1{1 restante} other{{count} restantes}}",
+  "validationLeft": "{count, plural, =0{0 restante} =1{1 restante} other{{count} restantes}}",
   "@validationLeft": {
     "placeholders": {
       "count": {
@@ -1106,7 +1109,7 @@
   },
   "ordersNew": "Nouvelle",
   "ordersExport": "Exporter",
-  "ordersToValidateTitle": "{count, plural, =1{1 commande à valider} other{{count} commandes à valider}}",
+  "ordersToValidateTitle": "{count, plural, =0{0 commande à valider} =1{1 commande à valider} other{{count} commandes à valider}}",
   "@ordersToValidateTitle": {
     "placeholders": {
       "count": {
@@ -1205,7 +1208,7 @@
   "catalogFilterBracelets": "Bracelets",
   "catalogFilterEarrings": "Boucles",
   "catalogFilterSets": "Parures",
-  "catalogSetsCount": "{count, plural, =1{1 parure} other{{count} parures}}",
+  "catalogSetsCount": "{count, plural, =0{0 parure} =1{1 parure} other{{count} parures}}",
   "@catalogSetsCount": {
     "placeholders": {
       "count": {
@@ -1213,7 +1216,7 @@
       }
     }
   },
-  "catalogActiveOffers": "{count, plural, =1{1 offre active} other{{count} offres actives}}",
+  "catalogActiveOffers": "{count, plural, =0{0 offre active} =1{1 offre active} other{{count} offres actives}}",
   "@catalogActiveOffers": {
     "placeholders": {
       "count": {
@@ -1221,7 +1224,7 @@
       }
     }
   },
-  "catalogAlertOut": "{count, plural, =1{1 variante en rupture} other{{count} variantes en rupture}}",
+  "catalogAlertOut": "{count, plural, =0{0 variante en rupture} =1{1 variante en rupture} other{{count} variantes en rupture}}",
   "@catalogAlertOut": {
     "placeholders": {
       "count": {
@@ -1229,7 +1232,7 @@
       }
     }
   },
-  "catalogAlertPhoto": "{count, plural, =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}",
+  "catalogAlertPhoto": "{count, plural, =0{0 photo manquante (l’IA ne peut pas l’envoyer)} =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}",
   "@catalogAlertPhoto": {
     "placeholders": {
       "count": {
@@ -1262,7 +1265,7 @@
   },
   "catalogMissingPhoto": "Photo manquante",
   "catalogReady": "Prêt pour l’IA",
-  "variantCount": "{count, plural, =1{1 variante} other{{count} variantes}}",
+  "variantCount": "{count, plural, =0{0 variante} =1{1 variante} other{{count} variantes}}",
   "@variantCount": {
     "placeholders": {
       "count": {
@@ -1270,7 +1273,7 @@
       }
     }
   },
-  "pieceCount": "{count, plural, =1{1 pièce} other{{count} pièces}}",
+  "pieceCount": "{count, plural, =0{0 pièce} =1{1 pièce} other{{count} pièces}}",
   "@pieceCount": {
     "placeholders": {
       "count": {
@@ -1356,7 +1359,7 @@
   "packName": "Nom de la parure",
   "packNamePlaceholder": "Ex. Parure Soleil",
   "packItems": "Bijoux inclus",
-  "packItemsSummary": "{count, plural, =1{1 bijou} other{{count} bijoux}} · {sum} séparément",
+  "packItemsSummary": "{count, plural, =0{0 bijou} =1{1 bijou} other{{count} bijoux}} · {sum} séparément",
   "@packItemsSummary": {
     "placeholders": {
       "count": {
@@ -2101,6 +2104,8 @@
   },
   "notifsBudgetTime": "09:00",
   "notifsChoose": "Choisir les notifications",
+  "notifsEmptyTitle": "Aucune notification.",
+  "notifsEmptyHint": "Les questions de l’IA et les commandes à valider apparaîtront ici.",
   "@rulesBlockedStat": {
     "placeholders": {
       "count": {
@@ -2114,6 +2119,7 @@
       }
     }
   },
+  "rulesBlockedNone": "Aucune réponse bloquée cette semaine.",
   "introSkip": "Passer",
   "introContinue": "Continuer",
   "introStart": "Commencer",

@@ -7,16 +7,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/api_errors.dart';
 import 'app/app.dart';
 import 'app/config.dart';
+import 'app/intro_seen.dart';
 import 'data/api/api_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final config = AppConfig.fromEnvironment();
+  final introSeen = config.isLive ? await readIntroSeen() : true;
   // Supabase only exists in live mode: the demo mode needs no connection at all.
   if (config.isLive) {
     await Supabase.initialize(url: config.supabaseUrl, publishableKey: config.supabasePublishableKey);
   }
-  final container = ProviderContainer();
+  final container = ProviderContainer(
+    overrides: [if (config.isLive) introSeenProvider.overrideWith(() => IntroSeen(introSeen))],
+  );
   // An action that fails on the server is never handled by the button that fired it: it surfaces here.
   PlatformDispatcher.instance.onError = (error, stack) {
     if (error is! ApiException) return false;

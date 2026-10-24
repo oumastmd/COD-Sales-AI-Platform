@@ -3,12 +3,15 @@ enum MemberRole { owner, admin, agent }
 
 /// The shop the signed-in seller works for, and what they may do in it.
 class ShopMembership {
-  const ShopMembership({required this.shopId, required this.shopName, required this.role, required this.email});
+  const ShopMembership({required this.shopId, required this.shopName, required this.role, required this.email, this.displayName = ''});
 
   final String shopId;
   final String shopName;
   final MemberRole role;
   final String email;
+
+  /// How the seller is greeted on the home screen; empty when the account has no name.
+  final String displayName;
 }
 
 /// Why a sign-in failed, in terms the sign-in screen can show.

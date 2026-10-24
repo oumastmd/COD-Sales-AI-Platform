@@ -1754,11 +1754,17 @@ abstract class AppLocalizations {
   /// **'{value} pts'**
   String valuePoints(String value);
 
-  /// No description provided for @homeGreeting.
+  /// No description provided for @homeGreetingDay.
   ///
   /// In fr, this message translates to:
-  /// **'Bonsoir Salma'**
-  String get homeGreeting;
+  /// **'Bonjour {name}'**
+  String homeGreetingDay(String name);
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonsoir {name}'**
+  String homeGreetingEvening(String name);
 
   /// No description provided for @homeDate.
   ///
@@ -1781,7 +1787,7 @@ abstract class AppLocalizations {
   /// No description provided for @homePulseSub.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s'**
+  /// **'{count, plural, =0{0 conversation en cours} =1{1 conversation en cours} other{{count} conversations en cours}} · dernière réponse il y a {seconds} s'**
   String homePulseSub(int count, int seconds);
 
   /// No description provided for @homePulsePausedTitle.
@@ -1877,7 +1883,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeHumanTitle.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}'**
+  /// **'{count, plural, =0{0 demande à traiter par un humain} =1{1 demande à traiter par un humain} other{{count} demandes à traiter par un humain}}'**
   String homeHumanTitle(int count);
 
   /// No description provided for @homeOldestQuestionTitle.
@@ -2615,7 +2621,7 @@ abstract class AppLocalizations {
   /// No description provided for @validationLeft.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 restante} other{{count} restantes}}'**
+  /// **'{count, plural, =0{0 restante} =1{1 restante} other{{count} restantes}}'**
   String validationLeft(int count);
 
   /// No description provided for @validationDoneTitle.
@@ -2825,7 +2831,7 @@ abstract class AppLocalizations {
   /// No description provided for @ordersToValidateTitle.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 commande à valider} other{{count} commandes à valider}}'**
+  /// **'{count, plural, =0{0 commande à valider} =1{1 commande à valider} other{{count} commandes à valider}}'**
   String ordersToValidateTitle(int count);
 
   /// No description provided for @ordersToValidateSub.
@@ -3071,25 +3077,25 @@ abstract class AppLocalizations {
   /// No description provided for @catalogSetsCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 parure} other{{count} parures}}'**
+  /// **'{count, plural, =0{0 parure} =1{1 parure} other{{count} parures}}'**
   String catalogSetsCount(int count);
 
   /// No description provided for @catalogActiveOffers.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 offre active} other{{count} offres actives}}'**
+  /// **'{count, plural, =0{0 offre active} =1{1 offre active} other{{count} offres actives}}'**
   String catalogActiveOffers(int count);
 
   /// No description provided for @catalogAlertOut.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 variante en rupture} other{{count} variantes en rupture}}'**
+  /// **'{count, plural, =0{0 variante en rupture} =1{1 variante en rupture} other{{count} variantes en rupture}}'**
   String catalogAlertOut(int count);
 
   /// No description provided for @catalogAlertPhoto.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}'**
+  /// **'{count, plural, =0{0 photo manquante (l’IA ne peut pas l’envoyer)} =1{1 photo manquante (l’IA ne peut pas l’envoyer)} other{{count} photos manquantes (l’IA ne peut pas l’envoyer)}}'**
   String catalogAlertPhoto(int count);
 
   /// No description provided for @catalogEmptyTitle.
@@ -3143,13 +3149,13 @@ abstract class AppLocalizations {
   /// No description provided for @variantCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 variante} other{{count} variantes}}'**
+  /// **'{count, plural, =0{0 variante} =1{1 variante} other{{count} variantes}}'**
   String variantCount(int count);
 
   /// No description provided for @pieceCount.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 pièce} other{{count} pièces}}'**
+  /// **'{count, plural, =0{0 pièce} =1{1 pièce} other{{count} pièces}}'**
   String pieceCount(int count);
 
   /// No description provided for @categoryRing.
@@ -3455,7 +3461,7 @@ abstract class AppLocalizations {
   /// No description provided for @packItemsSummary.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 bijou} other{{count} bijoux}} · {sum} séparément'**
+  /// **'{count, plural, =0{0 bijou} =1{1 bijou} other{{count} bijoux}} · {sum} séparément'**
   String packItemsSummary(int count, String sum);
 
   /// No description provided for @packItemsNone.
@@ -5161,6 +5167,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Choisir les notifications'**
   String get notifsChoose;
+
+  /// No description provided for @notifsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune notification.'**
+  String get notifsEmptyTitle;
+
+  /// No description provided for @notifsEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les questions de l’IA et les commandes à valider apparaîtront ici.'**
+  String get notifsEmptyHint;
+
+  /// No description provided for @rulesBlockedNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse bloquée cette semaine.'**
+  String get rulesBlockedNone;
 
   /// No description provided for @introSkip.
   ///
