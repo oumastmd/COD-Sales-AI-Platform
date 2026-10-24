@@ -157,3 +157,20 @@ class Order {
     events: events ?? this.events,
   );
 }
+
+/// The status changes the server accepts (the state machine of the API, `order-state-machine.ts`). In live mode the status sheet
+/// offers only these: any other would come back as a refusal.
+const Map<OrderStatus, List<OrderStatus>> orderTransitions = {
+  OrderStatus.newOrder: [OrderStatus.toValidate, OrderStatus.cancelled, OrderStatus.duplicate],
+  OrderStatus.toValidate: [OrderStatus.confirmed, OrderStatus.cancelled, OrderStatus.duplicate],
+  OrderStatus.confirmed: [OrderStatus.preparing, OrderStatus.postponed, OrderStatus.cancelled],
+  OrderStatus.preparing: [OrderStatus.shipped, OrderStatus.postponed, OrderStatus.cancelled],
+  OrderStatus.shipped: [OrderStatus.delivered, OrderStatus.unreachable, OrderStatus.postponed, OrderStatus.returned],
+  OrderStatus.delivered: [OrderStatus.paid, OrderStatus.returned],
+  OrderStatus.paid: [],
+  OrderStatus.unreachable: [OrderStatus.shipped, OrderStatus.postponed, OrderStatus.cancelled, OrderStatus.returned],
+  OrderStatus.postponed: [OrderStatus.confirmed, OrderStatus.preparing, OrderStatus.shipped, OrderStatus.cancelled],
+  OrderStatus.cancelled: [OrderStatus.toValidate],
+  OrderStatus.returned: [],
+  OrderStatus.duplicate: [OrderStatus.newOrder, OrderStatus.cancelled],
+};

@@ -15,6 +15,15 @@ export const escalate = (deps: ToolDeps, state: TurnState) =>
       city: z.string().max(80).optional().describe('reason city : la ville demandée'),
     }),
     async (input) => {
+      // A city of the table is never a question for the seller: give the model the tariff instead (validation 24/10/2026: « livraison
+      // à Agadir ? » was sent to the seller although Agadir was in the table).
+      const cityText = input.city ?? (input.reason === 'city' ? input.customer_words : undefined);
+      if (input.reason === 'city' && cityText) {
+        const match = await deps.delivery.resolveCity(deps.database.db, state.shopId, cityText);
+        if (match.status === 'found') {
+          return { ok: false, error: 'city_is_served', city: match.city.name, feeDh: match.city.feeDh, deliveryHours: match.city.deliveryHours, next: 'cette ville est dans le tableau : réponds avec ce tarif et ce délai, sans poser de question à la vendeuse' };
+        }
+      }
       const result = await deps.escalations.escalate({
         shopId: state.shopId,
         conversationId: state.conversationId,

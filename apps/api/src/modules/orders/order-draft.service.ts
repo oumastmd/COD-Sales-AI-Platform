@@ -149,6 +149,16 @@ export class OrderDraftService {
       const priced = items.length > 0 ? priceOrder(catalog, items.map((i) => ({ ref: i.ref, quantity: i.quantity })), city) : null;
       const money = priced && priced.ok ? priced : null;
 
+      // The customer's own record learns her city and number (the lists and the order screens show them from there).
+      if (changes.city || changes.recipientPhone) {
+        await tx
+          .updateTable('customers')
+          .set({ ...(changes.city ? { city: changes.city.name } : {}), ...(changes.recipientPhone ? { phone: changes.recipientPhone } : {}) })
+          .where('id', '=', conversation.customer_id)
+          .where('shop_id', '=', shopId)
+          .execute();
+      }
+
       const update = await tx
         .updateTable('orders')
         .set({

@@ -147,6 +147,8 @@ describe('the tools of the sales agent (local database)', () => {
       expect(orders).toHaveLength(1);
       expect(conversation.active_order_id).toBe(orders[0]?.id);
       expect(orders[0]).toMatchObject({ status: 'new', city_name: 'Agadir', is_sandbox: false, customer_id: backend.shop.customerId });
+      // The customer's record learns her city and number (validation 24/10/2026: the lists showed « Karim, . »).
+      expect(await db().selectFrom('customers').select(['city', 'phone']).where('id', '=', backend.shop.customerId).executeTakeFirstOrThrow()).toMatchObject({ city: 'Agadir', phone: '+212662481973' });
       const events = await db().selectFrom('order_events').select('kind').where('order_id', '=', orders[0]!.id).execute();
       expect(events).toEqual([{ kind: 'created' }]);
       expect(await db().selectFrom('domain_events').select('type').where('shop_id', '=', shopId()).where('type', '=', 'OrderCreated').execute()).toHaveLength(1);
@@ -268,6 +270,13 @@ describe('the tools of the sales agent (local database)', () => {
   });
 
   describe('escalate and handoff_to_human', () => {
+    it('does not ask the seller about a city that is in the table: it gives the tariff back', async () => {
+      const { call } = await turn();
+      const result = await call('escalate', { reason: 'city', customer_words: 'Wach kayn livraison l Agadir ?', question_fr: 'Livrez-vous à Agadir ?', city: 'Agadir' });
+      expect(result).toMatchObject({ ok: false, error: 'city_is_served', city: 'Agadir', feeDh: 19, deliveryHours: 24 });
+      expect(await db().selectFrom('escalations').select('id').where('shop_id', '=', shopId()).execute()).toHaveLength(0);
+    });
+
     it('asks the seller once, and the agent stops on the conversation', async () => {
       const { call, state } = await turn();
       const input = { reason: 'city', customer_words: 'Kenitra', question_fr: 'Livrez-vous à Kenitra ?', city: 'Kenitra' };

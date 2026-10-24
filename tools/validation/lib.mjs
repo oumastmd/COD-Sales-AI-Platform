@@ -87,7 +87,8 @@ export async function fill(page, label, value, { nth = 0 } = {}) {
   await page.mouse.click(box.x, box.y);
   await page.waitForTimeout(250);
   await page.keyboard.press('ControlOrMeta+A');
-  await page.keyboard.type(value, { delay: 12 });
+  if (value === '') await page.keyboard.press('Backspace');
+  else await page.keyboard.type(value, { delay: 12 });
   await page.waitForTimeout(250);
 }
 

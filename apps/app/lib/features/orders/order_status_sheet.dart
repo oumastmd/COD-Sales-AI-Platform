@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../app/config.dart';
 
 import '../../data/models/order.dart';
 import '../../l10n/app_localizations.dart';
@@ -10,19 +13,21 @@ import '../../ui/labels/enum_labels.dart';
 import '../../ui/style/status_style.dart';
 
 /// Content of « Changer le statut »: the 12 statuses, the current one marked; pops the one picked.
-class OrderStatusSheet extends StatelessWidget {
+class OrderStatusSheet extends ConsumerWidget {
   const OrderStatusSheet({super.key, required this.current});
 
   final OrderStatus current;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
+    // Live mode: the current status and the ones the server accepts from it; the demo lists all twelve like the prototype.
+    final statuses = ref.watch(appConfigProvider).isLive ? [current, ...?orderTransitions[current]] : OrderStatus.values;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final (i, status) in OrderStatus.values.indexed) ...[
+        for (final (i, status) in statuses.indexed) ...[
           if (i > 0) const SizedBox(height: CodSpace.space2),
           CodPressable(
             onTap: () => Navigator.of(context).pop(status),
