@@ -76,7 +76,7 @@ export class SupervisorTrigger implements EventSubscriber, OnModuleInit {
     if (event.actor === 'supervisor') return;
     const { from, to } = event.payload as { from?: string; to?: string };
     if (to === 'to_validate') {
-      await this.jobs.enqueue(ASSESS_ORDER_QUEUE, { shopId: event.shopId, orderId: event.subjectId });
+      await this.jobs.enqueue(ASSESS_ORDER_QUEUE, { shopId: event.shopId, orderId: event.subjectId }, { singletonKey: event.subjectId });
     } else if (from === 'to_validate' && event.actor === 'seller' && to) {
       await this.supervisor.recordDecision(tx, event.shopId, event.subjectId, to);
     }

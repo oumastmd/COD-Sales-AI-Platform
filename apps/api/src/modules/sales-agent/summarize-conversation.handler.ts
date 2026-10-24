@@ -46,7 +46,7 @@ export class SummarizeConversationHandler implements JobHandler<SummarizeConvers
 
   /** Asks for a summary; the job decides whether one is due. */
   async request(shopId: string, conversationId: string): Promise<void> {
-    await this.jobs.enqueue(SUMMARIZE_CONVERSATION_QUEUE, { shopId, conversationId });
+    await this.jobs.enqueue(SUMMARIZE_CONVERSATION_QUEUE, { shopId, conversationId }, { singletonKey: conversationId });
   }
 
   async handle({ shopId, conversationId }: SummarizeConversation): Promise<void> {

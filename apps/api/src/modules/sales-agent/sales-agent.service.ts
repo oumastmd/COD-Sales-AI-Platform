@@ -52,6 +52,8 @@ export type TurnOutcome = { status: 'skipped'; reason: SkipReason } | { status: 
 /** A claim on a conversation older than this was left by a crash. */
 const CLAIM_EXPIRES_MINUTES = 5;
 const MAX_OUTPUT_TOKENS = 500;
+/** A reply that promises to check (French, darija in Latin or Arabic letters, English). */
+const SAYS_CHECKING = /v[ée]rifie|nt?2?ekked|nverifi|n3awd lik|nrje3 lik|nreje3|rje3 lik|check|لحظة|غانتأكد|غنرجع|نتأكد/i;
 /** How long a turn waits for a voice note to be transcribed. */
 const VOICE_WAIT_SECONDS = 90;
 
@@ -152,6 +154,7 @@ export class SalesAgentService {
       // The model sometimes completes the order and forgets the summary (seen with the real model): the server sends it.
       const lead = await this.ensureRecap(shopId, conversationId, state, context);
       if (lead) first = { ...first, text: lead };
+      else await this.ensureEscalation(shopId, conversationId, first.text, state, context);
       let failures = this.check(first.text, state, context);
       let text = first.text;
       let usage = first.usage;
@@ -191,6 +194,25 @@ export class SalesAgentService {
       await this.stopForBudget(shopId, conversationId, context);
       return { status: 'skipped', reason: 'budget_exceeded' };
     }
+  }
+
+  /**
+   * The model told her « je vérifie » and did not ask the seller (seen with the real model: « on livre le dimanche ? »). Nobody
+   * would ever answer her: the question is created now, from her last message.
+   */
+  private async ensureEscalation(shopId: string, conversationId: string, text: string, state: TurnState, context: SalesContext): Promise<void> {
+    if (state.escalation || state.handoff || state.recap || state.submittedOrder || !SAYS_CHECKING.test(text)) return;
+    if (state.calls.some((call) => call.name === 'check_stock' || call.name === 'get_delivery_fee' || call.name === 'compute_total')) return;
+    const last = context.customerTexts.at(-1);
+    if (!last) return;
+    const result = await this.escalations.escalate({
+      shopId,
+      conversationId,
+      reason: 'unknown',
+      question: last.slice(0, 1000),
+      questionFr: `La cliente demande : « ${last.slice(0, 300)} ». L'IA ne connaît pas la réponse.`,
+    });
+    state.escalation = { id: result.id, reason: 'unknown' };
   }
 
   /** The order is complete but no summary was asked for: queue it now. Returns the sentence that introduces it, or null. */

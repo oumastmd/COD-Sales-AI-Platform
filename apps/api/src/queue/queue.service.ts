@@ -64,8 +64,10 @@ export class QueueService implements OnApplicationBootstrap, BeforeApplicationSh
   }
 
   /** Sends a job. Returns null when the queue is off, or when the queue's policy already holds one. */
-  async enqueue(queue: string, data: object = {}, options: { delaySeconds?: number } = {}): Promise<string | null> {
-    return (await this.boss?.send(queue, data, options.delaySeconds ? { startAfter: options.delaySeconds } : {})) ?? null;
+  async enqueue(queue: string, data: object = {}, options: { delaySeconds?: number; singletonKey?: string } = {}): Promise<string | null> {
+    // On a `short` queue, a job without a key is the ONLY one allowed to wait in the whole queue: jobs about different things
+    // (conversations, orders) must carry their own key, or one of two simultaneous jobs is silently dropped.
+    return (await this.boss?.send(queue, data, { ...(options.delaySeconds ? { startAfter: options.delaySeconds } : {}), ...(options.singletonKey ? { singletonKey: options.singletonKey } : {}) })) ?? null;
   }
 
   /**

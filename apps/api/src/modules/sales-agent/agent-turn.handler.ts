@@ -37,7 +37,7 @@ export class AgentTurnHandler implements JobHandler<AgentTurn>, OnModuleInit {
     const outcome = await this.agent.runTurn(shopId, conversationId);
     // Another turn is writing on this conversation: come back after it, to answer what arrived meanwhile.
     if (outcome.status === 'skipped' && (outcome.reason === 'turn_in_progress' || outcome.reason === 'waiting_transcription')) {
-      await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId, conversationId }, { delaySeconds: outcome.reason === 'turn_in_progress' ? RETRY_DELAY_SECONDS : VOICE_RETRY_SECONDS });
+      await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId, conversationId }, { delaySeconds: outcome.reason === 'turn_in_progress' ? RETRY_DELAY_SECONDS : VOICE_RETRY_SECONDS, singletonKey: conversationId });
     }
   }
 }
@@ -58,6 +58,6 @@ export class AgentTurnTrigger implements EventSubscriber, OnModuleInit {
   }
 
   async handle(event: DeliveredEvent): Promise<void> {
-    await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId: event.shopId, conversationId: event.subjectId });
+    await this.jobs.enqueue(AGENT_TURN_QUEUE, { shopId: event.shopId, conversationId: event.subjectId }, { singletonKey: event.subjectId });
   }
 }

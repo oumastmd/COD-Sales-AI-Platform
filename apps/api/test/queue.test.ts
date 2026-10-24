@@ -33,12 +33,28 @@ class FlakyHandler implements JobHandler, OnModuleInit {
   }
 }
 
+// A queue with the `short` policy, like agent-turn: one job waits per key.
+const seen: string[] = [];
+@Injectable()
+class ShortHandler implements JobHandler<{ id: string }>, OnModuleInit {
+  readonly queue = 'test-short';
+  readonly queueOptions = { policy: 'short' } as const;
+  readonly workOptions = { pollingIntervalSeconds: 0.5 };
+  constructor(private readonly jobs: QueueService) {}
+  onModuleInit() {
+    this.jobs.register(this);
+  }
+  async handle({ id }: { id: string }) {
+    seen.push(id);
+  }
+}
+
 describe('job queue (local database)', () => {
   let backend: Awaited<ReturnType<typeof startBackend>>;
   const received: string[] = [];
 
   beforeAll(async () => {
-    backend = await startBackend({ queue: true, providers: [FlakyHandler] });
+    backend = await startBackend({ queue: true, providers: [FlakyHandler, ShortHandler] });
     const subscriber: EventSubscriber = {
       name: 'test',
       types: ['TestEvent'],
@@ -83,6 +99,17 @@ describe('job queue (local database)', () => {
     await until(async () => attempts.length >= 3, 25_000);
     expect(attempts).toHaveLength(3);
   }, 30_000);
+
+  it('keeps one waiting job per key on a short queue: two conversations at the same time both get their turn', async () => {
+    const jobs = backend.get(QueueService);
+    // Validation 24/10/2026: without a key, only one of two simultaneous jobs waited; the other customer was never answered.
+    await jobs.enqueue('test-short', { id: 'a' }, { delaySeconds: 1, singletonKey: 'a' });
+    await jobs.enqueue('test-short', { id: 'b' }, { delaySeconds: 1, singletonKey: 'b' });
+    await jobs.enqueue('test-short', { id: 'a-again' }, { delaySeconds: 1, singletonKey: 'a' });
+    await until(async () => seen.includes('a') && seen.includes('b'));
+    await wait(1500);
+    expect(seen.sort()).toEqual(['a', 'b']);
+  });
 
   it('loses nothing when the server restarts with a job waiting', async () => {
     const conversationId = '00000000-0000-4000-8000-0000000000c2';
