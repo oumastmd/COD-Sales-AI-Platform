@@ -5,7 +5,7 @@ import { instructionsV1 } from '../prompt/v1.js';
 import { CATEGORY_LABEL, METAL_LABEL, frenchDate, packRef, productRef, variantRef } from './labels.js';
 
 export interface FixedPartInput {
-  shop: { name: string; tone: AiTone; useEmojis: boolean; qualitySheet: string };
+  shop: { name: string; tone: AiTone; useEmojis: boolean; qualitySheet: string; returnPolicy: string; freeDeliveryFromDh: number | null };
   catalog: ShopCatalog;
   cities: DeliveryCity[];
 }
@@ -47,6 +47,8 @@ export function buildFixedPart({ shop, catalog, cities }: FixedPartInput): strin
 
   sections.push(`## Qualité et garantie (seule source pour parler de matière et de durabilité)\n${shop.qualitySheet.trim() || 'Aucune information : pour toute question de qualité, dis que tu vérifies et escalade.'}`);
 
+  sections.push(`## Retours et échanges (politique de la boutique)\n${shop.returnPolicy.trim() || "Aucune politique renseignée : pour une question de retour ou d'échange, appelle escalate."}`);
+
   const served = cities.filter((c) => c.served);
   const unserved = cities.filter((c) => !c.served);
   sections.push(
@@ -57,7 +59,8 @@ export function buildFixedPart({ shop, catalog, cities }: FixedPartInput): strin
     ].join('\n'),
   );
 
-  sections.push(['## Offres en cours', ...(catalog.offers.length > 0 ? catalog.offers.map((o) => offerLine(o, catalog)) : ['Aucune offre en ce moment.'])].join('\n'));
+  const offerLines = [...catalog.offers.map((o) => offerLine(o, catalog)), ...(shop.freeDeliveryFromDh !== null ? [`- Livraison offerte dès ${shop.freeDeliveryFromDh} DH d'achat.`] : [])];
+  sections.push(['## Offres en cours', ...(offerLines.length > 0 ? offerLines : ['Aucune offre en ce moment (il peut y avoir des packs : voir la section Packs).'])].join('\n'));
 
   if (catalog.packs.length > 0) {
     sections.push(['## Packs', ...catalog.packs.map((k) => `- ${packRef(k.id)} · ${k.name} · ${k.priceDh} DH${k.composition ? ` · ${k.composition}` : ''}`)].join('\n'));

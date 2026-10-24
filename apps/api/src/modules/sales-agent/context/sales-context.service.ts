@@ -1,3 +1,4 @@
+import { replyLanguageFor } from '../../../text/language.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { ModelMessage } from 'ai';
 import type { Db } from '../../../database/database.service.js';
@@ -8,6 +9,7 @@ import type { LearnedAnswer } from '../../knowledge/knowledge.service.js';
 import { isQuietTime, localClock } from './clock.js';
 import { buildFixedPart } from './fixed-part.js';
 import { toModelMessages, type HistoryMessage } from './history.js';
+import { loadCustomerOrders, type CustomerOrder } from './customer-orders.js';
 import { METAL_LABEL } from './labels.js';
 import { buildVariablePart, type OrderInContext } from './variable-part.js';
 import { PROMPT_VERSION } from '../prompt/v1.js';
@@ -26,7 +28,7 @@ export interface SalesContext {
   /** What the pre-send check and the tools compare numbers with. */
   catalog: ShopCatalog;
   cities: DeliveryCity[];
-  conversation: { id: string; language: ConversationLanguage; mode: string; sandbox: boolean; activeOrderId: string | null };
+  conversation: { id: string; customerId: string; language: ConversationLanguage; mode: string; sandbox: boolean; activeOrderId: string | null };
   quietHours: boolean;
   /** `messages.seq` of the customer's last message read for this turn, and whether it is the last message of the conversation. */
   lastCustomerSeq: string | null;
@@ -39,6 +41,16 @@ export interface SalesContext {
   bannedPhrases: string[];
   /** The customer's last messages (text, and voice by transcript), oldest first. */
   customerTexts: string[];
+  /**
+   * What decides the language and the SCRIPT of the reply: her last WRITTEN messages. A voice note is transcribed in Arabic letters
+   * even when she writes in Latin letters (seen: a customer writing in Latin got Arabic answers after one voice note), so the
+   * transcripts count only when she has never written.
+   */
+  languageTexts: string[];
+  /** What the shop (the AI) last wrote to her, to refuse an answer that repeats it word for word. */
+  lastAiText: string | null;
+  /** Orders this customer already placed (their amounts may be quoted). */
+  orders: CustomerOrder[];
   /** Phone numbers already in the conversation, as digits. */
   knownPhones: string[];
 }
@@ -61,14 +73,14 @@ export class SalesContextService {
     const shop = await db
       .selectFrom('shops')
       .innerJoin('shop_settings', 'shop_settings.shop_id', 'shops.id')
-      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.quality_sheet', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end'])
+      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.quality_sheet', 'shop_settings.return_policy', 'shop_settings.free_delivery_from_dh', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end'])
       .where('shops.id', '=', shopId)
       .executeTakeFirst();
     if (!shop) throw new NotFoundException('shop not found');
     const conversation = await db
       .selectFrom('conversations')
       .innerJoin('customers', (join) => join.onRef('customers.id', '=', 'conversations.customer_id').onRef('customers.shop_id', '=', 'conversations.shop_id'))
-      .select(['conversations.id', 'conversations.mode', 'conversations.language', 'customers.wa_id as customer_wa_id', 'customers.phone as customer_phone', 'conversations.summary', 'conversations.ad_id', 'conversations.active_order_id', 'conversations.is_sandbox', 'customers.name as customer_name', 'customers.city as customer_city'])
+      .select(['conversations.id', 'conversations.mode', 'conversations.language', 'customers.id as customer_id', 'customers.wa_id as customer_wa_id', 'customers.phone as customer_phone', 'conversations.summary', 'conversations.ad_id', 'conversations.active_order_id', 'conversations.is_sandbox', 'customers.name as customer_name', 'customers.city as customer_city'])
       .where('conversations.id', '=', conversationId)
       .where('conversations.shop_id', '=', shopId)
       .executeTakeFirst();
@@ -91,6 +103,7 @@ export class SalesContextService {
           .executeTakeFirst()
       : undefined;
 
+    const customerOrders = await loadCustomerOrders(db, shopId, conversation.customer_id, { sandbox: conversation.is_sandbox, timeZone: shop.timezone });
     const order = conversation.active_order_id ? await this.orderInContext(db, shopId, conversation.active_order_id) : null;
 
     const rows = await db
@@ -113,7 +126,13 @@ export class SalesContextService {
       .slice(-5)
       .map((m) => (m.kind === 'voice' ? (m.payload.transcript_uncertain ? null : m.transcript) : m.kind === 'text' ? m.body : null))
       .filter((t): t is string => !!t);
-    const knownPhones = [conversation.customer_wa_id, conversation.customer_phone, order?.recipientPhone].filter((p): p is string => !!p).map((p) => p.replace(/\D/g, ''));
+    const written = history
+      .filter((m) => m.sender === 'customer' && m.kind === 'text' && !!m.body)
+      .slice(-5)
+      .map((m) => m.body as string);
+    const languageTexts = written.length > 0 ? written : customerTexts;
+    // The numbers of her own orders are data the reply may quote (in the sandbox they have 8 digits and look like a phone number).
+    const knownPhones = [conversation.customer_wa_id, conversation.customer_phone, order?.recipientPhone, ...customerOrders.map((o) => String(o.number))].filter((p): p is string => !!p).map((p) => p.replace(/\D/g, ''));
     const lastReadable = [...history].reverse().find((m) => m.kind !== 'system');
     const lastCustomer = [...history].reverse().find((m) => m.sender === 'customer');
 
@@ -131,19 +150,21 @@ export class SalesContextService {
       quiet: { active: quiet, start: quietStart, end: quietEnd },
       customer: { name: conversation.customer_name, city: conversation.customer_city },
       language: conversation.language,
+      replyLanguage: replyLanguageFor(languageTexts),
       ad: ad ? { name: ad.name, productName: ad.product_name, metal: ad.metal ? METAL_LABEL[ad.metal] : null } : null,
       order,
+      orders: customerOrders,
       summary: conversation.summary,
       learnedAnswers,
     });
 
     return {
       promptVersion: PROMPT_VERSION,
-      system: buildFixedPart({ shop: { name: shop.name, tone: shop.ai_tone, useEmojis: shop.use_emojis, qualitySheet: shop.quality_sheet }, catalog, cities }),
+      system: buildFixedPart({ shop: { name: shop.name, tone: shop.ai_tone, useEmojis: shop.use_emojis, qualitySheet: shop.quality_sheet, returnPolicy: shop.return_policy, freeDeliveryFromDh: shop.free_delivery_from_dh === null ? null : Number(shop.free_delivery_from_dh) }, catalog, cities }),
       messages: [{ role: 'user', content: variable }, ...toModelMessages(history, HISTORY_LIMIT)],
       catalog,
       cities,
-      conversation: { id: conversation.id, language: conversation.language, mode: conversation.mode, sandbox: conversation.is_sandbox, activeOrderId: conversation.active_order_id },
+      conversation: { id: conversation.id, customerId: conversation.customer_id, language: conversation.language, mode: conversation.mode, sandbox: conversation.is_sandbox, activeOrderId: conversation.active_order_id },
       quietHours: quiet,
       lastCustomerSeq: lastCustomer?.seq ?? null,
       awaitingReply: lastReadable?.sender === 'customer',
@@ -151,6 +172,9 @@ export class SalesContextService {
       ad: ad ? { name: ad.name, productName: ad.product_name } : null,
       bannedPhrases: banned.map((b) => b.phrase),
       customerTexts,
+      languageTexts,
+      orders: customerOrders,
+      lastAiText: [...history].reverse().find((m) => m.sender === 'ai' && m.kind === 'text' && !!m.body)?.body ?? null,
       knownPhones,
     };
   }

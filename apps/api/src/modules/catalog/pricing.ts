@@ -33,12 +33,23 @@ export type PricingResult =
       /** The offer that gave the discount, else the one that made the delivery free, else none. */
       offer: { id: string; name: string } | null;
       freeShipping: boolean;
+      /** What the negotiation took off the goods (included in `discountDh`). */
+      concessionDh: number;
       /** Null while the city is not known (or not served): no fee is ever guessed. */
       deliveryFeeDh: number | null;
       totalDh: number | null;
       city: { id: string; name: string; deliveryHours: number } | null;
     }
   | { ok: false; error: 'empty_order' | 'unknown_ref' | 'bad_quantity'; ref?: string };
+
+/**
+ * What the AI conceded in this conversation, and the shop's free-delivery basket: both are settings and server state, never
+ * something the model writes. `percent` comes off the goods once the running offers are taken off.
+ */
+export interface PriceConcession {
+  percent: number;
+  freeDeliveryFromDh: number | null;
+}
 
 const round2 = (value: number): number => Math.round(value * 100) / 100;
 
@@ -67,7 +78,7 @@ function discountOf(offer: CatalogOffer, pieces: Piece[]): number {
  * add up), free delivery when an offer's quantity is reached, and the delivery fee of the city. Pure: same input, same output.
  * `city` is a city of the delivery table that the shop serves, or null while it is not known.
  */
-export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city: DeliveryCity | null): PricingResult {
+export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city: DeliveryCity | null, concession: PriceConcession | null = null): PricingResult {
   if (items.length === 0) return { ok: false, error: 'empty_order' };
   const lines: PricedLine[] = [];
   const pieces: Piece[] = [];
@@ -104,8 +115,13 @@ export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city
     if (discount > (best?.discount ?? 0)) best = { offer, discount };
   }
   const freeShippingOffer = catalog.offers.find((o) => o.kind === 'free_shipping' && o.minQuantity !== null && pieces.length >= o.minQuantity) ?? null;
-  const discountDh = best?.discount ?? 0;
-  const deliveryFeeDh = city && city.served ? (freeShippingOffer ? 0 : city.feeDh) : null;
+  const offerDiscountDh = best?.discount ?? 0;
+  // Whole dirhams: a merchant quotes 330, not 329.97.
+  const concessionDh = concession && concession.percent > 0 ? Math.round(((subtotalDh - offerDiscountDh) * concession.percent) / 100) : 0;
+  const discountDh = round2(offerDiscountDh + concessionDh);
+  const basketReaches = concession?.freeDeliveryFromDh != null && subtotalDh - discountDh >= concession.freeDeliveryFromDh;
+  const freeDelivery = freeShippingOffer !== null || basketReaches;
+  const deliveryFeeDh = city && city.served ? (freeDelivery ? 0 : city.feeDh) : null;
   const chosen = best?.offer ?? freeShippingOffer;
   return {
     ok: true,
@@ -114,7 +130,8 @@ export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city
     subtotalDh,
     discountDh,
     offer: chosen ? { id: chosen.id, name: chosen.name } : null,
-    freeShipping: freeShippingOffer !== null,
+    freeShipping: freeDelivery,
+    concessionDh,
     deliveryFeeDh,
     totalDh: deliveryFeeDh === null ? null : round2(subtotalDh - discountDh + deliveryFeeDh),
     city: city && city.served ? { id: city.id, name: city.name, deliveryHours: city.deliveryHours } : null,

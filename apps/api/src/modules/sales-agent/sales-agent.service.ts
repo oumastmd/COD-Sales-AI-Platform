@@ -19,6 +19,7 @@ import { CONFIRM_QUESTION, fixedPhraseLanguage, recapLeadPhrase, waitingMessage 
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
 import { OrderDraftService } from '../orders/order-draft.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
+import { plainWords } from './tools/tool-kit.js';
 import { TurnState } from './tools/turn-state.js';
 
 export type SkipReason =
@@ -59,7 +60,8 @@ const HANDOFF_WORDS: [kind: 'return' | 'exchange' | 'complaint', pattern: RegExp
   ['complaint', /cass[ée]|ab[iî]m[ée]|ab[iî]me|d[ée][cç]u|r[ée]clam|mkassr|mkser|machi mzyan|kharba|مكسور|خاسر|تالف|شكاية/i],
 ];
 /** A reply that promises to check (French, darija in Latin or Arabic letters, English). */
-const SAYS_CHECKING = /v[ée]rifie|nt?2?ekked|nverifi|n3awd lik|nrje3 lik|nreje3|rje3 lik|check|لحظة|غانتأكد|غنرجع|نتأكد/i;
+const SAYS_CHECKING =
+  /v[ée]rifie|je regarde|je reviens|reviens vers vous|un instant|nt?2?ekked|ntekked|nt2ekd|nverifi|kanchik|kan?chik|nchik|nchouf|n9elleb|ngelleb|nt7a9a9|nta7a9a9|n3awd lik|nrje3 lik|nreje3|rje3 lik|ghadi nrje3|check|لحظة|غانتأكد|غنرجع|نتأكد|كنشيك|نشيك|غنشيك|نتحقق|كنتحقق|غانتحقق|غادي نتحقق|نقلب|كنقلب|غنشوف|غانشوف|نرجع ليك|كنرجع|نرد عليك|نرجع إليك/i;
 /** How long a turn waits for a voice note to be transcribed. */
 const VOICE_WAIT_SECONDS = 90;
 
@@ -172,7 +174,7 @@ export class SalesAgentService {
         // One more try, told why the first was refused.
         const reasons = failures.map((f) => f.detail).join(' ; ');
         // Named, not « dans sa langue »: told only that, the model kept answering in French (seen with the real model).
-        const language = replyLanguageFor(context.customerTexts) ?? 'dans sa langue et son écriture';
+        const language = replyLanguageFor(context.languageTexts) ?? 'dans sa langue et son écriture';
         const second = await this.generate(shopId, conversationId, sandbox, context, state, [
           ...context.messages,
           { role: 'assistant', content: first.text || '(réponse vide)' },
@@ -187,7 +189,7 @@ export class SalesAgentService {
       }
 
       if (result === 'blocked') {
-        const draft: TurnDraft = { text: waitingMessage(context.customerTexts, context.conversation.language), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
+        const draft: TurnDraft = { text: waitingMessage(context.languageTexts, context.conversation.language), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
         await this.block(shopId, conversationId, draft);
         const delivery = await this.delivery.deliver(draft);
         return { status: 'replied', draft, ...delivery };
@@ -223,7 +225,7 @@ export class SalesAgentService {
    */
   private async ensureEscalation(shopId: string, conversationId: string, text: string, state: TurnState, context: SalesContext): Promise<void> {
     if (state.escalation || state.handoff || state.recap || state.submittedOrder || !SAYS_CHECKING.test(text)) return;
-    if (state.calls.some((call) => call.name === 'check_stock' || call.name === 'get_delivery_fee' || call.name === 'compute_total')) return;
+    if (state.calls.some((call) => ['check_stock', 'get_delivery_fee', 'compute_total', 'negotiate', 'get_order_status'].includes(call.name))) return;
     const last = context.customerTexts.at(-1);
     if (!last) return;
     const result = await this.escalations.escalate({
@@ -244,9 +246,9 @@ export class SalesAgentService {
     if (!output?.ok || output.missing === undefined || output.missing.length > 0) return null;
     const draft = await this.orders.currentDraft(this.database.db, shopId, conversationId);
     if (!draft || draft.missing.length > 0) return null;
-    const language = fixedPhraseLanguage(context.customerTexts, context.conversation.language);
+    const language = fixedPhraseLanguage(context.languageTexts, context.conversation.language);
     state.recap = await this.orders.recapFor(this.database.db, draft, CONFIRM_QUESTION[language], shopId);
-    return recapLeadPhrase(context.customerTexts, context.conversation.language);
+    return recapLeadPhrase(context.languageTexts, context.conversation.language);
   }
 
   private async generate(shopId: string, conversationId: string, sandbox: boolean, context: SalesContext, state: TurnState, messages: ModelMessage[]) {
@@ -259,6 +261,10 @@ export class SalesAgentService {
 
   /** The check every reply passes. A reply with nothing to say and nothing to send (no photo, summary or escalation) fails too. */
   private check(text: string, state: TurnState, context: SalesContext): CheckFailure[] {
+    // The same words twice in a row (seen: « je n'ai pas de photos » to a customer who had said which jewel she meant).
+    if (text && context.lastAiText && text.length > 12 && plainWords(text) === plainWords(context.lastAiText)) {
+      return [{ rule: 'form', detail: "tu viens de dire exactement la même chose à la cliente : ne te répète jamais. Réponds à ce qu'elle vient d'écrire autrement et plus précisément, ou demande-lui ce que tu n'as pas compris" }];
+    }
     if (!text) {
       const hasPayload = state.media.length > 0 || state.recap !== null || state.escalation !== null || state.handoff !== null || state.submittedOrder !== null;
       if (!hasPayload) return [{ rule: 'form', detail: 'la réponse est vide : écris un court message à la cliente' }];
@@ -266,9 +272,9 @@ export class SalesAgentService {
     }
     return preSendCheck({
       text,
-      allowedAmounts: allowedAmounts(state.amounts, context.catalog, context.cities),
+      allowedAmounts: allowedAmounts(new Set([...state.amounts, ...context.orders.flatMap((o) => [o.totalDh, o.deliveryFeeDh, ...o.items.map((i) => i.unitPriceDh)])]), context.catalog, context.cities),
       bannedPhrases: context.bannedPhrases,
-      customerTexts: context.customerTexts,
+      customerTexts: context.languageTexts,
       knownPhones: context.knownPhones,
     }).failures;
   }

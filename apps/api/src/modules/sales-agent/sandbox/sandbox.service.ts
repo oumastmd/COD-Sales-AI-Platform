@@ -44,7 +44,7 @@ export class SandboxService {
     const conversationId = await this.ensureConversation(shopId);
     const now = new Date();
     await this.database.transaction(async (tx) => {
-      await tx.insertInto('messages').values({ shop_id: shopId, conversation_id: conversationId, kind: 'text', sender: 'customer', body: text, created_at: now }).execute();
+      await tx.insertInto('messages').values({ shop_id: shopId, conversation_id: conversationId, kind: 'text', sender: 'customer', body: text }).execute();
       await tx.updateTable('conversations').set({ last_customer_message_at: now, last_activity_at: now }).where('id', '=', conversationId).where('shop_id', '=', shopId).execute();
     });
     return this.turn(shopId, conversationId, now);
@@ -61,7 +61,7 @@ export class SandboxService {
     const path = `${shopId}/${conversationId}/${id}.${extension}`;
     await this.storage.upload(path, audio, baseMimeType(mimeType));
     await this.database.transaction(async (tx) => {
-      await tx.insertInto('messages').values({ id, shop_id: shopId, conversation_id: conversationId, kind: 'voice', sender: 'customer', media_path: path, created_at: now }).execute();
+      await tx.insertInto('messages').values({ id, shop_id: shopId, conversation_id: conversationId, kind: 'voice', sender: 'customer', media_path: path }).execute();
       await tx.updateTable('conversations').set({ last_customer_message_at: now, last_activity_at: now }).where('id', '=', conversationId).where('shop_id', '=', shopId).execute();
     });
     await this.transcribe.handle({ messageId: id });

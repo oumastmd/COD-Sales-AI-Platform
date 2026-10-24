@@ -54,6 +54,9 @@ describe('the tools of the sales agent (local database)', () => {
     await db().updateTable('shops').set({ last_order_number: 0 }).where('id', '=', shopId()).execute();
     const conversation = await db().insertInto('conversations').values({ shop_id: shopId(), customer_id: backend.shop.customerId }).returning('id').executeTakeFirstOrThrow();
     conversationId = conversation.id;
+    // The city guard: the tools only accept a city the customer wrote herself.
+    await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender: 'customer', body: 'Salam, livraison à Agadir, agadir, gadir, أكادير, Ouarzazate, Laayoune, Kenitra ?', created_at: new Date('2026-10-01T09:00:00Z') }).execute();
+    await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender: 'ai', body: 'Bonjour !', created_at: new Date('2026-10-01T09:00:05Z') }).execute();
   });
 
   /** A fresh turn: its state, and the tools bound to it. */

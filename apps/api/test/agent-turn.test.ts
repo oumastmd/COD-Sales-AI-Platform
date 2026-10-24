@@ -98,14 +98,15 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     expect(outcome.status).toBe('replied');
     if (outcome.status !== 'replied') return;
     expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH w livraison l Agadir b 19 DH.');
-    expect(outcome.draft.state.calls.map((c) => c.name)).toEqual(['get_delivery_fee', 'check_stock']);
+    // The two tools run side by side: the order they finish in does not matter.
+    expect(outcome.draft.state.calls.map((c) => c.name).sort()).toEqual(['check_stock', 'get_delivery_fee']);
     expect(outcome.draft.usage).toEqual({ inputTokens: 6100, cachedInputTokens: 2900, outputTokens: 70 });
     // The three messages were read together, in one model call sequence (two steps: tools, then the reply).
     expect(fake.calls).toHaveLength(2);
     expect(JSON.stringify(fake.calls[0])).toContain('bghit bague soleil');
     expect(JSON.stringify(fake.calls[0])).toContain('b9addach l livraison');
     const run = await db().selectFrom('ai_runs').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
-    expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v1.2', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
+    expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v1.3', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
     expect((run.tools as { name: string }[]).map((t) => t.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(Number(run.cost_dh)).toBeGreaterThan(0);
     expect(await events('AgentReplySent')).toHaveLength(1);

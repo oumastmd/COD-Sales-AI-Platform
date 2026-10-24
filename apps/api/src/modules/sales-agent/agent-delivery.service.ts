@@ -92,7 +92,7 @@ export class AgentDeliveryService {
         await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: ['Récapitulatif écrit par le serveur', 'Montants vérifiés : catalogue et tableau des villes'] });
       }
 
-      const language = conversationLanguageOf(draft.context.customerTexts);
+      const language = conversationLanguageOf(draft.context.languageTexts);
       await tx
         .updateTable('conversations')
         .set({ last_activity_at: new Date(), ...(language ? { language } : {}) })

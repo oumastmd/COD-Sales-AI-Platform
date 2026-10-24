@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { normalizeMoroccanPhone } from '../../../text/phone.js';
 import type { DraftChanges } from '../../orders/order-draft.service.js';
-import { defineTool, type ToolDeps } from './tool-kit.js';
-import { itemsSchema } from './compute-total.js';
+import { CITY_NOT_GIVEN, cityWasGiven, defineTool, type ToolDeps } from './tool-kit.js';
+import { BAD_REF_HINT, itemsSchema } from './compute-total.js';
 import type { TurnState } from './turn-state.js';
 
 export const upsertOrderDraft = (deps: ToolDeps, state: TurnState) =>
@@ -30,7 +30,8 @@ export const upsertOrderDraft = (deps: ToolDeps, state: TurnState) =>
       }
       if (input.city_text) {
         const match = await deps.delivery.resolveCity(deps.database.db, state.shopId, input.city_text);
-        if (match.status === 'found') changes.city = match.city;
+        if (!(await cityWasGiven(deps, state, [input.city_text, ...(match.status === 'unknown' ? [] : [match.city.name, ...match.city.altNames])]))) problems.push(`${CITY_NOT_GIVEN.error} : ${CITY_NOT_GIVEN.next}`);
+        else if (match.status === 'found') changes.city = match.city;
         else problems.push(`city_${match.status} : ne cite aucun tarif, appelle escalate avec reason city`);
       }
       const result = await deps.orders.upsertDraft(state.shopId, state.conversationId, changes, state.today);
@@ -38,7 +39,7 @@ export const upsertOrderDraft = (deps: ToolDeps, state: TurnState) =>
         const hint: Record<string, string> = {
           order_locked: 'la commande est déjà chez la vendeuse : pour la modifier, appelle handoff_to_human',
           out_of_stock: 'plus assez de stock pour cette quantité : propose une autre variante',
-          unknown_ref: 'référence inconnue : reprends-la dans le catalogue',
+          unknown_ref: BAD_REF_HINT,
         };
         return { ...result, next: hint[result.error] };
       }

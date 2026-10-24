@@ -209,6 +209,7 @@ export interface Conversations {
    * The WhatsApp number the customer wrote to; replies are sent from it.
    */
   channel_id: string | null;
+  concession_percent: Generated<Numeric>;
   cost_dh: Generated<Numeric>;
   created_at: Generated<Timestamp>;
   customer_id: string;
@@ -226,6 +227,7 @@ export interface Conversations {
   last_customer_message_at: Timestamp | null;
   mode: Generated<ConversationMode>;
   shop_id: string;
+  negotiation_round: Generated<number>;
   summary: string | null;
   /**
    * `messages.seq` of the last message the summary covers; null while there is no summary.
@@ -543,7 +545,9 @@ export interface ShopSettings {
   budget_alert_percent: Generated<number>;
   cost_per_order_goal_dh: Generated<Numeric>;
   fallback_minutes: Generated<number>;
+  free_delivery_from_dh: Numeric | null;
   monthly_budget_dh: Generated<Numeric>;
+  negotiation_max_percent: Generated<number>;
   notify_budget: Generated<boolean>;
   notify_evening_recap: Generated<boolean>;
   notify_orders: Generated<boolean>;

@@ -98,7 +98,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
     expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['Salam ! Bague Soleil b 99 DH.']);
     expect(result.messages[0].why).toContain('Montants vérifiés : catalogue et tableau des villes');
-    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1.2', inputTokens: 3000, cachedInputTokens: 2800 });
+    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v1.3', inputTokens: 3000, cachedInputTokens: 2800 });
     expect(result.cost.dh).toBeGreaterThan(0);
   });
 

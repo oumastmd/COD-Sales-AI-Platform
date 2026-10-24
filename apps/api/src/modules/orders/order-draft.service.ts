@@ -3,6 +3,7 @@ import { DatabaseService, type Db } from '../../database/database.service.js';
 import type { OrderStatus } from '../../database/types.js';
 import { EventsService } from '../../events/events.service.js';
 import { CatalogService, type ShopCatalog } from '../catalog/catalog.service.js';
+import { concessionFor } from '../catalog/concession.js';
 import { priceOrder, type PricingLineInput, type PricingResult } from '../catalog/pricing.js';
 import { packRef, variantRef } from '../catalog/refs.js';
 import { DeliveryService, type DeliveryCity } from '../delivery/delivery.service.js';
@@ -31,6 +32,8 @@ export interface DraftOrder {
   items: { ref: string; name: string; metal: string | null; sizeLabel: string | null; quantity: number; unitPriceDh: number }[];
   subtotalDh: number;
   discountDh: number;
+  /** The running offer behind the discount, if any (otherwise the discount was negotiated). */
+  offerId: string | null;
   deliveryFeeDh: number;
   totalDh: number;
   /** What is still missing before the customer can be asked to confirm. */
@@ -146,7 +149,8 @@ export class OrderDraftService {
 
       const items = await this.itemsOf(tx, shopId, order.id);
       const city = changes.city ?? (order.city_id ? (await this.delivery.cities(tx, shopId)).find((c) => c.id === order?.city_id) ?? null : null);
-      const priced = items.length > 0 ? priceOrder(catalog, items.map((i) => ({ ref: i.ref, quantity: i.quantity })), city) : null;
+      const concession = await concessionFor(tx, shopId, conversationId);
+      const priced = items.length > 0 ? priceOrder(catalog, items.map((i) => ({ ref: i.ref, quantity: i.quantity })), city, concession) : null;
       const money = priced && priced.ok ? priced : null;
 
       // The customer's own record learns her city and number (the lists and the order screens show them from there).
@@ -203,7 +207,7 @@ export class OrderDraftService {
       label: `${i.quantity > 1 ? `${i.quantity} × ` : ''}${i.name}${i.metal ? ` · ${i.metal}` : ''}${i.sizeLabel ? ` · taille ${i.sizeLabel}` : ''}`,
       amount: dh(i.unitPriceDh * i.quantity),
     }));
-    if (draft.discountDh > 0) lines.push({ label: 'Offre', amount: `−${dh(draft.discountDh)}` });
+    if (draft.discountDh > 0) lines.push({ label: draft.offerId ? 'Offre' : 'Remise', amount: `−${dh(draft.discountDh)}` });
     lines.push({ label: `Livraison ${draft.cityName ?? ''}${city ? ` · ${city.deliveryHours} h` : ''}`, amount: draft.deliveryFeeDh === 0 ? 'Offerte' : dh(draft.deliveryFeeDh) });
     return {
       lines,
@@ -274,7 +278,7 @@ export class OrderDraftService {
   }
 
   private draftOf(
-    order: { id: string; number: number; status: OrderStatus; recipient_name: string | null; recipient_phone: string | null; address: string | null; city_name: string | null; subtotal_dh: string; discount_dh: string; delivery_fee_dh: string; total_dh: string },
+    order: { id: string; number: number; status: OrderStatus; recipient_name: string | null; recipient_phone: string | null; address: string | null; city_name: string | null; subtotal_dh: string; discount_dh: string; offer_id: string | null; delivery_fee_dh: string; total_dh: string },
     items: DraftOrder['items'],
   ): DraftOrder {
     const missing: DraftOrder['missing'] = [];
@@ -294,6 +298,7 @@ export class OrderDraftService {
       items,
       subtotalDh: Number(order.subtotal_dh),
       discountDh: Number(order.discount_dh),
+      offerId: order.offer_id,
       deliveryFeeDh: Number(order.delivery_fee_dh),
       totalDh: Number(order.total_dh),
       missing,

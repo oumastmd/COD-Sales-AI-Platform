@@ -4,7 +4,9 @@ import { computeTotal } from './compute-total.js';
 import { confirmOrder } from './confirm-order.js';
 import { escalate } from './escalate.js';
 import { getDeliveryFee } from './get-delivery-fee.js';
+import { getOrderStatus } from './get-order-status.js';
 import { handoffToHuman } from './handoff-to-human.js';
+import { negotiate } from './negotiate.js';
 import { requestConfirmation } from './request-confirmation.js';
 import { sendMedia } from './send-media.js';
 import type { ToolDeps } from './tool-kit.js';
@@ -17,6 +19,8 @@ export function buildTools(deps: ToolDeps, state: TurnState): ToolSet {
     check_stock: checkStock(deps, state),
     get_delivery_fee: getDeliveryFee(deps, state),
     compute_total: computeTotal(deps, state),
+    negotiate: negotiate(deps, state),
+    get_order_status: getOrderStatus(deps, state),
     send_media: sendMedia(deps, state),
     upsert_order_draft: upsertOrderDraft(deps, state),
     request_confirmation: requestConfirmation(deps, state),
