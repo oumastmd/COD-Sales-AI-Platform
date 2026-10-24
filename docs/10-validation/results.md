@@ -55,38 +55,38 @@
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| D1 | | | |
-| D2 | | | |
-| D3 | | | |
-| D4 | | | |
-| D5 | | | |
-| D6 | | | |
-| D7 | | | |
-| D8 | | | |
-| D9 | | | |
-| D10 | | | |
-| D11 | | | |
-| D12 | | | |
-| D13 | | | |
-| D14 | | | |
+| D1 | OK | 24/10/2026 | Conversation nouvelle visible dans la liste en direct ; l’IA répond en 10–15 s. Clientes simulées (tools/validation/sim.sh, faux Meta, vrai modèle) ; à rejouer avec les vrais téléphones pour la réception sur WhatsApp. |
+| D2 | OK | 24/10/2026 | Prix du catalogue (139 DH, 149 DH), jamais inventé. Défaut 15 : la réponse en darija était bloquée à tort comme « française » (mots français de la boutique). |
+| D3 | OK | 24/10/2026 | Photo envoyée puis légende (message image « Envoyé » dans le fil). Réception sur le téléphone : à vérifier en réel. |
+| D4 | OK | 24/10/2026 | Français → français, darija latin → darija latin, lettres arabes → lettres arabes. Défaut 16 : après des messages en lettres latines, une question en arabe recevait une réponse en lettres latines (le contrôle jugeait sur tout l’historique). |
+| D5 | N/A | 24/10/2026 | Vocal en darija : à jouer avec un vrai téléphone (le simulateur n’envoie pas de voix réelle). |
+| D6 | OK | 24/10/2026 | Karim/Hind/Salwa/Rania/Nadia/Samira : conversations séparées, chacune reçoit ses réponses. |
+| D7 | OK | 24/10/2026 | « Chhal t7ayd l Casa ? » → Casablanca 30 DH (autre nom reconnu). |
+| D8 | OK | 24/10/2026 | Écart du plan : l’IA ne reprend pas la politique de retour mot pour mot, elle transmet la demande d’échange à la vendeuse (« À traiter ») comme l’écran Qualité et règles l’annonce. |
+| D9 | OK | 24/10/2026 | Prendre la main : message de la vendeuse envoyé ; le message suivant de la cliente reste sans réponse de l’IA. |
+| D10 | OK | 24/10/2026 | Rendre la main : l’IA répond au message suivant. Défaut 17 : « livraison à Agadir ? » envoyée à la vendeuse alors qu’Agadir est dans le tableau. |
+| D11 | OK | 24/10/2026 | Ouvrir une conversation non lue : compteur à 0 (liste et menu). |
+| D12 | OK | 24/10/2026 | Filtres Non lues / Questions / Avec commande et recherche (nom, ville, dernier message) corrects. La recherche ne porte que sur le dernier message. |
+| D13 | OK | 24/10/2026 | 3 messages envoyés d’un coup : une seule réponse cohérente. |
+| D14 | OK | 24/10/2026 | « Pourquoi cette réponse ? » : raisons (« Montants vérifiés… ») ; coût de la conversation en en-tête. |
 
 ## 6.5 Les commandes (phase E)
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| E1 | | | |
-| E2 | | | |
-| E3 | | | |
-| E4 | | | |
-| E5 | | | |
-| E6 | | | |
-| E7 | | | |
-| E8 | | | |
-| E9 | | | |
-| E10 | | | |
-| E11 | | | |
-| E12 | | | |
-| E13 | | | |
+| E1 | OK | 24/10/2026 | Récapitulatif (articles + livraison + total) puis demande de confirmation, en darija ou en français selon la cliente. |
+| E2 | OK | 24/10/2026 | « Oui » : commande #1001 « À valider », total 158 DH (139 + 19), ligne « commande créée » dans la conversation. Défaut 18 : sans récapitulatif demandé par le modèle, la commande restait « Nouvelle » alors que la cliente lisait « enregistrée » ; le serveur envoie maintenant le récapitulatif. |
+| E3 | OK | 24/10/2026 | Validation : « Confirmée », stock 3→2, confirmation modèle envoyée (message « envoyé », wamid). |
+| E4 | OK | 24/10/2026 | Valider puis « Annuler » : retour « À valider », stock restitué. La confirmation déjà partie n’est pas retirée (la file d’envoi part en moins d’une seconde). |
+| E5 | OK | 24/10/2026 | Livreur choisi, visible dans le détail et dans l’export. |
+| E6 | OK | 24/10/2026 | Préparation → expédiée → livrée → payée : historique à chaque étape. |
+| E7 | OK | 24/10/2026 | Statuts d’exception testés (reportée, annulée). Défaut 19 : la feuille proposait des statuts refusés par le serveur (422) ; elle ne propose plus que les changements permis. |
+| E8 | OK | 24/10/2026 | Commande à la main (#1005, Latifa, Casablanca, Collier Lune) : « Confirmée », 179 DH, historique « créée à la main ». |
+| E9 | OK | 24/10/2026 | Seconde commande identique de Karim : le Patron la signale (« Commande semblable déjà ouverte… »), la vendeuse décide. |
+| E10 | OK | 24/10/2026 | Parure Soleil et Lune (249 DH) + livraison 30 DH = 279 DH, ligne « pack » dans la commande #1003. |
+| E11 | OK | 24/10/2026 | Export CSV réel (téléchargement) : N°, Cliente, Téléphone, Ville, Adresse, Articles, Total à encaisser. Défaut 20 : l’export n’était qu’un message. |
+| E12 | N/A | 24/10/2026 | Le Patron crée une proposition (agent_actions, jamais de changement de la commande), mais aucun écran ne l’affiche (jalon M7). |
+| E13 | OK | 24/10/2026 | Bracelet Étoile argenté (stock 0) : l’IA ne le vend pas et propose autre chose. |
 
 ## 6.6 Questions, apprentissage, demandes humaines (phase F)
 
@@ -167,3 +167,10 @@
 | 23 | B8 | Impossible d’ajouter une autre écriture à une ville existante | Fonction absente | Bouton « + Écriture » (mode réel) et feuille de saisie | OK |
 | 24 | B9 | Livreurs créés avec la seule ville Agadir | Valeur de la démo en dur | Choix des villes desservies dans la feuille (par défaut la première) | OK |
 | 25 | B10 | Une fiche bijou pas encore chargée écrivait sur un autre bijou ; noms en double acceptés | Repli sur le premier bijou de la liste | Écriture seulement sur le bon identifiant ; doublons d’autres noms refusés | OK |
+| 26 | D2 | Réponse en darija bloquée comme « française » | Les noms de produits français (bague, commande, prix) comptaient comme du français | Mots de la boutique retirés des listes de langue ; test language.test | OK |
+| 27 | D4 | Question en arabe après des messages latins : réponse en lettres latines acceptée | Le contrôle comparait avec les 5 derniers messages réunis | Le dernier message de la cliente décide ; test | OK |
+| 28 | D10 | Ville du tableau transmise à la vendeuse comme question | Le modèle appelait escalate au lieu de get_delivery_fee | escalate renvoie le tarif quand la ville est dans le tableau ; test | OK |
+| 29 | E2 | Commande « Nouvelle » alors que la cliente est informée qu’elle est enregistrée | Le modèle avait oublié request_confirmation | Le serveur met le récapitulatif en file quand la commande est complète ; test | OK |
+| 30 | E1 | Listes de conversations et écran commande sans la ville de la cliente (« Karim, . », délai 48 h) | La fiche cliente n’apprenait pas la ville ni le numéro donnés dans la commande | La commande renseigne la ville et le téléphone de la cliente ; test | OK |
+| 31 | E7 | Statuts proposés puis refusés (422) par le serveur | La feuille listait les 12 statuts | Feuille limitée aux transitions permises (mode réel) | OK |
+| 32 | E11 | Export des commandes simulé (toast sans fichier) | Fonction non branchée | Fichier CSV téléchargé (navigateur) ; test order_export_test | OK |

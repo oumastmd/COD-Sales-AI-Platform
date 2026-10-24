@@ -7,8 +7,12 @@ import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/order.dart';
+import '../../app/config.dart';
+import '../../core/file_download.dart';
+import '../../data/models/product.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
+import 'order_export.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
@@ -71,9 +75,17 @@ class ExportCard extends ConsumerWidget {
             // Nothing to export: the file would be empty.
             onPressed: ready.isEmpty
                 ? null
-                : () => ref
-                      .read(codToastProvider.notifier)
-                      .show(CodToastData(l.toastExportReady('commandes-${pad2(now.day)}-${pad2(now.month)}.${format.extension}', ready.length))),
+                : () async {
+                    final toast = ref.read(codToastProvider.notifier);
+                    final live = ref.read(appConfigProvider).isLive;
+                    // What is written is a table of text that Excel opens: the file is a .csv in both formats.
+                    final fileName = 'commandes-${pad2(now.day)}-${pad2(now.month)}.${live ? 'csv' : format.extension}';
+                    final products = {for (final p in ref.read(productsProvider).value ?? const <Product>[]) p.id: p};
+                    final table = ordersTable(ready, customers, products, separator: format == ExportFormat.csv ? ',' : ';');
+                    // The web build downloads the file; where it cannot, the toast only announces it (the guided demo).
+                    if (live) await downloadTextFile(fileName, table);
+                    toast.show(CodToastData(l.toastExportReady(fileName, ready.length)));
+                  },
           ),
         ],
       ),

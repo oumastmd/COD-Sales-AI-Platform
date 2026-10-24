@@ -57,13 +57,16 @@ export interface LanguageVerdict {
  * always a failure; between Latin languages only when both sides are clear.
  */
 export function sameLanguage(customerTexts: string[], reply: string): LanguageVerdict {
-  const customer = customerTexts.join('\n');
-  const customerScript = scriptOf(customer);
+  // Her last message decides: she may switch language or script in the middle of the conversation (validation 24/10/2026: a
+  // question in Arabic letters, after four in Latin letters, was answered in Latin letters and the check let it through).
+  const last = customerTexts.at(-1) ?? '';
+  const all = customerTexts.join('\n');
+  const customerScript = scriptOf(last) === 'none' ? scriptOf(all) : scriptOf(last);
   const replyScript = scriptOf(reply);
   if (customerScript === 'none' || replyScript === 'none') return { ok: true };
   if (customerScript !== replyScript) return { ok: false, detail: `la cliente écrit en lettres ${customerScript === 'arabic' ? 'arabes' : 'latines'}, la réponse est en lettres ${replyScript === 'arabic' ? 'arabes' : 'latines'}` };
   if (customerScript === 'latin') {
-    const wanted = latinLanguageOf(customer);
+    const wanted = latinLanguageOf(last) ?? latinLanguageOf(all);
     const got = latinLanguageOf(reply);
     if (wanted && got && wanted !== got) return { ok: false, detail: `la cliente écrit en ${wanted.replace('_', ' ')}, la réponse est en ${got.replace('_', ' ')}` };
   }
