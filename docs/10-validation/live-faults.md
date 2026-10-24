@@ -30,10 +30,10 @@
 
 | # | Gravité | Constat | Cause | Correctif prévu | État |
 |---|---|---|---|---|---|
-| S1 | A | Confirmation de commande #1001 jamais reçue (statut « échec ») | Erreur Meta #132001 : le modèle `order_confirmation` (fr) n'existe pas dans le compte WhatsApp ; le code ne passe pas non plus de paramètres (numéro, total) au modèle | Dans la fenêtre de 24 h : **message texte** dans sa langue et son écriture ; hors fenêtre : modèle avec ses paramètres. **Les modèles `order_confirmation` et `order_shipped` (français, utilitaire) restent à créer chez Meta** | Corrigé (modèles à créer) |
+| S1 | A | Confirmation de commande #1001 jamais reçue (statut « échec ») | Erreur Meta #132001 : le modèle `order_confirmation` (fr) n'existe pas dans le compte WhatsApp ; le code ne passe pas non plus de paramètres (numéro, total) au modèle | Dans la fenêtre de 24 h : **message texte** dans sa langue et son écriture ; hors fenêtre : modèle avec ses paramètres. Modèles `order_confirmation` et `order_shipped` (français, utilitaire) **créés chez Meta le 24/10, en attente d'approbation** | Corrigé |
 | S2 | B | Messages vers `…676` en échec | Erreur Meta #131030 : numéro absent de la liste des destinataires du numéro de test | Numéro ajouté (24/10 vers 21 h). L'application affiche maintenant **la raison** d'un échec d'envoi à côté de « Échec » | Corrigé |
 | S3 | B | Le jeton Meta expire toutes les 24 h : les réponses cessent sans signal | Limite du numéro de test | La raison « le jeton a expiré » s'affiche à côté de « Échec » ; une alerte à part reste à décider | Partiellement corrigé |
-| S4 | B | Aucun message à la cliente quand sa commande est expédiée | Seule la confirmation existait | Message « expédiée » (avec le livreur) envoyé une fois, dans sa langue ; modèle `order_shipped` hors fenêtre | Corrigé (modèle à créer) |
+| S4 | B | Aucun message à la cliente quand sa commande est expédiée | Seule la confirmation existait | Message « expédiée » (avec le livreur) envoyé une fois, dans sa langue ; modèle `order_shipped` hors fenêtre (créé chez Meta, en attente d'approbation) | Corrigé |
 
 ### Application de la vendeuse
 
