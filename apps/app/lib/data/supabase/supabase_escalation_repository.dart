@@ -7,7 +7,8 @@ import 'supabase_support.dart';
 BlockedDraft? blockedDraftOf(String? draft, String? phrase) {
   if (draft == null || phrase == null || phrase.isEmpty) return null;
   final at = draft.toLowerCase().indexOf(phrase.toLowerCase());
-  if (at < 0) return BlockedDraft(draft, phrase, '');
+  // Not a phrase of the reply: the check refused it for another reason (language, script, amount…).
+  if (at < 0) return BlockedDraft(draft, '', '', reason: phrase);
   return BlockedDraft(draft.substring(0, at), draft.substring(at, at + phrase.length), draft.substring(at + phrase.length));
 }
 

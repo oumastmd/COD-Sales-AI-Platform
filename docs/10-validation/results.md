@@ -92,15 +92,15 @@
 
 | ID | Statut | Date | Notes |
 |---|---|---|---|
-| F1 | | | |
-| F2 | | | |
-| F3 | | | |
-| F4 | | | |
-| F5 | | | |
-| F6 | | | |
-| F7 | | | |
-| F8 | | | |
-| F9 | | | |
+| F1 | OK | 24/10/2026 | « Vous livrez le dimanche ? » : message d’attente puis question « Question inconnue » dans l’écran Questions. Défauts 21 et 22 : l’IA inventait « non, pas le dimanche » ; elle disait « je vérifie » sans poser la question. |
+| F2 | OK | 24/10/2026 | Réponse « pour toutes » envoyée à la cliente (dans sa langue) et ajoutée à « Ce que l’IA a appris ». |
+| F3 | OK | 24/10/2026 | Autre cliente (darija) : l’IA répond seule avec la réponse apprise, sans nouvelle question ; « Utilisée 1 fois ». |
+| F4 | OK | 24/10/2026 | « Cas particulier » : réponse envoyée en darija, non ajoutée à « appris » (1 → 1). |
+| F5 | OK | 24/10/2026 | Réponse modifiée puis supprimée (désactivée) ; une nouvelle cliente qui pose la même question provoque une nouvelle question. |
+| F6 | OK | 24/10/2026 | Question de ville « Oujda » : « Ajouter Oujda et répondre » ajoute la ville (40 DH, 48 h) et répond. Sans texte de réponse, le bouton ne fait rien et n’affiche rien (à améliorer). |
+| F7 | OK | 24/10/2026 | Réclamation « bague cassée » dans « À traiter » ; « Marquer comme traité » la ferme et rend la conversation à l’IA. Défaut 23 : « #0 » et « Voir la commande » affichés sans commande. |
+| F8 | OK | 24/10/2026 | Demande d’échange et demande de retour : chacune dans « À traiter », du bon type. Défaut 24 : l’IA promettait « une vendeuse va s’en occuper » sans créer la demande. |
+| F9 | OK | 24/10/2026 | Réponse bloquée : brouillon et raison affichés, la vendeuse corrige et envoie ; la raison disait « language » (défaut 25). |
 
 ## 6.7 Notifications, pause, horaires calmes (phase G)
 
@@ -174,3 +174,9 @@
 | 30 | E1 | Listes de conversations et écran commande sans la ville de la cliente (« Karim, . », délai 48 h) | La fiche cliente n’apprenait pas la ville ni le numéro donnés dans la commande | La commande renseigne la ville et le téléphone de la cliente ; test | OK |
 | 31 | E7 | Statuts proposés puis refusés (422) par le serveur | La feuille listait les 12 statuts | Feuille limitée aux transitions permises (mode réel) | OK |
 | 32 | E11 | Export des commandes simulé (toast sans fichier) | Fonction non branchée | Fichier CSV téléchargé (navigateur) ; test order_export_test | OK |
+| 33 | F1 | L’IA invente une règle de la boutique (« pas de livraison le dimanche ») | gpt-4o-mini répond sans source | Règle ajoutée au prompt (rien hors catalogue/tableau/fiche) ; vérification par test:live en fin de campagne | Partiel : voir F1 |
+| 34 | F1 | L’IA dit « je vérifie » sans poser la question à la vendeuse : personne ne répond jamais | Appel à escalate oublié | Le serveur crée la question quand la réponse annonce une vérification ; test agent-turn | OK |
+| 35 | F7 | « #0 » et « Voir la commande » sur une demande sans commande ; « L’IA a répondu : «  » » vide | Affichage sans cas « pas de commande » | Éléments masqués | OK |
+| 36 | F8 | Échange/retour/réclamation promis à la vendeuse mais jamais créé | Appel à handoff_to_human oublié | Le serveur crée la demande à partir des mots de la cliente ; test agent-turn | OK |
+| 37 | F9 | Raison du blocage affichée comme « Phrase interdite : « language » » | Le nom de la règle était présenté comme une phrase | « Bloquée par le contrôle : … » pour les autres raisons | OK |
+| 38 | D1 | Quand deux clientes écrivent en même temps, l’une n’est jamais servie | File des tours de l’agent à la politique « short » sans clé : un seul tour peut attendre pour toute la file | Une clé par conversation (et par commande pour le Patron) ; test queue.test | OK |

@@ -252,7 +252,7 @@ class _BlockedDraft extends StatelessWidget {
             textDirection: autoDirection(draft.before + draft.word + draft.after, fallback: Directionality.of(context)),
           ),
           const SizedBox(height: CodSpace.space2),
-          Text(l.questionBlockedWord(draft.word), style: CodText.caption.copyWith(color: c.textMuted)),
+          Text(draft.reason != null ? l.questionBlockedReason(draft.reason!) : l.questionBlockedWord(draft.word), style: CodText.caption.copyWith(color: c.textMuted)),
           const SizedBox(height: CodSpace.space2),
           Align(
             alignment: AlignmentDirectional.centerStart,

@@ -1378,6 +1378,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get questionSandboxCustomer => 'Cliente test (bac à sable)';
 
   @override
+  String questionBlockedReason(String reason) {
+    return 'Bloquée par le contrôle : $reason. La cliente n’a rien reçu de faux.';
+  }
+
+  @override
   String get questionBlockedTitle => 'Réponse de l’IA bloquée avant envoi';
 
   @override

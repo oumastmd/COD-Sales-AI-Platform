@@ -16,7 +16,10 @@ class Suggestion {
 
 /// The reply the pre-send check blocked, split around the banned phrase.
 class BlockedDraft {
-  const BlockedDraft(this.before, this.word, this.after);
+  const BlockedDraft(this.before, this.word, this.after, {this.reason});
+
+  /// Why the check refused the reply when it is not a banned phrase (« langue différente de la cliente »); null for a phrase.
+  final String? reason;
 
   final String before;
   final String word;

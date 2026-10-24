@@ -48,7 +48,8 @@ class HumanCard extends ConsumerWidget {
             spacing: CodSpace.space2,
             children: [
               CodPill(label: request.kind.label(l), fg: kind.tone.fg, bg: kind.tone.bg, icon: kind.icon),
-              CodTag(label: '#${request.orderId}'),
+              // A complaint or a question may come before any order (the number is then 0).
+              if (request.orderId > 0) CodTag(label: '#${request.orderId}'),
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional.centerEnd,
@@ -74,7 +75,8 @@ class HumanCard extends ConsumerWidget {
               ],
             ),
           Text(request.summary, style: CodText.body.copyWith(color: c.text)),
-          Container(
+          if (request.aiSaid.trim().isNotEmpty)
+            Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: CodSpace.space2),
             decoration: BoxDecoration(color: c.aiSoft, borderRadius: BorderRadius.circular(CodSpace.radiusMd + 2)),
             child: Row(
@@ -90,7 +92,8 @@ class HumanCard extends ConsumerWidget {
             runSpacing: CodSpace.space2,
             children: [
               CodButton(label: l.convTakeOver, icon: CodIcons.hand, size: CodButtonSize.small, onPressed: () => takeRequest(context, ref, request)),
-              CodButton(
+              if (request.orderId > 0)
+                CodButton(
                 label: l.humanSeeOrder,
                 variant: CodButtonVariant.outline,
                 size: CodButtonSize.small,

@@ -912,6 +912,8 @@
   "questionSeeConversation": "Voir la conversation",
   "questionWrote": "La cliente a écrit",
   "questionSandboxCustomer": "Cliente test (bac à sable)",
+  "questionBlockedReason": "Bloquée par le contrôle : {reason}. La cliente n’a rien reçu de faux.",
+  "@questionBlockedReason": {"placeholders": {"reason": {"type": "String"}}},
   "questionBlockedTitle": "Réponse de l’IA bloquée avant envoi",
   "questionBlockedWord": "Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.",
   "@questionBlockedWord": {

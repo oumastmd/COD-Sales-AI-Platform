@@ -51,6 +51,17 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender, body, created_at: new Date((clock += 1000)) }).execute();
   const events = (type: string) => db().selectFrom('domain_events').select('payload').where('shop_id', '=', shopId()).where('type', '=', type).execute();
 
+  it('hands over to the seller itself when she asks for an exchange and the model does not', async () => {
+    await say('customer', 'Bonjour, je voudrais échanger ma bague contre une autre taille');
+    fake.replies.push({ text: 'Une vendeuse va s’en occuper.', usage: { input: 3000, cached: 0, output: 12 } });
+    const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+    expect(outcome.status).toBe('replied');
+    if (outcome.status !== 'replied') return;
+    expect(outcome.draft.state.handoff).toMatchObject({ kind: 'exchange' });
+    const rows = await db().selectFrom('human_requests').select(['kind', 'status']).where('shop_id', '=', shopId()).execute();
+    expect(rows).toEqual([{ kind: 'exchange', status: 'open' }]);
+  });
+
   it('asks the seller itself when the model says « je vérifie » without calling escalate', async () => {
     await say('customer', 'Vous livrez le dimanche ?');
     fake.replies.push({ text: 'Je vérifie et je reviens vers vous.', usage: { input: 3000, cached: 0, output: 12 } });

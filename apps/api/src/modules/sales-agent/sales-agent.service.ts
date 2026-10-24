@@ -52,6 +52,12 @@ export type TurnOutcome = { status: 'skipped'; reason: SkipReason } | { status: 
 /** A claim on a conversation older than this was left by a crash. */
 const CLAIM_EXPIRES_MINUTES = 5;
 const MAX_OUTPUT_TOKENS = 500;
+/** Words that always mean a human must handle it (French, darija in Latin and Arabic letters). */
+const HANDOFF_WORDS: [kind: 'return' | 'exchange' | 'complaint', pattern: RegExp][] = [
+  ['return', /rembours|retourn|renvoy|nrje3|nrja3|rje3 (lflous|l7sab)|ارجاع|إرجاع|استرجاع|استرداد/i],
+  ['exchange', /[ée]chang|nbeddel|nbdl|tbdil|n7ewel|تبديل|نبدل|تغيير/i],
+  ['complaint', /cass[ée]|ab[iî]m[ée]|ab[iî]me|d[ée][cç]u|r[ée]clam|mkassr|mkser|machi mzyan|kharba|مكسور|خاسر|تالف|شكاية/i],
+];
 /** A reply that promises to check (French, darija in Latin or Arabic letters, English). */
 const SAYS_CHECKING = /v[ée]rifie|nt?2?ekked|nverifi|n3awd lik|nrje3 lik|nreje3|rje3 lik|check|لحظة|غانتأكد|غنرجع|نتأكد/i;
 /** How long a turn waits for a voice note to be transcribed. */
@@ -154,7 +160,7 @@ export class SalesAgentService {
       // The model sometimes completes the order and forgets the summary (seen with the real model): the server sends it.
       const lead = await this.ensureRecap(shopId, conversationId, state, context);
       if (lead) first = { ...first, text: lead };
-      else await this.ensureEscalation(shopId, conversationId, first.text, state, context);
+      else if (!(await this.ensureHandoff(shopId, conversationId, state, context))) await this.ensureEscalation(shopId, conversationId, first.text, state, context);
       let failures = this.check(first.text, state, context);
       let text = first.text;
       let usage = first.usage;
@@ -194,6 +200,21 @@ export class SalesAgentService {
       await this.stopForBudget(shopId, conversationId, context);
       return { status: 'skipped', reason: 'budget_exceeded' };
     }
+  }
+
+  /**
+   * She asks for an exchange, a return or a refund, or says the jewel arrived broken, and the model answered without handing over
+   * (seen with the real model: « une vendeuse va s'en occuper » and nothing in « À traiter »). Returns true when it did hand over
+   * or when the conversation is already with the seller.
+   */
+  private async ensureHandoff(shopId: string, conversationId: string, state: TurnState, context: SalesContext): Promise<boolean> {
+    if (state.handoff || state.escalation) return true;
+    const last = context.customerTexts.at(-1) ?? '';
+    const kind = HANDOFF_WORDS.find(([, pattern]) => pattern.test(last))?.[0];
+    if (!kind) return false;
+    const result = await this.escalations.routeToHuman({ shopId, conversationId, kind, summary: `La cliente écrit : « ${last.slice(0, 300)} »`, aiSaid: undefined });
+    state.handoff = { id: result.id, kind };
+    return true;
   }
 
   /**

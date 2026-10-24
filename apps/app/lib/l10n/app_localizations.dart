@@ -2462,6 +2462,12 @@ abstract class AppLocalizations {
   /// **'Cliente test (bac à sable)'**
   String get questionSandboxCustomer;
 
+  /// No description provided for @questionBlockedReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquée par le contrôle : {reason}. La cliente n’a rien reçu de faux.'**
+  String questionBlockedReason(String reason);
+
   /// No description provided for @questionBlockedTitle.
   ///
   /// In fr, this message translates to:
