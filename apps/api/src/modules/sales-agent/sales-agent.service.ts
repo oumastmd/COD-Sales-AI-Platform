@@ -15,8 +15,9 @@ import { AgentDeliveryService } from './agent-delivery.service.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { allowedAmounts } from './checks/amounts.js';
 import { preSendCheck, type CheckFailure, type CheckRule } from './checks/pre-send-check.js';
-import { waitingMessage } from './checks/waiting-message.js';
+import { CONFIRM_QUESTION, fixedPhraseLanguage, recapLeadPhrase, waitingMessage } from './checks/waiting-message.js';
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
+import { OrderDraftService } from '../orders/order-draft.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
 import { TurnState } from './tools/turn-state.js';
 
@@ -82,6 +83,7 @@ export class SalesAgentService {
     private readonly events: EventsService,
     private readonly escalations: EscalationsService,
     private readonly knowledge: KnowledgeService,
+    private readonly orders: OrderDraftService,
   ) {}
 
   async runTurn(shopId: string, conversationId: string, now = new Date()): Promise<TurnOutcome> {
@@ -146,7 +148,10 @@ export class SalesAgentService {
     const state = new TurnState(shopId, conversationId, context, today);
     const sandbox = context.conversation.sandbox;
     try {
-      const first = await this.generate(shopId, conversationId, sandbox, context, state, context.messages);
+      let first = await this.generate(shopId, conversationId, sandbox, context, state, context.messages);
+      // The model sometimes completes the order and forgets the summary (seen with the real model): the server sends it.
+      const lead = await this.ensureRecap(shopId, conversationId, state, context);
+      if (lead) first = { ...first, text: lead };
       let failures = this.check(first.text, state, context);
       let text = first.text;
       let usage = first.usage;
@@ -186,6 +191,19 @@ export class SalesAgentService {
       await this.stopForBudget(shopId, conversationId, context);
       return { status: 'skipped', reason: 'budget_exceeded' };
     }
+  }
+
+  /** The order is complete but no summary was asked for: queue it now. Returns the sentence that introduces it, or null. */
+  private async ensureRecap(shopId: string, conversationId: string, state: TurnState, context: SalesContext): Promise<string | null> {
+    if (state.recap || state.submittedOrder) return null;
+    const lastDraftCall = [...state.calls].reverse().find((call) => call.name === 'upsert_order_draft');
+    const output = lastDraftCall?.output as { ok?: boolean; missing?: unknown[] } | undefined;
+    if (!output?.ok || output.missing === undefined || output.missing.length > 0) return null;
+    const draft = await this.orders.currentDraft(this.database.db, shopId, conversationId);
+    if (!draft || draft.missing.length > 0) return null;
+    const language = fixedPhraseLanguage(context.customerTexts, context.conversation.language);
+    state.recap = await this.orders.recapFor(this.database.db, draft, CONFIRM_QUESTION[language], shopId);
+    return recapLeadPhrase(context.customerTexts, context.conversation.language);
   }
 
   private async generate(shopId: string, conversationId: string, sandbox: boolean, context: SalesContext, state: TurnState, messages: ModelMessage[]) {

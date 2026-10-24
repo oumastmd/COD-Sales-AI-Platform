@@ -51,6 +51,19 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender, body, created_at: new Date((clock += 1000)) }).execute();
   const events = (type: string) => db().selectFrom('domain_events').select('payload').where('shop_id', '=', shopId()).where('type', '=', type).execute();
 
+  it('queues the order summary itself when the model completes the order and forgets to ask for it', async () => {
+    await say('customer', 'bghit bague soleil doré 54, smiyti Karim Alaoui, 0663000003, hay salam rue 5, agadir');
+    fake.replies.push(
+      { toolCalls: [{ name: 'upsert_order_draft', input: { items: [{ variant, quantity: 1 }], recipient_name: 'Karim Alaoui', recipient_phone: '0663000003', city_text: 'agadir', address: 'Hay Salam rue 5' } }], usage: { input: 3000, cached: 0, output: 40 } },
+      { text: 'Voici le récapitulatif.', usage: { input: 3100, cached: 2900, output: 10 } },
+    );
+    const outcome = await agent.runTurn(shopId(), conversationId, NOON);
+    expect(outcome.status).toBe('replied');
+    if (outcome.status !== 'replied') return;
+    expect(outcome.draft.state.recap).not.toBeNull();
+    expect(outcome.draft.state.recap).toMatchObject({ total: '118 DH', question: 'Wach nconfirmi lik ?' });
+  });
+
   it('answers a burst of three messages with one reply, using the tools', async () => {
     await say('customer', 'salam');
     await say('customer', 'bghit bague soleil');

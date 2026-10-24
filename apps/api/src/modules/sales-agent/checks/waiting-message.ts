@@ -51,3 +51,11 @@ export function recapLeadPhrase(customerTexts: string[], fallback: ConversationL
 export function orderThanksPhrase(customerTexts: string[], fallback: ConversationLanguage): string {
   return ORDER_THANKS[fixedPhraseLanguage(customerTexts, fallback)];
 }
+
+/** The question under the order summary, when the server queues the summary itself (the model forgot to ask for it). */
+export const CONFIRM_QUESTION: Record<ConversationLanguage, string> = {
+  darija_arabic: 'واش نأكد ليك الطلب؟',
+  darija_latin: 'Wach nconfirmi lik ?',
+  french: 'Je confirme votre commande ?',
+  english: 'Shall I confirm your order?',
+};
