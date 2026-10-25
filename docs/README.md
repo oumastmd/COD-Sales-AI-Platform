@@ -15,6 +15,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [08-evals](08-evals/) | Banc d'essai (M4) | **Non retenu** : `gpt-4o-mini` gardé (validé en M3) ; plan gardé comme référence |
 | [09-app-connect](09-app-connect/) | Brancher l'application (fin de M5) | Connexion, temps réel, actions par l'API : terminé et fusionné |
 | [10-validation](10-validation/) | Validation en conditions réelles | Base vierge, vrai WhatsApp, deux téléphones : chaque écran et chaque bouton (à faire) |
+| [11-generic-platform](11-generic-platform/) | Plateforme générale | Tous produits (catégories libres, écran Produits), configuration de l'IA par la boutique, arabe complet : conception faite, développement à faire |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 
