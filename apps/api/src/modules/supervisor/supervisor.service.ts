@@ -246,7 +246,7 @@ export class SupervisorService {
     if (!conversation) return null;
     const rows = await db
       .selectFrom('messages')
-      .select(['seq', 'kind', 'sender', 'body', 'transcript', 'metal', 'payload'])
+      .select(['seq', 'kind', 'sender', 'body', 'transcript', 'payload'])
       .where('shop_id', '=', shopId)
       .where('conversation_id', '=', conversation.id)
       .where('kind', '!=', 'system')
@@ -258,7 +258,7 @@ export class SupervisorService {
     const transcript = rows
       .reverse()
       .map((r) => {
-        const message: HistoryMessage = { seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: null, metal: r.metal, payload: r.payload as Record<string, unknown> };
+        const message: HistoryMessage = { seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: null, variantLabel: null, payload: r.payload as Record<string, unknown> };
         return `${r.sender === 'customer' ? 'Cliente' : 'Boutique'} : ${messageText(message) ?? ''}`;
       })
       .join('\n');

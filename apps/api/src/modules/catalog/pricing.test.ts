@@ -7,21 +7,23 @@ import { packRef, variantRef } from './refs.js';
 const product = (id: string, name: string, priceDh: number): CatalogProduct => ({
   id: `${id}0000000-0000-4000-8000-000000000000`,
   name,
-  category: 'ring',
+  categoryId: 'cat1',
+  categoryName: 'Bagues',
+  optionNames: ['Finition', 'Taille'],
   description: '',
   priceDh,
   bestSeller: false,
   altNames: [],
   sellingPoints: [],
   hasVideo: false,
-  variants: [{ id: `${id}aaaaaaa-0000-4000-8000-000000000000`, metal: 'gold', sizeLabel: '54', inStock: true, stock: 5, hasPhoto: true }],
+  variants: [{ id: `${id}aaaaaaa-0000-4000-8000-000000000000`, options: ['Doré', '54'], label: 'Doré · 54', inStock: true, stock: 5, hasPhoto: true }],
 });
 const RING = product('11111111', 'Bague Soleil', 99);
 const SET = product('22222222', 'Parure Lune', 199);
 const BRACELET = product('33333333', 'Bracelet Étoile', 79);
 const ref = (p: CatalogProduct) => variantRef(p.variants[0]!.id);
 const offer = (partial: Partial<CatalogOffer> & Pick<CatalogOffer, 'kind'>): CatalogOffer => ({ id: 'o1', name: 'Offre', minQuantity: null, discountPercent: null, specialPriceDh: null, targetProductId: null, endsOn: '2026-10-31', ...partial });
-const catalog = (offers: CatalogOffer[] = []): ShopCatalog => ({ products: [RING, SET, BRACELET], packs: [{ id: '44444444-0000-4000-8000-000000000000', name: 'Pack Duo', composition: '', priceDh: 250 }], offers });
+const catalog = (offers: CatalogOffer[] = []): ShopCatalog => ({ categories: [], products: [RING, SET, BRACELET], packs: [{ id: '44444444-0000-4000-8000-000000000000', name: 'Pack Duo', composition: '', priceDh: 250 }], offers });
 const AGADIR: DeliveryCity = { id: 'c1', name: 'Agadir', altNames: [], feeDh: 19, deliveryHours: 24, served: true };
 const FREE_SHIPPING = offer({ id: 'free', name: '2 pièces = livraison gratuite', kind: 'free_shipping', minQuantity: 2 });
 const HALF = offer({ id: 'half', name: 'La 2e pièce à −50 %', kind: 'second_half_price', minQuantity: 2, discountPercent: 50 });

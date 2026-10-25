@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { resolveRef } from '../../catalog/refs.js';
-import { METAL_LABEL, variantRef } from '../context/labels.js';
+import { variantRef } from '../context/labels.js';
 import { defineTool, type ToolDeps } from './tool-kit.js';
 import type { TurnState } from './turn-state.js';
 
@@ -23,14 +23,13 @@ export const checkStock = (deps: ToolDeps, state: TurnState) =>
       return {
         ok: true,
         product: product.name,
-        finish: METAL_LABEL[found.metal],
-        size: found.sizeLabel,
+        variant: found.label,
         inStock: found.inStock,
         stock: found.stock,
         lowStock: found.stock > 0 && found.stock <= LOW_STOCK,
         ...(quantity !== undefined ? { requested: quantity, enough: found.stock >= quantity } : {}),
-        // Her quantity may be spread over sizes: the exact stock of the others, and the total of the jewel, so nothing is guessed.
-        otherVariants: product.variants.filter((v) => v.id !== found.id).map((v) => ({ ref: variantRef(v.id), finish: METAL_LABEL[v.metal], size: v.sizeLabel, stock: v.stock })),
+        // Her quantity may be spread over variants: the exact stock of the others, and the total of the product, so nothing is guessed.
+        otherVariants: product.variants.filter((v) => v.id !== found.id).map((v) => ({ ref: variantRef(v.id), variant: v.label, stock: v.stock })),
         productStockTotal: product.variants.reduce((sum, v) => sum + v.stock, 0),
       };
     },

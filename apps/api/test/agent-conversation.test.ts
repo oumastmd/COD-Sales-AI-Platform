@@ -10,7 +10,7 @@ import { variantRef } from '../src/modules/catalog/refs.js';
 import * as meta from './fake-meta/payloads.js';
 import { startFakeGraph, type FakeGraph } from './fake-meta/graph-server.js';
 import { TEST_APP_SECRET, useTestEnv } from './support/env.js';
-import { createShop } from './support/fixtures.js';
+import { createShop, addProduct } from './support/fixtures.js';
 import { FakeAiProvider } from './support/fake-ai.js';
 import { localSupabase } from './support/supabase.js';
 
@@ -43,10 +43,10 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     db = app.get(DatabaseService).db;
     shop = await createShop(db);
     await db.insertInto('whatsapp_channels').values({ shop_id: shop.shopId, phone_number_id: phoneNumberId }).execute();
-    const product = await db.insertInto('products').values({ shop_id: shop.shopId, name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
+    const product = await addProduct(db, shop.shopId, { name: 'Bague Soleil', price_dh: '99' });
     photoPath = `${shop.shopId}/${product.id}/photo.jpg`;
     await storage().from('product-media').upload(photoPath, JPEG, { contentType: 'image/jpeg', upsert: true });
-    const v = await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: product.id, metal: 'gold', size_label: '54', stock: 5, photo_path: photoPath }).returning('id').executeTakeFirstOrThrow();
+    const v = await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: product.id, option1: 'Doré', option2: '54', stock: 5, photo_path: photoPath }).returning('id').executeTakeFirstOrThrow();
     variant = variantRef(v.id);
     await db.insertInto('cities').values({ shop_id: shop.shopId, name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
   }, 60_000);

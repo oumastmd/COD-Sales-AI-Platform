@@ -2,7 +2,7 @@ import type { AiTone } from '../../../database/types.js';
 import type { CatalogOffer, CatalogProduct, ShopCatalog } from '../../catalog/catalog.service.js';
 import type { DeliveryCity } from '../../delivery/delivery.service.js';
 import { instructionsV1 } from '../prompt/v1.js';
-import { CATEGORY_LABEL, METAL_LABEL, frenchDate, packRef, productRef, variantRef } from './labels.js';
+import { frenchDate, packRef, productRef, variantRef } from './labels.js';
 
 export interface FixedPartInput {
   shop: { name: string; tone: AiTone; useEmojis: boolean; qualitySheet: string; returnPolicy: string; freeDeliveryFromDh: number | null };
@@ -25,14 +25,13 @@ function offerLine(offer: CatalogOffer, catalog: ShopCatalog): string {
 }
 
 function productBlock(product: CatalogProduct): string {
-  const lines = [`${productRef(product.id)} · ${product.name} (${CATEGORY_LABEL[product.category]}) · ${product.priceDh} DH${product.bestSeller ? ' · meilleure vente' : ''}`];
+  const lines = [`${productRef(product.id)} · ${product.name} (${product.categoryName}) · ${product.priceDh} DH${product.bestSeller ? ' · meilleure vente' : ''}`];
   if (product.description) lines.push(`  ${product.description}`);
   if (product.altNames.length > 0) lines.push(`  Autres noms : ${product.altNames.join(', ')}`);
   if (product.sellingPoints.length > 0) lines.push(`  Atouts : ${product.sellingPoints.join(' ; ')}`);
   if (product.hasVideo) lines.push('  Vidéo disponible.');
   for (const variant of product.variants) {
-    const size = variant.sizeLabel ? ` · taille ${variant.sizeLabel}` : '';
-    lines.push(`  - ${variantRef(variant.id)} · ${METAL_LABEL[variant.metal]}${size} · ${variant.inStock ? 'en stock' : 'RUPTURE'}${variant.hasPhoto ? '' : ' · sans photo'}`);
+    lines.push(`  - ${variantRef(variant.id)}${variant.label ? ` · ${variant.label}` : ''} · ${variant.inStock ? 'en stock' : 'RUPTURE'}${variant.hasPhoto ? '' : ' · sans photo'}`);
   }
   return lines.join('\n');
 }

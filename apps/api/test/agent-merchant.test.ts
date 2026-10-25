@@ -8,6 +8,7 @@ import { SalesToolsFactory } from '../src/modules/sales-agent/tools/sales-tools.
 import { TurnState } from '../src/modules/sales-agent/tools/turn-state.js';
 import { startBackend } from './support/app.js';
 import { FakeAiProvider } from './support/fake-ai.js';
+import { addProduct } from './support/fixtures.js';
 
 const NOON = new Date('2026-10-23T12:00:00Z');
 const TODAY = '2026-10-23';
@@ -30,9 +31,9 @@ describe('the agent as a merchant (fake model, local database)', () => {
   beforeAll(async () => {
     backend = await startBackend({ overrides: [{ provide: AiProvider, useValue: fake }] });
     agent = backend.get(SalesAgentService);
-    const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
-    const a = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
-    const b = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '56', stock: 3 }).returning('id').executeTakeFirstOrThrow();
+    const product = await addProduct(db(), shopId(), { name: 'Bague Soleil', price_dh: '99' });
+    const a = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, option1: 'Doré', option2: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
+    const b = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, option1: 'Doré', option2: '56', stock: 3 }).returning('id').executeTakeFirstOrThrow();
     gold54 = variantRef(a.id);
     gold56 = variantRef(b.id);
     await db().insertInto('cities').values({ shop_id: shopId(), name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
@@ -247,7 +248,7 @@ describe('the agent as a merchant (fake model, local database)', () => {
         requested: 9,
         enough: false,
         productStockTotal: 8,
-        otherVariants: [{ size: '56', stock: 3 }],
+        otherVariants: [{ variant: 'Doré · 56', stock: 3 }],
       });
       expect(await call('check_stock', { variant: gold56, quantity: 3 })).toMatchObject({ enough: true });
     });

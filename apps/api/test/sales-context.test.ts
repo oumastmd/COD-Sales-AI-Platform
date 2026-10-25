@@ -2,6 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { localClock } from '../src/modules/sales-agent/context/clock.js';
 import { SalesContextService } from '../src/modules/sales-agent/context/sales-context.service.js';
 import { startBackend } from './support/app.js';
+import { addProduct } from './support/fixtures.js';
 
 // The demo shop and Khadija's conversation (see supabase/seed.sql). Read only.
 const DEMO_SHOP = '2a7580a3-8fcd-5cc1-8872-7365679750d3';
@@ -75,8 +76,8 @@ describe('prompt context: cache and history (throw-away shop)', () => {
   beforeAll(async () => {
     backend = await startBackend();
     context = backend.get(SalesContextService);
-    const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Test', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
-    const variant = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
+    const product = await addProduct(db(), shopId(), { name: 'Bague Test', price_dh: '99' });
+    const variant = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, option1: 'Doré', option2: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
     variantId = variant.id;
     const conversation = await db().insertInto('conversations').values({ shop_id: shopId(), customer_id: backend.shop.customerId }).returning('id').executeTakeFirstOrThrow();
     conversationId = conversation.id;

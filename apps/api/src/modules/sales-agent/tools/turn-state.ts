@@ -1,4 +1,3 @@
-import type { Metal } from '../../../database/types.js';
 import type { RecapPayload } from '../../orders/order-draft.service.js';
 import type { SalesContext } from '../context/sales-context.service.js';
 
@@ -7,7 +6,7 @@ export interface PendingMedia {
   variantId: string;
   productId: string;
   productName: string;
-  metal: Metal;
+  variantLabel: string;
   /** Storage path of the file in the shop's media. */
   path: string;
 }

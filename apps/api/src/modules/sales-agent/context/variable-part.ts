@@ -10,7 +10,7 @@ export interface OrderInContext {
   cityName: string | null;
   address: string | null;
   totalDh: number;
-  items: { name: string; metal: string | null; size: string | null; quantity: number; unitPriceDh: number }[];
+  items: { name: string; variantLabel: string; quantity: number; unitPriceDh: number }[];
 }
 
 export interface VariablePartInput {
@@ -22,7 +22,7 @@ export interface VariablePartInput {
   /** How to write the reply, from her written messages (null when they do not tell). */
   replyLanguage: string | null;
   /** The ad the customer came from. */
-  ad: { name: string; productName: string | null; metal: string | null } | null;
+  ad: { name: string; productName: string | null; variantLabel: string } | null;
   order: OrderInContext | null;
   /** Orders this customer has already placed, latest first. */
   orders: CustomerOrder[];
@@ -46,11 +46,11 @@ export function buildVariablePart(input: VariablePartInput): string {
   if (input.replyLanguage) {
     lines.push(`Écris ta réponse ${input.replyLanguage}, d'après ses messages ÉCRITS. La darija est toujours écrite en lettres arabes, même quand elle l'écrit en lettres latines.`);
   }
-  if (input.ad) lines.push(`Elle vient de la pub « ${input.ad.name} »${input.ad.productName ? ` (bijou : ${input.ad.productName}${input.ad.metal ? ` · ${input.ad.metal}` : ''})` : ''} : sans autre précision, elle parle de ce bijou.`);
+  if (input.ad) lines.push(`Elle vient de la pub « ${input.ad.name} »${input.ad.productName ? ` (produit : ${input.ad.productName}${input.ad.variantLabel ? ` · ${input.ad.variantLabel}` : ''})` : ''} : sans autre précision, elle parle de ce produit.`);
   if (input.order) {
     const o = input.order;
     lines.push(`Commande en cours : #${o.number} (${o.status}) · total ${o.totalDh} DH.`);
-    for (const item of o.items) lines.push(`  - ${item.quantity} × ${item.name}${item.metal ? ` · ${item.metal}` : ''}${item.size ? ` · taille ${item.size}` : ''} · ${item.unitPriceDh} DH`);
+    for (const item of o.items) lines.push(`  - ${item.quantity} × ${item.name}${item.variantLabel ? ` · ${item.variantLabel}` : ''} · ${item.unitPriceDh} DH`);
     lines.push(`  Destinataire : ${o.recipientName ?? 'à demander'} · téléphone : ${o.recipientPhone ?? 'à demander'} · ville : ${o.cityName ?? 'à demander'} · adresse : ${o.address ?? 'à demander'}.`);
   } else {
     lines.push('Aucune commande en cours.');
@@ -58,7 +58,7 @@ export function buildVariablePart(input: VariablePartInput): string {
   if (input.orders.length > 0) {
     lines.push('Commandes déjà passées par cette cliente (la plus récente d\'abord ; c\'est d\'ici que tu réponds à « où est ma commande ? ») :');
     for (const o of input.orders) {
-      const items = o.items.map((i) => `${i.quantity} × ${i.name}${i.metal ? ` ${i.metal}` : ''}${i.size ? ` ${i.size}` : ''}`).join(', ');
+      const items = o.items.map((i) => `${i.quantity} × ${i.name}${i.variantLabel ? ` ${i.variantLabel}` : ''}`).join(', ');
       lines.push(`  - Commande #${o.number} du ${o.orderedOn} : ${items} · total ${o.totalDh} DH (dont livraison ${o.deliveryFeeDh} DH${o.cityName ? ` à ${o.cityName}` : ''}) · ÉTAT : ${o.statusText}${o.courierName ? ` · livreur : ${o.courierName}` : ''} · dernier changement le ${o.changedOn}.`);
     }
   }

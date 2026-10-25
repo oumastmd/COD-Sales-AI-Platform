@@ -5,6 +5,7 @@ import { QueueService } from '../../queue/queue.service.js';
 import { AiRunsService } from '../ai/ai-runs.service.js';
 import { BudgetExceededError } from '../ai/ai-pricing.js';
 import { AiService } from '../ai/ai.service.js';
+import { variantLabel } from '../catalog/catalog.service.js';
 import { messageText, type HistoryMessage } from './context/history.js';
 
 export const SUMMARIZE_CONVERSATION_QUEUE = 'summarize-conversation';
@@ -62,7 +63,8 @@ export class SummarizeConversationHandler implements JobHandler<SummarizeConvers
     const rows = await db
       .selectFrom('messages')
       .leftJoin('products', (join) => join.onRef('products.id', '=', 'messages.product_id').onRef('products.shop_id', '=', 'messages.shop_id'))
-      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.metal', 'messages.payload', 'products.name as product_name'])
+      .leftJoin('variants', (join) => join.onRef('variants.id', '=', 'messages.variant_id').onRef('variants.shop_id', '=', 'messages.shop_id'))
+      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'variants.option1', 'variants.option2', 'messages.payload', 'products.name as product_name'])
       .where('messages.conversation_id', '=', conversationId)
       .where('messages.shop_id', '=', shopId)
       .where('messages.kind', '!=', 'system')
@@ -76,7 +78,7 @@ export class SummarizeConversationHandler implements JobHandler<SummarizeConvers
 
     const transcript = fresh
       .map((r) => {
-        const message: HistoryMessage = { seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> };
+        const message: HistoryMessage = { seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, variantLabel: variantLabel(r.option1, r.option2), payload: r.payload as Record<string, unknown> };
         return `${r.sender === 'customer' ? 'Cliente' : 'Boutique'} : ${messageText(message) ?? ''}`;
       })
       .join('\n');

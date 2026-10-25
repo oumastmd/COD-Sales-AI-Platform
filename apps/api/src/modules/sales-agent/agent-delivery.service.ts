@@ -86,7 +86,7 @@ export class AgentDeliveryService {
         messageIds.push(row.id);
         return row.id;
       };
-      for (const file of files) await insert({ id: file.id, kind: file.kind === 'photo' ? 'image' : 'video', product_id: file.productId, metal: file.metal, media_path: this.storage.configured ? file.path : file.from, why: [] });
+      for (const file of files) await insert({ id: file.id, kind: file.kind === 'photo' ? 'image' : 'video', product_id: file.productId, variant_id: file.variantId, media_path: this.storage.configured ? file.path : file.from, why: [] });
       const textId = draft.text ? await insert({ kind: 'text', body: draft.text, why }) : null;
       if (!blocked && draft.state.recap) {
         await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: ['Récapitulatif écrit par le serveur', 'Montants vérifiés : catalogue et tableau des villes'] });

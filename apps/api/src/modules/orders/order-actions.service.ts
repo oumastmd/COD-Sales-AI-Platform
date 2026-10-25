@@ -1,10 +1,10 @@
 import { sql } from 'kysely';
 import { ConflictException, Injectable, Logger, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 import { DatabaseService, type Db } from '../../database/database.service.js';
-import type { Metal, OrderStatus } from '../../database/types.js';
+import type { OrderStatus } from '../../database/types.js';
 import { EventsService } from '../../events/events.service.js';
 import { QueueService } from '../../queue/queue.service.js';
-import { CatalogService } from '../catalog/catalog.service.js';
+import { CatalogService, variantLabel } from '../catalog/catalog.service.js';
 import { CUSTOMER_SERVICE_WINDOW_MS, SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { NOTICE_TEMPLATES, noticeTemplateParams, noticeText, type NoticeKind } from './order-notices.js';
 import { OrdersService, type OrderCommand, type OrderSummary } from './orders.service.js';
@@ -31,8 +31,8 @@ export interface ManualOrderInput {
   customerName: string;
   phone: string;
   city: string;
-  productId: string;
-  metal: Metal;
+  /** The variant sold (a product without option has a single one). */
+  variantId: string;
 }
 
 /**
@@ -232,14 +232,12 @@ export class OrderActionsService {
       const variants = await tx
         .selectFrom('variants as v')
         .innerJoin('products as p', (join) => join.onRef('p.id', '=', 'v.product_id').onRef('p.shop_id', '=', 'v.shop_id'))
-        .select(['v.id as variant_id', 'v.size_label', 'p.id as product_id', 'p.name', 'p.price_dh', 'p.category'])
+        .select(['v.id as variant_id', 'v.option1', 'v.option2', 'p.id as product_id', 'p.name', 'p.price_dh'])
         .where('v.shop_id', '=', input.shopId)
-        .where('p.id', '=', input.productId)
-        .where('v.metal', '=', input.metal)
-        .orderBy('v.size_label')
+        .where('v.id', '=', input.variantId)
         .execute();
-      const variant = variants.find((v) => v.category === 'ring' && v.size_label === '54') ?? variants[0];
-      if (!variant) throw new UnprocessableEntityException('this jewel does not exist in this finish');
+      const variant = variants[0];
+      if (!variant) throw new UnprocessableEntityException('this variant does not exist in this shop');
       const city = await tx.selectFrom('cities').select(['id', 'name', 'fee_dh']).where('shop_id', '=', input.shopId).where((eb) => eb(eb.fn('lower', ['name']), '=', input.city.trim().toLowerCase())).executeTakeFirst();
       const fee = city ? Number(city.fee_dh) : 0;
       const price = Number(variant.price_dh);
@@ -284,8 +282,7 @@ export class OrderActionsService {
           variant_id: variant.variant_id,
           product_id: variant.product_id,
           product_name: variant.name,
-          metal: input.metal,
-          size_label: variant.size_label,
+          variant_label: variantLabel(variant.option1, variant.option2),
           quantity: 1,
           unit_price_dh: String(price),
         })

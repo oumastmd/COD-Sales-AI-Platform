@@ -1,6 +1,5 @@
 import type { Db } from '../../../database/database.service.js';
 import type { OrderStatus } from '../../../database/types.js';
-import { METAL_LABEL } from './labels.js';
 
 /** What the agent tells a customer about where her order stands, per status (French: the model says it in her language). */
 export const ORDER_STATUS_FOR_CUSTOMER: Record<OrderStatus, string> = {
@@ -30,7 +29,7 @@ export interface CustomerOrder {
   /** `YYYY-MM-DD` of the order, and of its last change, in the shop's time zone. */
   orderedOn: string;
   changedOn: string;
-  items: { name: string; metal: string | null; size: string | null; quantity: number; unitPriceDh: number }[];
+  items: { name: string; variantLabel: string; quantity: number; unitPriceDh: number }[];
 }
 
 const dayIn = (date: Date, timeZone: string): string => new Intl.DateTimeFormat('sv-SE', { timeZone }).format(date);
@@ -60,7 +59,7 @@ export async function loadCustomerOrders(
 
   const items = await db
     .selectFrom('order_items')
-    .select(['order_id', 'product_name', 'metal', 'size_label', 'quantity', 'unit_price_dh', 'position'])
+    .select(['order_id', 'product_name', 'variant_label', 'quantity', 'unit_price_dh', 'position'])
     .where('shop_id', '=', shopId)
     .where('order_id', 'in', orders.map((o) => o.id))
     .orderBy('position')
@@ -77,6 +76,6 @@ export async function loadCustomerOrders(
     changedOn: dayIn(o.updated_at, options.timeZone),
     items: items
       .filter((i) => i.order_id === o.id)
-      .map((i) => ({ name: i.product_name, metal: i.metal ? METAL_LABEL[i.metal] : null, size: i.size_label, quantity: i.quantity, unitPriceDh: Number(i.unit_price_dh) })),
+      .map((i) => ({ name: i.product_name, variantLabel: i.variant_label, quantity: i.quantity, unitPriceDh: Number(i.unit_price_dh) })),
   }));
 }

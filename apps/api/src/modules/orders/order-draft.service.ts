@@ -29,7 +29,7 @@ export interface DraftOrder {
   recipientPhone: string | null;
   address: string | null;
   cityName: string | null;
-  items: { ref: string; name: string; metal: string | null; sizeLabel: string | null; quantity: number; unitPriceDh: number }[];
+  items: { ref: string; name: string; variantLabel: string; quantity: number; unitPriceDh: number }[];
   subtotalDh: number;
   discountDh: number;
   /** The running offer behind the discount, if any (otherwise the discount was negotiated). */
@@ -65,7 +65,6 @@ export interface RecapPayload {
 }
 
 const dh = (value: number): string => `${Number.isInteger(value) ? value : value.toFixed(2)} DH`;
-const METAL: Record<string, string> = { gold: 'Doré', silver: 'Argenté', rose: 'Or rose' };
 
 /**
  * The commands the sales agent uses on orders: taking an order from « Nouvelle » (a draft the customer completes in the
@@ -138,8 +137,7 @@ export class OrderDraftService {
               pack_id: line.packId,
               product_id: line.productId,
               product_name: line.name,
-              metal: line.metal,
-              size_label: line.sizeLabel,
+              variant_label: line.variantLabel,
               quantity: line.quantity,
               unit_price_dh: String(line.unitPriceDh),
             })),
@@ -204,7 +202,7 @@ export class OrderDraftService {
     const settings = await db.selectFrom('shop_settings').select('parcel_opening_allowed').where('shop_id', '=', shopId).executeTakeFirstOrThrow();
     const city = draft.cityName ? (await this.delivery.cities(db, shopId)).find((c) => c.name === draft.cityName) : undefined;
     const lines = draft.items.map((i) => ({
-      label: `${i.quantity > 1 ? `${i.quantity} × ` : ''}${i.name}${i.metal ? ` · ${i.metal}` : ''}${i.sizeLabel ? ` · taille ${i.sizeLabel}` : ''}`,
+      label: `${i.quantity > 1 ? `${i.quantity} × ` : ''}${i.name}${i.variantLabel ? ` · ${i.variantLabel}` : ''}`,
       amount: dh(i.unitPriceDh * i.quantity),
     }));
     if (draft.discountDh > 0) lines.push({ label: draft.offerId ? 'Offre' : 'Remise', amount: `−${dh(draft.discountDh)}` });
@@ -270,8 +268,7 @@ export class OrderDraftService {
     return rows.map((row) => ({
       ref: row.variant_id ? variantRef(row.variant_id) : row.pack_id ? packRef(row.pack_id) : '',
       name: row.product_name,
-      metal: row.metal ? (METAL[row.metal] ?? row.metal) : null,
-      sizeLabel: row.size_label,
+      variantLabel: row.variant_label,
       quantity: row.quantity,
       unitPriceDh: Number(row.unit_price_dh),
     }));

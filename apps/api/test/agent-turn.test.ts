@@ -4,6 +4,7 @@ import { variantRef } from '../src/modules/catalog/refs.js';
 import { SalesAgentService } from '../src/modules/sales-agent/sales-agent.service.js';
 import { startBackend } from './support/app.js';
 import { FakeAiProvider } from './support/fake-ai.js';
+import { addProduct } from './support/fixtures.js';
 
 const NOON = new Date('2026-10-23T12:00:00Z');
 
@@ -20,8 +21,8 @@ describe('a turn of the sales agent (fake model, local database)', () => {
   beforeAll(async () => {
     backend = await startBackend({ overrides: [{ provide: AiProvider, useValue: fake }] });
     agent = backend.get(SalesAgentService);
-    const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
-    const v = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
+    const product = await addProduct(db(), shopId(), { name: 'Bague Soleil', price_dh: '99' });
+    const v = await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, option1: 'Doré', option2: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow();
     variant = variantRef(v.id);
     await db().insertInto('banned_phrases').values({ shop_id: shopId(), phrase: 'or massif' }).execute();
     await db().insertInto('cities').values({ shop_id: shopId(), name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();

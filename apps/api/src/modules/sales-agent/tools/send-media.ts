@@ -20,7 +20,7 @@ export const sendMedia = (deps: ToolDeps, state: TurnState) =>
       if (!media || !path) return { ok: false, error: kind === 'photo' ? 'no_photo' : 'no_video', next: "dis simplement que tu n'as pas ce fichier pour l'instant" };
       if (state.media.some((m) => m.path === path)) return { ok: true, queued: true, alreadyQueued: true };
       if (state.media.length >= MAX_MEDIA_PER_TURN) return { ok: false, error: 'too_many_media' };
-      state.media.push({ kind, variantId: resolved.variant.id, productId: media.productId, productName: media.productName, metal: media.metal, path });
+      state.media.push({ kind, variantId: resolved.variant.id, productId: media.productId, productName: media.productName, variantLabel: media.variantLabel, path });
       return { ok: true, queued: true, note: 'Le fichier part avec ta réponse ; ne le décris pas en détail.' };
     },
   );

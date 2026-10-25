@@ -5,7 +5,7 @@ import { variantRef } from './refs.js';
 import type { DeliveryCity } from '../delivery/delivery.service.js';
 
 const catalog = {
-  products: [{ id: 'p1', name: 'Bague Soleil', category: 'ring', priceDh: 99, bestSeller: false, description: '', altNames: [], sellingPoints: [], hasVideo: false, variants: [{ id: 'aaaaaaaa-0000-0000-0000-000000000001', metal: 'gold', sizeLabel: '54', stock: 9, inStock: true, hasPhoto: false }] }],
+  products: [{ id: 'p1', name: 'Bague Soleil', categoryId: 'cat1', categoryName: 'Bagues', optionNames: ['Finition', 'Taille'], priceDh: 99, bestSeller: false, description: '', altNames: [], sellingPoints: [], hasVideo: false, variants: [{ id: 'aaaaaaaa-0000-0000-0000-000000000001', options: ['Doré', '54'], label: 'Doré · 54', stock: 9, inStock: true, hasPhoto: false }] }],
   packs: [],
   offers: [],
 } as unknown as ShopCatalog;

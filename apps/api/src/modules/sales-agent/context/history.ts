@@ -1,6 +1,5 @@
 import type { ModelMessage } from 'ai';
-import type { MessageKind, MessageSender, Metal } from '../../../database/types.js';
-import { METAL_LABEL } from './labels.js';
+import type { MessageKind, MessageSender } from '../../../database/types.js';
 
 /** A stored message, as much of it as the prompt needs. */
 export interface HistoryMessage {
@@ -12,7 +11,8 @@ export interface HistoryMessage {
   /** French translation of her words (darija, Arabic), when it is ready. */
   translationFr?: string | null;
   productName: string | null;
-  metal: Metal | null;
+  /** For a photo sent by the AI: the label of the variant (`Doré · 54`). */
+  variantLabel: string | null;
   payload: Record<string, unknown>;
 }
 
@@ -27,7 +27,7 @@ export function messageText(message: HistoryMessage): string | null {
       }
       return message.transcript ? `[Vocal] ${message.transcript}` : "[Vocal que tu n'as pas pu écouter : ne devine pas ce qu'elle a dit, demande-lui gentiment de répéter ou d'écrire]";
     case 'image':
-      if (message.sender === 'ai') return `[Photo envoyée : ${message.productName ?? 'bijou'}${message.metal ? ` · ${METAL_LABEL[message.metal]}` : ''}]`;
+      if (message.sender === 'ai') return `[Photo envoyée : ${message.productName ?? 'produit'}${message.variantLabel ? ` · ${message.variantLabel}` : ''}]`;
       return `[Photo envoyée par la cliente, que tu ne peux pas voir]${message.body ? ` Légende : ${message.body}` : ''}`;
     case 'video':
       return message.sender === 'ai' ? '[Vidéo envoyée]' : `[Vidéo envoyée par la cliente, que tu ne peux pas voir]${message.body ? ` Légende : ${message.body}` : ''}`;

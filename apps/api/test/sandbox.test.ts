@@ -10,7 +10,7 @@ import { variantRef } from '../src/modules/catalog/refs.js';
 import { OrdersService } from '../src/modules/orders/orders.service.js';
 import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
 import { useTestEnv } from './support/env.js';
-import { createShop } from './support/fixtures.js';
+import { createShop, addProduct } from './support/fixtures.js';
 import { FakeAiProvider } from './support/fake-ai.js';
 import { localSupabase } from './support/supabase.js';
 
@@ -53,8 +53,8 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     shop = await createShop(db);
     await newUser('owner');
     await newUser('agent');
-    const product = await db.insertInto('products').values({ shop_id: shop.shopId, name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
-    variant = variantRef((await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow()).id);
+    const product = await addProduct(db, shop.shopId, { name: 'Bague Soleil', price_dh: '99' });
+    variant = variantRef((await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: product.id, option1: 'Doré', option2: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow()).id);
     await db.insertInto('cities').values({ shop_id: shop.shopId, name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
     await db.insertInto('banned_phrases').values({ shop_id: shop.shopId, phrase: 'or massif' }).execute();
   }, 60_000);

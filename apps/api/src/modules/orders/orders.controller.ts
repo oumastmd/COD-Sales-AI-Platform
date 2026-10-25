@@ -14,8 +14,7 @@ const manualBody = z.object({
   customerName: z.string().trim().min(1).max(120),
   phone: z.string().trim().min(8).max(30),
   city: z.string().trim().min(1).max(80),
-  productId: z.uuid(),
-  metal: z.enum(['gold', 'silver', 'rose']),
+  variantId: z.uuid(),
 });
 
 const statusBody = z.object({

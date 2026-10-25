@@ -37,3 +37,18 @@ export async function createShop(db: Kysely<DB>) {
     },
   };
 }
+
+/**
+ * A product of the shop in a category (created on first use), with the options of the jewels of the demo
+ * (« Finition », « Taille ») unless told otherwise. `price_dh` is a string like the database column.
+ */
+export async function addProduct(
+  db: Kysely<DB>,
+  shopId: string,
+  values: { name: string; price_dh: string; category?: string; option1_name?: string | null; option2_name?: string | null; video_path?: string | null; best_seller?: boolean; sort_order?: number },
+): Promise<{ id: string; category_id: string }> {
+  const { category = 'Bagues', option1_name = 'Finition', option2_name = 'Taille', ...rest } = values;
+  const existing = await db.selectFrom('categories').select('id').where('shop_id', '=', shopId).where('name', '=', category).executeTakeFirst();
+  const categoryId = existing?.id ?? (await db.insertInto('categories').values({ shop_id: shopId, name: category, sort_order: (await db.selectFrom('categories').select('id').where('shop_id', '=', shopId).execute()).length + 1 }).returning('id').executeTakeFirstOrThrow()).id;
+  return db.insertInto('products').values({ shop_id: shopId, category_id: categoryId, option1_name, option2_name, sort_order: 1, ...rest }).returning(['id', 'category_id']).executeTakeFirstOrThrow();
+}

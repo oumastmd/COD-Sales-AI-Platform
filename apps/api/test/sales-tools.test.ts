@@ -5,6 +5,7 @@ import { SalesContextService } from '../src/modules/sales-agent/context/sales-co
 import { SalesToolsFactory } from '../src/modules/sales-agent/tools/sales-tools.factory.js';
 import { TurnState } from '../src/modules/sales-agent/tools/turn-state.js';
 import { startBackend } from './support/app.js';
+import { addProduct } from './support/fixtures.js';
 
 const NOON = new Date('2026-10-23T12:00:00Z');
 const TODAY = '2026-10-23';
@@ -22,16 +23,16 @@ describe('the tools of the sales agent (local database)', () => {
   beforeAll(async () => {
     backend = await startBackend();
     const sid = shopId();
-    const mk = async (name: string, category: 'ring' | 'jewelry_set', price: string, extra: { video?: string } = {}) =>
-      db().insertInto('products').values({ shop_id: sid, name, category, price_dh: price, sort_order: 1, video_path: extra.video ?? null }).returning('id').executeTakeFirstOrThrow();
-    const soleil = await mk('Bague Soleil', 'ring', '99', { video: `${sid}/videos/soleil.mp4` });
-    const lune = await mk('Parure Lune', 'jewelry_set', '199');
-    const variant = (product: string, metal: 'gold' | 'silver', size: string | null, stock: number, photo: string | null) =>
-      db().insertInto('variants').values({ shop_id: sid, product_id: product, metal, size_label: size, stock, photo_path: photo }).returning('id').executeTakeFirstOrThrow();
-    ring = variantRef((await variant(soleil.id, 'gold', '54', 5, `${sid}/photos/soleil-or-54.jpg`)).id);
-    outOfStock = variantRef((await variant(soleil.id, 'silver', '54', 0, `${sid}/photos/soleil-arg-54.jpg`)).id);
-    noPhoto = variantRef((await variant(soleil.id, 'silver', '56', 1, null)).id);
-    set = variantRef((await variant(lune.id, 'gold', null, 3, `${sid}/photos/lune.jpg`)).id);
+    const mk = (name: string, category: string, price: string, extra: { video?: string } = {}) =>
+      addProduct(db(), sid, { name, category, price_dh: price, video_path: extra.video ?? null });
+    const soleil = await mk('Bague Soleil', 'Bagues', '99', { video: `${sid}/videos/soleil.mp4` });
+    const lune = await mk('Parure Lune', 'Parures', '199');
+    const variant = (product: string, finish: 'Doré' | 'Argenté', size: string | null, stock: number, photo: string | null) =>
+      db().insertInto('variants').values({ shop_id: sid, product_id: product, option1: finish, option2: size, stock, photo_path: photo }).returning('id').executeTakeFirstOrThrow();
+    ring = variantRef((await variant(soleil.id, 'Doré', '54', 5, `${sid}/photos/soleil-or-54.jpg`)).id);
+    outOfStock = variantRef((await variant(soleil.id, 'Argenté', '54', 0, `${sid}/photos/soleil-arg-54.jpg`)).id);
+    noPhoto = variantRef((await variant(soleil.id, 'Argenté', '56', 1, null)).id);
+    set = variantRef((await variant(lune.id, 'Doré', null, 3, `${sid}/photos/lune.jpg`)).id);
     await db().insertInto('cities').values([
       { shop_id: sid, name: 'Agadir', alt_names: ['agadir', 'gadir', 'أكادير'], fee_dh: '19', delivery_hours: 24, sort_order: 1 },
       { shop_id: sid, name: 'Laâyoune', alt_names: [], fee_dh: '60', delivery_hours: 96, served: false, sort_order: 2 },
@@ -73,7 +74,7 @@ describe('the tools of the sales agent (local database)', () => {
   describe('check_stock', () => {
     it('reports the real stock', async () => {
       const { call } = await turn();
-      expect(await call('check_stock', { variant: ring })).toMatchObject({ ok: true, product: 'Bague Soleil', finish: 'Doré', size: '54', inStock: true, stock: 5, lowStock: false });
+      expect(await call('check_stock', { variant: ring })).toMatchObject({ ok: true, product: 'Bague Soleil', variant: 'Doré · 54', inStock: true, stock: 5, lowStock: false });
       expect(await call('check_stock', { variant: noPhoto })).toMatchObject({ stock: 1, lowStock: true });
       expect(await call('check_stock', { variant: outOfStock })).toMatchObject({ inStock: false, stock: 0, lowStock: false });
       expect(await call('check_stock', { variant: 'v_00000000' })).toEqual({ ok: false, error: 'unknown_variant' });
@@ -126,7 +127,7 @@ describe('the tools of the sales agent (local database)', () => {
       expect(await call('send_media', { variant: ring, kind: 'photo' })).toMatchObject({ ok: true, queued: true });
       expect(await call('send_media', { variant: ring, kind: 'photo' })).toMatchObject({ alreadyQueued: true });
       expect(state.media).toHaveLength(1);
-      expect(state.media[0]).toMatchObject({ kind: 'photo', productName: 'Bague Soleil', metal: 'gold', path: `${shopId()}/photos/soleil-or-54.jpg` });
+      expect(state.media[0]).toMatchObject({ kind: 'photo', productName: 'Bague Soleil', variantLabel: 'Doré · 54', path: `${shopId()}/photos/soleil-or-54.jpg` });
     });
     it('says so when there is no photo or no video, and invents nothing', async () => {
       const { call, state } = await turn();

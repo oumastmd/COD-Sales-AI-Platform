@@ -13,6 +13,7 @@ import { MediaStorageService } from '../src/modules/whatsapp/media-storage.servi
 import { QueueService } from '../src/queue/queue.service.js';
 import { startBackend } from './support/app.js';
 import { FakeAiProvider } from './support/fake-ai.js';
+import { addProduct } from './support/fixtures.js';
 
 const NOON = new Date('2026-10-23T12:00:00Z');
 
@@ -39,8 +40,8 @@ describe('voice notes and translations (fake models, local database)', () => {
     translate = new TranslateMessageHandler(backend.database, translation, backend.get(QueueService));
     failed = new TranscribeFailedHandler(backend.database, backend.get(QueueService));
     agent = backend.get(SalesAgentService);
-    const product = await db().insertInto('products').values({ shop_id: shopId(), name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow();
-    await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, metal: 'gold', size_label: '54', stock: 5 }).execute();
+    const product = await addProduct(db(), shopId(), { name: 'Bague Soleil', price_dh: '99' });
+    await db().insertInto('variants').values({ shop_id: shopId(), product_id: product.id, option1: 'Doré', option2: '54', stock: 5 }).execute();
   });
   afterAll(async () => {
     await db().deleteFrom('domain_events').where('shop_id', '=', shopId()).execute();

@@ -14,8 +14,8 @@ export interface PricedLine {
   packId: string | null;
   productId: string | null;
   name: string;
-  metal: 'gold' | 'silver' | 'rose' | null;
-  sizeLabel: string | null;
+  /** Label of the variant (`Doré · 54`); empty for a pack or a product without option. */
+  variantLabel: string;
   quantity: number;
   /** Catalog price of one piece, before any offer. */
   unitPriceDh: number;
@@ -95,8 +95,7 @@ export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city
         packId: null,
         productId: product.id,
         name: product.name,
-        metal: variant.metal,
-        sizeLabel: variant.sizeLabel,
+        variantLabel: variant.label,
         quantity: item.quantity,
         unitPriceDh: product.priceDh,
         lineTotalDh: round2(product.priceDh * item.quantity),
@@ -104,7 +103,7 @@ export function priceOrder(catalog: ShopCatalog, items: PricingLineInput[], city
       for (let i = 0; i < item.quantity; i++) pieces.push({ productId: product.id, priceDh: product.priceDh });
     } else {
       const { pack } = resolved;
-      lines.push({ ref: packRef(pack.id), kind: 'pack', variantId: null, packId: pack.id, productId: null, name: pack.name, metal: null, sizeLabel: null, quantity: item.quantity, unitPriceDh: pack.priceDh, lineTotalDh: round2(pack.priceDh * item.quantity) });
+      lines.push({ ref: packRef(pack.id), kind: 'pack', variantId: null, packId: pack.id, productId: null, name: pack.name, variantLabel: '', quantity: item.quantity, unitPriceDh: pack.priceDh, lineTotalDh: round2(pack.priceDh * item.quantity) });
     }
   }
 

@@ -48,7 +48,7 @@ export const upsertOrderDraft = (deps: ToolDeps, state: TurnState) =>
         ok: true,
         order: {
           number: o.number,
-          items: o.items.map((i) => ({ ref: i.ref, name: i.name, finish: i.metal, size: i.sizeLabel, quantity: i.quantity, unitPriceDh: i.unitPriceDh })),
+          items: o.items.map((i) => ({ ref: i.ref, name: i.name, variant: i.variantLabel, quantity: i.quantity, unitPriceDh: i.unitPriceDh })),
           recipient: o.recipientName,
           phone: o.recipientPhone,
           city: o.cityName,

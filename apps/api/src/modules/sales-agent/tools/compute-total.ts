@@ -40,7 +40,7 @@ export const computeTotal = (deps: ToolDeps, state: TurnState) =>
       if (!result.ok) return { ok: false, error: result.error, ref: result.ref, ...(result.error === 'unknown_ref' ? { next: BAD_REF_HINT } : {}) };
       return {
         ok: true,
-        lines: result.lines.map((l) => ({ ref: l.ref, name: l.name, finish: l.metal, size: l.sizeLabel, quantity: l.quantity, unitPriceDh: l.unitPriceDh, lineTotalDh: l.lineTotalDh })),
+        lines: result.lines.map((l) => ({ ref: l.ref, name: l.name, variant: l.variantLabel, quantity: l.quantity, unitPriceDh: l.unitPriceDh, lineTotalDh: l.lineTotalDh })),
         subtotalDh: result.subtotalDh,
         discountDh: result.discountDh,
         negotiatedDiscountDh: result.concessionDh,

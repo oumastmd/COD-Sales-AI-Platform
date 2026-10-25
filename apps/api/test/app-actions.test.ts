@@ -9,7 +9,7 @@ import { DatabaseService } from '../src/database/database.service.js';
 import { RelayAnswerHandler } from '../src/modules/escalations/relay-answer.handler.js';
 import { AiProvider } from '../src/modules/ai/ai-provider.js';
 import { useTestEnv } from './support/env.js';
-import { createShop } from './support/fixtures.js';
+import { createShop, addProduct } from './support/fixtures.js';
 import { FakeAiProvider } from './support/fake-ai.js';
 import { localSupabase } from './support/supabase.js';
 
@@ -50,8 +50,8 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
     await newUser('owner', 'owner');
     await newUser('agent', 'agent');
     await newUser('outsider');
-    productId = (await db.insertInto('products').values({ shop_id: shop.shopId, name: 'Bague Soleil', category: 'ring', price_dh: '99', sort_order: 1 }).returning('id').executeTakeFirstOrThrow()).id;
-    variantId = (await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: productId, metal: 'gold', size_label: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow()).id;
+    productId = (await addProduct(db, shop.shopId, { name: 'Bague Soleil', price_dh: '99' })).id;
+    variantId = (await db.insertInto('variants').values({ shop_id: shop.shopId, product_id: productId, option1: 'Doré', option2: '54', stock: 5 }).returning('id').executeTakeFirstOrThrow()).id;
     await db.insertInto('cities').values({ shop_id: shop.shopId, name: 'Agadir', alt_names: ['agadir'], fee_dh: '19', delivery_hours: 24, sort_order: 1 }).execute();
     await db.updateTable('couriers').set({ served_cities: ['Casablanca'], sort_order: 1 }).where('id', '=', shop.courierId).execute();
   }, 60_000);
@@ -78,7 +78,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       .executeTakeFirstOrThrow();
   async function toValidateOrder(quantity = 2) {
     const id = await shop.order('to_validate');
-    await db.insertInto('order_items').values({ shop_id: shop.shopId, order_id: id, variant_id: variantId, product_id: productId, product_name: 'Bague Soleil', metal: 'gold', size_label: '54', quantity, unit_price_dh: '99' }).execute();
+    await db.insertInto('order_items').values({ shop_id: shop.shopId, order_id: id, variant_id: variantId, product_id: productId, product_name: 'Bague Soleil', variant_label: 'Doré · 54', quantity, unit_price_dh: '99' }).execute();
     return id;
   }
   const stock = async () => (await db.selectFrom('variants').select('stock').where('id', '=', variantId).executeTakeFirstOrThrow()).stock;
@@ -309,21 +309,21 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
   describe('an order entered by hand', () => {
     it('finds or creates the customer by her number and creates the order confirmed, with stock taken off', async () => {
       const before = await stock();
-      const response = await call('/orders', tokens.owner, { shopId: shop.shopId, customerName: 'Salima Test', phone: '06 61 99 88 77', city: 'agadir', productId, metal: 'gold' });
+      const response = await call('/orders', tokens.owner, { shopId: shop.shopId, customerName: 'Salima Test', phone: '06 61 99 88 77', city: 'agadir', variantId });
       expect(response.statusCode).toBe(201);
       const created = response.json() as { id: string; number: number; status: string; totalDh: string };
       expect(created).toMatchObject({ status: 'confirmed', totalDh: '118.00' });
       expect(await stock()).toBe(before - 1);
       expect((await db.selectFrom('order_events').select('kind').where('order_id', '=', created.id).execute()).map((e) => e.kind)).toEqual(['created_manually']);
-      const again = await call('/orders', tokens.owner, { shopId: shop.shopId, customerName: 'Salima Test', phone: '+212661998877', city: 'Agadir', productId, metal: 'gold' });
+      const again = await call('/orders', tokens.owner, { shopId: shop.shopId, customerName: 'Salima Test', phone: '+212661998877', city: 'Agadir', variantId });
       expect(again.statusCode).toBe(201);
       expect((await db.selectFrom('customers').select('id').where('shop_id', '=', shop.shopId).where('phone', '=', '+212661998877').execute()).length).toBe(1);
     });
 
-    it('refuses a wrong number (422), an unknown finish (422), an outsider or an agent (403)', async () => {
-      const base = { shopId: shop.shopId, customerName: 'X', phone: '0661998877', city: 'Agadir', productId, metal: 'gold' };
+    it('refuses a wrong number (422), an unknown variant (422), an outsider or an agent (403)', async () => {
+      const base = { shopId: shop.shopId, customerName: 'X', phone: '0661998877', city: 'Agadir', variantId };
       expect((await call('/orders', tokens.owner, { ...base, phone: '12345678' })).statusCode).toBe(422);
-      expect((await call('/orders', tokens.owner, { ...base, metal: 'rose' })).statusCode).toBe(422);
+      expect((await call('/orders', tokens.owner, { ...base, variantId: randomUUID() })).statusCode).toBe(422);
       expect((await call('/orders', tokens.outsider, base)).statusCode).toBe(403);
       expect((await call('/orders', tokens.agent, base)).statusCode).toBe(403);
     });

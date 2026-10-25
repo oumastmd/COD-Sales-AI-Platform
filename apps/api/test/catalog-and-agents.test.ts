@@ -2,6 +2,7 @@ import { ConflictException, NotFoundException } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EventsService } from '../src/events/events.service.js';
 import { AgentActionsService } from '../src/modules/agents/agent-actions.service.js';
+import { addProduct } from './support/fixtures.js';
 import { CatalogService } from '../src/modules/catalog/catalog.service.js';
 import { startBackend } from './support/app.js';
 
@@ -12,14 +13,10 @@ describe('stock, outbox and agent actions (local database)', () => {
   beforeAll(async () => {
     backend = await startBackend();
     const { db } = backend.database;
-    const product = await db
-      .insertInto('products')
-      .values({ shop_id: backend.shop.shopId, name: 'Bague test', category: 'ring', price_dh: '100', sort_order: 1 })
-      .returning('id')
-      .executeTakeFirstOrThrow();
+    const product = await addProduct(db, backend.shop.shopId, { name: 'Bague test', price_dh: '100' });
     const variant = await db
       .insertInto('variants')
-      .values({ shop_id: backend.shop.shopId, product_id: product.id, metal: 'gold', size_label: '52', stock: 5 })
+      .values({ shop_id: backend.shop.shopId, product_id: product.id, option1: 'Doré', option2: '52', stock: 5 })
       .returning('id')
       .executeTakeFirstOrThrow();
     variantId = variant.id;

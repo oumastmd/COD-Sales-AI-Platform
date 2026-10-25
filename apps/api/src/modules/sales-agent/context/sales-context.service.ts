@@ -10,7 +10,7 @@ import { isQuietTime, localClock } from './clock.js';
 import { buildFixedPart } from './fixed-part.js';
 import { toModelMessages, type HistoryMessage } from './history.js';
 import { loadCustomerOrders, type CustomerOrder } from './customer-orders.js';
-import { METAL_LABEL } from './labels.js';
+import { variantLabel } from '../../catalog/catalog.service.js';
 import { buildVariablePart, type OrderInContext } from './variable-part.js';
 import { PROMPT_VERSION } from '../prompt/v1.js';
 
@@ -97,7 +97,8 @@ export class SalesContextService {
       ? await db
           .selectFrom('ads')
           .leftJoin('products', (join) => join.onRef('products.id', '=', 'ads.product_id').onRef('products.shop_id', '=', 'ads.shop_id'))
-          .select(['ads.name', 'products.name as product_name', 'ads.metal'])
+          .leftJoin('variants', (join) => join.onRef('variants.id', '=', 'ads.variant_id').onRef('variants.shop_id', '=', 'ads.shop_id'))
+          .select(['ads.name', 'products.name as product_name', 'variants.option1', 'variants.option2'])
           .where('ads.id', '=', conversation.ad_id)
           .where('ads.shop_id', '=', shopId)
           .executeTakeFirst()
@@ -109,7 +110,8 @@ export class SalesContextService {
     const rows = await db
       .selectFrom('messages')
       .leftJoin('products', (join) => join.onRef('products.id', '=', 'messages.product_id').onRef('products.shop_id', '=', 'messages.shop_id'))
-      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.translation_fr', 'messages.metal', 'messages.payload', 'products.name as product_name'])
+      .leftJoin('variants', (join) => join.onRef('variants.id', '=', 'messages.variant_id').onRef('variants.shop_id', '=', 'messages.shop_id'))
+      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.translation_fr', 'variants.option1', 'variants.option2', 'messages.payload', 'products.name as product_name'])
       .where('messages.conversation_id', '=', conversationId)
       .where('messages.shop_id', '=', shopId)
       .orderBy('messages.created_at', 'desc')
@@ -118,7 +120,7 @@ export class SalesContextService {
       .execute();
     const history: HistoryMessage[] = rows
       .reverse()
-      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, translationFr: r.translation_fr, productName: r.product_name, metal: r.metal, payload: r.payload as Record<string, unknown> }));
+      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, translationFr: r.translation_fr, productName: r.product_name, variantLabel: variantLabel(r.option1, r.option2), payload: r.payload as Record<string, unknown> }));
 
     const banned = await db.selectFrom('banned_phrases').select('phrase').where('shop_id', '=', shopId).orderBy('phrase').execute();
     const customerTexts = history
@@ -151,7 +153,7 @@ export class SalesContextService {
       customer: { name: conversation.customer_name, city: conversation.customer_city },
       language: conversation.language,
       replyLanguage: replyLanguageFor(languageTexts),
-      ad: ad ? { name: ad.name, productName: ad.product_name, metal: ad.metal ? METAL_LABEL[ad.metal] : null } : null,
+      ad: ad ? { name: ad.name, productName: ad.product_name, variantLabel: variantLabel(ad.option1, ad.option2) } : null,
       order,
       orders: customerOrders,
       summary: conversation.summary,
@@ -191,7 +193,7 @@ export class SalesContextService {
       cityName: order.city_name,
       address: order.address,
       totalDh: Number(order.total_dh),
-      items: items.map((i) => ({ name: i.product_name, metal: i.metal ? METAL_LABEL[i.metal] : null, size: i.size_label, quantity: i.quantity, unitPriceDh: Number(i.unit_price_dh) })),
+      items: items.map((i) => ({ name: i.product_name, variantLabel: i.variant_label, quantity: i.quantity, unitPriceDh: Number(i.unit_price_dh) })),
     };
   }
 }

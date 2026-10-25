@@ -18,8 +18,7 @@ export function whyLines(draft: TurnDraft): string[] {
     switch (call.name) {
       case 'check_stock': {
         if (typeof out.product === 'string') products.add(out.product);
-        const size = out.size ? ` · taille ${out.size}` : '';
-        lines.push(`Stock vérifié : ${out.product} · ${out.finish}${size} (${out.inStock ? `${out.stock} en stock` : 'rupture'})`);
+        lines.push(`Stock vérifié : ${out.product}${out.variant ? ` · ${out.variant}` : ''} (${out.inStock ? `${out.stock} en stock` : 'rupture'})`);
         break;
       }
       case 'get_delivery_fee':
