@@ -1,0 +1,1 @@
+Photos de test (CC0, Metropolitan Museum via Wikimedia Commons, miniatures 800 px) : Gold ring MET DP109248 (bague), Necklace MET DP110369 (collier), Gold Bracelet MET sf52-76-1s2 (bracelet), Earrings MET DP-1107-001 (boucles). Ajoutées par `tools/validation/add-photos.sh`.
