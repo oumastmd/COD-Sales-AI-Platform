@@ -15,6 +15,9 @@ export DATABASE_URL="$SB_DB_URL"
 export SUPABASE_URL="$SB_API_URL" SUPABASE_SECRET_KEY="$SB_SECRET_KEY"
 export CORS_ORIGINS="${CORS_ORIGINS:-http://127.0.0.1:8765,http://localhost:8765}"
 unset WHATSAPP_GRAPH_BASE_URL
+# One place for the 24 h token: the one in apps/api/.env (the file the owner renews) wins over the committed .env.whatsapp-test.
+env_token=$(sed -n 's/^WHATSAPP_ACCESS_TOKEN=//p' .env 2>/dev/null | head -n 1)
+[ -n "$env_token" ] && export WHATSAPP_ACCESS_TOKEN="$env_token"
 # SIMULATED_META=1: the same shop and real model, but the messages the shop sends go to a fake Graph API (Meta refuses numbers
 # outside its allowed list), so simulated customers (`npm run sim`, SIM_PHONE_NUMBER_ID=1005362919333493) can be played freely.
 if [ "${SIMULATED_META:-}" = "1" ]; then
