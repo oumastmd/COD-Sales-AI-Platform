@@ -5,8 +5,8 @@ select plan(17);
 
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r'),
-  33,
-  'the public schema has 33 tables'
+  34,
+  'the public schema has 34 tables'
 );
 
 select is(
@@ -91,8 +91,8 @@ select is(
 
 select is(
   (select count(*)::int from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public'),
-  22,
-  'twenty-two tables are published to the live screens'
+  23,
+  'twenty-three tables are published to the live screens'
 );
 
 -- A table the app listens to and that is not published breaks the whole realtime subscription: the order lines and the

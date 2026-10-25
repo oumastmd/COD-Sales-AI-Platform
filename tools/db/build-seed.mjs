@@ -93,12 +93,17 @@ const CONVERSATION_MODE = { ai: 'ai', seller: 'seller', waiting: 'waiting', toHa
 const LANGUAGE = { darijaLatin: 'darija_latin', darijaArabic: 'darija_arabic', french: 'french' }
 const OFFER_KIND = { freeShipping: 'free_shipping', secondHalfPrice: 'second_half_price', specialPrice: 'special_price' }
 const HUMAN_KIND = { complaint: 'complaint', exchange: 'exchange', productReturn: 'return' }
+// The demo shop sells jewels: its categories and options are data, not code.
+const CATEGORY_NAME = { ring: 'Bagues', necklace: 'Colliers', bracelet: 'Bracelets', earrings: "Boucles d'oreilles", jewelrySet: 'Parures', bangle: 'Joncs' }
+const FINISH = { gold: 'Doré', silver: 'Argenté', rose: 'Or rose' }
+const variantLabel = (metal, size) => [FINISH[metal], size].filter(Boolean).join(' · ')
 const mapped = (table, key, what) => table[key] ?? fail(`${what}: unmapped value ${key}`)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Lookups
 // ---------------------------------------------------------------------------------------------------------------------
 
+const mustName = (k) => CATEGORY_NAME[k] ?? fail(`unknown category ${k}`)
 const products = new Map(data.products.map((p) => [p.id, p]))
 const variants = new Map()
 const variantByKey = new Map()
@@ -108,6 +113,9 @@ for (const p of data.products) {
     variantByKey.set(`${p.id}|${v.metal}|${v.size ?? ''}`, v)
   }
 }
+// The variant a message, an ad or an activity line points at: the first of the product with that finish.
+const variantOf = (productId, metal, what) =>
+  id('variant', (must(products, productId, what).variants.find((v) => v.metal === metal) ?? fail(`${what}: no ${metal} variant for ${productId}`)).id)
 const customers = new Map(data.customers.map((c) => [c.id, c]))
 const cities = new Map(data.cities.map((c) => [c.name, c]))
 const orders = new Map(data.orders.map((o) => [o.id, o]))
@@ -180,6 +188,8 @@ insert('public.whatsapp_channels', ['id', 'shop_id', 'phone_number_id', 'waba_id
   { values: [uuidLit(id('channel', 'demo')), uuidLit(SHOP_ID), str('100000000000001'), str('200000000000001'), str('+212600000000')] },
 ])
 
+const STORE_PROFILE = "Boutique en ligne de bijoux fantaisie en acier inoxydable (bagues, colliers, bracelets, boucles d'oreilles, parures), pour les femmes de 18 à 40 ans. Livraison dans tout le Maroc, paiement à la livraison."
+const AI_INSTRUCTIONS = "Sois chaleureuse et brève. Pour une cliente qui hésite, propose une parure plutôt qu'une pièce seule. Parle toujours de l'ouverture du colis à la livraison."
 const s = data.settings
 const st = data.shop_stats
 line('-- The settings row was created with the shop (trigger); fill it in.')
@@ -188,6 +198,9 @@ line(`  ai_tone = ${str(s.tone)}, use_emojis = ${bool(s.emojis)}, ai_paused = ${
 line(`  quiet_hours_enabled = ${bool(s.quiet_hours_on)}, quiet_start = ${hour(s.quiet_start_hour)}, quiet_end = ${hour(s.quiet_end_hour)}, fallback_minutes = ${num(s.fallback_minutes)},`)
 line(`  notify_questions = ${bool(s.notify_questions)}, notify_orders = ${bool(s.notify_orders)}, notify_budget = ${bool(s.notify_budget)}, notify_evening_recap = ${bool(s.notify_evening_recap)},`)
 line(`  monthly_budget_dh = ${num(st.monthly_budget)}, budget_alert_percent = ${num(st.budget_alert_percent)}, cost_per_order_goal_dh = ${num(st.cost_per_order_goal)},`)
+line(`  store_kind = 'Bijoux fantaisie',`)
+line(`  store_profile = ${str(STORE_PROFILE)},`)
+line(`  ai_instructions = ${str(AI_INSTRUCTIONS)},`)
 line(`  quality_sheet = ${str(data.rules.quality)},`)
 line(`  return_policy = ${str(data.rules.return_policy)}`)
 line(`where shop_id = '${SHOP_ID}';`)
@@ -195,12 +208,18 @@ line()
 
 // -- Catalog ------------------------------------------------------------------------------------------------------------
 
-section('Catalog: jewels, variants, packs, ads, offers')
+section('Catalog: categories, products, variants, packs, ads, offers')
+const categoryKeys = [...new Set(data.products.map((p) => p.category))].sort((a, b) => Object.keys(CATEGORY_NAME).indexOf(a) - Object.keys(CATEGORY_NAME).indexOf(b))
+insert(
+  'public.categories',
+  ['id', 'shop_id', 'name', 'sort_order'],
+  categoryKeys.map((k, i) => ({ values: [uuidLit(id('category', k)), uuidLit(SHOP_ID), str(mustName(k)), num(i + 1)], note: k })),
+)
 insert(
   'public.products',
-  ['id', 'shop_id', 'name', 'category', 'description', 'price_dh', 'best_seller', 'alt_names', 'selling_points', 'video_seconds', 'sort_order'],
+  ['id', 'shop_id', 'name', 'category_id', 'option1_name', 'option2_name', 'description', 'price_dh', 'best_seller', 'alt_names', 'selling_points', 'video_seconds', 'sort_order'],
   data.products.map((p, i) => ({
-    values: [uuidLit(id('product', p.id)), uuidLit(SHOP_ID), str(p.name), str(snake(p.category)), str(p.description), num(p.price), bool(p.best_seller), textArray(p.alt_names), textArray(p.points), num(p.video_seconds), num(i + 1)],
+    values: [uuidLit(id('product', p.id)), uuidLit(SHOP_ID), str(p.name), uuidLit(id('category', p.category)), str('Finition'), str(p.variants.some((v) => v.size) ? 'Taille' : null), str(p.description), num(p.price), bool(p.best_seller), textArray(p.alt_names), textArray(p.points), num(p.video_seconds), num(i + 1)],
     note: p.id,
   })),
 )
@@ -208,10 +227,10 @@ insert(
 // The demo jewels have no real photo file yet: a variant that "has a photo" in the prototype gets a placeholder path.
 insert(
   'public.variants',
-  ['id', 'shop_id', 'product_id', 'metal', 'size_label', 'stock', 'photo_path'],
+  ['id', 'shop_id', 'product_id', 'option1', 'option2', 'stock', 'photo_path'],
   data.products.flatMap((p) =>
     p.variants.map((v) => ({
-      values: [uuidLit(id('variant', v.id)), uuidLit(SHOP_ID), uuidLit(id('product', p.id)), str(v.metal), str(v.size), num(v.stock), str(v.has_photo ? `${SHOP_ID}/demo/${v.id}.jpg` : null)],
+      values: [uuidLit(id('variant', v.id)), uuidLit(SHOP_ID), uuidLit(id('product', p.id)), str(FINISH[v.metal]), str(v.size), num(v.stock), str(v.has_photo ? `${SHOP_ID}/demo/${v.id}.jpg` : null)],
       note: v.id,
     })),
   ),
@@ -225,9 +244,9 @@ const PACK_ITEMS = {
 }
 insert(
   'public.packs',
-  ['id', 'shop_id', 'name', 'composition', 'price_dh', 'category', 'masculine_name', 'sold_this_month', 'sort_order'],
+  ['id', 'shop_id', 'name', 'composition', 'price_dh', 'masculine_name', 'sold_this_month', 'sort_order'],
   data.packs.map((p, i) => ({
-    values: [uuidLit(id('pack', p.name)), uuidLit(SHOP_ID), str(p.name), str(p.composition), num(p.price), str(snake(p.category)), bool(p.masculine_name), num(p.sold_this_month), num(i + 1)],
+    values: [uuidLit(id('pack', p.name)), uuidLit(SHOP_ID), str(p.name), str(p.composition), num(p.price), bool(p.masculine_name), num(p.sold_this_month), num(i + 1)],
   })),
 )
 const packRows = []
@@ -241,9 +260,9 @@ insert('public.pack_items', ['pack_id', 'product_id', 'shop_id', 'quantity'], pa
 
 insert(
   'public.ads',
-  ['id', 'shop_id', 'name', 'network', 'format', 'launched_on', 'product_id', 'metal'],
+  ['id', 'shop_id', 'name', 'network', 'format', 'launched_on', 'product_id', 'variant_id'],
   data.ads.map((a) => ({
-    values: [uuidLit(id('ad', a.id)), uuidLit(SHOP_ID), str(a.name), str(a.network), str(a.format), day(a.date), uuidLit(id('product', must(products, a.product_id, `ad ${a.id}`).id)), str(a.metal)],
+    values: [uuidLit(id('ad', a.id)), uuidLit(SHOP_ID), str(a.name), str(a.network), str(a.format), day(a.date), uuidLit(id('product', must(products, a.product_id, `ad ${a.id}`).id)), uuidLit(a.metal ? variantOf(a.product_id, a.metal, `ad ${a.id}`) : null)],
     note: a.id,
   })),
 )
@@ -313,7 +332,7 @@ for (const o of data.orders) {
     const variant = must(variantByKey, `${item.product_id}|${item.metal}|${item.size ?? ''}`, `order ${o.id} line`)
     lines += product.price * item.quantity
     itemRows.push({
-      values: [uuidLit(id('order-item', `${o.id}:${variant.id}`)), uuidLit(SHOP_ID), uuidLit(id('order', o.id)), num(position++), uuidLit(id('variant', variant.id)), 'null', uuidLit(id('product', product.id)), str(product.name), str(item.metal), str(item.size), num(item.quantity), num(product.price), ts(o.created_at)],
+      values: [uuidLit(id('order-item', `${o.id}:${variant.id}`)), uuidLit(SHOP_ID), uuidLit(id('order', o.id)), num(position++), uuidLit(id('variant', variant.id)), 'null', uuidLit(id('product', product.id)), str(product.name), str(variantLabel(item.metal, item.size)), num(item.quantity), num(product.price), ts(o.created_at)],
       note: `#${o.id}: ${variant.id} x ${item.quantity}`,
     })
   }
@@ -341,7 +360,7 @@ insert(
   ['id', 'shop_id', 'number', 'customer_id', 'status', 'recipient_name', 'recipient_phone', 'city_id', 'city_name', 'address', 'subtotal_dh', 'delivery_fee_dh', 'total_dh', 'courier_id', 'ad_id', 'note', 'cost_dh', 'created_at'],
   orderRows,
 )
-insert('public.order_items', ['id', 'shop_id', 'order_id', 'position', 'variant_id', 'pack_id', 'product_id', 'product_name', 'metal', 'size_label', 'quantity', 'unit_price_dh', 'created_at'], itemRows)
+insert('public.order_items', ['id', 'shop_id', 'order_id', 'position', 'variant_id', 'pack_id', 'product_id', 'product_name', 'variant_label', 'quantity', 'unit_price_dh', 'created_at'], itemRows)
 insert('public.order_events', ['id', 'shop_id', 'order_id', 'actor', 'kind', 'created_at', 'from_status', 'to_status', 'courier_id', 'amount_dh', 'note'], eventRows)
 
 // -- Conversations ------------------------------------------------------------------------------------------------------
@@ -367,7 +386,7 @@ const messageRows = []
 for (const c of data.conversations) {
   for (const m of c.messages) {
     const conversation = uuidLit(id('conversation', c.id))
-    let body = null, translation = null, transcript = null, duration = null, productId = null, metal = null, why = [], relayed = false, original = null, template = false, systemEvent = null, payload = {}, status = m.status
+    let body = null, translation = null, transcript = null, duration = null, productId = null, variantId = null, why = [], relayed = false, original = null, template = false, systemEvent = null, payload = {}, status = m.status
     switch (m.kind) {
       case 'text':
         body = m.text; translation = m.translation; why = m.why ?? []; relayed = m.relayed ?? false; original = m.original; template = m.template ?? false
@@ -376,7 +395,7 @@ for (const c of data.conversations) {
         transcript = m.transcript; translation = m.translation; duration = m.duration_seconds
         break
       case 'image':
-        body = m.caption; productId = id('product', must(products, m.product_id, `message ${m.id}`).id); metal = m.metal; why = m.why ?? []
+        body = m.caption; productId = id('product', must(products, m.product_id, `message ${m.id}`).id); variantId = m.metal ? variantOf(m.product_id, m.metal, `message ${m.id}`) : null; why = m.why ?? []
         break
       case 'recap':
         payload = { lines: m.lines, total: m.total, address: m.address, question: m.question }; why = m.why ?? []
@@ -403,13 +422,13 @@ for (const c of data.conversations) {
     messageRows.push({
       values: [
         uuidLit(id('message', m.id)), num(seq), uuidLit(SHOP_ID), conversation, str(m.kind), str(m.sender), ts(m.at), str(status), str(body), str(translation), num(duration), str(transcript),
-        uuidLit(productId), str(metal), textArray(why), bool(relayed), str(original), bool(template), str(systemEvent), json(payload),
+        uuidLit(productId), uuidLit(variantId), textArray(why), bool(relayed), str(original), bool(template), str(systemEvent), json(payload),
       ],
       note: `${c.id}: ${m.id}`,
     })
   }
 }
-line('insert into public.messages (id, seq, shop_id, conversation_id, kind, sender, created_at, status, body, translation_fr, duration_seconds, transcript, product_id, metal, why, relayed, original_body, is_template, system_event, payload)')
+line('insert into public.messages (id, seq, shop_id, conversation_id, kind, sender, created_at, status, body, translation_fr, duration_seconds, transcript, product_id, variant_id, why, relayed, original_body, is_template, system_event, payload)')
 line('overriding system value values')
 messageRows.forEach(({ values, note }, i) => line(`  (${values.join(', ')})${i < messageRows.length - 1 ? ',' : ';'}${note ? ` -- ${note}` : ''}`))
 line()
@@ -495,12 +514,12 @@ insert('public.shop_metrics', ['shop_id', 'metric', 'value', 'delta', 'label'], 
 
 insert(
   'public.activity_events',
-  ['id', 'shop_id', 'kind', 'occurred_at', 'customer_id', 'conversation_id', 'order_id', 'escalation_id', 'product_id', 'metal', 'amount_dh', 'word', 'remembered'],
+  ['id', 'shop_id', 'kind', 'occurred_at', 'customer_id', 'conversation_id', 'order_id', 'escalation_id', 'product_id', 'variant_id', 'amount_dh', 'word', 'remembered'],
   data.activity.map((a, i) => ({
     values: [
       uuidLit(id('activity', String(i))), uuidLit(SHOP_ID), str(snake(a.kind)), ts(a.at), uuidLit(a.customer_id ? id('customer', a.customer_id) : null),
       uuidLit(a.target_type === 'conversation' ? id('conversation', a.target_id) : null), uuidLit(a.order_id != null ? id('order', a.order_id) : a.target_type === 'order' ? id('order', a.target_id) : null),
-      uuidLit(a.target_type === 'escalation' ? id('escalation', a.target_id) : null), uuidLit(a.product_id ? id('product', a.product_id) : null), str(a.metal), num(a.amount), str(a.word), bool(a.remembered),
+      uuidLit(a.target_type === 'escalation' ? id('escalation', a.target_id) : null), uuidLit(a.product_id ? id('product', a.product_id) : null), uuidLit(a.metal ? variantOf(a.product_id, a.metal, `activity ${i}`) : null), num(a.amount), str(a.word), bool(a.remembered),
     ],
     note: `${a.kind} -> ${a.target_type} ${a.target_id}`,
   })),

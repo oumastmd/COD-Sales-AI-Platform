@@ -65,8 +65,6 @@ export type MessageKind = "image" | "location" | "recap" | "system" | "text" | "
 
 export type MessageSender = "ai" | "customer" | "seller" | "system";
 
-export type Metal = "gold" | "rose" | "silver";
-
 export type Numeric = ColumnType<string, number | string, number | string>;
 
 export type OfferKind = "free_shipping" | "second_half_price" | "special_price";
@@ -76,8 +74,6 @@ export type OrderActor = "ai" | "courier" | "customer" | "seller" | "system";
 export type OrderEventKind = "courier_assigned" | "courier_assigned_preparing" | "created" | "created_manually" | "delivered" | "duplicate_check" | "note" | "payment_collected" | "picked_up" | "status_changed" | "validated";
 
 export type OrderStatus = "cancelled" | "confirmed" | "delivered" | "duplicate" | "new" | "paid" | "postponed" | "preparing" | "returned" | "shipped" | "to_validate" | "unreachable";
-
-export type ProductCategory = "bangle" | "bracelet" | "earrings" | "jewelry_set" | "necklace" | "ring";
 
 export type SystemEvent = "ad_arrival" | "awaiting_phone" | "escalated" | "handed_back" | "incomplete_details" | "order_created" | "reply_blocked" | "routed_to_human" | "taken_over";
 
@@ -90,12 +86,16 @@ export interface ActivityEvents {
   escalation_id: string | null;
   id: Generated<string>;
   kind: ActivityKind;
-  metal: Metal | null;
   occurred_at: Generated<Timestamp>;
   order_id: string | null;
   product_id: string | null;
   remembered: Generated<boolean>;
   shop_id: string;
+  /**
+   * What the line was derived from (« esc:<id> »): the roll-up writes each line once.
+   */
+  source: string | null;
+  variant_id: string | null;
   word: string | null;
 }
 
@@ -105,12 +105,12 @@ export interface Ads {
   format: AdFormat;
   id: Generated<string>;
   launched_on: Timestamp;
-  metal: Metal | null;
   name: string;
   network: AdNetwork;
   product_id: string | null;
   shop_id: string;
   updated_at: Generated<Timestamp>;
+  variant_id: string | null;
 }
 
 export interface AgentActions {
@@ -185,6 +185,17 @@ export interface BannedPhrases {
   shop_id: string;
 }
 
+export interface Categories {
+  active: Generated<boolean>;
+  created_at: Generated<Timestamp>;
+  description: Generated<string>;
+  id: Generated<string>;
+  name: string;
+  shop_id: string;
+  sort_order: number;
+  updated_at: Generated<Timestamp>;
+}
+
 export interface Cities {
   alt_names: Generated<string[]>;
   created_at: Generated<Timestamp>;
@@ -209,6 +220,9 @@ export interface Conversations {
    * The WhatsApp number the customer wrote to; replies are sent from it.
    */
   channel_id: string | null;
+  /**
+   * Discount (percent of the goods) already granted to this customer; written by the server only.
+   */
   concession_percent: Generated<Numeric>;
   cost_dh: Generated<Numeric>;
   created_at: Generated<Timestamp>;
@@ -226,8 +240,11 @@ export interface Conversations {
    */
   last_customer_message_at: Timestamp | null;
   mode: Generated<ConversationMode>;
-  shop_id: string;
+  /**
+   * Times this customer pushed for a better price; the AI concedes in steps.
+   */
   negotiation_round: Generated<number>;
+  shop_id: string;
   summary: string | null;
   /**
    * `messages.seq` of the last message the summary covers; null while there is no summary.
@@ -365,7 +382,6 @@ export interface Messages {
   is_template: Generated<boolean>;
   kind: MessageKind;
   media_path: string | null;
-  metal: Metal | null;
   original_body: string | null;
   payload: Generated<Json>;
   pricing_category: string | null;
@@ -378,6 +394,10 @@ export interface Messages {
   system_event: SystemEvent | null;
   transcript: string | null;
   translation_fr: string | null;
+  /**
+   * image sent by the AI: the variant whose real photo was sent (its product is product_id).
+   */
+  variant_id: string | null;
   wa_message_id: string | null;
   why: Generated<string[]>;
 }
@@ -416,7 +436,6 @@ export interface OrderEvents {
 export interface OrderItems {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
-  metal: Metal | null;
   order_id: string;
   pack_id: string | null;
   position: Generated<number>;
@@ -424,9 +443,12 @@ export interface OrderItems {
   product_name: string;
   quantity: Generated<number>;
   shop_id: string;
-  size_label: string | null;
   unit_price_dh: Numeric;
   variant_id: string | null;
+  /**
+   * Label of the variant at the time of the order (« Doré · 54 »); copied so the order does not change with the product.
+   */
+  variant_label: Generated<string>;
 }
 
 export interface Orders {
@@ -470,7 +492,6 @@ export interface PackItems {
 
 export interface Packs {
   active: Generated<boolean>;
-  category: Generated<ProductCategory>;
   composition: Generated<string>;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
@@ -487,11 +508,19 @@ export interface Products {
   active: Generated<boolean>;
   alt_names: Generated<string[]>;
   best_seller: Generated<boolean>;
-  category: ProductCategory;
+  category_id: string;
   created_at: Generated<Timestamp>;
   description: Generated<string>;
   id: Generated<string>;
   name: string;
+  /**
+   * Name of the first option of the variants (« Couleur », « Finition »...); null = the product has a single variant.
+   */
+  option1_name: string | null;
+  /**
+   * Name of the second option (« Taille »...); only with a first option.
+   */
+  option2_name: string | null;
   price_dh: Numeric;
   selling_points: Generated<string[]>;
   shop_id: string;
@@ -540,25 +569,50 @@ export interface Shops {
 }
 
 export interface ShopSettings {
+  /**
+   * The seller's sales instructions to the AI. They come after the fixed platform rules, which win in case of conflict.
+   */
+  ai_instructions: Generated<string>;
+  /**
+   * When ai_instructions last changed (kept for the AI run log).
+   */
+  ai_instructions_updated_at: Timestamp | null;
   ai_paused: Generated<boolean>;
   ai_tone: Generated<AiTone>;
   budget_alert_percent: Generated<number>;
   cost_per_order_goal_dh: Generated<Numeric>;
   fallback_minutes: Generated<number>;
+  /**
+   * Delivery is free when the basket, after discounts, reaches this amount; null = never.
+   */
   free_delivery_from_dh: Numeric | null;
   monthly_budget_dh: Generated<Numeric>;
+  /**
+   * Highest discount (percent of the goods) the AI may grant on its own in one conversation; 0 = no negotiation.
+   */
   negotiation_max_percent: Generated<number>;
   notify_budget: Generated<boolean>;
   notify_evening_recap: Generated<boolean>;
   notify_orders: Generated<boolean>;
   notify_questions: Generated<boolean>;
   parcel_opening_allowed: Generated<boolean>;
+  /**
+   * « Informations produits et garanties »: the only source of the AI's answers about materials, durability and warranty.
+   */
   quality_sheet: Generated<string>;
   quiet_end: Generated<string>;
   quiet_hours_enabled: Generated<boolean>;
   quiet_start: Generated<string>;
   return_policy: Generated<string>;
   shop_id: string;
+  /**
+   * The shop's trade in a few words (« Bijoux fantaisie », « Parfums »).
+   */
+  store_kind: Generated<string>;
+  /**
+   * What the shop is, what it sells, to whom (written by the seller, given to the AI).
+   */
+  store_profile: Generated<string>;
   updated_at: Generated<Timestamp>;
   use_emojis: Generated<boolean>;
 }
@@ -566,11 +620,17 @@ export interface ShopSettings {
 export interface Variants {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
-  metal: Metal;
+  /**
+   * Value of the product's first option (« Doré »); null when the product has no option.
+   */
+  option1: string | null;
+  /**
+   * Value of the product's second option (« 54 »).
+   */
+  option2: string | null;
   photo_path: string | null;
   product_id: string;
   shop_id: string;
-  size_label: string | null;
   stock: Generated<number>;
   updated_at: Generated<Timestamp>;
 }
@@ -606,6 +666,7 @@ export interface DB {
   agent_policies: AgentPolicies;
   ai_runs: AiRuns;
   banned_phrases: BannedPhrases;
+  categories: Categories;
   cities: Cities;
   conversations: Conversations;
   couriers: Couriers;

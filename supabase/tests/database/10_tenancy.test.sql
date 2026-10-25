@@ -15,12 +15,15 @@ insert into public.shop_members (shop_id, user_id, role) values
   ('a0000000-0000-4000-8000-00000000000a', 'a2222222-2222-4222-8222-222222222222', 'agent'),
   ('b0000000-0000-4000-8000-00000000000b', 'b1111111-1111-4111-8111-111111111111', 'owner');
 
-insert into public.products (id, shop_id, name, category, price_dh) values
-  ('a0000001-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'Bague A', 'ring', 100),
-  ('b0000001-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'Bague B', 'ring', 100);
-insert into public.variants (id, shop_id, product_id, metal, size_label, stock) values
-  ('a0000002-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'a0000001-0000-4000-8000-000000000001', 'gold', '52', 5),
-  ('b0000002-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'b0000001-0000-4000-8000-000000000001', 'gold', '52', 5);
+insert into public.categories (id, shop_id, name) values
+  ('a0000004-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'Bagues'),
+  ('b0000004-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'Bagues');
+insert into public.products (id, shop_id, name, category_id, price_dh, option1_name, option2_name) values
+  ('a0000001-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'Bague A', 'a0000004-0000-4000-8000-000000000001', 100, 'Finition', 'Taille'),
+  ('b0000001-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'Bague B', 'b0000004-0000-4000-8000-000000000001', 100, 'Finition', 'Taille');
+insert into public.variants (id, shop_id, product_id, option1, option2, stock) values
+  ('a0000002-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'a0000001-0000-4000-8000-000000000001', 'Doré', '52', 5),
+  ('b0000002-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'b0000001-0000-4000-8000-000000000001', 'Doré', '52', 5);
 insert into public.customers (id, shop_id, name, wa_id, phone) values
   ('a0000003-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a', 'Cliente A', '212600000001', '+212600000001'),
   ('b0000003-0000-4000-8000-000000000001', 'b0000000-0000-4000-8000-00000000000b', 'Cliente B', '212600000002', '+212600000002');
@@ -50,13 +53,13 @@ select throws_ok($$update public.shops set last_order_number = 0 where id = 'a00
 select throws_ok($$update public.shops set timezone = 'Mars/Base' where id = 'a0000000-0000-4000-8000-00000000000a'$$, '42501', null, 'owner A cannot change the time zone');
 
 select throws_ok(
-  $$insert into public.products (shop_id, name, category, price_dh) values ('b0000000-0000-4000-8000-00000000000b', 'Intrus', 'ring', 1)$$,
+  $$insert into public.products (shop_id, name, category_id, price_dh) values ('b0000000-0000-4000-8000-00000000000b', 'Intrus', 'b0000004-0000-4000-8000-000000000001', 1)$$,
   '42501', null, 'owner A cannot insert into B');
 select is_empty($$update public.products set name = 'Piraté' where id = 'b0000001-0000-4000-8000-000000000001' returning 1$$, 'owner A updates none of B''s jewels');
 select is_empty($$delete from public.products where id = 'b0000001-0000-4000-8000-000000000001' returning 1$$, 'owner A deletes none of B''s jewels');
 select throws_ok($$update public.products set shop_id = 'b0000000-0000-4000-8000-00000000000b' where id = 'a0000001-0000-4000-8000-000000000001'$$, '42501', null, 'owner A cannot move a jewel to B');
 select throws_ok(
-  $$insert into public.variants (shop_id, product_id, metal, size_label) values ('a0000000-0000-4000-8000-00000000000a', 'b0000001-0000-4000-8000-000000000001', 'silver', '54')$$,
+  $$insert into public.variants (shop_id, product_id, option1, option2) values ('a0000000-0000-4000-8000-00000000000a', 'b0000001-0000-4000-8000-000000000001', 'Argenté', '54')$$,
   '23503', null, 'a variant of A cannot point at a jewel of B');
 select throws_ok(
   $$update public.variants set photo_path = 'b0000000-0000-4000-8000-00000000000b/x.jpg' where id = 'a0000002-0000-4000-8000-000000000001'$$,
