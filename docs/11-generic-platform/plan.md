@@ -306,4 +306,17 @@ Garder une redirection de `/catalogue` vers `/produits` (anciens liens, notifica
 
 ## Décisions confirmées
 
-_(à remplir à l'étape G0)_
+Confirmées par le propriétaire le 25/10/2026 :
+
+| # | Réponse |
+|---|---|
+| G-01 | Confirmée : catégories = table par boutique |
+| G-02 | Confirmée : **2 options maximum** par produit (option1, option2) |
+| G-03 | Confirmée : copie du libellé de variante dans `order_items.variant_label` |
+| G-04 | Confirmée : règles de sécurité **non modifiables**, affichées en lecture seule, placées avant les instructions de la vendeuse |
+| G-05 | Confirmée : « Informations produits et garanties » (`quality_sheet`) |
+| G-06 | Confirmée : seuil de **80 produits** |
+| G-07 | Confirmée : démo bijoux gardée comme exemple |
+| G-08 | Confirmée : test de couverture ARB |
+| Menu | Libellé du menu : « Informations produits et règles » |
+
