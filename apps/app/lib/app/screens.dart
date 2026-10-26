@@ -11,8 +11,9 @@ enum AppScreen {
   orders('/commandes', CodIcons.bag),
   order('/commandes/:id', CodIcons.bag),
   validation('/validation', CodIcons.clock),
-  catalog('/catalogue', CodIcons.ring),
-  product('/catalogue/:id', CodIcons.ring),
+  products('/produits', CodIcons.box),
+  product('/produits/:id', CodIcons.box),
+  categories('/categories', CodIcons.layers),
   packs('/packs', CodIcons.tag),
   cities('/villes', CodIcons.city),
   couriers('/livreurs', CodIcons.truck),
@@ -40,14 +41,14 @@ enum AppScreen {
   bool get outsideShell => this == intro || this == login || this == lock;
 
   /// The 5 destinations of the mobile tab bar; the bar only shows on them.
-  static const tabs = [home, conversations, orders, catalog, more];
+  static const tabs = [home, conversations, orders, products, more];
 
   /// The tab lit for this screen on mobile (`rootTabs`).
   AppScreen get tab => switch (this) {
     home => home,
     conversations || conversation => conversations,
     orders || order || validation => orders,
-    catalog || product || packs => catalog,
+    products || product || categories || packs => products,
     _ => more,
   };
 
@@ -55,7 +56,7 @@ enum AppScreen {
   AppScreen get sideEntry => switch (this) {
     conversation => conversations,
     order => orders,
-    product => catalog,
+    product => products,
     _ => this,
   };
 
@@ -68,8 +69,9 @@ enum AppScreen {
     orders => l.navOrders,
     order => l.navOrder,
     validation => l.navValidation,
-    catalog => l.navCatalog,
+    products => l.navProducts,
     product => l.navProduct,
+    categories => l.navCategories,
     packs => l.navPacks,
     cities => l.navCities,
     couriers => l.navCouriers,
@@ -106,7 +108,8 @@ const sideSections = {
     AppScreen.human,
     AppScreen.orders,
     AppScreen.validation,
-    AppScreen.catalog,
+    AppScreen.products,
+    AppScreen.categories,
     AppScreen.packs,
     AppScreen.cities,
     AppScreen.couriers,
@@ -116,7 +119,7 @@ const sideSections = {
 };
 
 const moreSections = {
-  NavSection.shop: [AppScreen.questions, AppScreen.human, AppScreen.validation, AppScreen.packs, AppScreen.cities, AppScreen.couriers],
+  NavSection.shop: [AppScreen.questions, AppScreen.human, AppScreen.validation, AppScreen.categories, AppScreen.packs, AppScreen.cities, AppScreen.couriers],
   NavSection.ai: [AppScreen.settings, AppScreen.rules, AppScreen.learned, AppScreen.sandbox],
   NavSection.tracking: [AppScreen.costs, AppScreen.stats, AppScreen.notifications],
 };

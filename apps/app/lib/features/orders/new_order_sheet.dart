@@ -16,11 +16,9 @@ import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_chip.dart';
-import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_sheet.dart';
 import '../../ui/components/cod_text_field.dart';
 import '../../ui/components/cod_toast.dart';
-import '../../ui/labels/enum_labels.dart';
 import 'orders_state.dart';
 
 /// « Nouvelle commande »: an order taken by phone or in the shop, created « Confirmée ».
@@ -42,10 +40,10 @@ class NewOrderForm extends ConsumerStatefulWidget {
 class _NewOrderFormState extends ConsumerState<NewOrderForm> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
-  // What the seller picked; null until she picks, then the first one of her own cities, jewels and colors is used.
+  // What the seller picked; null until she picks, then the first one of her own cities, products and variants is used.
   String? _pickedCity;
   String? _pickedProductId;
-  Metal? _pickedMetal;
+  String? _pickedVariantId;
 
   List<City> get _servedCities => [for (final city in ref.read(citiesProvider).value ?? const <City>[]) if (city.served) city];
   Product? get _product {
@@ -58,9 +56,9 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
     return served.any((city) => city.name == _pickedCity) ? _pickedCity! : (served.firstOrNull?.name ?? '');
   }
 
-  Metal get _metal {
-    final product = _product;
-    return product != null && product.metals.contains(_pickedMetal) ? _pickedMetal! : (product?.metals.firstOrNull ?? Metal.gold);
+  Variant? get _variant {
+    final variants = _product?.variants ?? const <Variant>[];
+    return variants.where((v) => v.id == _pickedVariantId).firstOrNull ?? variants.firstOrNull;
   }
 
   @override
@@ -83,11 +81,11 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
       toast.show(CodToastData(l.toastOrderPhoneInvalid));
       return;
     }
-    final product = _product;
-    if (product == null || _city.isEmpty) return;
+    final variant = _variant;
+    if (variant == null || _city.isEmpty) return;
     final order = await ref
         .read(orderRepositoryProvider)
-        .createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, productId: product.id, metal: _metal));
+        .createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, variantId: variant.id));
     ref.read(orderTabProvider.notifier).set(const OrderTab.of(OrderStatus.confirmed));
     ref.read(highlightedOrderProvider.notifier).set(order.id);
     if (mounted) Navigator.of(context).pop();
@@ -111,6 +109,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
     final products = ref.watch(productsProvider).value ?? const <Product>[];
     if (products.isEmpty) return const SizedBox.shrink();
     final product = _product ?? products.first;
+    final variant = product.variants.where((v) => v.id == _variant?.id).firstOrNull ?? product.variants.firstOrNull;
     final fee = allCities.where((city) => city.name == _city).firstOrNull?.fee ?? 0;
 
     return Column(
@@ -143,7 +142,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
         ),
         const SizedBox(height: CodChoiceField.gapAfter),
         CodChoiceField(
-          label: l.newOrderJewel,
+          label: l.newOrderProduct,
           chips: [
             for (final p in products)
               CodChip(
@@ -151,27 +150,29 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
                 selected: p.id == product.id,
                 onTap: () => setState(() {
                   _pickedProductId = p.id;
-                  _pickedMetal = null;
+                  _pickedVariantId = null;
                 }),
               ),
           ],
         ),
         const SizedBox(height: CodChoiceField.gapAfter),
-        CodChoiceField(
-          label: l.newOrderColor,
-          chips: [
-            for (final metal in product.metals)
-              CodChip(label: metal.label(l), leading: CodMetalDot(metal), selected: metal == _metal, onTap: () => setState(() => _pickedMetal = metal)),
-          ],
-        ),
-        const SizedBox(height: CodChoiceField.gapAfter),
+        if (product.variants.length > 1) ...[
+          CodChoiceField(
+            label: l.newOrderVariant,
+            chips: [
+              for (final v in product.variants)
+                CodChip(label: v.label, selected: v.id == variant?.id, onTap: () => setState(() => _pickedVariantId = v.id)),
+            ],
+          ),
+          const SizedBox(height: CodChoiceField.gapAfter),
+        ],
         Container(
           padding: const EdgeInsets.all(CodSpace.space3),
           decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
           child: Row(
             children: [
               Expanded(
-                child: Text(l.newOrderSummary(product.name, _metal.label(l), _city), style: CodText.bodySm.copyWith(color: c.text)),
+                child: Text(l.newOrderSummary([product.name, if (variant != null && variant.label.isNotEmpty) variant.label].join(' · '), _city), style: CodText.bodySm.copyWith(color: c.text)),
               ),
               const SizedBox(width: CodSpace.space2),
               Text(context.ltr(dh(product.price + fee)), style: CodText.price.copyWith(color: c.text)),

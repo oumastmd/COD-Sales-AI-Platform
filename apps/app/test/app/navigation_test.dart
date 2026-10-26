@@ -24,7 +24,7 @@ void main() {
       'Questions de l’IA, 4',
       'À traiter par un humain, 3',
       'Validation, 3',
-      'Catalogue, 3',
+      'Produits, 3',
       'Conversations, 3',
     ]) {
       expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
@@ -56,7 +56,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     await pumpCodApp(tester, size: mobileSize);
     expect(find.text('BOUTIQUE'), findsNothing);
-    for (final tab in ['Accueil, 7', 'Conversations, 3', 'Commandes, 3', 'Catalogue, 3', 'Plus']) {
+    for (final tab in ['Accueil, 7', 'Conversations, 3', 'Commandes, 3', 'Produits, 3', 'Plus']) {
       expect(find.bySemanticsLabel(tab), findsOneWidget, reason: tab);
     }
 
@@ -150,13 +150,14 @@ void main() {
     expect(find.text('المحادثات'), findsOneWidget);
   });
 
-  testWidgets('the 24 screens each have a distinct address that opens', (tester) async {
+  testWidgets('the 25 screens each have a distinct address that opens', (tester) async {
     await pumpCodApp(tester);
     final router = ProviderScope.containerOf(tester.element(find.byType(AppShell))).read(routerProvider);
     for (final path in [
       '/conversations/c1',
       '/commandes/1045',
-      '/catalogue/p1',
+      '/produits/p1',
+      '/categories',
       '/questions',
       '/a-traiter',
       '/validation',

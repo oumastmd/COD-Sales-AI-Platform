@@ -56,7 +56,7 @@ String activityText(AppLocalizations l, Activity a, Map<String, Customer> custom
     ActivityKind.aiAsked => l.activityAiAsked(customer),
     ActivityKind.orderToValidate => l.activityOrderToValidate(a.orderId ?? 0, customer, dh(a.amount ?? 0)),
     ActivityKind.replyBlocked => l.activityReplyBlocked(a.word ?? '', customer),
-    ActivityKind.photoSent => l.activityPhotoSent(products[a.productId]?.name ?? '', a.metal?.feminine(l) ?? '', customer),
+    ActivityKind.photoSent => l.activityPhotoSent([products[a.productId]?.name ?? '', if (a.variantLabel.isNotEmpty) a.variantLabel].join(' · '), customer),
     ActivityKind.sellerAnswered => a.remembered ? l.activitySellerAnsweredRemembered(customer) : l.activitySellerAnswered(customer),
     ActivityKind.sellerValidated => l.activitySellerValidated(a.orderId ?? 0, customer),
   };

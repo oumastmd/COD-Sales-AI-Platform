@@ -10,7 +10,7 @@ void main() {
     final order = Order(
       id: 1001,
       customerId: 'k1',
-      items: const [OrderItem(productId: 'p1', metal: Metal.silver, size: '54')],
+      items: const [OrderItem(productId: 'p1', variantLabel: 'Argenté · 54')],
       status: OrderStatus.confirmed,
       createdAt: DateTime.utc(2026, 10, 24),
       address: 'Hay Salam, rue 5 n° 12',
@@ -22,18 +22,17 @@ void main() {
     final product = Product(
       id: 'p1',
       name: 'Bague Soleil',
-      category: ProductCategory.ring,
+      categoryId: 'ring',
       price: 139,
       description: '',
       altNames: const [],
       points: const [],
-      metals: const [Metal.silver],
       variants: const [],
     );
     final csv = ordersTable([order], {'k1': customer}, {'p1': product});
     expect(csv.split('\r\n'), [
       'N°,Cliente,Téléphone,Ville,Adresse,Articles,Total à encaisser (DH)',
-      '1001,Karim Alaoui,+212663000003,Agadir,"Hay Salam, rue 5 n° 12",1 × Bague Soleil Argenté 54,158',
+      '1001,Karim Alaoui,+212663000003,Agadir,"Hay Salam, rue 5 n° 12",1 × Bague Soleil Argenté · 54,158',
     ]);
     expect(ordersTable([order], {'k1': customer}, {'p1': product}, separator: ';').split('\r\n')[1], contains('Hay Salam, rue 5 n° 12;'));
   });

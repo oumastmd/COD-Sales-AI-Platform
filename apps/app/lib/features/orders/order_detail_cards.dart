@@ -268,11 +268,11 @@ class _Item extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
-    final variant = item.metal.label(l) + (item.size == null ? '' : ' · ${item.size}');
+    final variant = item.variantLabel;
     return Row(
       spacing: CodSpace.space3,
       children: [
-        CodPhoto(category: product?.category ?? ProductCategory.ring, metal: item.metal),
+        const CodPhoto(),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -14,7 +14,6 @@ import 'package:cod_sales_app/data/mock/mock_store.dart';
 import 'package:cod_sales_app/data/models/activity.dart';
 import 'package:cod_sales_app/data/models/message.dart';
 import 'package:cod_sales_app/data/models/order.dart';
-import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/l10n/app_localizations.dart';
 import 'package:cod_sales_app/ui/labels/enum_labels.dart';
 import 'package:cod_sales_app/ui/labels/event_labels.dart';
@@ -37,14 +36,18 @@ const statusKeys = {
   'returned': OrderStatus.returned,
   'duplicate': OrderStatus.duplicate,
 };
+// The prototype's category keys, and the ids the app gives its categories.
 const categoryKeys = {
-  'bague': ProductCategory.ring,
-  'collier': ProductCategory.necklace,
-  'bracelet': ProductCategory.bracelet,
-  'boucles': ProductCategory.earrings,
-  'parure': ProductCategory.jewelrySet,
-  'jonc': ProductCategory.bangle,
+  'bague': 'ring',
+  'collier': 'necklace',
+  'bracelet': 'bracelet',
+  'boucles': 'earrings',
+  'parure': 'jewelrySet',
+  'jonc': 'bangle',
 };
+// The prototype keeps a finish (`gold`) and a size apart; the app keeps their labels (`Doré · 54`).
+const finishLabels = {'gold': 'Doré', 'silver': 'Argenté', 'rose': 'Or rose'};
+String variantLabelOf(Object? metal, Object? size) => [finishLabels[metal], ?size].join(' · ');
 const modeKeys = {'ai': 'ai', 'human': 'seller', 'waiting': 'waiting', 'todo': 'toHandle'};
 const senderKeys = {'client': MessageSender.customer, 'ai': MessageSender.ai, 'me': MessageSender.seller, 'sys': MessageSender.system};
 const actorKeys = {'ai': OrderActor.ai, 'me': OrderActor.seller, 'courier': OrderActor.courier, 'client': OrderActor.customer};
@@ -114,13 +117,13 @@ void main() {
     for (final (i, p as Map<String, dynamic>) in list('products').indexed) {
       final q = mine[i];
       expect(
-        [q.id, q.name, q.category, q.price, q.bestSeller, q.description, q.altNames, q.points, duration(q.video!)],
+        [q.id, q.name, q.categoryId, q.price, q.bestSeller, q.description, q.altNames, q.points, duration(q.video!)],
         [p['id'], p['name'], categoryKeys[p['cat']], p['price'], p['best'] ?? false, p['desc'], p['alt'], p['pts'], p['video']],
       );
-      expect(q.metals.map((m) => m.name), p['metals']);
+      expect({for (final v in q.variants) v.options.first}.toList(), [for (final m in p['metals'] as List) finishLabels[m]]);
       expect(
-        [for (final v in q.variants) '${v.id}|${v.metal.name}|${v.size}|${v.stock}|${v.hasPhoto}'],
-        [for (final v in p['variants'] as List) '${v['id']}|${v['metal']}|${v['size']}|${v['stock']}|${v['photo']}'],
+        [for (final v in q.variants) '${v.id}|${v.label}|${v.stock}|${v.hasPhoto}'],
+        [for (final v in p['variants'] as List) '${v['id']}|${variantLabelOf(v['metal'], v['size'])}|${v['stock']}|${v['photo']}'],
       );
     }
   });
@@ -148,11 +151,11 @@ void main() {
     expect(
       [
         for (final a in db.ads.value)
-          '${a.id}|${a.name}|${a.networkLabel(l)}|${a.formatLabel(l)}|${dayMonth(a.date)}|${a.productId}|${a.metal.name}',
+          '${a.id}|${a.name}|${a.networkLabel(l)}|${a.formatLabel(l)}|${dayMonth(a.date)}|${a.productId}|${a.variantLabel.split(' · ').first}',
       ],
       [
         for (final MapEntry(:key, :value) in protoAds.entries)
-          '$key|${value['name']}|${value['net']}|${value['fmt']}|${value['date']}|${value['pid']}|${value['metal']}',
+          '$key|${value['name']}|${value['net']}|${value['fmt']}|${value['date']}|${value['pid']}|${finishLabels[value['metal']]}',
       ],
     );
   });
@@ -179,8 +182,8 @@ void main() {
       );
       expect([q.fee, q.total, q.aiCost], [o['fee'], o['total'], o['cost']], reason: label);
       expect(
-        [for (final it in q.items) '${it.productId}|${it.metal.name}|${it.size}|${it.quantity}'],
-        [for (final it in o['items'] as List) '${it['pid']}|${it['metal']}|${it['size']}|${it['qty']}'],
+        [for (final it in q.items) '${it.productId}|${it.variantLabel}|${it.quantity}'],
+        [for (final it in o['items'] as List) '${it['pid']}|${variantLabelOf(it['metal'], it['size'])}|${it['qty']}'],
         reason: label,
       );
       expect(
@@ -234,8 +237,8 @@ void main() {
             );
           case ImageMessage():
             expect(
-              [m['type'], x.productId, x.metal.name, x.caption, x.why, x.status.name],
-              ['image', m['pid'], m['metal'], m['cap'], m['why'] ?? [], m['status']],
+              [m['type'], x.productId, x.variantLabel.split(' · ').first, x.caption, x.why, x.status.name],
+              ['image', m['pid'], finishLabels[m['metal']], m['cap'], m['why'] ?? [], m['status']],
               reason: where,
             );
           case RecapMessage():
@@ -358,8 +361,8 @@ void main() {
 
   test('packs, offers, settings and activity', () {
     expect(
-      [for (final p in db.packs.value) '${p.name}|${p.composition}|${p.price}|${p.separatePrice}|${packSold(l, p)}|${p.category}'],
-      [for (final p in list('packs')) '${p['name']}|${p['comp']}|${p['price']}|${p['was']}|${p['sold']}|${categoryKeys[p['art']]}'],
+      [for (final p in db.packs.value) '${p.name}|${p.composition}|${p.price}|${p.separatePrice}|${packSold(l, p)}'],
+      [for (final p in list('packs')) '${p['name']}|${p['comp']}|${p['price']}|${p['was']}|${p['sold']}'],
     );
     expect(
       [for (final o in db.offers.value) '${o.id}|${o.name}|${offerDates(l, o)}|${o.active}|${o.isScheduled(now)}|${o.isPast(now)}'],
@@ -388,9 +391,10 @@ void main() {
         for (final a in db.activity.value)
           '${norm(activityText(l, a, customers, products))}|${hhmm(a.at)}|${target(a.target)}|${activityTones[a.kind]}',
       ],
+      // The prototype agrees « argentée » with the jewel; the app names the variant (« Argenté · 52 ») for any product.
       [
         for (final a in list('activity'))
-          '${norm(a['text'] as String)}|${a['t']}|${a['go']['go']}:${a['go']['convId'] ?? a['go']['escId'] ?? a['go']['orderId']}|${a['k']}',
+          '${norm((a['text'] as String).replaceFirst('Photo Bague Soleil argentée', 'Photo Bague Soleil · Argenté · 52'))}|${a['t']}|${a['go']['go']}:${a['go']['convId'] ?? a['go']['escId'] ?? a['go']['orderId']}|${a['k']}',
       ],
     );
   });

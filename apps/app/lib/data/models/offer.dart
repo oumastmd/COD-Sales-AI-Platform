@@ -1,4 +1,3 @@
-import 'product.dart';
 
 enum OfferKind { freeShipping, secondHalfPrice, specialPrice }
 
@@ -32,7 +31,6 @@ class Pack {
     required this.separatePrice,
     this.soldThisMonth,
     this.masculineName = false,
-    required this.category,
     this.isNew = false,
   });
 
@@ -51,7 +49,5 @@ class Pack {
   /// For the agreement of « vendus » / « vendues ».
   final bool masculineName;
 
-  /// Category whose drawing illustrates the pack.
-  final ProductCategory category;
   final bool isNew;
 }

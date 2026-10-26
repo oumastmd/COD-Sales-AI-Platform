@@ -1,3 +1,4 @@
+import 'package:cod_sales_app/ui/components/cod_sheet.dart';
 import 'package:cod_sales_app/app/app_state.dart';
 import 'package:cod_sales_app/app/router.dart';
 import 'package:cod_sales_app/core/clock.dart';
@@ -294,21 +295,22 @@ void main() {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/commandes');
       await openSheet(tester);
-      expect(find.text('Bague Soleil · Doré + livraison Agadir'), findsOneWidget);
+      expect(find.text('Bague Soleil · Doré · 52 + livraison Agadir'), findsOneWidget);
       expect(find.text(fr('148 DH')).last, findsOneWidget);
-      expect(find.text('Doré'), findsOneWidget);
-      expect(find.text('Argenté'), findsOneWidget);
-      expect(find.text('Or rose'), findsOneWidget);
+      // One chip per variant of the product.
+      expect(find.text('Doré · 52'), findsOneWidget);
+      expect(find.text('Argenté · 52'), findsOneWidget);
+      expect(find.text('Or rose · 52'), findsOneWidget);
 
       await tapVisible(tester, find.text('Casablanca').last);
-      expect(find.text('Bague Soleil · Doré + livraison Casablanca'), findsOneWidget);
+      expect(find.text('Bague Soleil · Doré · 52 + livraison Casablanca'), findsOneWidget);
       expect(tester.widgetList(find.text(fr('164 DH'))).length, greaterThanOrEqualTo(2)); // the summary, and the card of #1031
 
-      await tapVisible(tester, find.text('Or rose').last);
-      expect(find.text('Bague Soleil · Or rose + livraison Casablanca'), findsOneWidget);
+      await tapVisible(tester, find.text('Or rose · 54').last);
+      expect(find.text('Bague Soleil · Or rose · 54 + livraison Casablanca'), findsOneWidget);
 
       await tapVisible(tester, find.text('Collier Étoile').last);
-      expect(find.text('Collier Étoile · Doré + livraison Casablanca'), findsOneWidget);
+      expect(find.text('Collier Étoile · Doré · 40 cm + livraison Casablanca'), findsOneWidget);
       expect(find.text(fr('194 DH')), findsWidgets);
     });
 
@@ -323,7 +325,11 @@ void main() {
       await waitForToast(tester);
 
       await fill(tester, phone: '05 61 00 11 22');
-      await tapVisible(tester, find.text('Créer la commande'));
+      // The sheet is taller than the window now (one chip per variant): scroll it to the end first.
+      await tester.drag(find.byType(CodSheet), const Offset(0, -600));
+      await settle(tester);
+      await tester.tap(find.text('Créer la commande'));
+      await settle(tester);
       expect(find.text(fr('Téléphone invalide : 10 chiffres commençant par 06 ou 07.')), findsOneWidget);
       expect(find.text('Nouvelle commande'), findsOneWidget);
       expect((await latest(tester, container, ordersProvider)).length, 30);

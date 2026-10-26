@@ -3,7 +3,6 @@ import '../models/conversation.dart';
 import '../models/escalation.dart';
 import '../models/message.dart';
 import '../repositories/conversation_repository.dart';
-import 'supabase_catalog_repository.dart';
 import 'supabase_order_repository.dart';
 import 'supabase_support.dart';
 
@@ -42,12 +41,12 @@ Message messageFromRow(Row row) {
         transcript: (row['transcript'] as String?) ?? '',
         translation: row['translation_fr'] as String?,
       );
-    case 'image' when row['product_id'] != null && row['metal'] != null && sender == MessageSender.ai:
+    case 'image' when row['product_id'] != null && sender == MessageSender.ai:
       return ImageMessage(
         id: id,
         at: at,
         productId: row['product_id'] as String,
-        metal: metalOf(row['metal']),
+        variantLabel: variantLabelOf(row['variant'] as Row?),
         caption: body ?? '',
         why: why,
         status: _delivery(row['status']) ?? DeliveryStatus.read,
@@ -120,7 +119,7 @@ class SupabaseConversationRepository implements ConversationRepository {
 
     final messageRows = await _scope.client
         .from('messages')
-        .select()
+        .select('*, variant:variants(option1, option2)')
         .inFilter('conversation_id', ids)
         .order('created_at', ascending: false)
         .order('seq', ascending: false)

@@ -1,4 +1,3 @@
-import 'product.dart';
 
 /// The 12 order statuses, in the order of the prototype (`ST_ORDER`).
 enum OrderStatus {
@@ -39,11 +38,12 @@ enum OrderStatus {
 }
 
 class OrderItem {
-  const OrderItem({required this.productId, required this.metal, this.size, this.quantity = 1});
+  const OrderItem({required this.productId, this.variantLabel = '', this.quantity = 1});
 
   final String productId;
-  final Metal metal;
-  final String? size;
+
+  /// Label of the variant when it was ordered (`Doré · 54`); empty for a product without option.
+  final String variantLabel;
   final int quantity;
 }
 

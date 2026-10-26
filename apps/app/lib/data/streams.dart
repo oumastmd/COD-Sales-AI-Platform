@@ -17,6 +17,7 @@ import 'providers.dart';
 
 /// The collections the screens watch. Each one follows its repository stream, so every change
 /// (validation, answer, new message…) reaches all the screens at once.
+final categoriesProvider = StreamProvider<List<Category>>((ref) => ref.watch(catalogRepositoryProvider).watchCategories());
 final productsProvider = StreamProvider<List<Product>>((ref) => ref.watch(catalogRepositoryProvider).watchProducts());
 final conversationsProvider = StreamProvider<List<Conversation>>((ref) => ref.watch(conversationRepositoryProvider).watchConversations());
 final ordersProvider = StreamProvider<List<Order>>((ref) => ref.watch(orderRepositoryProvider).watchOrders());

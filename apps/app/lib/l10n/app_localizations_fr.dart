@@ -386,24 +386,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderStatusDuplicate => 'Doublon suspect';
 
   @override
-  String get metalGold => 'Doré';
-
-  @override
-  String get metalSilver => 'Argenté';
-
-  @override
-  String get metalRose => 'Or rose';
-
-  @override
-  String get metalGoldFeminine => 'dorée';
-
-  @override
-  String get metalSilverFeminine => 'argentée';
-
-  @override
-  String get metalRoseFeminine => 'or rose';
-
-  @override
   String get languageDarijaLatin => 'Darija latine';
 
   @override
@@ -555,8 +537,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String activityPhotoSent(String product, String metal, String customer) {
-    return 'Photo $product $metal envoyée à $customer';
+  String activityPhotoSent(String product, String customer) {
+    return 'Photo $product envoyée à $customer';
   }
 
   @override
@@ -606,6 +588,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navHome => 'Accueil';
 
   @override
+  String get navProducts => 'Produits';
+
+  @override
   String get navConversations => 'Conversations';
 
   @override
@@ -618,10 +603,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navOrder => 'Commande';
 
   @override
-  String get navCatalog => 'Catalogue';
+  String get navProduct => 'Fiche produit';
 
   @override
-  String get navProduct => 'Fiche bijou';
+  String get navCategories => 'Catégories';
 
   @override
   String get navMore => 'Plus';
@@ -1732,14 +1717,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get newOrderCity => 'Ville';
 
   @override
-  String get newOrderJewel => 'Bijou';
+  String get newOrderProduct => 'Produit';
 
   @override
-  String get newOrderColor => 'Couleur';
+  String get newOrderVariant => 'Variante';
 
   @override
-  String newOrderSummary(String product, String metal, String city) {
-    return '$product · $metal + livraison $city';
+  String newOrderSummary(String product, String city) {
+    return '$product + livraison $city';
   }
 
   @override
@@ -1777,28 +1762,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogFilterPhoto => 'Photos manquantes';
 
   @override
-  String get catalogFilterRings => 'Bagues';
-
-  @override
-  String get catalogFilterNecklaces => 'Colliers';
-
-  @override
-  String get catalogFilterBracelets => 'Bracelets';
-
-  @override
-  String get catalogFilterEarrings => 'Boucles';
-
-  @override
-  String get catalogFilterSets => 'Parures';
-
-  @override
-  String catalogSetsCount(int count) {
+  String catalogPacksCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count parures',
-      one: '1 parure',
-      zero: '0 parure',
+      other: '$count packs',
+      one: '1 pack',
+      zero: '0 pack',
     );
     return '$_temp0';
   }
@@ -1840,11 +1810,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get catalogEmptyTitle => 'Aucun bijou ici.';
+  String get catalogEmptyTitle => 'Aucun produit ici.';
 
   @override
   String get catalogEmptyHint =>
-      'Ajoutez votre premier bijou avec une photo réelle par variante.';
+      'Ajoutez votre premier produit avec une photo réelle par variante.';
 
   @override
   String get catalogLoadError => 'Impossible de charger le catalogue.';
@@ -1893,24 +1863,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get categoryRing => 'Bague';
-
-  @override
-  String get categoryNecklace => 'Collier';
-
-  @override
-  String get categoryBracelet => 'Bracelet';
-
-  @override
-  String get categoryBangle => 'Jonc';
-
-  @override
-  String get categoryEarrings => 'Boucles';
-
-  @override
-  String get categorySet => 'Parure';
-
-  @override
   String get productSave => 'Enregistrer';
 
   @override
@@ -1918,15 +1870,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.';
 
   @override
-  String productMetalPhoto(String metal) {
-    return '$metal · photo réelle';
-  }
-
-  @override
   String get productName => 'Nom';
-
-  @override
-  String get productType => 'Type de bijou';
 
   @override
   String get productPrice => 'Prix';
@@ -1939,7 +1883,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get productAltHint =>
-      'Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.';
+      'Comme les clientes l’écrivent. L’IA reconnaît le produit avec ces mots.';
 
   @override
   String get productAltPlaceholder => 'Ex. khatem, خاتم';
@@ -1980,33 +1924,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productRealPhoto => 'Photo réelle';
 
   @override
-  String get productAddVariant => 'Ajouter une variante :';
+  String get productAddVariant => 'Ajouter une variante :';
 
   @override
   String get productMissingWarning =>
       'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.';
 
   @override
-  String get productNewName => 'Nouveau bijou';
-
-  @override
-  String get productNewPoint => 'Acier inoxydable plaqué';
-
-  @override
   String get toastProductSaved =>
-      'Bijou enregistré. L’IA utilise déjà ces informations.';
+      'Produit enregistré. L’IA utilise déjà ces informations.';
 
   @override
   String get toastProductCreated =>
-      'Bijou créé. Ajoutez la photo réelle de chaque variante.';
+      'Produit créé. Ajoutez la photo réelle de chaque variante.';
 
   @override
   String get toastPhotoAdded =>
       'Photo ajoutée. L’IA peut maintenant l’envoyer.';
 
   @override
-  String toastVariantAdded(String metal) {
-    return 'Variante $metal ajoutée. Photo réelle obligatoire avant la mise en ligne.';
+  String toastVariantAdded(String label) {
+    return 'Variante $label ajoutée. Photo réelle obligatoire avant la mise en ligne.';
   }
 
   @override
@@ -3322,4 +3260,283 @@ class AppLocalizationsFr extends AppLocalizations {
   String lockQuiet(String time) {
     return 'Horaires calmes : COD Agent vous préviendra à $time';
   }
+
+  @override
+  String get catalogNoCategoryTitle => 'Commencez par créer une catégorie';
+
+  @override
+  String get catalogNoCategoryHint =>
+      'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.';
+
+  @override
+  String get catalogNoCategoryAction => 'Créer une catégorie';
+
+  @override
+  String get catalogSearch => 'Rechercher un produit';
+
+  @override
+  String get catalogNoResult => 'Aucun produit ne correspond.';
+
+  @override
+  String get productCategory => 'Catégorie';
+
+  @override
+  String get productOptions => 'Options';
+
+  @override
+  String get productOptionsNone => 'Pas d’option : une seule variante.';
+
+  @override
+  String get productSheetTitle => 'Ajouter un produit';
+
+  @override
+  String productSheetStep(int step, int total) {
+    return 'Étape $step sur $total';
+  }
+
+  @override
+  String get productSheetNext => 'Suivant';
+
+  @override
+  String get productSheetBack => 'Retour';
+
+  @override
+  String get productSheetCreate => 'Créer le produit';
+
+  @override
+  String get productSheetInvalid =>
+      'Donnez au moins un nom, une catégorie et un prix.';
+
+  @override
+  String get productSheetOptionsInvalid =>
+      'Donnez un nom et au moins une valeur à chaque option.';
+
+  @override
+  String get productCategoryNew => 'Nouvelle catégorie…';
+
+  @override
+  String get productCategoryNewName => 'Nom de la nouvelle catégorie';
+
+  @override
+  String get productOptionsQuestion => 'Ce produit a-t-il des déclinaisons ?';
+
+  @override
+  String get productOptionsChoiceNone => 'Non, un seul modèle';
+
+  @override
+  String get productOptionsChoiceOne => 'Oui, 1 option';
+
+  @override
+  String get productOptionsChoiceTwo => 'Oui, 2 options';
+
+  @override
+  String productOptionName(int n) {
+    return 'Option $n';
+  }
+
+  @override
+  String get productOptionNameHint => 'Ex. Couleur, Taille, Contenance';
+
+  @override
+  String get optionSuggestColor => 'Couleur';
+
+  @override
+  String get optionSuggestSize => 'Taille';
+
+  @override
+  String get optionSuggestVolume => 'Contenance';
+
+  @override
+  String get optionSuggestCapacity => 'Capacité';
+
+  @override
+  String get optionSuggestFinish => 'Finition';
+
+  @override
+  String get optionSuggestModel => 'Modèle';
+
+  @override
+  String productOptionValues(String name) {
+    return 'Valeurs de « $name »';
+  }
+
+  @override
+  String get productOptionValuePlaceholder => 'Ex. Noir';
+
+  @override
+  String get productOptionValueAdd => 'Ajouter';
+
+  @override
+  String productOptionValueRemove(String value) {
+    return 'Retirer $value';
+  }
+
+  @override
+  String productSheetCombos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count variantes seront créées',
+      one: '1 variante sera créée',
+      zero: 'Aucune variante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get productSheetStockTitle => 'Stock de départ de chaque variante';
+
+  @override
+  String productSheetStockLabel(String variant) {
+    return 'Stock de $variant';
+  }
+
+  @override
+  String get productSheetPhotoLater =>
+      'La photo réelle de chaque variante se pose sur la fiche du produit.';
+
+  @override
+  String get productSheetSingleVariant => 'Variante unique';
+
+  @override
+  String productAddVariantValue(String option) {
+    return '$option de la nouvelle variante';
+  }
+
+  @override
+  String get productAddVariantButton => 'Ajouter la variante';
+
+  @override
+  String get productAddVariantInvalid =>
+      'Remplissez chaque option de la variante.';
+
+  @override
+  String get categoriesAdd => 'Ajouter';
+
+  @override
+  String get categoriesIntro =>
+      'L’IA présente d’abord vos catégories, puis les produits de celle qui intéresse la cliente.';
+
+  @override
+  String get categoriesEmptyTitle => 'Aucune catégorie.';
+
+  @override
+  String get categoriesEmptyHint => 'Créez-en une pour ranger vos produits.';
+
+  @override
+  String get categoriesLoadError => 'Impossible de charger les catégories.';
+
+  @override
+  String categoryProducts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count produits',
+      one: '1 produit',
+      zero: 'aucun produit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get categoryInactiveTag => 'Inactive';
+
+  @override
+  String categoryActiveLabel(String name) {
+    return '$name : active';
+  }
+
+  @override
+  String categoryDragLabel(String name) {
+    return 'Déplacer $name';
+  }
+
+  @override
+  String categoryMoveUp(String name) {
+    return 'Monter $name';
+  }
+
+  @override
+  String categoryMoveDown(String name) {
+    return 'Descendre $name';
+  }
+
+  @override
+  String categoryOpenProducts(String name) {
+    return 'Voir les produits de $name';
+  }
+
+  @override
+  String get categorySheetNew => 'Nouvelle catégorie';
+
+  @override
+  String get categorySheetEdit => 'Modifier la catégorie';
+
+  @override
+  String get categoryName => 'Nom';
+
+  @override
+  String get categoryNamePlaceholder => 'Ex. Parfums femme';
+
+  @override
+  String get categoryDescription => 'Description (facultative)';
+
+  @override
+  String get categoryCreate => 'Créer la catégorie';
+
+  @override
+  String get categorySave => 'Enregistrer';
+
+  @override
+  String get categoryDelete => 'Supprimer la catégorie';
+
+  @override
+  String get categoryInvalid => 'Donnez un nom à la catégorie.';
+
+  @override
+  String get categoryNotEmpty => 'Déplacez ou désactivez d’abord ses produits.';
+
+  @override
+  String toastCategoryCreated(String name) {
+    return 'Catégorie « $name » créée.';
+  }
+
+  @override
+  String get toastCategorySaved => 'Catégorie enregistrée.';
+
+  @override
+  String toastCategoryDeleted(String name) {
+    return 'Catégorie « $name » supprimée.';
+  }
+
+  @override
+  String toastCategoryOff(String name) {
+    return '« $name » est désactivée : l’IA ne vend plus ses produits.';
+  }
+
+  @override
+  String toastCategoryOn(String name) {
+    return '« $name » est active : l’IA présente à nouveau ses produits.';
+  }
+
+  @override
+  String categoriesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count catégories',
+      one: '1 catégorie',
+      zero: '0 catégorie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String productPhotoTag(String variant) {
+    return '$variant · photo réelle';
+  }
+
+  @override
+  String get productOptionsEditHint =>
+      'Les options se choisissent à la création du produit.';
 }

@@ -3,7 +3,6 @@ import '../models/conversation.dart';
 import '../models/escalation.dart';
 import '../models/message.dart';
 import '../models/order.dart';
-import '../models/product.dart';
 import 'mock_store.dart';
 import 'seed/seed_time.dart';
 
@@ -72,9 +71,9 @@ class MockDemoServer {
   );
 
   /// The AI sends the real photo of a variant; returns the message id (to open « Pourquoi cette réponse »).
-  String aiSendsPhoto({required String productId, required Metal metal, required String caption, List<String> why = const []}) {
+  String aiSendsPhoto({required String productId, required String variantLabel, required String caption, List<String> why = const []}) {
     final id = _db.messageIds.next();
-    _add(ImageMessage(id: id, at: _db.now, productId: productId, metal: metal, caption: caption, why: why));
+    _add(ImageMessage(id: id, at: _db.now, productId: productId, variantLabel: variantLabel, caption: caption, why: why));
     return id;
   }
 
@@ -115,7 +114,7 @@ class MockDemoServer {
     final order = Order(
       id: orderId,
       customerId: customerId,
-      items: const [OrderItem(productId: 'p1', metal: Metal.rose, size: '54')],
+      items: const [OrderItem(productId: 'p1', variantLabel: 'Or rose · 54')],
       status: OrderStatus.toValidate,
       createdAt: now,
       adId: adId,

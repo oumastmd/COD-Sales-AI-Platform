@@ -5,7 +5,6 @@ import '../../core/bidi.dart';
 import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/offer.dart';
-import '../../data/models/product.dart';
 import '../../data/providers.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
@@ -108,7 +107,7 @@ class _PackCard extends StatelessWidget {
           Row(
             spacing: CodSpace.space3,
             children: [
-              CodPhoto(category: pack.category, metal: Metal.gold, width: 56, height: 56, artSize: 42),
+              const CodPhoto(width: 56, height: 56, artSize: 42),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

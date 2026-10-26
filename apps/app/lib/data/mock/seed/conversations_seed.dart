@@ -3,7 +3,6 @@ import '../../models/conversation.dart';
 import '../../models/escalation.dart';
 import '../../models/message.dart';
 import '../../models/order.dart';
-import '../../models/product.dart';
 import 'seed_time.dart';
 
 /// Hands out message ids (`m1`, `m2`…) in creation order, like `mid()` in the prototype.
@@ -28,7 +27,7 @@ List<Conversation> seedConversations(MessageIds ids) {
         'Bonsoir ! Oui, la Bague Soleil existe en argenté, à 129 DH. Tailles 52 à 58.',
         why: ['Pub reconnue · Bague Soleil', 'Catalogue · argenté : 12 en stock', ok],
       ),
-      m.image(at('21:31'), 'p1', Metal.silver, 'Photo réelle · Bague Soleil · Argenté'),
+      m.image(at('21:31'), 'p1', 'Argenté · 52', 'Photo réelle · Bague Soleil · Argenté'),
       m.text(MessageSender.customer, at('21:33'), 'Super. Vous pouvez graver un prénom sur la bague ?'),
       m.text(
         MessageSender.ai,
@@ -104,7 +103,7 @@ List<Conversation> seedConversations(MessageIds ids) {
           'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. Bach t3ich ktar, b3ediha 3la lma o l’parfum.',
           why: ['Vocal transcrit · confiance élevée', 'Source : fiche « Qualité et garantie »', ok],
         ),
-        m.image(at('21:14'), 'p5', Metal.gold, 'Photo réelle · Parure Lune · Doré', why: ['Variante doré · photo réelle disponible']),
+        m.image(at('21:14'), 'p5', 'Doré', 'Photo réelle · Parure Lune · Doré', why: ['Variante doré · photo réelle disponible']),
         m.text(MessageSender.customer, at('21:16'), 'Mzyan, bghit wa7da doré f Agadir.', tr: 'Très bien, j’en veux une dorée à Agadir.'),
         m.text(
           MessageSender.ai,
@@ -191,7 +190,7 @@ List<Conversation> seedConversations(MessageIds ids) {
         'مرحبا بيك. خاتم الشمس كاين ف الفضي ب 129 درهم. التوصيل لفاس 35 درهم ف 72 ساعة.',
         why: ['Vocal transcrit · darija arabe', 'Catalogue · Bague Soleil argenté', 'Villes · Fès 35 DH · 72 h', ok],
       ),
-      m.image(at('20:55'), 'p1', Metal.silver, 'Photo réelle · Bague Soleil · Argenté'),
+      m.image(at('20:55'), 'p1', 'Argenté · 52', 'Photo réelle · Bague Soleil · Argenté'),
       m.text(MessageSender.customer, at('20:58'), 'شكرا، غادي نفكر ونرجع ليك', tr: 'Merci, je vais réfléchir et je reviens vers vous.'),
       m.text(MessageSender.ai, at('20:58'), 'مرحبا، أنا هنا إلى احتجتي شي حاجة.', why: [ok]),
     ]),
@@ -350,8 +349,8 @@ class _Messages {
     translation: tr,
   );
 
-  ImageMessage image(DateTime at, String productId, Metal metal, String caption, {List<String> why = const []}) =>
-      ImageMessage(id: _ids.next(), at: at, productId: productId, metal: metal, caption: caption, why: why);
+  ImageMessage image(DateTime at, String productId, String variantLabel, String caption, {List<String> why = const []}) =>
+      ImageMessage(id: _ids.next(), at: at, productId: productId, variantLabel: variantLabel, caption: caption, why: why);
 
   RecapMessage recap(
     DateTime at,

@@ -1,4 +1,3 @@
-import 'product.dart';
 
 /// Where tapping an activity line, a notification or a toast action leads.
 sealed class NavTarget {
@@ -36,7 +35,7 @@ enum ActivityKind {
   /// The check blocked a reply with [Activity.word].
   replyBlocked,
 
-  /// The AI sent the photo of [Activity.productId] in [Activity.metal].
+  /// The AI sent the photo of [Activity.productId] ([Activity.variantLabel]).
   photoSent,
 
   /// The seller answered a question ([Activity.remembered] when kept for all customers).
@@ -57,7 +56,7 @@ class Activity {
     this.amount,
     this.word,
     this.productId,
-    this.metal,
+    this.variantLabel = '',
     this.remembered = false,
   });
 
@@ -71,6 +70,6 @@ class Activity {
   final int? amount;
   final String? word;
   final String? productId;
-  final Metal? metal;
+  final String variantLabel;
   final bool remembered;
 }

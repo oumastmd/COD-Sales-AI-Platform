@@ -1,6 +1,5 @@
 // Ported from the settings and activity of initState() in prototype/canvas/Main.dc.html.
 import '../../models/activity.dart';
-import '../../models/product.dart';
 import '../../models/settings.dart';
 import 'seed_time.dart';
 
@@ -15,7 +14,7 @@ List<Activity> seedActivity() => [
   Activity(
     kind: ActivityKind.photoSent,
     productId: 'p1',
-    metal: Metal.silver,
+    variantLabel: 'Argenté · 52',
     customerId: 'k8',
     at: at('20:55'),
     target: ConversationTarget('c7'),

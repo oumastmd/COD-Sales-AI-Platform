@@ -4,6 +4,7 @@ import '../../models/city.dart';
 import '../../models/customer.dart';
 import '../../models/order.dart';
 import '../../models/product.dart';
+import 'finish.dart';
 import 'seed_time.dart';
 
 /// The 30 orders on the 12 statuses, newest first, with their history.
@@ -18,7 +19,7 @@ const _exceptions = [OrderStatus.unreachable, OrderStatus.postponed, OrderStatus
 
 Order _build(_OrderRow r, Map<String, Customer> customers, Map<String, City> cities, Map<String, Product> products) {
   final items = [
-    for (final (productId, metal, size, quantity) in r.items) OrderItem(productId: productId, metal: metal, size: size, quantity: quantity),
+    for (final (productId, finish, size, quantity) in r.items) OrderItem(productId: productId, variantLabel: variantLabelOf(finish, size), quantity: quantity),
   ];
   final quantity = items.fold(0, (sum, item) => sum + item.quantity);
   final fee = quantity >= 2 ? 0 : (cities[customers[r.customerId]!.city]?.fee ?? 25);
@@ -66,7 +67,7 @@ class _OrderRow {
 
   final int id;
   final String customerId;
-  final List<(String, Metal, String?, int)> items;
+  final List<(String, Finish, String?, int)> items;
   final OrderStatus status;
   final int ageMinutes;
   final String? ad;
@@ -75,34 +76,34 @@ class _OrderRow {
 }
 
 const _rows = [
-  _OrderRow(1048, 'k13', [('p4', Metal.gold, null, 1)], OrderStatus.newOrder, 6, ad: null, courier: null),
+  _OrderRow(1048, 'k13', [('p4', Finish.gold, null, 1)], OrderStatus.newOrder, 6, ad: null, courier: null),
   _OrderRow(
     1047,
     'k13',
-    [('p4', Metal.gold, null, 1)],
+    [('p4', Finish.gold, null, 1)],
     OrderStatus.duplicate,
     9,
     ad: null,
     courier: null,
     note: 'Même numéro et même bijou que #1048',
   ),
-  _OrderRow(1046, 'k14', [('p6', Metal.gold, null, 1)], OrderStatus.newOrder, 18, ad: null, courier: null),
-  _OrderRow(1045, 'k2', [('p5', Metal.gold, null, 1)], OrderStatus.toValidate, 23, ad: 'ad1', courier: null),
-  _OrderRow(1044, 'k9', [('p2', Metal.gold, '45 cm', 1)], OrderStatus.toValidate, 41, ad: 'ad3', courier: null),
-  _OrderRow(1043, 'k12', [('p1', Metal.rose, '54', 1), ('p3', Metal.gold, null, 1)], OrderStatus.toValidate, 160, ad: 'ad2', courier: null),
-  _OrderRow(1042, 'k15', [('p7', Metal.silver, '56', 1)], OrderStatus.confirmed, 180, ad: 'ad2', courier: null),
-  _OrderRow(1041, 'k16', [('p2', Metal.silver, '40 cm', 1)], OrderStatus.confirmed, 240, ad: 'ad3', courier: null),
-  _OrderRow(1040, 'k17', [('p8', Metal.gold, null, 1)], OrderStatus.confirmed, 300, ad: null, courier: null),
-  _OrderRow(1039, 'k18', [('p1', Metal.gold, '52', 1)], OrderStatus.confirmed, 1590, ad: 'ad2', courier: null),
-  _OrderRow(1038, 'k19', [('p3', Metal.silver, null, 1)], OrderStatus.preparing, 1740, ad: null, courier: 'cr2'),
-  _OrderRow(1037, 'k20', [('p5', Metal.silver, null, 1)], OrderStatus.preparing, 1900, ad: 'ad1', courier: 'cr1'),
-  _OrderRow(1036, 'k21', [('p4', Metal.gold, null, 1)], OrderStatus.preparing, 2050, ad: null, courier: 'cr2'),
-  _OrderRow(1035, 'k22', [('p6', Metal.rose, null, 1)], OrderStatus.shipped, 2900, ad: null, courier: 'cr1'),
-  _OrderRow(1034, 'k23', [('p2', Metal.gold, '50 cm', 1)], OrderStatus.shipped, 3000, ad: 'ad3', courier: 'cr2'),
+  _OrderRow(1046, 'k14', [('p6', Finish.gold, null, 1)], OrderStatus.newOrder, 18, ad: null, courier: null),
+  _OrderRow(1045, 'k2', [('p5', Finish.gold, null, 1)], OrderStatus.toValidate, 23, ad: 'ad1', courier: null),
+  _OrderRow(1044, 'k9', [('p2', Finish.gold, '45 cm', 1)], OrderStatus.toValidate, 41, ad: 'ad3', courier: null),
+  _OrderRow(1043, 'k12', [('p1', Finish.rose, '54', 1), ('p3', Finish.gold, null, 1)], OrderStatus.toValidate, 160, ad: 'ad2', courier: null),
+  _OrderRow(1042, 'k15', [('p7', Finish.silver, '56', 1)], OrderStatus.confirmed, 180, ad: 'ad2', courier: null),
+  _OrderRow(1041, 'k16', [('p2', Finish.silver, '40 cm', 1)], OrderStatus.confirmed, 240, ad: 'ad3', courier: null),
+  _OrderRow(1040, 'k17', [('p8', Finish.gold, null, 1)], OrderStatus.confirmed, 300, ad: null, courier: null),
+  _OrderRow(1039, 'k18', [('p1', Finish.gold, '52', 1)], OrderStatus.confirmed, 1590, ad: 'ad2', courier: null),
+  _OrderRow(1038, 'k19', [('p3', Finish.silver, null, 1)], OrderStatus.preparing, 1740, ad: null, courier: 'cr2'),
+  _OrderRow(1037, 'k20', [('p5', Finish.silver, null, 1)], OrderStatus.preparing, 1900, ad: 'ad1', courier: 'cr1'),
+  _OrderRow(1036, 'k21', [('p4', Finish.gold, null, 1)], OrderStatus.preparing, 2050, ad: null, courier: 'cr2'),
+  _OrderRow(1035, 'k22', [('p6', Finish.rose, null, 1)], OrderStatus.shipped, 2900, ad: null, courier: 'cr1'),
+  _OrderRow(1034, 'k23', [('p2', Finish.gold, '50 cm', 1)], OrderStatus.shipped, 3000, ad: 'ad3', courier: 'cr2'),
   _OrderRow(
     1033,
     'k25',
-    [('p1', Metal.gold, '56', 1)],
+    [('p1', Finish.gold, '56', 1)],
     OrderStatus.unreachable,
     3100,
     ad: 'ad2',
@@ -112,18 +113,18 @@ const _rows = [
   _OrderRow(
     1032,
     'k14',
-    [('p7', Metal.silver, '54', 1)],
+    [('p7', Finish.silver, '54', 1)],
     OrderStatus.unreachable,
     4300,
     ad: null,
     courier: 'cr2',
     note: '3 appels du livreur sans réponse',
   ),
-  _OrderRow(1031, 'k24', [('p1', Metal.silver, '56', 1)], OrderStatus.shipped, 5800, ad: 'ad2', courier: 'cr2'),
+  _OrderRow(1031, 'k24', [('p1', Finish.silver, '56', 1)], OrderStatus.shipped, 5800, ad: 'ad2', courier: 'cr2'),
   _OrderRow(
     1030,
     'k16',
-    [('p1', Metal.rose, '52', 1)],
+    [('p1', Finish.rose, '52', 1)],
     OrderStatus.cancelled,
     5850,
     ad: null,
@@ -133,30 +134,30 @@ const _rows = [
   _OrderRow(
     1029,
     'k17',
-    [('p5', Metal.gold, null, 1)],
+    [('p5', Finish.gold, null, 1)],
     OrderStatus.postponed,
     5900,
     ad: 'ad1',
     courier: 'cr2',
     note: 'Cliente absente jusqu’au 24/10',
   ),
-  _OrderRow(1028, 'k11', [('p4', Metal.silver, null, 1)], OrderStatus.delivered, 5950, ad: null, courier: 'cr2'),
-  _OrderRow(1027, 'k6', [('p3', Metal.gold, null, 1)], OrderStatus.delivered, 7300, ad: null, courier: 'cr2'),
-  _OrderRow(1026, 'k7', [('p7', Metal.gold, '52', 1)], OrderStatus.delivered, 7400, ad: 'ad2', courier: 'cr1'),
-  _OrderRow(1025, 'k5', [('p1', Metal.gold, '54', 1)], OrderStatus.paid, 8700, ad: 'ad2', courier: 'cr2'),
+  _OrderRow(1028, 'k11', [('p4', Finish.silver, null, 1)], OrderStatus.delivered, 5950, ad: null, courier: 'cr2'),
+  _OrderRow(1027, 'k6', [('p3', Finish.gold, null, 1)], OrderStatus.delivered, 7300, ad: null, courier: 'cr2'),
+  _OrderRow(1026, 'k7', [('p7', Finish.gold, '52', 1)], OrderStatus.delivered, 7400, ad: 'ad2', courier: 'cr1'),
+  _OrderRow(1025, 'k5', [('p1', Finish.gold, '54', 1)], OrderStatus.paid, 8700, ad: 'ad2', courier: 'cr2'),
   _OrderRow(
     1024,
     'k19',
-    [('p8', Metal.gold, null, 1)],
+    [('p8', Finish.gold, null, 1)],
     OrderStatus.returned,
     8800,
     ad: null,
     courier: 'cr2',
     note: 'Refusée à la livraison',
   ),
-  _OrderRow(1023, 'k9', [('p3', Metal.rose, null, 1)], OrderStatus.paid, 10100, ad: null, courier: 'cr2'),
-  _OrderRow(1022, 'k25', [('p5', Metal.gold, null, 1)], OrderStatus.paid, 10200, ad: 'ad1', courier: 'cr1'),
-  _OrderRow(1021, 'k24', [('p4', Metal.gold, null, 1), ('p1', Metal.gold, '56', 1)], OrderStatus.paid, 11600, ad: null, courier: 'cr2'),
-  _OrderRow(1020, 'k2', [('p6', Metal.gold, null, 1)], OrderStatus.paid, 13000, ad: null, courier: 'cr1'),
-  _OrderRow(1019, 'k21', [('p2', Metal.gold, '45 cm', 1)], OrderStatus.paid, 14400, ad: 'ad3', courier: 'cr2'),
+  _OrderRow(1023, 'k9', [('p3', Finish.rose, null, 1)], OrderStatus.paid, 10100, ad: null, courier: 'cr2'),
+  _OrderRow(1022, 'k25', [('p5', Finish.gold, null, 1)], OrderStatus.paid, 10200, ad: 'ad1', courier: 'cr1'),
+  _OrderRow(1021, 'k24', [('p4', Finish.gold, null, 1), ('p1', Finish.gold, '56', 1)], OrderStatus.paid, 11600, ad: null, courier: 'cr2'),
+  _OrderRow(1020, 'k2', [('p6', Finish.gold, null, 1)], OrderStatus.paid, 13000, ad: null, courier: 'cr1'),
+  _OrderRow(1019, 'k21', [('p2', Finish.gold, '45 cm', 1)], OrderStatus.paid, 14400, ad: 'ad3', courier: 'cr2'),
 ];

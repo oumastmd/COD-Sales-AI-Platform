@@ -1,7 +1,6 @@
 import '../api/api_client.dart';
 import '../models/order.dart';
 import '../repositories/order_repository.dart';
-import 'supabase_catalog_repository.dart';
 import 'supabase_support.dart';
 
 OrderStatus orderStatusOf(Object? sql) => parseEnum(OrderStatus.values, sql as String, special: {'new': OrderStatus.newOrder});
@@ -35,8 +34,7 @@ Order orderFromRow(Row row) {
         OrderItem(
           // A pack line has no single jewel.
           productId: (i['product_id'] as String?) ?? '',
-          metal: metalOf(i['metal'] ?? 'gold'),
-          size: i['size_label'] as String?,
+          variantLabel: (i['variant_label'] as String?) ?? '',
           quantity: i['quantity'] as int,
         ),
     ],
@@ -61,7 +59,7 @@ class SupabaseOrderRepository implements OrderRepository {
 
   static const _columns =
       'number, customer_id, status, created_at, ad_id, courier_id, note, address, delivery_fee_dh, total_dh, cost_dh, '
-      'order_items(position, product_id, metal, size_label, quantity), order_events(actor, kind, created_at, seq, courier_id, amount_dh, to_status, note)';
+      'order_items(position, product_id, variant_label, quantity), order_events(actor, kind, created_at, seq, courier_id, amount_dh, to_status, note)';
 
   /// The 500 newest orders with their lines and history.
   @override
@@ -105,8 +103,7 @@ class SupabaseOrderRepository implements OrderRepository {
         'customerName': order.customerName,
         'phone': order.phone,
         'city': order.city,
-        'productId': order.productId,
-        'metal': order.metal.name,
+        'variantId': order.variantId,
       },
     );
     final number = (created! as Map<String, dynamic>)['number'] as int;

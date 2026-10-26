@@ -31,6 +31,7 @@ import 'value_store.dart';
 class MockStore {
   MockStore({DateTime Function()? now}) : _now = now ?? (() => referenceNow) {
     final products = seedProducts();
+    categories = ValueStore(List.unmodifiable(seedCategories()));
     final customers = seedCustomers();
     final cities = seedCities();
     this.products = ValueStore(List.unmodifiable(products));
@@ -47,6 +48,7 @@ class MockStore {
 
   final messageIds = MessageIds();
 
+  late final ValueStore<List<Category>> categories;
   late final ValueStore<List<Product>> products;
   late final ValueStore<List<Customer>> customers;
   late final ValueStore<List<City>> cities;
@@ -112,7 +114,7 @@ class MockStore {
 
   Future<void> dispose() async {
     for (final store in <ValueStore<Object>>[
-      products, customers, cities, orders, conversations, ads, packs, offers, couriers, escalations, //
+      categories, products, customers, cities, orders, conversations, ads, packs, offers, couriers, escalations, //
       humanRequests, learned, rules, settings, costs, shopStats, activity,
     ]) {
       await store.close();

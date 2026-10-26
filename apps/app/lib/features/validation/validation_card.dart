@@ -16,7 +16,6 @@ import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_card.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_photo.dart';
-import '../../ui/labels/enum_labels.dart';
 import '../../ui/labels/time_labels.dart';
 import '../../ui/style/status_style.dart';
 
@@ -182,11 +181,10 @@ class _Item extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.cod;
-    final l = AppLocalizations.of(context);
-    final variant = '${item.metal.label(l)}${item.size == null ? '' : ' · ${item.size}'}';
+    final variant = item.variantLabel;
     return Row(
       children: [
-        CodPhoto(category: product?.category ?? ProductCategory.ring, metal: item.metal, width: 44, height: 44, artSize: 32),
+        const CodPhoto(width: 44, height: 44, artSize: 32),
         const SizedBox(width: CodSpace.space3),
         Expanded(
           child: Column(

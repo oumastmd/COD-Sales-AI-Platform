@@ -5,8 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'config.dart';
 import 'intro_seen.dart';
 import '../data/providers.dart';
-import '../features/catalog/catalog_screen.dart';
-import '../features/catalog/product_screen.dart';
+import '../features/categories/categories_screen.dart';
 import '../features/cities/cities_screen.dart';
 import '../features/conversations/conversations_screen.dart';
 import '../features/costs/costs_screen.dart';
@@ -19,6 +18,8 @@ import '../features/notifications/notifications_screen.dart';
 import '../features/orders/order_detail_screen.dart';
 import '../features/orders/orders_screen.dart';
 import '../features/packs/packs_screen.dart';
+import '../features/products/product_screen.dart';
+import '../features/products/products_screen.dart';
 import '../features/questions/questions_screen.dart';
 import '../features/rules/rules_screen.dart';
 import '../features/sandbox/sandbox_screen.dart';
@@ -46,6 +47,9 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: AppScreen.home.path,
     refreshListenable: authChanged,
     redirect: (context, state) {
+      // The old addresses of the catalogue (old links, notifications) lead to the products.
+      final old = state.uri.path;
+      if (old == '/catalogue' || old.startsWith('/catalogue/')) return old.replaceFirst('/catalogue', AppScreen.products.path);
       if (!live) return null;
       final membership = ref.read(membershipProvider);
       // The stored session is still being checked: stay where we are rather than flash the sign-in.
@@ -87,7 +91,8 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.conversation => ConversationsScreen(conversationId: state.pathParameters['id']),
   AppScreen.orders => const OrdersScreen(),
   AppScreen.order => OrderDetailScreen(orderId: int.tryParse(state.pathParameters['id'] ?? '')),
-  AppScreen.catalog => const CatalogScreen(),
+  AppScreen.products => const ProductsScreen(),
+  AppScreen.categories => const CategoriesScreen(),
   AppScreen.packs => const PacksScreen(),
   AppScreen.cities => const CitiesScreen(),
   AppScreen.couriers => const CouriersScreen(),

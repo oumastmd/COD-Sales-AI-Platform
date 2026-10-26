@@ -1,6 +1,5 @@
 import 'package:cod_sales_app/app/app_state.dart';
 import 'package:cod_sales_app/data/models/escalation.dart';
-import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/repositories/escalation_repository.dart';
 import 'package:cod_sales_app/data/repositories/order_repository.dart';
@@ -119,7 +118,7 @@ void main() {
     await container
         .read(orderRepositoryProvider)
         .createManualOrder(
-          const ManualOrder(customerName: 'Salma Idrissi', phone: '+212 661 00 11 22', city: 'Agadir', productId: 'p1', metal: Metal.rose),
+          const ManualOrder(customerName: 'Salma Idrissi', phone: '+212 661 00 11 22', city: 'Agadir', variantId: 'p1-rose-54'),
         );
     await settle(tester);
     expect(find.text('15'), findsOneWidget);

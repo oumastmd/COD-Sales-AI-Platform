@@ -2,7 +2,6 @@ import '../../data/models/ad.dart';
 import '../../data/models/conversation.dart';
 import '../../data/models/escalation.dart';
 import '../../data/models/order.dart';
-import '../../data/models/product.dart';
 import '../../l10n/app_localizations.dart';
 
 extension OrderStatusLabel on OrderStatus {
@@ -19,22 +18,6 @@ extension OrderStatusLabel on OrderStatus {
     OrderStatus.cancelled => l.orderStatusCancelled,
     OrderStatus.returned => l.orderStatusReturned,
     OrderStatus.duplicate => l.orderStatusDuplicate,
-  };
-}
-
-extension MetalLabel on Metal {
-  /// `Doré`
-  String label(AppLocalizations l) => switch (this) {
-    Metal.gold => l.metalGold,
-    Metal.silver => l.metalSilver,
-    Metal.rose => l.metalRose,
-  };
-
-  /// `dorée`, agreeing with a feminine noun (« Photo … argentée »).
-  String feminine(AppLocalizations l) => switch (this) {
-    Metal.gold => l.metalGoldFeminine,
-    Metal.silver => l.metalSilverFeminine,
-    Metal.rose => l.metalRoseFeminine,
   };
 }
 
@@ -73,17 +56,5 @@ extension AdLabels on Ad {
     AdFormat.story => l.adFormatStory,
     AdFormat.reel => l.adFormatReel,
     AdFormat.post => l.adFormatPost,
-  };
-}
-
-extension ProductCategoryLabel on ProductCategory {
-  /// `Bague`
-  String label(AppLocalizations l) => switch (this) {
-    ProductCategory.ring => l.categoryRing,
-    ProductCategory.necklace => l.categoryNecklace,
-    ProductCategory.bracelet => l.categoryBracelet,
-    ProductCategory.bangle => l.categoryBangle,
-    ProductCategory.earrings => l.categoryEarrings,
-    ProductCategory.jewelrySet => l.categorySet,
   };
 }

@@ -5,7 +5,6 @@ import 'package:cod_sales_app/data/models/conversation.dart';
 import 'package:cod_sales_app/data/models/escalation.dart';
 import 'package:cod_sales_app/data/models/message.dart';
 import 'package:cod_sales_app/data/models/order.dart';
-import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/repositories/escalation_repository.dart';
 import 'package:cod_sales_app/data/repositories/order_repository.dart';
@@ -160,11 +159,11 @@ void main() {
     final created = await container
         .read(orderRepositoryProvider)
         .createManualOrder(
-          const ManualOrder(customerName: 'Salma Idrissi', phone: '+212 661 00 11 22', city: 'Agadir', productId: 'p1', metal: Metal.rose),
+          const ManualOrder(customerName: 'Salma Idrissi', phone: '+212 661 00 11 22', city: 'Agadir', variantId: 'p1-rose-54'),
         );
     expect(
-      [created.id, created.status, created.fee, created.total, created.items.single.size],
-      [1049, OrderStatus.confirmed, 19, 148, '54'],
+      [created.id, created.status, created.fee, created.total, created.items.single.variantLabel],
+      [1049, OrderStatus.confirmed, 19, 148, 'Or rose · 54'],
     );
     expect((await orders()).first.id, 1049);
     final customers = await container.read(customerRepositoryProvider).watchCustomers().first;
@@ -175,13 +174,13 @@ void main() {
     final repo = container.read(catalogRepositoryProvider);
     await repo.adjustStock('p1', 'p1-rose-58', -1);
     await repo.addPhoto('p4', 'p4-silver-u');
-    await repo.addVariant('p6', Metal.silver);
+    await repo.addVariant('p6', ['Argenté']);
     final products = await repo.watchProducts().first;
     final p1 = products.firstWhere((p) => p.id == 'p1');
     expect(p1.variants.firstWhere((v) => v.id == 'p1-rose-58').stock, 0);
     expect(products.fold(0, (n, p) => n + p.missingPhotoCount), 1);
     final p6 = products.firstWhere((p) => p.id == 'p6');
-    expect(p6.metals, [Metal.gold, Metal.rose, Metal.silver]);
+    expect(p6.variants.map((v) => v.label), ['Doré', 'Or rose', 'Argenté']);
     expect([p6.variants.last.stock, p6.variants.last.hasPhoto], [0, false]);
   });
 

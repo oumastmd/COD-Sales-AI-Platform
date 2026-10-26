@@ -61,13 +61,13 @@ where shop_id = '2a7580a3-8fcd-5cc1-8872-7365679750d3';
 -- Catalog: categories, products, variants, packs, ads, offers
 -- ---------------------------------------------------------------------------------------------------------------------
 
-insert into public.categories (id, shop_id, name, sort_order) values
-  ('ecd1e322-b3e0-5f37-9eec-67edadf2593c', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bagues', 1), -- ring
-  ('7bfae4a0-1584-5686-be7a-0f4094d612fe', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Colliers', 2), -- necklace
-  ('336f08cc-a268-5d4f-9c1d-bca98e720ac6', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bracelets', 3), -- bracelet
-  ('963b070a-3f88-59e8-b60e-f0d17309dfdd', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Boucles d''oreilles', 4), -- earrings
-  ('b0d763c5-930e-5f14-8717-c645020b6c94', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Parures', 5), -- jewelrySet
-  ('bcd172f9-eb73-576d-9123-bdba57c1681b', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Joncs', 6); -- bangle
+insert into public.categories (id, shop_id, name, description, active, sort_order) values
+  ('ecd1e322-b3e0-5f37-9eec-67edadf2593c', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bagues', '', true, 1), -- ring
+  ('7bfae4a0-1584-5686-be7a-0f4094d612fe', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Colliers', '', true, 2), -- necklace
+  ('336f08cc-a268-5d4f-9c1d-bca98e720ac6', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bracelets', '', true, 3), -- bracelet
+  ('963b070a-3f88-59e8-b60e-f0d17309dfdd', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Boucles d’oreilles', '', true, 4), -- earrings
+  ('b0d763c5-930e-5f14-8717-c645020b6c94', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Parures', '', true, 5), -- jewelrySet
+  ('bcd172f9-eb73-576d-9123-bdba57c1681b', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Joncs', '', true, 6); -- bangle
 
 insert into public.products (id, shop_id, name, category_id, option1_name, option2_name, description, price_dh, best_seller, alt_names, selling_points, video_seconds, sort_order) values
   ('005a9426-1af6-5c75-ba01-96554b4078e9', '2a7580a3-8fcd-5cc1-8872-7365679750d3', 'Bague Soleil', 'ecd1e322-b3e0-5f37-9eec-67edadf2593c', 'Finition', 'Taille', 'Anneau fin surmonté d’un soleil ciselé. Se porte seul ou avec d’autres bagues.', 129, true, array['khatem chams', 'bague soleil', 'خاتم الشمس', 'ring'], array['Acier inoxydable plaqué', 'Motif soleil ciselé', 'Tailles 52 à 58'], 14, 1), -- p1

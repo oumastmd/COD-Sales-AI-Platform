@@ -115,8 +115,7 @@ void main() {
   group('the screen', () {
     testWidgets('desktop: the banner, the conversation and the journal side by side, the suggestions under them', (tester) async {
       final container = await pumpCodApp(tester);
-      await tester.tap(find.text('Bac à sable').first);
-      await settle(tester);
+      await tapVisible(tester, find.text('Bac à sable').first);
       expect(routeLocation(tester), '/bac-a-sable');
 
       expect(find.text('Réinitialiser'), findsOneWidget);

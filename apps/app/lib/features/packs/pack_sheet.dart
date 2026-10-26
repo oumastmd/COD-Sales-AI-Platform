@@ -60,7 +60,7 @@ class _PackFormState extends ConsumerState<_PackForm> {
     final c = context.cod;
     final products = [
       for (final product in ref.watch(productsProvider).value ?? const <Product>[])
-        if (product.category != ProductCategory.jewelrySet) product,
+        product,
     ];
     final byId = {for (final product in products) product.id: product};
     final sum = _picked.fold(0, (total, id) => total + (byId[id]?.price ?? 0));

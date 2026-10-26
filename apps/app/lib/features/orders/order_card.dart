@@ -59,7 +59,7 @@ class OrderBox extends StatelessWidget {
   }
 }
 
-/// The jewels of an order as small drawings (`thumbs`).
+/// The products of an order as small pictures (`thumbs`).
 class OrderThumbs extends ConsumerWidget {
   const OrderThumbs({super.key, required this.items, required this.size, required this.artSize, required this.radius, required this.gap});
 
@@ -71,16 +71,13 @@ class OrderThumbs extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final products = ref.watch(productsByIdProvider);
     return ExcludeSemantics(
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final (i, item) in items.indexed) ...[
+          for (var i = 0; i < items.length; i++) ...[
             if (i > 0) SizedBox(width: gap),
             CodPhoto(
-              category: products[item.productId]?.category ?? ProductCategory.ring,
-              metal: item.metal,
               width: size,
               height: size,
               artSize: artSize,

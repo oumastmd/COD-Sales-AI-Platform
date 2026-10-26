@@ -1,5 +1,3 @@
-import 'product.dart';
-
 enum AdNetwork { instagram, facebook }
 
 enum AdFormat { story, reel, post }
@@ -13,7 +11,7 @@ class Ad {
     required this.format,
     required this.date,
     required this.productId,
-    required this.metal,
+    this.variantLabel = '',
   });
 
   final String id;
@@ -22,5 +20,7 @@ class Ad {
   final AdFormat format;
   final DateTime date;
   final String productId;
-  final Metal metal;
+
+  /// The variant the ad shows (`Doré`); empty when it shows the product as a whole.
+  final String variantLabel;
 }

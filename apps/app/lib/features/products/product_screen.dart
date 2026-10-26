@@ -13,15 +13,13 @@ import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_button.dart';
 import '../../ui/components/cod_chip.dart';
 import '../../ui/components/cod_icon.dart';
-import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_text_field.dart';
 import '../../ui/components/cod_toast.dart';
-import '../../ui/labels/enum_labels.dart';
-import 'catalog_actions.dart';
+import 'product_actions.dart';
 import 'product_gallery.dart';
 import 'variant_list.dart';
 
-/// « Fiche d'un bijou »: its picture per finish, its name, type, price, description, other names and variants.
+/// « Fiche produit »: its picture per variant, its name, category, price, description, other names and variants.
 /// Every edit is saved at once, so the AI uses it right away; « Enregistrer » confirms.
 class ProductScreen extends ConsumerStatefulWidget {
   const ProductScreen({super.key, required this.productId});
@@ -37,7 +35,8 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
   final _price = TextEditingController();
   final _description = TextEditingController();
   final _newAlt = TextEditingController();
-  Metal? _metal;
+  String? _variantId;
+  final _newValues = [TextEditingController(), TextEditingController()];
   bool _loaded = false;
 
   @override
@@ -46,6 +45,9 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     _price.dispose();
     _description.dispose();
     _newAlt.dispose();
+    for (final controller in _newValues) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -53,7 +55,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
 
   /// Applies [edit] to the product as it is now and saves it.
   void _edit(Product Function(Product product) edit) {
-    // Only this jewel: while it is not in the list yet (just created), the screen shows another one and must not write to it.
+    // Only this product: while it is not in the list yet (just created), the screen shows another one and must not write to it.
     final product = (ref.read(productsProvider).value ?? const <Product>[]).where((p) => p.id == widget.productId).firstOrNull;
     if (product != null) ref.read(catalogRepositoryProvider).saveProduct(edit(product));
   }
@@ -77,28 +79,26 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
       _description.text = product.description;
       _loaded = true;
     }
-    final metal = product.metals.contains(_metal) ? _metal! : product.metals.first;
+    final categories = [for (final c in ref.watch(categoriesProvider).value ?? const <Category>[]) if (c.active || c.id == product.categoryId) c];
+    final variant = product.variants.where((v) => v.id == _variantId).firstOrNull ?? product.variants.firstOrNull;
     final desktop = context.isDesktop;
 
     final left = <Widget>[
-      ProductGallery(product: product, metal: metal, onPick: (m) => setState(() => _metal = m)),
+      if (variant != null) ProductGallery(product: product, variant: variant, onPick: (v) => setState(() => _variantId = v.id)),
       const SizedBox(height: CodSpace.space3),
       Text(l.productPhotoNote, style: CodText.caption.copyWith(color: c.textMuted)),
       const SizedBox(height: CodSpace.space3),
       CodTextField(label: l.productName, controller: _name, onChanged: (text) => _edit((p) => p.copyWith(name: text))),
       const SizedBox(height: CodSpace.space3),
       CodChoiceField(
-        label: l.productType,
+        label: l.productCategory,
         chips: [
-          for (final category in const [
-            ProductCategory.ring,
-            ProductCategory.necklace,
-            ProductCategory.bracelet,
-            ProductCategory.bangle,
-            ProductCategory.earrings,
-            ProductCategory.jewelrySet,
-          ])
-            CodChip(label: category.label(l), selected: product.category == category, onTap: () => _edit((p) => p.copyWith(category: category))),
+          for (final category in categories)
+            CodChip(
+              label: category.name,
+              selected: product.categoryId == category.id,
+              onTap: () => _edit((p) => p.copyWith(categoryId: category.id, categoryName: category.name)),
+            ),
         ],
       ),
       const SizedBox(height: CodChoiceField.gapAfter),
@@ -135,16 +135,15 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
       const SizedBox(height: CodSpace.space3 + 10),
       VariantList(product: product),
       const SizedBox(height: CodSpace.space3),
-      Wrap(
-        spacing: 6,
-        runSpacing: -2,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(l.productAddVariant, style: CodText.bodySm.copyWith(color: c.textMuted)),
-          for (final m in Metal.values)
-            CodChip(label: m.label(l), leading: CodMetalDot(m), onTap: () => _addVariant(m)),
+      if (product.optionNames.isNotEmpty) ...[
+        Text(l.productAddVariant, style: CodText.bodySm.copyWith(color: c.textMuted)),
+        const SizedBox(height: CodSpace.space2),
+        for (var i = 0; i < product.optionNames.length; i++) ...[
+          CodTextField(label: product.optionNames[i], semanticLabel: l.productAddVariantValue(product.optionNames[i]), controller: _newValues[i]),
+          const SizedBox(height: CodSpace.space2),
         ],
-      ),
+        CodButton(label: l.productAddVariantButton, variant: CodButtonVariant.outline, onPressed: () => _addVariant(product)),
+      ],
       if (product.missingPhotoCount > 0) ...[
         const SizedBox(height: CodSpace.space3),
         Row(
@@ -196,13 +195,18 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     );
   }
 
-  Future<void> _addVariant(Metal metal) async {
-    await addVariantOf(context, ref, widget.productId, metal);
-    if (mounted) setState(() => _metal = metal);
+  Future<void> _addVariant(Product product) async {
+    final l = AppLocalizations.of(context);
+    final options = [for (var i = 0; i < product.optionNames.length; i++) _newValues[i].text.trim()];
+    if (options.any((o) => o.isEmpty)) return ref.read(codToastProvider.notifier).show(CodToastData(l.productAddVariantInvalid));
+    await addVariantOf(context, ref, widget.productId, options);
+    for (final controller in _newValues) {
+      controller.clear();
+    }
   }
 }
 
-/// « Noms alternatifs »: the words customers use for this jewel, which the AI matches.
+/// « Noms alternatifs »: the words customers use for this product, which the AI matches.
 class _AltNames extends StatelessWidget {
   const _AltNames({required this.product, required this.controller, required this.onAdd, required this.onRemove});
 

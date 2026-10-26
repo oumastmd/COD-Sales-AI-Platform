@@ -231,8 +231,6 @@ class _PhotoBody extends StatelessWidget {
   }
 
   Widget _drawing(CodColors c, AppLocalizations l) => CodPhoto(
-    category: product?.category ?? ProductCategory.ring,
-    metal: message.metal,
     width: 210,
     height: 168,
     artSize: 110,

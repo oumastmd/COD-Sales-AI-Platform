@@ -132,7 +132,7 @@ void main() {
       bool aiSaid(String id, String text) => thread(id).any((m) => m is TextMessage && m.sender == MessageSender.ai && m.text == text);
       Conversation? theirs() => conversationList.where((c) => c.messages.any((m) => m is TextMessage && m.sender == MessageSender.customer)).where((c) => c.messages.any((m) => m is TextMessage && m.text.startsWith('Bonjour, quel est le prix'))).firstOrNull;
 
-      final variantRow = await client.from('variants').select('id, stock, products!inner(name)').eq('products.name', 'Bague Soleil').eq('metal', 'gold').eq('size_label', '54').single();
+      final variantRow = await client.from('variants').select('id, stock, products!inner(name)').eq('products.name', 'Bague Soleil').eq('option1', 'Doré').eq('option2', '54').single();
       final variant = 'v_${(variantRow['id'] as String).substring(0, 8)}';
       Future<int> stock() async => (await client.from('variants').select('stock').eq('id', variantRow['id'] as String).single())['stock'] as int;
       final stockAtStart = await stock();
@@ -169,7 +169,7 @@ void main() {
       await customerWrites('Oui, je confirme.');
       await until('the order « À valider »', () => orderList.any((o) => o.status == OrderStatus.toValidate && o.total == 148), detail: () => 'orders seen: ${orderList.length}, newest: ${orderList.take(3).map((o) => '#${o.id} ${o.status.name} ${o.total}').join(', ')}');
       final order = orderList.firstWhere((o) => o.status == OrderStatus.toValidate && o.total == 148);
-      expect(order.items.single.metal.name, 'gold');
+      expect(order.items.single.variantLabel, 'Doré · 54');
       await until('the « order created » line in the conversation', () => thread(conversationId).whereType<SystemMessage>().any((m) => m.event == SystemEvent.orderCreated));
 
       // -- 3. The seller validates, takes it back, validates again ----------------------------------------------------

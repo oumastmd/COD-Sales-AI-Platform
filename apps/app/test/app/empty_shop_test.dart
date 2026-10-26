@@ -40,11 +40,12 @@ void main() {
     }
   });
 
-  test('a zero count is « 0 parure », not « 1 parure » (in French zero shares the singular category with one)', () {
+  test('a zero count is « 0 pack », not « 1 pack » (in French zero shares the singular category with one)', () {
     final l = AppLocalizationsFr();
-    expect(l.catalogSetsCount(0), '0 parure');
-    expect(l.catalogSetsCount(1), '1 parure');
-    expect(l.catalogSetsCount(3), '3 parures');
+    expect(l.catalogPacksCount(0), '0 pack');
+    expect(l.catalogPacksCount(1), '1 pack');
+    expect(l.catalogPacksCount(3), '3 packs');
+    expect(l.categoriesCount(0), '0 catégorie');
     expect(l.catalogActiveOffers(0), '0 offre active');
     expect(l.validationLeft(0), '0 restante');
   });

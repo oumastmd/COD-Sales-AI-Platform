@@ -172,12 +172,6 @@
   "orderStatusCancelled": "Annulée",
   "orderStatusReturned": "Refusée / Retournée",
   "orderStatusDuplicate": "Doublon suspect",
-  "metalGold": "Doré",
-  "metalSilver": "Argenté",
-  "metalRose": "Or rose",
-  "metalGoldFeminine": "dorée",
-  "metalSilverFeminine": "argentée",
-  "metalRoseFeminine": "or rose",
   "languageDarijaLatin": "Darija latine",
   "languageDarijaArabic": "Darija arabe",
   "languageFrench": "Français",
@@ -359,13 +353,10 @@
       }
     }
   },
-  "activityPhotoSent": "Photo {product} {metal} envoyée à {customer}",
+  "activityPhotoSent": "Photo {product} envoyée à {customer}",
   "@activityPhotoSent": {
     "placeholders": {
       "product": {
-        "type": "String"
-      },
-      "metal": {
         "type": "String"
       },
       "customer": {
@@ -434,12 +425,13 @@
   "packSoldNew": "Nouvelle",
   "navMain": "Navigation principale",
   "navHome": "Accueil",
+  "navProducts": "Produits",
   "navConversations": "Conversations",
   "navConversation": "Conversation",
   "navOrders": "Commandes",
   "navOrder": "Commande",
-  "navCatalog": "Catalogue",
-  "navProduct": "Fiche bijou",
+  "navProduct": "Fiche produit",
+  "navCategories": "Catégories",
   "navMore": "Plus",
   "navQuestions": "Questions de l’IA",
   "navHuman": "À traiter par un humain",
@@ -582,9 +574,21 @@
     }
   },
   "homeGreetingDay": "Bonjour {name}",
-  "@homeGreetingDay": {"placeholders": {"name": {"type": "String"}}},
+  "@homeGreetingDay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeGreetingEvening": "Bonsoir {name}",
-  "@homeGreetingEvening": {"placeholders": {"name": {"type": "String"}}},
+  "@homeGreetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeDate": "{date} · {time}",
   "@homeDate": {
     "placeholders": {
@@ -919,7 +923,13 @@
   "questionWrote": "La cliente a écrit",
   "questionSandboxCustomer": "Cliente test (bac à sable)",
   "questionBlockedReason": "Bloquée par le contrôle : {reason}. La cliente n’a rien reçu de faux.",
-  "@questionBlockedReason": {"placeholders": {"reason": {"type": "String"}}},
+  "@questionBlockedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "questionBlockedTitle": "Réponse de l’IA bloquée avant envoi",
   "questionBlockedWord": "Phrase interdite : « {word} ». La cliente n’a rien reçu de faux.",
   "@questionBlockedWord": {
@@ -1176,15 +1186,12 @@
   "newOrderPhone": "Téléphone",
   "newOrderPhonePlaceholder": "06 12 34 56 78",
   "newOrderCity": "Ville",
-  "newOrderJewel": "Bijou",
-  "newOrderColor": "Couleur",
-  "newOrderSummary": "{product} · {metal} + livraison {city}",
+  "newOrderProduct": "Produit",
+  "newOrderVariant": "Variante",
+  "newOrderSummary": "{product} + livraison {city}",
   "@newOrderSummary": {
     "placeholders": {
       "product": {
-        "type": "String"
-      },
-      "metal": {
         "type": "String"
       },
       "city": {
@@ -1212,13 +1219,8 @@
   "catalogFilterAll": "Tous",
   "catalogFilterOut": "Ruptures",
   "catalogFilterPhoto": "Photos manquantes",
-  "catalogFilterRings": "Bagues",
-  "catalogFilterNecklaces": "Colliers",
-  "catalogFilterBracelets": "Bracelets",
-  "catalogFilterEarrings": "Boucles",
-  "catalogFilterSets": "Parures",
-  "catalogSetsCount": "{count, plural, =0{0 parure} =1{1 parure} other{{count} parures}}",
-  "@catalogSetsCount": {
+  "catalogPacksCount": "{count, plural, =0{0 pack} =1{1 pack} other{{count} packs}}",
+  "@catalogPacksCount": {
     "placeholders": {
       "count": {
         "type": "int"
@@ -1249,8 +1251,8 @@
       }
     }
   },
-  "catalogEmptyTitle": "Aucun bijou ici.",
-  "catalogEmptyHint": "Ajoutez votre premier bijou avec une photo réelle par variante.",
+  "catalogEmptyTitle": "Aucun produit ici.",
+  "catalogEmptyHint": "Ajoutez votre premier produit avec une photo réelle par variante.",
   "catalogLoadError": "Impossible de charger le catalogue.",
   "catalogBestSeller": "Meilleure vente",
   "catalogStockLine": "{stock} en stock · {variants}",
@@ -1290,28 +1292,13 @@
       }
     }
   },
-  "categoryRing": "Bague",
-  "categoryNecklace": "Collier",
-  "categoryBracelet": "Bracelet",
-  "categoryBangle": "Jonc",
-  "categoryEarrings": "Boucles",
-  "categorySet": "Parure",
   "productSave": "Enregistrer",
   "productPhotoNote": "Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.",
-  "productMetalPhoto": "{metal} · photo réelle",
-  "@productMetalPhoto": {
-    "placeholders": {
-      "metal": {
-        "type": "String"
-      }
-    }
-  },
   "productName": "Nom",
-  "productType": "Type de bijou",
   "productPrice": "Prix",
   "productDescription": "Description",
   "productAltNames": "Noms alternatifs",
-  "productAltHint": "Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.",
+  "productAltHint": "Comme les clientes l’écrivent. L’IA reconnaît le produit avec ces mots.",
   "productAltPlaceholder": "Ex. khatem, خاتم",
   "productAltFieldLabel": "Nouveau nom alternatif",
   "productAltAdd": "Ajouter",
@@ -1331,17 +1318,15 @@
   "productStockMore": "Ajouter une pièce",
   "productAddPhoto": "Ajouter la photo",
   "productRealPhoto": "Photo réelle",
-  "productAddVariant": "Ajouter une variante :",
+  "productAddVariant": "Ajouter une variante :",
   "productMissingWarning": "Photo manquante pour une variante. L’IA ne peut pas l’envoyer.",
-  "productNewName": "Nouveau bijou",
-  "productNewPoint": "Acier inoxydable plaqué",
-  "toastProductSaved": "Bijou enregistré. L’IA utilise déjà ces informations.",
-  "toastProductCreated": "Bijou créé. Ajoutez la photo réelle de chaque variante.",
+  "toastProductSaved": "Produit enregistré. L’IA utilise déjà ces informations.",
+  "toastProductCreated": "Produit créé. Ajoutez la photo réelle de chaque variante.",
   "toastPhotoAdded": "Photo ajoutée. L’IA peut maintenant l’envoyer.",
-  "toastVariantAdded": "Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.",
+  "toastVariantAdded": "Variante {label} ajoutée. Photo réelle obligatoire avant la mise en ligne.",
   "@toastVariantAdded": {
     "placeholders": {
-      "metal": {
+      "label": {
         "type": "String"
       }
     }
@@ -1432,11 +1417,26 @@
   "citiesLoadError": "Impossible de charger les villes.",
   "citySheetTitle": "Ajouter une ville",
   "cityAltSheetTitle": "Autre écriture de {city}",
-  "@cityAltSheetTitle": {"placeholders": {"city": {"type": "String"}}},
+  "@cityAltSheetTitle": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "cityAltAdd": "Ajouter l’écriture",
   "citiesAddAlt": "+ Écriture",
   "toastCityAltAdded": "« {alt} » reconnue pour {city}.",
-  "@toastCityAltAdded": {"placeholders": {"alt": {"type": "String"}, "city": {"type": "String"}}},
+  "@toastCityAltAdded": {
+    "placeholders": {
+      "alt": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "cityName": "Ville",
   "cityAlts": "Variantes d’écriture",
   "cityAltsPlaceholder": "Séparées par des virgules",
@@ -1891,22 +1891,32 @@
   "sandboxLogCost": "{cost} · {model} · {tokens} jetons",
   "@sandboxLogCost": {
     "placeholders": {
-      "cost": {"type": "String"},
-      "model": {"type": "String"},
-      "tokens": {"type": "int"}
+      "cost": {
+        "type": "String"
+      },
+      "model": {
+        "type": "String"
+      },
+      "tokens": {
+        "type": "int"
+      }
     }
   },
   "sandboxLogCheckBlocked": "Bloqué : {detail}. Rien n’est envoyé.",
   "@sandboxLogCheckBlocked": {
     "placeholders": {
-      "detail": {"type": "String"}
+      "detail": {
+        "type": "String"
+      }
     }
   },
   "sandboxLogCheckRetried": "Réécrit une fois, puis accepté",
   "sandboxNoReply": "L’IA n’a pas répondu ({reason}).",
   "@sandboxNoReply": {
     "placeholders": {
-      "reason": {"type": "String"}
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "sandboxNothing": "Aucun résultat",
@@ -2156,24 +2166,24 @@
   "introTitle1": "Votre boutique répond toute seule.",
   "introTitle2": "Vous gardez la main.",
   "introTitle3": "Vous validez en un geste.",
-  "introBody1": "L’IA répond à vos clientes sur WhatsApp, 24\u00a0h sur 24, dans leur langue\u00a0: darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.",
+  "introBody1": "L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.",
   "introBody2": "Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.",
   "introBody3": "La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.",
   "introWhatsapp": "WhatsApp",
-  "introCustomerMessage": "Salam, bch7al hadi\u00a0?",
-  "introAiWho": "IA · 8\u00a0s plus tard",
-  "introAiReply": "Parure Lune b 199\u00a0DH. Kayna f doré o argenté.",
+  "introCustomerMessage": "Salam, bch7al hadi ?",
+  "introAiWho": "IA · 8 s plus tard",
+  "introAiReply": "Parure Lune b 199 DH. Kayna f doré o argenté.",
   "introQuestionTag": "Question de l’IA",
-  "introQuote": "«\u00a0Vous pouvez graver un prénom sur la bague\u00a0?\u00a0»",
+  "introQuote": "« Vous pouvez graver un prénom sur la bague ? »",
   "introRememberAll": "Retenir pour toutes",
   "introOrderWho": "Khadija E. · Agadir",
-  "introOrderTotal": "218\u00a0DH",
-  "introOrderDetail": "Parure Lune · Doré · livraison 19\u00a0DH",
+  "introOrderTotal": "218 DH",
+  "introOrderDetail": "Parure Lune · Doré · livraison 19 DH",
   "loginTitle": "Bon retour",
   "loginSubtitle": "Votre boutique répond toute seule, vous gardez la main.",
   "loginEmail": "Adresse e-mail",
   "loginPassword": "Mot de passe",
-  "loginForgot": "Mot de passe oublié\u00a0?",
+  "loginForgot": "Mot de passe oublié ?",
   "loginSubmit": "Se connecter",
   "loginPowered": "propulsé par COD Agent",
   "apiErrorSession": "Votre session a expiré. Reconnectez-vous.",
@@ -2186,13 +2196,220 @@
   "loginErrorOffline": "Pas de connexion. Vérifiez votre réseau et réessayez.",
   "loginErrorNoShop": "Ce compte n’est rattaché à aucune boutique.",
   "loginErrorOther": "Connexion impossible pour le moment. Réessayez dans un instant.",
-  "loginDone": "Connectée. L’IA travaille depuis 3\u00a0h sans interruption.",
-  "lockQuiet": "Horaires calmes\u00a0: COD Agent vous préviendra à {time}",
+  "loginDone": "Connectée. L’IA travaille depuis 3 h sans interruption.",
+  "lockQuiet": "Horaires calmes : COD Agent vous préviendra à {time}",
   "@lockQuiet": {
     "placeholders": {
       "time": {
         "type": "String"
       }
     }
-  }
+  },
+  "catalogNoCategoryTitle": "Commencez par créer une catégorie",
+  "catalogNoCategoryHint": "Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.",
+  "catalogNoCategoryAction": "Créer une catégorie",
+  "catalogSearch": "Rechercher un produit",
+  "catalogNoResult": "Aucun produit ne correspond.",
+  "productCategory": "Catégorie",
+  "productOptions": "Options",
+  "productOptionsNone": "Pas d’option : une seule variante.",
+  "productSheetTitle": "Ajouter un produit",
+  "productSheetStep": "Étape {step} sur {total}",
+  "@productSheetStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "productSheetNext": "Suivant",
+  "productSheetBack": "Retour",
+  "productSheetCreate": "Créer le produit",
+  "productSheetInvalid": "Donnez au moins un nom, une catégorie et un prix.",
+  "productSheetOptionsInvalid": "Donnez un nom et au moins une valeur à chaque option.",
+  "productCategoryNew": "Nouvelle catégorie…",
+  "productCategoryNewName": "Nom de la nouvelle catégorie",
+  "productOptionsQuestion": "Ce produit a-t-il des déclinaisons ?",
+  "productOptionsChoiceNone": "Non, un seul modèle",
+  "productOptionsChoiceOne": "Oui, 1 option",
+  "productOptionsChoiceTwo": "Oui, 2 options",
+  "productOptionName": "Option {n}",
+  "@productOptionName": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "productOptionNameHint": "Ex. Couleur, Taille, Contenance",
+  "optionSuggestColor": "Couleur",
+  "optionSuggestSize": "Taille",
+  "optionSuggestVolume": "Contenance",
+  "optionSuggestCapacity": "Capacité",
+  "optionSuggestFinish": "Finition",
+  "optionSuggestModel": "Modèle",
+  "productOptionValues": "Valeurs de « {name} »",
+  "@productOptionValues": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "productOptionValuePlaceholder": "Ex. Noir",
+  "productOptionValueAdd": "Ajouter",
+  "productOptionValueRemove": "Retirer {value}",
+  "@productOptionValueRemove": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "productSheetCombos": "{count, plural, =0{Aucune variante} =1{1 variante sera créée} other{{count} variantes seront créées}}",
+  "@productSheetCombos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productSheetStockTitle": "Stock de départ de chaque variante",
+  "productSheetStockLabel": "Stock de {variant}",
+  "@productSheetStockLabel": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      }
+    }
+  },
+  "productSheetPhotoLater": "La photo réelle de chaque variante se pose sur la fiche du produit.",
+  "productSheetSingleVariant": "Variante unique",
+  "productAddVariantValue": "{option} de la nouvelle variante",
+  "@productAddVariantValue": {
+    "placeholders": {
+      "option": {
+        "type": "String"
+      }
+    }
+  },
+  "productAddVariantButton": "Ajouter la variante",
+  "productAddVariantInvalid": "Remplissez chaque option de la variante.",
+  "categoriesAdd": "Ajouter",
+  "categoriesIntro": "L’IA présente d’abord vos catégories, puis les produits de celle qui intéresse la cliente.",
+  "categoriesEmptyTitle": "Aucune catégorie.",
+  "categoriesEmptyHint": "Créez-en une pour ranger vos produits.",
+  "categoriesLoadError": "Impossible de charger les catégories.",
+  "categoryProducts": "{count, plural, =0{aucun produit} =1{1 produit} other{{count} produits}}",
+  "@categoryProducts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryInactiveTag": "Inactive",
+  "categoryActiveLabel": "{name} : active",
+  "@categoryActiveLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDragLabel": "Déplacer {name}",
+  "@categoryDragLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryMoveUp": "Monter {name}",
+  "@categoryMoveUp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryMoveDown": "Descendre {name}",
+  "@categoryMoveDown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryOpenProducts": "Voir les produits de {name}",
+  "@categoryOpenProducts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categorySheetNew": "Nouvelle catégorie",
+  "categorySheetEdit": "Modifier la catégorie",
+  "categoryName": "Nom",
+  "categoryNamePlaceholder": "Ex. Parfums femme",
+  "categoryDescription": "Description (facultative)",
+  "categoryCreate": "Créer la catégorie",
+  "categorySave": "Enregistrer",
+  "categoryDelete": "Supprimer la catégorie",
+  "categoryInvalid": "Donnez un nom à la catégorie.",
+  "categoryNotEmpty": "Déplacez ou désactivez d’abord ses produits.",
+  "toastCategoryCreated": "Catégorie « {name} » créée.",
+  "@toastCategoryCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategorySaved": "Catégorie enregistrée.",
+  "toastCategoryDeleted": "Catégorie « {name} » supprimée.",
+  "@toastCategoryDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryOff": "« {name} » est désactivée : l’IA ne vend plus ses produits.",
+  "@toastCategoryOff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastCategoryOn": "« {name} » est active : l’IA présente à nouveau ses produits.",
+  "@toastCategoryOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesCount": "{count, plural, =0{0 catégorie} =1{1 catégorie} other{{count} catégories}}",
+  "@categoriesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "productPhotoTag": "{variant} · photo réelle",
+  "@productPhotoTag": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      }
+    }
+  },
+  "productOptionsEditHint": "Les options se choisissent à la création du produit."
 }

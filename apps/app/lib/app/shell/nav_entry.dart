@@ -8,7 +8,7 @@ import 'nav_badges.dart';
   AppScreen.conversations => (b.unreadConversations, false),
   AppScreen.human => (b.humanRequests, true),
   AppScreen.validation => (b.toValidate, true),
-  AppScreen.catalog => (b.catalogAlerts, false),
+  AppScreen.products => (b.catalogAlerts, false),
   AppScreen.learned => (b.learned, false),
   _ => (0, false),
 };
@@ -18,6 +18,6 @@ int tabBadge(AppScreen tab, NavBadges b) => switch (tab) {
   AppScreen.home => b.home,
   AppScreen.conversations => b.unreadConversations,
   AppScreen.orders => b.toValidate,
-  AppScreen.catalog => b.catalogAlerts,
+  AppScreen.products => b.catalogAlerts,
   _ => 0,
 };

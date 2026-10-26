@@ -93,29 +93,27 @@ const CONVERSATION_MODE = { ai: 'ai', seller: 'seller', waiting: 'waiting', toHa
 const LANGUAGE = { darijaLatin: 'darija_latin', darijaArabic: 'darija_arabic', french: 'french' }
 const OFFER_KIND = { freeShipping: 'free_shipping', secondHalfPrice: 'second_half_price', specialPrice: 'special_price' }
 const HUMAN_KIND = { complaint: 'complaint', exchange: 'exchange', productReturn: 'return' }
-// The demo shop sells jewels: its categories and options are data, not code.
-const CATEGORY_NAME = { ring: 'Bagues', necklace: 'Colliers', bracelet: 'Bracelets', earrings: "Boucles d'oreilles", jewelrySet: 'Parures', bangle: 'Joncs' }
-const FINISH = { gold: 'Doré', silver: 'Argenté', rose: 'Or rose' }
-const variantLabel = (metal, size) => [FINISH[metal], size].filter(Boolean).join(' · ')
+// The label of a variant as people read it: its option values joined (`Doré · 54`).
+const labelOf = (variant) => variant.options.join(' · ')
 const mapped = (table, key, what) => table[key] ?? fail(`${what}: unmapped value ${key}`)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Lookups
 // ---------------------------------------------------------------------------------------------------------------------
 
-const mustName = (k) => CATEGORY_NAME[k] ?? fail(`unknown category ${k}`)
 const products = new Map(data.products.map((p) => [p.id, p]))
 const variants = new Map()
 const variantByKey = new Map()
 for (const p of data.products) {
   for (const v of p.variants) {
     variants.set(v.id, v)
-    variantByKey.set(`${p.id}|${v.metal}|${v.size ?? ''}`, v)
+    variantByKey.set(`${p.id}|${labelOf(v)}`, v)
   }
 }
 // The variant a message, an ad or an activity line points at: the first of the product with that finish.
-const variantOf = (productId, metal, what) =>
-  id('variant', (must(products, productId, what).variants.find((v) => v.metal === metal) ?? fail(`${what}: no ${metal} variant for ${productId}`)).id)
+// An ad shows « Doré » (the first option); a photo or an order line gives the whole label.
+const variantOf = (productId, label, what) =>
+  id('variant', (must(products, productId, what).variants.find((v) => labelOf(v) === label) ?? must(products, productId, what).variants.find((v) => v.options[0] === label) ?? fail(`${what}: no variant « ${label} » for ${productId}`)).id)
 const customers = new Map(data.customers.map((c) => [c.id, c]))
 const cities = new Map(data.cities.map((c) => [c.name, c]))
 const orders = new Map(data.orders.map((o) => [o.id, o]))
@@ -209,17 +207,16 @@ line()
 // -- Catalog ------------------------------------------------------------------------------------------------------------
 
 section('Catalog: categories, products, variants, packs, ads, offers')
-const categoryKeys = [...new Set(data.products.map((p) => p.category))].sort((a, b) => Object.keys(CATEGORY_NAME).indexOf(a) - Object.keys(CATEGORY_NAME).indexOf(b))
 insert(
   'public.categories',
-  ['id', 'shop_id', 'name', 'sort_order'],
-  categoryKeys.map((k, i) => ({ values: [uuidLit(id('category', k)), uuidLit(SHOP_ID), str(mustName(k)), num(i + 1)], note: k })),
+  ['id', 'shop_id', 'name', 'description', 'active', 'sort_order'],
+  data.categories.map((c) => ({ values: [uuidLit(id('category', c.id)), uuidLit(SHOP_ID), str(c.name), str(c.description), bool(c.active), num(c.sort_order)], note: c.id })),
 )
 insert(
   'public.products',
   ['id', 'shop_id', 'name', 'category_id', 'option1_name', 'option2_name', 'description', 'price_dh', 'best_seller', 'alt_names', 'selling_points', 'video_seconds', 'sort_order'],
   data.products.map((p, i) => ({
-    values: [uuidLit(id('product', p.id)), uuidLit(SHOP_ID), str(p.name), uuidLit(id('category', p.category)), str('Finition'), str(p.variants.some((v) => v.size) ? 'Taille' : null), str(p.description), num(p.price), bool(p.best_seller), textArray(p.alt_names), textArray(p.points), num(p.video_seconds), num(i + 1)],
+    values: [uuidLit(id('product', p.id)), uuidLit(SHOP_ID), str(p.name), uuidLit(id('category', p.category)), str(p.option_names[0] ?? null), str(p.option_names[1] ?? null), str(p.description), num(p.price), bool(p.best_seller), textArray(p.alt_names), textArray(p.points), num(p.video_seconds), num(i + 1)],
     note: p.id,
   })),
 )
@@ -230,7 +227,7 @@ insert(
   ['id', 'shop_id', 'product_id', 'option1', 'option2', 'stock', 'photo_path'],
   data.products.flatMap((p) =>
     p.variants.map((v) => ({
-      values: [uuidLit(id('variant', v.id)), uuidLit(SHOP_ID), uuidLit(id('product', p.id)), str(FINISH[v.metal]), str(v.size), num(v.stock), str(v.has_photo ? `${SHOP_ID}/demo/${v.id}.jpg` : null)],
+      values: [uuidLit(id('variant', v.id)), uuidLit(SHOP_ID), uuidLit(id('product', p.id)), str(v.options[0] ?? null), str(v.options[1] ?? null), num(v.stock), str(v.has_photo ? `${SHOP_ID}/demo/${v.id}.jpg` : null)],
       note: v.id,
     })),
   ),
@@ -262,7 +259,7 @@ insert(
   'public.ads',
   ['id', 'shop_id', 'name', 'network', 'format', 'launched_on', 'product_id', 'variant_id'],
   data.ads.map((a) => ({
-    values: [uuidLit(id('ad', a.id)), uuidLit(SHOP_ID), str(a.name), str(a.network), str(a.format), day(a.date), uuidLit(id('product', must(products, a.product_id, `ad ${a.id}`).id)), uuidLit(a.metal ? variantOf(a.product_id, a.metal, `ad ${a.id}`) : null)],
+    values: [uuidLit(id('ad', a.id)), uuidLit(SHOP_ID), str(a.name), str(a.network), str(a.format), day(a.date), uuidLit(id('product', must(products, a.product_id, `ad ${a.id}`).id)), uuidLit(a.variant_label ? variantOf(a.product_id, a.variant_label, `ad ${a.id}`) : null)],
     note: a.id,
   })),
 )
@@ -329,10 +326,10 @@ for (const o of data.orders) {
   let position = 0
   for (const item of o.items) {
     const product = must(products, item.product_id, `order ${o.id}`)
-    const variant = must(variantByKey, `${item.product_id}|${item.metal}|${item.size ?? ''}`, `order ${o.id} line`)
+    const variant = must(variantByKey, `${item.product_id}|${item.variant_label}`, `order ${o.id} line`)
     lines += product.price * item.quantity
     itemRows.push({
-      values: [uuidLit(id('order-item', `${o.id}:${variant.id}`)), uuidLit(SHOP_ID), uuidLit(id('order', o.id)), num(position++), uuidLit(id('variant', variant.id)), 'null', uuidLit(id('product', product.id)), str(product.name), str(variantLabel(item.metal, item.size)), num(item.quantity), num(product.price), ts(o.created_at)],
+      values: [uuidLit(id('order-item', `${o.id}:${variant.id}`)), uuidLit(SHOP_ID), uuidLit(id('order', o.id)), num(position++), uuidLit(id('variant', variant.id)), 'null', uuidLit(id('product', product.id)), str(product.name), str(item.variant_label), num(item.quantity), num(product.price), ts(o.created_at)],
       note: `#${o.id}: ${variant.id} x ${item.quantity}`,
     })
   }
@@ -395,7 +392,7 @@ for (const c of data.conversations) {
         transcript = m.transcript; translation = m.translation; duration = m.duration_seconds
         break
       case 'image':
-        body = m.caption; productId = id('product', must(products, m.product_id, `message ${m.id}`).id); variantId = m.metal ? variantOf(m.product_id, m.metal, `message ${m.id}`) : null; why = m.why ?? []
+        body = m.caption; productId = id('product', must(products, m.product_id, `message ${m.id}`).id); variantId = m.variant_label ? variantOf(m.product_id, m.variant_label, `message ${m.id}`) : null; why = m.why ?? []
         break
       case 'recap':
         payload = { lines: m.lines, total: m.total, address: m.address, question: m.question }; why = m.why ?? []
@@ -519,7 +516,7 @@ insert(
     values: [
       uuidLit(id('activity', String(i))), uuidLit(SHOP_ID), str(snake(a.kind)), ts(a.at), uuidLit(a.customer_id ? id('customer', a.customer_id) : null),
       uuidLit(a.target_type === 'conversation' ? id('conversation', a.target_id) : null), uuidLit(a.order_id != null ? id('order', a.order_id) : a.target_type === 'order' ? id('order', a.target_id) : null),
-      uuidLit(a.target_type === 'escalation' ? id('escalation', a.target_id) : null), uuidLit(a.product_id ? id('product', a.product_id) : null), uuidLit(a.metal ? variantOf(a.product_id, a.metal, `activity ${i}`) : null), num(a.amount), str(a.word), bool(a.remembered),
+      uuidLit(a.target_type === 'escalation' ? id('escalation', a.target_id) : null), uuidLit(a.product_id ? id('product', a.product_id) : null), uuidLit(a.variant_label ? variantOf(a.product_id, a.variant_label, `activity ${i}`) : null), num(a.amount), str(a.word), bool(a.remembered),
     ],
     note: `${a.kind} -> ${a.target_type} ${a.target_id}`,
   })),
@@ -533,7 +530,7 @@ line()
 
 const counts = data._meta.counts
 const expected = {
-  products: data.products.length, variants: variants.size, packs: data.packs.length, offers: data.offers.length, ads: data.ads.length, cities: data.cities.length,
+  categories: data.categories.length, products: data.products.length, variants: variants.size, packs: data.packs.length, offers: data.offers.length, ads: data.ads.length, cities: data.cities.length,
   couriers: data.couriers.length, customers: data.customers.length, orders: data.orders.length, order_items: itemRows.length, order_events: eventRows.length,
   conversations: data.conversations.length, messages: messageRows.length, escalations: data.escalations.length, human_requests: data.human_requests.length,
   learned_answers: data.learned_answers.length, banned_phrases: data.rules.banned.length, cost_days: costs.length, activity: data.activity.length,

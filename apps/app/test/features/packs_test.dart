@@ -89,10 +89,10 @@ void main() {
       await goTo(tester, container, '/packs');
       await open(tester);
       expect(find.text('Choisissez au moins deux bijoux.'), findsOneWidget);
-      // Parures are not offered inside a parure.
+      // Every product can be part of a pack.
       expect(find.text('Bague Soleil'), findsOneWidget);
       expect(find.text('Jonc Torsadé'), findsOneWidget);
-      expect(find.text('Parure Reine'), findsOneWidget); // the page behind: only the card
+      expect(find.text('Parure Reine'), findsNWidgets(2)); // the card of the page behind, and the product in the sheet
 
       await tapVisible(tester, find.text('Créer la parure'));
       expect(find.text('Donnez un nom, au moins deux bijoux et un prix.'), findsOneWidget);

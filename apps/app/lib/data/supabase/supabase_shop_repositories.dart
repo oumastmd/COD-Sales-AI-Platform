@@ -1,6 +1,5 @@
 import '../models/activity.dart';
 import '../models/knowledge.dart';
-import '../models/product.dart';
 import '../models/settings.dart';
 import '../models/stats.dart';
 import '../repositories/activity_repository.dart';
@@ -240,7 +239,6 @@ Activity activityFromRow(Row row) {
   final conversationId = row['conversation_id'] as String?;
   final orderNumber = order == null ? null : order['number'] as int;
   final customerId = row['customer_id'] as String?;
-  final metal = row['metal'] as String?;
   return Activity(
     kind: parseEnum(ActivityKind.values, row['kind'] as String),
     at: asTime(row['occurred_at']),
@@ -254,7 +252,7 @@ Activity activityFromRow(Row row) {
     amount: asIntOrNull(row['amount_dh']),
     word: row['word'] as String?,
     productId: row['product_id'] as String?,
-    metal: metal == null ? null : parseEnum(Metal.values, metal),
+    variantLabel: variantLabelOf(row['variant'] as Row?),
     remembered: row['remembered'] as bool,
   );
 }
@@ -268,7 +266,7 @@ class SupabaseActivityRepository implements ActivityRepository {
   Stream<List<Activity>> watchActivity() => watchQuery(_scope, ['activity_events'], () async {
     final rows = await _scope.client
         .from('activity_events')
-        .select('kind, occurred_at, customer_id, conversation_id, escalation_id, product_id, metal, amount_dh, word, remembered, order:orders(number)')
+        .select('kind, occurred_at, customer_id, conversation_id, escalation_id, product_id, amount_dh, word, remembered, order:orders(number), variant:variants(option1, option2)')
         .order('occurred_at', ascending: false)
         .limit(5);
     return [for (final row in rows) activityFromRow(row)];

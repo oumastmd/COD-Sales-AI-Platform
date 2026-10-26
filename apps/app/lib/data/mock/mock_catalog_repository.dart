@@ -22,16 +22,51 @@ class MockCatalogRepository implements CatalogRepository {
   Stream<List<Ad>> watchAds() => _db.ads.watch();
 
   @override
-  Future<void> saveProduct(Product product) async => _update(
-    product.id,
-    (p) => p.copyWith(
-      name: product.name,
-      category: product.category,
-      price: product.price,
-      description: product.description,
-      altNames: product.altNames,
-    ),
-  );
+  Stream<List<Category>> watchCategories() => _db.categories.watch();
+
+  @override
+  Future<Category> createCategory({required String name, String description = ''}) async {
+    final list = _db.categories.value;
+    final category = Category(id: _db.nextId('cat'), name: name.trim(), description: description.trim(), sortOrder: list.fold(0, (max, c) => c.sortOrder > max ? c.sortOrder : max) + 1);
+    _db.categories.update((list) => List.unmodifiable([...list, category]));
+    return category;
+  }
+
+  @override
+  Future<void> saveCategory(Category category) async {
+    _db.updateList(_db.categories, (c) => c.id == category.id, (c) => c.copyWith(name: category.name.trim(), description: category.description.trim(), active: category.active));
+    // The products carry the name of their category for the lists.
+    _db.products.update((list) => List.unmodifiable([for (final p in list) p.categoryId == category.id ? p.copyWith(categoryName: category.name.trim()) : p]));
+  }
+
+  @override
+  Future<void> reorderCategories(List<String> ids) async {
+    final byId = {for (final c in _db.categories.value) c.id: c};
+    _db.categories.update((_) => List.unmodifiable([for (final (i, id) in ids.indexed) if (byId[id] != null) byId[id]!.copyWith(sortOrder: i + 1)]));
+  }
+
+  @override
+  Future<void> deleteCategory(String id) async {
+    if (_db.products.value.any((p) => p.categoryId == id)) throw const CategoryNotEmptyException();
+    _db.categories.update((list) => List.unmodifiable(list.where((c) => c.id != id)));
+  }
+
+  @override
+  Future<void> saveProduct(Product product) async {
+    final name = _db.categories.value.where((c) => c.id == product.categoryId).map((c) => c.name).firstOrNull;
+    _update(
+      product.id,
+      (p) => p.copyWith(
+        name: product.name,
+        categoryId: product.categoryId,
+        categoryName: name ?? p.categoryName,
+        optionNames: product.optionNames,
+        price: product.price,
+        description: product.description,
+        altNames: product.altNames,
+      ),
+    );
+  }
 
   @override
   Future<void> adjustStock(String productId, String variantId, int delta) async =>
@@ -42,37 +77,38 @@ class MockCatalogRepository implements CatalogRepository {
       _updateVariant(productId, variantId, (v) => v.copyWith(hasPhoto: true));
 
   @override
-  Future<void> addVariant(String productId, Metal metal) async {
+  Future<void> addVariant(String productId, List<String> options) async {
     final suffix = _db.nextId('v');
-    _update(productId, (p) {
-      final size = switch (p.category) {
-        ProductCategory.ring => '54',
-        ProductCategory.necklace => '45 cm',
-        _ => null,
-      };
-      return p.copyWith(
-        metals: p.metals.contains(metal) ? p.metals : [...p.metals, metal],
-        variants: [
-          ...p.variants,
-          Variant(id: '$productId-${metal.name}-$suffix', metal: metal, size: size, stock: 0, hasPhoto: false),
-        ],
-      );
-    });
+    _update(productId, (p) => p.copyWith(variants: [...p.variants, Variant(id: '$productId-$suffix', options: options, stock: 0, hasPhoto: false)]));
   }
 
   @override
-  Future<Product> createProduct({required String name, required List<String> points}) async {
+  Future<Product> createProduct({
+    required String name,
+    required String categoryId,
+    required int price,
+    String description = '',
+    List<String> points = const [],
+    List<String> optionNames = const [],
+    List<List<String>> optionValues = const [],
+    Map<String, int> stocks = const {},
+  }) async {
     final id = _db.nextId('p');
+    final category = _db.categories.value.where((c) => c.id == categoryId).firstOrNull;
     final product = Product(
       id: id,
-      name: name,
-      category: ProductCategory.ring,
-      price: 99,
-      description: '',
+      name: name.trim(),
+      categoryId: categoryId,
+      categoryName: category?.name ?? '',
+      optionNames: optionNames,
+      price: price,
+      description: description.trim(),
       altNames: const [],
       points: points,
-      metals: const [Metal.gold],
-      variants: [Variant(id: '$id-gold-u', metal: Metal.gold, stock: 0, hasPhoto: false)],
+      variants: [
+        for (final options in optionCombinations(optionValues))
+          Variant(id: '$id-${_db.nextId('v')}', options: options, stock: stocks[options.join(' · ')] ?? 0, hasPhoto: false),
+      ],
     );
     _db.products.update((list) => List.unmodifiable([product, ...list]));
     return product;
@@ -97,7 +133,6 @@ class MockCatalogRepository implements CatalogRepository {
       composition: items.map((p) => p.name).join(' + '),
       price: price,
       separatePrice: items.fold(0, (sum, p) => sum + p.price),
-      category: ProductCategory.jewelrySet,
       isNew: true,
     );
     _db.packs.update((list) => List.unmodifiable([pack, ...list]));

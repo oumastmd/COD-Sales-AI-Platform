@@ -13,10 +13,9 @@ import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_pressable.dart';
 import '../../ui/components/cod_stored_image.dart';
 import '../../ui/components/cod_wrap_row.dart';
-import '../../ui/labels/enum_labels.dart';
-import 'catalog_actions.dart';
+import 'product_actions.dart';
 
-/// « Variantes et stock » (`VariantEditor`): one row per finish and size, with its stock to adjust and its real photo.
+/// « Variantes et stock » (`VariantEditor`): one row per variant, with its stock to adjust and its real photo.
 class VariantList extends ConsumerWidget {
   const VariantList({super.key, required this.product});
 
@@ -29,7 +28,7 @@ class VariantList extends ConsumerWidget {
         _VariantRow(
           key: ValueKey(variant.id),
           variant: variant,
-          category: product.category,
+          name: product.name,
           onLess: () => ref.read(catalogRepositoryProvider).adjustStock(product.id, variant.id, -1),
           onMore: () => ref.read(catalogRepositoryProvider).adjustStock(product.id, variant.id, 1),
           onAddPhoto: () => addVariantPhoto(context, ref, product.id, variant.id),
@@ -54,14 +53,14 @@ class _VariantRow extends StatelessWidget {
   const _VariantRow({
     super.key,
     required this.variant,
-    required this.category,
+    required this.name,
     required this.onLess,
     required this.onMore,
     required this.onAddPhoto,
   });
 
   final Variant variant;
-  final ProductCategory category;
+  final String name;
   final VoidCallback onLess;
   final VoidCallback onMore;
   final VoidCallback onAddPhoto;
@@ -72,7 +71,8 @@ class _VariantRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
-    final label = variant.size == null ? variant.metal.label(l) : '${variant.metal.label(l)} · ${variant.size}';
+    // A product without option has one variant, which has no label: the product's name stands for it.
+    final label = variant.label.isEmpty ? name : variant.label;
     final out = variant.outOfStock;
     final low = variant.stock > 0 && variant.stock <= 2;
     final caption = out ? l.productVariantOut : (low ? l.productVariantLow : null);
@@ -106,7 +106,7 @@ class _VariantRow extends StatelessWidget {
     final Widget photo;
     final double photoWidth;
     if (variant.hasPhoto) {
-      final drawing = CodPhoto(category: category, metal: variant.metal, width: 40, height: 40, artSize: 30);
+      final drawing = CodPhoto(width: 40, height: 40, artSize: 30);
       final path = variant.photoPath;
       photo = Tooltip(
         message: l.productRealPhoto,
@@ -123,7 +123,6 @@ class _VariantRow extends StatelessWidget {
     return CodRowBox(
       child: CodWrapRow(
         parts: [
-          CodWrapPart(child: CodMetalDot(variant.metal), width: 16),
           CodWrapPart(child: info, width: infoWidth, grows: true),
           CodWrapPart(child: stepper, width: _stepperWidth),
           CodWrapPart(child: photo, width: photoWidth),

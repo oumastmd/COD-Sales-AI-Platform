@@ -7,28 +7,40 @@ import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions;
 
 import 'supabase_support.dart';
 
-Metal metalOf(Object? sql) => parseEnum(Metal.values, sql as String);
+Category categoryFromRow(Row row) => Category(
+  id: row['id'] as String,
+  name: row['name'] as String,
+  description: (row['description'] as String?) ?? '',
+  active: row['active'] as bool,
+  sortOrder: row['sort_order'] as int,
+);
+
+const _productColumns = '*, category:categories(name), variants(id, option1, option2, stock, photo_path)';
 
 Product productFromRow(Row row) {
   final variants = [
     for (final v in (row['variants'] as List).cast<Row>())
-      Variant(id: v['id'] as String, metal: metalOf(v['metal']), size: v['size_label'] as String?, stock: v['stock'] as int, hasPhoto: v['photo_path'] != null, photoPath: v['photo_path'] as String?),
-  ]..sort((a, b) {
-    final byMetal = a.metal.index.compareTo(b.metal.index);
-    return byMetal != 0 ? byMetal : (a.size ?? '').compareTo(b.size ?? '');
-  });
+      Variant(
+        id: v['id'] as String,
+        options: [v['option1'], v['option2']].whereType<String>().toList(),
+        stock: v['stock'] as int,
+        hasPhoto: v['photo_path'] != null,
+        photoPath: v['photo_path'] as String?,
+      ),
+  ]..sort((a, b) => a.label.compareTo(b.label));
   final seconds = row['video_seconds'] as int?;
   return Product(
     id: row['id'] as String,
     name: row['name'] as String,
-    category: parseEnum(ProductCategory.values, row['category'] as String),
+    categoryId: row['category_id'] as String,
+    categoryName: ((row['category'] as Row?)?['name'] as String?) ?? '',
+    optionNames: [row['option1_name'], row['option2_name']].whereType<String>().toList(),
     price: asInt(row['price_dh']),
     bestSeller: row['best_seller'] as bool,
     description: (row['description'] as String?) ?? '',
     altNames: asStrings(row['alt_names']),
     points: asStrings(row['selling_points']),
     video: seconds == null ? null : Duration(seconds: seconds),
-    metals: ({for (final v in variants) v.metal}.toList()..sort((a, b) => a.index.compareTo(b.index))),
     variants: variants,
   );
 }
@@ -43,7 +55,6 @@ Pack packFromRow(Row row, DateTime now) {
     separatePrice: separate.round(),
     soldThisMonth: row['sold_this_month'] as int?,
     masculineName: row['masculine_name'] as bool,
-    category: parseEnum(ProductCategory.values, row['category'] as String),
     isNew: isRecent(asTime(row['created_at']), now),
   );
 }
@@ -63,9 +74,9 @@ Ad adFromRow(Row row) => Ad(
   network: parseEnum(AdNetwork.values, row['network'] as String),
   format: parseEnum(AdFormat.values, row['format'] as String),
   date: asDate(row['launched_on']),
-  // An ad may point to no jewel in the database; the app's model always has one.
+  // An ad may point to no product in the database; the app's model always has one.
   productId: (row['product_id'] as String?) ?? '',
-  metal: row['metal'] == null ? Metal.gold : metalOf(row['metal']),
+  variantLabel: variantLabelOf(row['variant'] as Row?),
 );
 
 class SupabaseCatalogRepository implements CatalogRepository {
@@ -76,10 +87,16 @@ class SupabaseCatalogRepository implements CatalogRepository {
   final PhotoPicker _picker;
 
   @override
-  Stream<List<Product>> watchProducts() => watchQuery(_scope, ['products', 'variants'], () async {
+  Stream<List<Category>> watchCategories() => watchQuery(_scope, ['categories'], () async {
+    final rows = await _scope.client.from('categories').select().order('sort_order', ascending: true).order('created_at', ascending: true).order('id', ascending: true);
+    return [for (final row in rows) categoryFromRow(row)];
+  });
+
+  @override
+  Stream<List<Product>> watchProducts() => watchQuery(_scope, ['products', 'variants', 'categories'], () async {
     final rows = await _scope.client
         .from('products')
-        .select('*, variants(id, metal, size_label, stock, photo_path)')
+        .select(_productColumns)
         .eq('active', true)
         .order('sort_order', ascending: true)
         .order('created_at', ascending: false)
@@ -108,19 +125,46 @@ class SupabaseCatalogRepository implements CatalogRepository {
 
   @override
   Stream<List<Ad>> watchAds() => watchQuery(_scope, ['ads'], () async {
-    final rows = await _scope.client.from('ads').select().order('launched_on', ascending: false).order('id', ascending: true);
+    final rows = await _scope.client.from('ads').select('*, variant:variants(option1, option2)').order('launched_on', ascending: false).order('id', ascending: true);
     return [for (final row in rows) adFromRow(row)];
   });
 
   @override
+  Future<Category> createCategory({required String name, String description = ''}) async {
+    final row = await _scope.client.from('categories').insert({'shop_id': _scope.shopId, 'name': name.trim(), 'description': description.trim()}).select().single();
+    return categoryFromRow(row);
+  }
+
+  @override
+  Future<void> saveCategory(Category category) async {
+    await _scope.client.from('categories').update({'name': category.name.trim(), 'description': category.description.trim(), 'active': category.active}).eq('id', category.id);
+  }
+
+  @override
+  Future<void> reorderCategories(List<String> ids) async {
+    for (final (i, id) in ids.indexed) {
+      await _scope.client.from('categories').update({'sort_order': i + 1}).eq('id', id);
+    }
+  }
+
+  @override
+  Future<void> deleteCategory(String id) async {
+    final used = await _scope.client.from('products').select('id').eq('category_id', id).limit(1);
+    if (used.isNotEmpty) throw const CategoryNotEmptyException();
+    await _scope.client.from('categories').delete().eq('id', id);
+  }
+
+  @override
   Future<void> saveProduct(Product product) async {
     await _scope.client.from('products').update({
-    'name': product.name,
-    'category': _sql(product.category.name),
-    'price_dh': product.price,
-    'description': product.description,
-    'alt_names': product.altNames,
-  }).eq('id', product.id);
+      'name': product.name,
+      'category_id': product.categoryId,
+      'option1_name': product.optionNames.elementAtOrNull(0),
+      'option2_name': product.optionNames.elementAtOrNull(1),
+      'price_dh': product.price,
+      'description': product.description,
+      'alt_names': product.altNames,
+    }).eq('id', product.id);
   }
 
   // A relative change, so it cannot undo what the API just took off the stock when an order was validated.
@@ -140,26 +184,60 @@ class SupabaseCatalogRepository implements CatalogRepository {
   }
 
   @override
-  Future<void> addVariant(String productId, Metal metal) async {
-    final product = await _scope.client.from('products').select('category').eq('id', productId).single();
-    final size = switch (product['category'] as String) {
-      'ring' => '54',
-      'necklace' => '45 cm',
-      _ => null,
-    };
-    await _scope.client.from('variants').insert({'shop_id': _scope.shopId, 'product_id': productId, 'metal': metal.name, 'size_label': size});
+  Future<void> addVariant(String productId, List<String> options) async {
+    await _scope.client.from('variants').insert({
+      'shop_id': _scope.shopId,
+      'product_id': productId,
+      'option1': options.elementAtOrNull(0),
+      'option2': options.elementAtOrNull(1),
+    });
   }
 
   @override
-  Future<Product> createProduct({required String name, required List<String> points}) async {
+  Future<Product> createProduct({
+    required String name,
+    required String categoryId,
+    required int price,
+    String description = '',
+    List<String> points = const [],
+    List<String> optionNames = const [],
+    List<List<String>> optionValues = const [],
+    Map<String, int> stocks = const {},
+  }) async {
     final created = await _scope.client
         .from('products')
-        .insert({'shop_id': _scope.shopId, 'name': name, 'category': 'ring', 'price_dh': 99, 'description': '', 'selling_points': points})
+        .insert({
+          'shop_id': _scope.shopId,
+          'name': name.trim(),
+          'category_id': categoryId,
+          'option1_name': optionNames.elementAtOrNull(0),
+          'option2_name': optionNames.elementAtOrNull(1),
+          'price_dh': price,
+          'description': description.trim(),
+          'selling_points': points,
+        })
         .select('id')
         .single();
     final id = created['id'] as String;
-    await _scope.client.from('variants').insert({'shop_id': _scope.shopId, 'product_id': id, 'metal': 'gold'});
-    final row = await _scope.client.from('products').select('*, variants(id, metal, size_label, stock, photo_path)').eq('id', id).single();
+    try {
+      final inserted = await _scope.client
+          .from('variants')
+          .insert([
+            for (final options in optionCombinations(optionValues))
+              {'shop_id': _scope.shopId, 'product_id': id, 'option1': options.elementAtOrNull(0), 'option2': options.elementAtOrNull(1)},
+          ])
+          .select('id, option1, option2');
+      // The starting stock goes through the same relative change as the steppers.
+      for (final v in inserted) {
+        final want = stocks[[v['option1'], v['option2']].whereType<String>().join(' · ')] ?? 0;
+        if (want > 0) await _scope.client.rpc('adjust_stock', params: {'p_variant': v['id'], 'p_delta': want});
+      }
+    } on Object {
+      // A product without its variants could not be sold: take it back.
+      await _scope.client.from('products').delete().eq('id', id);
+      rethrow;
+    }
+    final row = await _scope.client.from('products').select(_productColumns).eq('id', id).single();
     return productFromRow(row);
   }
 
@@ -195,7 +273,6 @@ class SupabaseCatalogRepository implements CatalogRepository {
           'name': name.trim(),
           'composition': [for (final id in productIds) ?names[id]].join(' + '),
           'price_dh': price,
-          'category': 'jewelry_set',
           'masculine_name': false,
         })
         .select('id')

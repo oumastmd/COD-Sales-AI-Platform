@@ -14,7 +14,6 @@ import '../../data/mock/mock_demo_server.dart';
 import '../../data/models/escalation.dart';
 import '../../data/models/message.dart';
 import '../../data/models/order.dart';
-import '../../data/models/product.dart';
 import '../../data/providers.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
@@ -164,7 +163,7 @@ class DemoRunner {
     _Step(0, 4000, (l) {
       final id = _server.aiSendsPhoto(
         productId: 'p1',
-        metal: Metal.rose,
+        variantLabel: 'Or rose · 52',
         caption: 'Photo réelle · Bague Soleil · Or rose',
         why: const ['Variante or rose · photo réelle disponible'],
       );

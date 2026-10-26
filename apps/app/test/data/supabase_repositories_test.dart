@@ -23,8 +23,8 @@ import 'package:cod_sales_app/data/models/city.dart';
 import 'package:cod_sales_app/data/models/escalation.dart';
 import 'package:cod_sales_app/data/models/message.dart';
 import 'package:cod_sales_app/data/models/offer.dart';
-import 'package:cod_sales_app/data/models/order.dart';
 import 'package:cod_sales_app/data/models/product.dart';
+import 'package:cod_sales_app/data/models/order.dart';
 import 'package:cod_sales_app/data/models/settings.dart';
 import 'package:cod_sales_app/data/repositories/escalation_repository.dart';
 import 'package:cod_sales_app/data/repositories/order_repository.dart';
@@ -118,15 +118,19 @@ void main() {
     final mock = MockCatalogRepository(store);
     final products = await firstOf(live.watchProducts());
     final mockProducts = await firstOf(mock.watchProducts());
+    // The demo keeps the prototype's order of variants (gold, silver, rose); the database lists them by label.
     List<Object?> product(dynamic p) => [
-      p.name, p.category, p.price, p.bestSeller, p.description, p.altNames, p.points, p.video, p.metals,
-      [for (final v in p.variants) [v.metal, v.size, v.stock, v.hasPhoto]],
+      p.name, p.categoryName, p.optionNames, p.price, p.bestSeller, p.description, p.altNames, p.points, p.video,
+      [for (final v in [...p.variants as List<Variant>]..sort((a, b) => a.label.compareTo(b.label))) [v.label, v.stock, v.hasPhoto]],
     ];
+    final categories = await firstOf(live.watchCategories());
+    final mockCategories = await firstOf(mock.watchCategories());
+    expectSame('categories', [for (final c in categories) [c.name, c.description, c.active, c.sortOrder]], [for (final c in mockCategories) [c.name, c.description, c.active, c.sortOrder]]);
     expectSame('products', [for (final p in products) product(p)], [for (final p in mockProducts) product(p)]);
 
     final packs = await firstOf(live.watchPacks());
     final mockPacks = await firstOf(mock.watchPacks());
-    List<Object?> pack(dynamic p) => [p.name, p.composition, p.price, p.separatePrice, p.soldThisMonth, p.masculineName, p.category];
+    List<Object?> pack(dynamic p) => [p.name, p.composition, p.price, p.separatePrice, p.soldThisMonth, p.masculineName];
     expectSame('packs', [for (final p in packs) pack(p)], [for (final p in mockPacks) pack(p)]);
 
     final offers = await firstOf(live.watchOffers());
@@ -140,8 +144,8 @@ void main() {
     final mockAds = await firstOf(mock.watchAds());
     expectSame(
       'ads',
-      [for (final a in ads) [a.name, a.network, a.format, a.date, productNames[a.productId], a.metal]],
-      [for (final a in mockAds) [a.name, a.network, a.format, a.date, mockProductNames[a.productId], a.metal]],
+      [for (final a in ads) [a.name, a.network, a.format, a.date, productNames[a.productId], a.variantLabel]],
+      [for (final a in mockAds) [a.name, a.network, a.format, a.date, mockProductNames[a.productId], a.variantLabel]],
     );
   });
 
@@ -199,8 +203,8 @@ void main() {
     final mockActivity = await firstOf(MockActivityRepository(store).watchActivity());
     expectSame(
       'activity',
-      [for (final a in activity) [a.kind, a.at, target(a.target, liveConversationOwner), liveCustomerNames[a.customerId], a.orderId, a.amount, a.word, productNames[a.productId], a.metal, a.remembered]],
-      [for (final a in mockActivity) [a.kind, a.at, target(a.target, mockConversationOwner), mockCustomerNames[a.customerId], a.orderId, a.amount, a.word, mockProductNames[a.productId], a.metal, a.remembered]],
+      [for (final a in activity) [a.kind, a.at, target(a.target, liveConversationOwner), liveCustomerNames[a.customerId], a.orderId, a.amount, a.word, productNames[a.productId], a.variantLabel, a.remembered]],
+      [for (final a in mockActivity) [a.kind, a.at, target(a.target, mockConversationOwner), mockCustomerNames[a.customerId], a.orderId, a.amount, a.word, mockProductNames[a.productId], a.variantLabel, a.remembered]],
     );
   });
 
@@ -216,7 +220,7 @@ void main() {
 
     List<Object?> order(Order o, Map<String, String> customers, Map<String, String> couriers, Map<String, String> ads, Map<String, String> products) => [
       o.id, customers[o.customerId], o.status, o.createdAt, ads[o.adId], couriers[o.courierId], o.note, o.address, o.fee, o.total, double.parse(o.aiCost.toStringAsFixed(2)),
-      [for (final i in o.items) [products[i.productId], i.metal, i.size, i.quantity]],
+      [for (final i in o.items) [products[i.productId], i.variantLabel, i.quantity]],
       [for (final e in o.events) [e.actor, e.kind, e.at, couriers[e.courierId], e.amount, e.status, e.note]],
     ];
     final orders = await firstOf(SupabaseOrderRepository(scope, noApi).watchOrders());
@@ -239,7 +243,7 @@ void main() {
     Object? message(Message m, Map<String, String> ads, Map<String, String> products) => switch (m) {
       TextMessage() => ['text', m.id, m.sender, m.at, m.text, m.translation, m.why, m.status, m.relayed, m.original, m.template],
       VoiceMessage() => ['voice', m.id, m.at, m.duration, m.transcript, m.translation],
-      ImageMessage() => ['image', m.id, m.at, products[m.productId], m.metal, m.caption, m.why, m.status],
+      ImageMessage() => ['image', m.id, m.at, products[m.productId], m.variantLabel, m.caption, m.why, m.status],
       RecapMessage() => ['recap', m.id, m.at, [for (final l in m.lines) [l.label, l.amount]], m.total, m.address, m.question, m.why, m.status],
       SystemMessage() => ['system', m.id, m.at, m.event, ads[m.adId], m.reason, m.orderId, m.orderStatus, m.word, m.requestKind],
     };
@@ -330,28 +334,29 @@ void main() {
     parity('catalog: jewel, variant, stock, offers and packs', () async {
       final catalog = SupabaseCatalogRepository(scope, now);
       final before = await all(catalog.watchProducts());
+      final ringCategory = (await all(catalog.watchCategories())).firstWhere((c) => c.name == 'Bagues').id;
       String? productId;
       try {
-        final created = await catalog.createProduct(name: 'Bague Test', points: ['Un', 'Deux']);
+        final created = await catalog.createProduct(name: 'Bague Test', categoryId: ringCategory, price: 99, points: ['Un', 'Deux'], optionNames: ['Finition'], optionValues: [['Doré']]);
         productId = created.id;
-        expect([created.name, created.category, created.price, created.points, created.variants.length], ['Bague Test', ProductCategory.ring, 99, ['Un', 'Deux'], 1]);
+        expect([created.name, created.categoryName, created.price, created.points, created.optionNames, created.variants.map((v) => v.label)], ['Bague Test', 'Bagues', 99, ['Un', 'Deux'], ['Finition'], ['Doré']]);
         // A new jewel goes to the top of the catalog.
         expect((await all(catalog.watchProducts())).first.id, created.id);
 
-        await catalog.addVariant(created.id, Metal.silver);
+        await catalog.addVariant(created.id, ['Argenté']);
         var product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect([for (final v in product.variants) [v.metal, v.size, v.stock]], [[Metal.gold, null, 0], [Metal.silver, '54', 0]]);
+        expect([for (final v in product.variants) [v.label, v.stock]], [['Argenté', 0], ['Doré', 0]]);
 
-        final silver = product.variants.last.id;
+        final silver = product.variants.first.id;
         await catalog.adjustStock(created.id, silver, 5);
         await catalog.adjustStock(created.id, silver, -2);
         await catalog.adjustStock(created.id, silver, -99);
         product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect(product.variants.last.stock, 0, reason: 'stock never goes below 0');
+        expect(product.variants.first.stock, 0, reason: 'stock never goes below 0');
         await catalog.adjustStock(created.id, silver, 4);
         await catalog.saveProduct(product.copyWith(name: 'Bague Test 2', price: 149, description: 'Jolie', altNames: ['test']));
         product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect([product.name, product.price, product.description, product.altNames, product.variants.last.stock], ['Bague Test 2', 149, 'Jolie', ['test'], 4]);
+        expect([product.name, product.price, product.description, product.altNames, product.variants.first.stock], ['Bague Test 2', 149, 'Jolie', ['test'], 4]);
 
         for (final kind in OfferKind.values) {
           await catalog.createOffer(kind: kind, name: 'Offre test ${kind.name}', from: DateTime.utc(2026, 11), to: DateTime.utc(2026, 11, 30));
@@ -514,9 +519,9 @@ void main() {
 
     parity('a manual order and an answer carry what the server needs', () async {
       final orders = SupabaseOrderRepository(scope, api);
-      final order = await orders.createManualOrder(const ManualOrder(customerName: 'Salima', phone: '+212 661 99 88 77', city: 'Agadir', productId: 'p', metal: Metal.gold));
+      final order = await orders.createManualOrder(const ManualOrder(customerName: 'Salima', phone: '+212 661 99 88 77', city: 'Agadir', variantId: 'v'));
       expect(path(0), '/orders');
-      expect(body(0), {'shopId': scope.shopId, 'customerName': 'Salima', 'phone': '+212 661 99 88 77', 'city': 'Agadir', 'productId': 'p', 'metal': 'gold'});
+      expect(body(0), {'shopId': scope.shopId, 'customerName': 'Salima', 'phone': '+212 661 99 88 77', 'city': 'Agadir', 'variantId': 'v'});
       expect(order.id, 1048);
 
       final escalations = SupabaseEscalationRepository(scope, api);

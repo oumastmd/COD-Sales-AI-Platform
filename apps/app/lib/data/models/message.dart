@@ -1,7 +1,6 @@
 import 'ad.dart';
 import 'escalation.dart';
 import 'order.dart';
-import 'product.dart';
 
 enum MessageSender { customer, ai, seller, system }
 
@@ -71,7 +70,7 @@ class ImageMessage extends Message {
     required super.id,
     required super.at,
     required this.productId,
-    required this.metal,
+    this.variantLabel = '',
     required this.caption,
     this.why = const [],
     this.status = DeliveryStatus.read,
@@ -79,7 +78,8 @@ class ImageMessage extends Message {
   }) : super(sender: MessageSender.ai);
 
   final String productId;
-  final Metal metal;
+  /// Label of the variant whose photo was sent (`Doré · 54`).
+  final String variantLabel;
   final String caption;
   final List<String> why;
   final DeliveryStatus status;

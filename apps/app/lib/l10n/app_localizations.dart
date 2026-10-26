@@ -812,42 +812,6 @@ abstract class AppLocalizations {
   /// **'Doublon suspect'**
   String get orderStatusDuplicate;
 
-  /// No description provided for @metalGold.
-  ///
-  /// In fr, this message translates to:
-  /// **'Doré'**
-  String get metalGold;
-
-  /// No description provided for @metalSilver.
-  ///
-  /// In fr, this message translates to:
-  /// **'Argenté'**
-  String get metalSilver;
-
-  /// No description provided for @metalRose.
-  ///
-  /// In fr, this message translates to:
-  /// **'Or rose'**
-  String get metalRose;
-
-  /// No description provided for @metalGoldFeminine.
-  ///
-  /// In fr, this message translates to:
-  /// **'dorée'**
-  String get metalGoldFeminine;
-
-  /// No description provided for @metalSilverFeminine.
-  ///
-  /// In fr, this message translates to:
-  /// **'argentée'**
-  String get metalSilverFeminine;
-
-  /// No description provided for @metalRoseFeminine.
-  ///
-  /// In fr, this message translates to:
-  /// **'or rose'**
-  String get metalRoseFeminine;
-
   /// No description provided for @languageDarijaLatin.
   ///
   /// In fr, this message translates to:
@@ -1079,8 +1043,8 @@ abstract class AppLocalizations {
   /// No description provided for @activityPhotoSent.
   ///
   /// In fr, this message translates to:
-  /// **'Photo {product} {metal} envoyée à {customer}'**
-  String activityPhotoSent(String product, String metal, String customer);
+  /// **'Photo {product} envoyée à {customer}'**
+  String activityPhotoSent(String product, String customer);
 
   /// No description provided for @activitySellerAnswered.
   ///
@@ -1142,6 +1106,12 @@ abstract class AppLocalizations {
   /// **'Accueil'**
   String get navHome;
 
+  /// No description provided for @navProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits'**
+  String get navProducts;
+
   /// No description provided for @navConversations.
   ///
   /// In fr, this message translates to:
@@ -1166,17 +1136,17 @@ abstract class AppLocalizations {
   /// **'Commande'**
   String get navOrder;
 
-  /// No description provided for @navCatalog.
-  ///
-  /// In fr, this message translates to:
-  /// **'Catalogue'**
-  String get navCatalog;
-
   /// No description provided for @navProduct.
   ///
   /// In fr, this message translates to:
-  /// **'Fiche bijou'**
+  /// **'Fiche produit'**
   String get navProduct;
+
+  /// No description provided for @navCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get navCategories;
 
   /// No description provided for @navMore.
   ///
@@ -3014,23 +2984,23 @@ abstract class AppLocalizations {
   /// **'Ville'**
   String get newOrderCity;
 
-  /// No description provided for @newOrderJewel.
+  /// No description provided for @newOrderProduct.
   ///
   /// In fr, this message translates to:
-  /// **'Bijou'**
-  String get newOrderJewel;
+  /// **'Produit'**
+  String get newOrderProduct;
 
-  /// No description provided for @newOrderColor.
+  /// No description provided for @newOrderVariant.
   ///
   /// In fr, this message translates to:
-  /// **'Couleur'**
-  String get newOrderColor;
+  /// **'Variante'**
+  String get newOrderVariant;
 
   /// No description provided for @newOrderSummary.
   ///
   /// In fr, this message translates to:
-  /// **'{product} · {metal} + livraison {city}'**
-  String newOrderSummary(String product, String metal, String city);
+  /// **'{product} + livraison {city}'**
+  String newOrderSummary(String product, String city);
 
   /// No description provided for @newOrderHint.
   ///
@@ -3092,41 +3062,11 @@ abstract class AppLocalizations {
   /// **'Photos manquantes'**
   String get catalogFilterPhoto;
 
-  /// No description provided for @catalogFilterRings.
+  /// No description provided for @catalogPacksCount.
   ///
   /// In fr, this message translates to:
-  /// **'Bagues'**
-  String get catalogFilterRings;
-
-  /// No description provided for @catalogFilterNecklaces.
-  ///
-  /// In fr, this message translates to:
-  /// **'Colliers'**
-  String get catalogFilterNecklaces;
-
-  /// No description provided for @catalogFilterBracelets.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bracelets'**
-  String get catalogFilterBracelets;
-
-  /// No description provided for @catalogFilterEarrings.
-  ///
-  /// In fr, this message translates to:
-  /// **'Boucles'**
-  String get catalogFilterEarrings;
-
-  /// No description provided for @catalogFilterSets.
-  ///
-  /// In fr, this message translates to:
-  /// **'Parures'**
-  String get catalogFilterSets;
-
-  /// No description provided for @catalogSetsCount.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count, plural, =0{0 parure} =1{1 parure} other{{count} parures}}'**
-  String catalogSetsCount(int count);
+  /// **'{count, plural, =0{0 pack} =1{1 pack} other{{count} packs}}'**
+  String catalogPacksCount(int count);
 
   /// No description provided for @catalogActiveOffers.
   ///
@@ -3149,13 +3089,13 @@ abstract class AppLocalizations {
   /// No description provided for @catalogEmptyTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Aucun bijou ici.'**
+  /// **'Aucun produit ici.'**
   String get catalogEmptyTitle;
 
   /// No description provided for @catalogEmptyHint.
   ///
   /// In fr, this message translates to:
-  /// **'Ajoutez votre premier bijou avec une photo réelle par variante.'**
+  /// **'Ajoutez votre premier produit avec une photo réelle par variante.'**
   String get catalogEmptyHint;
 
   /// No description provided for @catalogLoadError.
@@ -3206,42 +3146,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{0 pièce} =1{1 pièce} other{{count} pièces}}'**
   String pieceCount(int count);
 
-  /// No description provided for @categoryRing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bague'**
-  String get categoryRing;
-
-  /// No description provided for @categoryNecklace.
-  ///
-  /// In fr, this message translates to:
-  /// **'Collier'**
-  String get categoryNecklace;
-
-  /// No description provided for @categoryBracelet.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bracelet'**
-  String get categoryBracelet;
-
-  /// No description provided for @categoryBangle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Jonc'**
-  String get categoryBangle;
-
-  /// No description provided for @categoryEarrings.
-  ///
-  /// In fr, this message translates to:
-  /// **'Boucles'**
-  String get categoryEarrings;
-
-  /// No description provided for @categorySet.
-  ///
-  /// In fr, this message translates to:
-  /// **'Parure'**
-  String get categorySet;
-
   /// No description provided for @productSave.
   ///
   /// In fr, this message translates to:
@@ -3254,23 +3158,11 @@ abstract class AppLocalizations {
   /// **'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.'**
   String get productPhotoNote;
 
-  /// No description provided for @productMetalPhoto.
-  ///
-  /// In fr, this message translates to:
-  /// **'{metal} · photo réelle'**
-  String productMetalPhoto(String metal);
-
   /// No description provided for @productName.
   ///
   /// In fr, this message translates to:
   /// **'Nom'**
   String get productName;
-
-  /// No description provided for @productType.
-  ///
-  /// In fr, this message translates to:
-  /// **'Type de bijou'**
-  String get productType;
 
   /// No description provided for @productPrice.
   ///
@@ -3293,7 +3185,7 @@ abstract class AppLocalizations {
   /// No description provided for @productAltHint.
   ///
   /// In fr, this message translates to:
-  /// **'Comme les clientes l’écrivent. L’IA reconnaît le bijou avec ces mots.'**
+  /// **'Comme les clientes l’écrivent. L’IA reconnaît le produit avec ces mots.'**
   String get productAltHint;
 
   /// No description provided for @productAltPlaceholder.
@@ -3371,7 +3263,7 @@ abstract class AppLocalizations {
   /// No description provided for @productAddVariant.
   ///
   /// In fr, this message translates to:
-  /// **'Ajouter une variante :'**
+  /// **'Ajouter une variante :'**
   String get productAddVariant;
 
   /// No description provided for @productMissingWarning.
@@ -3380,28 +3272,16 @@ abstract class AppLocalizations {
   /// **'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.'**
   String get productMissingWarning;
 
-  /// No description provided for @productNewName.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouveau bijou'**
-  String get productNewName;
-
-  /// No description provided for @productNewPoint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Acier inoxydable plaqué'**
-  String get productNewPoint;
-
   /// No description provided for @toastProductSaved.
   ///
   /// In fr, this message translates to:
-  /// **'Bijou enregistré. L’IA utilise déjà ces informations.'**
+  /// **'Produit enregistré. L’IA utilise déjà ces informations.'**
   String get toastProductSaved;
 
   /// No description provided for @toastProductCreated.
   ///
   /// In fr, this message translates to:
-  /// **'Bijou créé. Ajoutez la photo réelle de chaque variante.'**
+  /// **'Produit créé. Ajoutez la photo réelle de chaque variante.'**
   String get toastProductCreated;
 
   /// No description provided for @toastPhotoAdded.
@@ -3413,8 +3293,8 @@ abstract class AppLocalizations {
   /// No description provided for @toastVariantAdded.
   ///
   /// In fr, this message translates to:
-  /// **'Variante {metal} ajoutée. Photo réelle obligatoire avant la mise en ligne.'**
-  String toastVariantAdded(String metal);
+  /// **'Variante {label} ajoutée. Photo réelle obligatoire avant la mise en ligne.'**
+  String toastVariantAdded(String label);
 
   /// No description provided for @packsCreateOffer.
   ///
@@ -5575,6 +5455,432 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Horaires calmes : COD Agent vous préviendra à {time}'**
   String lockQuiet(String time);
+
+  /// No description provided for @catalogNoCategoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencez par créer une catégorie'**
+  String get catalogNoCategoryTitle;
+
+  /// No description provided for @catalogNoCategoryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.'**
+  String get catalogNoCategoryHint;
+
+  /// No description provided for @catalogNoCategoryAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une catégorie'**
+  String get catalogNoCategoryAction;
+
+  /// No description provided for @catalogSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher un produit'**
+  String get catalogSearch;
+
+  /// No description provided for @catalogNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit ne correspond.'**
+  String get catalogNoResult;
+
+  /// No description provided for @productCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get productCategory;
+
+  /// No description provided for @productOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options'**
+  String get productOptions;
+
+  /// No description provided for @productOptionsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas d’option : une seule variante.'**
+  String get productOptionsNone;
+
+  /// No description provided for @productSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un produit'**
+  String get productSheetTitle;
+
+  /// No description provided for @productSheetStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {step} sur {total}'**
+  String productSheetStep(int step, int total);
+
+  /// No description provided for @productSheetNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get productSheetNext;
+
+  /// No description provided for @productSheetBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get productSheetBack;
+
+  /// No description provided for @productSheetCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer le produit'**
+  String get productSheetCreate;
+
+  /// No description provided for @productSheetInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez au moins un nom, une catégorie et un prix.'**
+  String get productSheetInvalid;
+
+  /// No description provided for @productSheetOptionsInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom et au moins une valeur à chaque option.'**
+  String get productSheetOptionsInvalid;
+
+  /// No description provided for @productCategoryNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle catégorie…'**
+  String get productCategoryNew;
+
+  /// No description provided for @productCategoryNewName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la nouvelle catégorie'**
+  String get productCategoryNewName;
+
+  /// No description provided for @productOptionsQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce produit a-t-il des déclinaisons ?'**
+  String get productOptionsQuestion;
+
+  /// No description provided for @productOptionsChoiceNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, un seul modèle'**
+  String get productOptionsChoiceNone;
+
+  /// No description provided for @productOptionsChoiceOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, 1 option'**
+  String get productOptionsChoiceOne;
+
+  /// No description provided for @productOptionsChoiceTwo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, 2 options'**
+  String get productOptionsChoiceTwo;
+
+  /// No description provided for @productOptionName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Option {n}'**
+  String productOptionName(int n);
+
+  /// No description provided for @productOptionNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Couleur, Taille, Contenance'**
+  String get productOptionNameHint;
+
+  /// No description provided for @optionSuggestColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get optionSuggestColor;
+
+  /// No description provided for @optionSuggestSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get optionSuggestSize;
+
+  /// No description provided for @optionSuggestVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenance'**
+  String get optionSuggestVolume;
+
+  /// No description provided for @optionSuggestCapacity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Capacité'**
+  String get optionSuggestCapacity;
+
+  /// No description provided for @optionSuggestFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Finition'**
+  String get optionSuggestFinish;
+
+  /// No description provided for @optionSuggestModel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle'**
+  String get optionSuggestModel;
+
+  /// No description provided for @productOptionValues.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valeurs de « {name} »'**
+  String productOptionValues(String name);
+
+  /// No description provided for @productOptionValuePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Noir'**
+  String get productOptionValuePlaceholder;
+
+  /// No description provided for @productOptionValueAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get productOptionValueAdd;
+
+  /// No description provided for @productOptionValueRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer {value}'**
+  String productOptionValueRemove(String value);
+
+  /// No description provided for @productSheetCombos.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune variante} =1{1 variante sera créée} other{{count} variantes seront créées}}'**
+  String productSheetCombos(int count);
+
+  /// No description provided for @productSheetStockTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock de départ de chaque variante'**
+  String get productSheetStockTitle;
+
+  /// No description provided for @productSheetStockLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock de {variant}'**
+  String productSheetStockLabel(String variant);
+
+  /// No description provided for @productSheetPhotoLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'La photo réelle de chaque variante se pose sur la fiche du produit.'**
+  String get productSheetPhotoLater;
+
+  /// No description provided for @productSheetSingleVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante unique'**
+  String get productSheetSingleVariant;
+
+  /// No description provided for @productAddVariantValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'{option} de la nouvelle variante'**
+  String productAddVariantValue(String option);
+
+  /// No description provided for @productAddVariantButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter la variante'**
+  String get productAddVariantButton;
+
+  /// No description provided for @productAddVariantInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remplissez chaque option de la variante.'**
+  String get productAddVariantInvalid;
+
+  /// No description provided for @categoriesAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get categoriesAdd;
+
+  /// No description provided for @categoriesIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA présente d’abord vos catégories, puis les produits de celle qui intéresse la cliente.'**
+  String get categoriesIntro;
+
+  /// No description provided for @categoriesEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune catégorie.'**
+  String get categoriesEmptyTitle;
+
+  /// No description provided for @categoriesEmptyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez-en une pour ranger vos produits.'**
+  String get categoriesEmptyHint;
+
+  /// No description provided for @categoriesLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les catégories.'**
+  String get categoriesLoadError;
+
+  /// No description provided for @categoryProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun produit} =1{1 produit} other{{count} produits}}'**
+  String categoryProducts(int count);
+
+  /// No description provided for @categoryInactiveTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inactive'**
+  String get categoryInactiveTag;
+
+  /// No description provided for @categoryActiveLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} : active'**
+  String categoryActiveLabel(String name);
+
+  /// No description provided for @categoryDragLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacer {name}'**
+  String categoryDragLabel(String name);
+
+  /// No description provided for @categoryMoveUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Monter {name}'**
+  String categoryMoveUp(String name);
+
+  /// No description provided for @categoryMoveDown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Descendre {name}'**
+  String categoryMoveDown(String name);
+
+  /// No description provided for @categoryOpenProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les produits de {name}'**
+  String categoryOpenProducts(String name);
+
+  /// No description provided for @categorySheetNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle catégorie'**
+  String get categorySheetNew;
+
+  /// No description provided for @categorySheetEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la catégorie'**
+  String get categorySheetEdit;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get categoryName;
+
+  /// No description provided for @categoryNamePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Parfums femme'**
+  String get categoryNamePlaceholder;
+
+  /// No description provided for @categoryDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description (facultative)'**
+  String get categoryDescription;
+
+  /// No description provided for @categoryCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer la catégorie'**
+  String get categoryCreate;
+
+  /// No description provided for @categorySave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get categorySave;
+
+  /// No description provided for @categoryDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la catégorie'**
+  String get categoryDelete;
+
+  /// No description provided for @categoryInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un nom à la catégorie.'**
+  String get categoryInvalid;
+
+  /// No description provided for @categoryNotEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déplacez ou désactivez d’abord ses produits.'**
+  String get categoryNotEmpty;
+
+  /// No description provided for @toastCategoryCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie « {name} » créée.'**
+  String toastCategoryCreated(String name);
+
+  /// No description provided for @toastCategorySaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie enregistrée.'**
+  String get toastCategorySaved;
+
+  /// No description provided for @toastCategoryDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie « {name} » supprimée.'**
+  String toastCategoryDeleted(String name);
+
+  /// No description provided for @toastCategoryOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » est désactivée : l’IA ne vend plus ses produits.'**
+  String toastCategoryOff(String name);
+
+  /// No description provided for @toastCategoryOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'« {name} » est active : l’IA présente à nouveau ses produits.'**
+  String toastCategoryOn(String name);
+
+  /// No description provided for @categoriesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{0 catégorie} =1{1 catégorie} other{{count} catégories}}'**
+  String categoriesCount(int count);
+
+  /// No description provided for @productPhotoTag.
+  ///
+  /// In fr, this message translates to:
+  /// **'{variant} · photo réelle'**
+  String productPhotoTag(String variant);
+
+  /// No description provided for @productOptionsEditHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les options se choisissent à la création du produit.'**
+  String get productOptionsEditHint;
 }
 
 class _AppLocalizationsDelegate

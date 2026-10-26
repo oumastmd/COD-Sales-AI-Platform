@@ -19,57 +19,58 @@ import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_icon_avatar.dart';
 import '../../ui/components/cod_list_state.dart';
 import '../../ui/components/cod_states.dart';
-import 'catalog_actions.dart';
-import 'catalog_state.dart';
+import '../../ui/components/cod_text_field.dart';
+import 'add_product_sheet.dart';
+import '../categories/category_sheet.dart';
+import 'product_actions.dart';
+import 'products_state.dart';
 import 'product_tile.dart';
 
-extension CatalogFilterLabel on CatalogFilter {
+extension ProductStatusFilterLabel on ProductStatusFilter {
   String label(AppLocalizations l) => switch (this) {
-    CatalogFilter.all => l.catalogFilterAll,
-    CatalogFilter.outOfStock => l.catalogFilterOut,
-    CatalogFilter.missingPhoto => l.catalogFilterPhoto,
-    CatalogFilter.rings => l.catalogFilterRings,
-    CatalogFilter.necklaces => l.catalogFilterNecklaces,
-    CatalogFilter.bracelets => l.catalogFilterBracelets,
-    CatalogFilter.earrings => l.catalogFilterEarrings,
-    CatalogFilter.sets => l.catalogFilterSets,
+    ProductStatusFilter.all => l.catalogFilterAll,
+    ProductStatusFilter.outOfStock => l.catalogFilterOut,
+    ProductStatusFilter.missingPhoto => l.catalogFilterPhoto,
   };
 }
 
-/// « Catalogue »: the jewels as a grid, with the filters, the link to packs and offers, and what needs attention.
-class CatalogScreen extends ConsumerWidget {
-  const CatalogScreen({super.key});
+/// « Produits »: the products as a grid, with the category strip, the search, the attention filters, the links to categories,
+/// packs and offers, and what needs attention.
+class ProductsScreen extends ConsumerWidget {
+  const ProductsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final products = ref.watch(productsProvider).value ?? const <Product>[];
-    final filter = ref.watch(catalogFilterProvider);
+    final categories = [for (final c in ref.watch(categoriesProvider).value ?? const <Category>[]) if (c.active) c];
+    final categoryId = ref.watch(productsCategoryProvider);
+    final status = ref.watch(productsStatusProvider);
+    final search = ref.watch(productsSearchProvider);
     final display = ref.watch(listDisplayProvider);
-    final visible = [
-      for (final product in products)
-        if (filter.matches(product)) product,
-    ];
+    final visible = filterProducts(products, categoryId: categoryId, status: status, search: search);
     final desktop = context.isDesktop;
+    final noCategory = (ref.watch(categoriesProvider).value ?? const <Category>[]).isEmpty && products.isEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CodAppBar(
-          title: l.navCatalog,
+          title: l.navProducts,
           showBack: false,
           actions: [
-            CodButton(label: l.catalogAdd, icon: CodIcons.plus, size: CodButtonSize.small, onPressed: () => addProduct(context, ref)),
+            CodButton(label: l.catalogAdd, icon: CodIcons.plus, size: CodButtonSize.small, onPressed: () => addProduct(context)),
           ],
         ),
         CodChipStrip(
           chips: [
-            for (final f in CatalogFilter.values)
+            CodChip(label: l.catalogFilterAll, count: products.length, selected: categoryId == null, onTap: () => ref.read(productsCategoryProvider.notifier).set(null)),
+            for (final category in categories)
               CodChip(
-                label: f.label(l),
-                count: products.where(f.matches).length,
-                selected: filter == f,
-                onTap: () => ref.read(catalogFilterProvider.notifier).set(f),
+                label: category.name,
+                count: products.where((p) => p.categoryId == category.id).length,
+                selected: categoryId == category.id,
+                onTap: () => ref.read(productsCategoryProvider.notifier).set(category.id),
               ),
           ],
         ),
@@ -78,7 +79,25 @@ class CatalogScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const _PacksTile(),
+                CodTextField(
+                  semanticLabel: l.catalogSearch,
+                  placeholder: l.catalogSearch,
+                  prefixIcon: CodIcons.search,
+                  onChanged: (text) => ref.read(productsSearchProvider.notifier).set(text),
+                ),
+                CodChipStrip(
+                  top: 0,
+                  chips: [
+                    for (final f in ProductStatusFilter.values.skip(1))
+                      CodChip(
+                        label: f.label(l),
+                        count: products.where(f.matches).length,
+                        selected: status == f,
+                        onTap: () => ref.read(productsStatusProvider.notifier).set(status == f ? ProductStatusFilter.all : f),
+                      ),
+                  ],
+                ),
+                const _LinkTiles(),
                 const SizedBox(height: CodSpace.space3),
                 _Alerts(products: products),
                 switch (display) {
@@ -91,8 +110,9 @@ class CatalogScreen extends ConsumerWidget {
                       onPressed: () => ref.read(listDisplayProvider.notifier).set(ListDisplay.normal),
                     ),
                   ),
-                  ListDisplay.empty => _Empty(l: l),
-                  ListDisplay.normal when visible.isEmpty => _Empty(l: l),
+                  ListDisplay.empty => _Empty(l: l, noCategory: noCategory),
+                  ListDisplay.normal when products.isEmpty => _Empty(l: l, noCategory: noCategory),
+                  ListDisplay.normal when visible.isEmpty => CodEmptyState(icon: CodIcons.search, title: l.catalogNoResult),
                   ListDisplay.normal => _Grid(
                     columns: desktop ? 4 : 2,
                     children: [for (final product in visible) ProductTile(key: ValueKey(product.id), product: product, onTap: () => openProduct(context, product.id))],
@@ -108,12 +128,22 @@ class CatalogScreen extends ConsumerWidget {
 }
 
 class _Empty extends StatelessWidget {
-  const _Empty({required this.l});
+  const _Empty({required this.l, required this.noCategory});
 
   final AppLocalizations l;
 
+  /// The shop has no category yet: the first step is to create one.
+  final bool noCategory;
+
   @override
-  Widget build(BuildContext context) => CodEmptyState(icon: CodIcons.ring, title: l.catalogEmptyTitle, message: l.catalogEmptyHint);
+  Widget build(BuildContext context) => noCategory
+      ? CodEmptyState(
+          icon: CodIcons.layers,
+          title: l.catalogNoCategoryTitle,
+          message: l.catalogNoCategoryHint,
+          action: Consumer(builder: (context, ref, _) => CodButton(label: l.catalogNoCategoryAction, icon: CodIcons.plus, onPressed: () => showCategorySheet(context))),
+        )
+      : CodEmptyState(icon: CodIcons.box, title: l.catalogEmptyTitle, message: l.catalogEmptyHint);
 }
 
 /// Rows of [columns] tiles, 12 px apart; the tiles of a row are as tall as the tallest (`display: grid`).
@@ -141,32 +171,52 @@ class _Grid extends StatelessWidget {
   }
 }
 
-/// « Packs et offres » (`tile`): leads to the packs, with how many parures and active offers there are.
-class _PacksTile extends ConsumerWidget {
-  const _PacksTile();
+/// The links under the filters: « Catégories » and « Packs et offres » (`tile`), each with a count.
+class _LinkTiles extends ConsumerWidget {
+  const _LinkTiles();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final c = context.cod;
     final now = ref.watch(clockProvider);
-    final sets = (ref.watch(packsProvider).value ?? const <Pack>[]).where((p) => p.category == ProductCategory.jewelrySet).length;
+    final categories = (ref.watch(categoriesProvider).value ?? const <Category>[]).length;
+    final packs = (ref.watch(packsProvider).value ?? const <Pack>[]).length;
     final offers = (ref.watch(offersProvider).value ?? const <Offer>[]).where((o) => o.active && !o.isPast(now)).length;
-    final sub = '${l.catalogSetsCount(sets)} · ${l.catalogActiveOffers(offers)}';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: CodSpace.space3,
+      children: [
+        _LinkTile(screen: AppScreen.categories, title: l.navCategories, sub: l.categoriesCount(categories)),
+        _LinkTile(screen: AppScreen.packs, title: l.navPacks, sub: '${l.catalogPacksCount(packs)} · ${l.catalogActiveOffers(offers)}'),
+      ],
+    );
+  }
+}
+
+class _LinkTile extends StatelessWidget {
+  const _LinkTile({required this.screen, required this.title, required this.sub});
+
+  final AppScreen screen;
+  final String title;
+  final String sub;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.cod;
     return CodCard(
-      onTap: () => context.openScreen(AppScreen.packs),
+      onTap: () => context.openScreen(screen),
       padding: const EdgeInsets.symmetric(horizontal: CodSpace.space4, vertical: 14),
-      semanticLabel: '${l.navPacks}. $sub',
+      semanticLabel: '$title. $sub',
       child: ExcludeSemantics(
         child: Row(
           spacing: CodSpace.space1,
           children: [
-            CodIconAvatar(icon: CodIcons.tag, fg: c.accentInk, bg: c.accentSoft, size: 40, iconSize: CodSize.iconMd),
+            CodIconAvatar(icon: screen.icon, fg: c.accentInk, bg: c.accentSoft, size: 40, iconSize: CodSize.iconMd),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l.navPacks, style: CodText.label.copyWith(color: c.text)),
+                  Text(title, style: CodText.label.copyWith(color: c.text)),
                   Text(sub, style: CodText.caption.copyWith(color: c.textMuted)),
                 ],
               ),

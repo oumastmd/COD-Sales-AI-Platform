@@ -3,7 +3,6 @@ import '../models/activity.dart';
 import '../models/customer.dart';
 import '../models/message.dart';
 import '../models/order.dart';
-import '../models/product.dart';
 import '../repositories/order_repository.dart';
 import 'mock_store.dart';
 
@@ -113,14 +112,15 @@ class MockOrderRepository implements OrderRepository {
     );
     _db.customers.update((list) => List.unmodifiable([...list, customer]));
     final products = _db.products.value;
-    final product = products.firstWhere((p) => p.id == draft.productId, orElse: () => products.first);
+    final product = products.firstWhere((p) => p.variants.any((v) => v.id == draft.variantId), orElse: () => products.first);
+    final variant = product.variants.where((v) => v.id == draft.variantId).firstOrNull ?? product.variants.first;
     final cities = _db.cities.value.where((c) => c.name == draft.city);
     final fee = cities.isEmpty ? 0 : cities.first.fee;
     final id = _db.orders.value.fold(0, (max, o) => o.id > max ? o.id : max) + 1;
     final order = Order(
       id: id,
       customerId: customer.id,
-      items: [OrderItem(productId: product.id, metal: draft.metal, size: product.category == ProductCategory.ring ? '54' : null)],
+      items: [OrderItem(productId: product.id, variantLabel: variant.label)],
       status: OrderStatus.confirmed,
       createdAt: now,
       fee: fee,

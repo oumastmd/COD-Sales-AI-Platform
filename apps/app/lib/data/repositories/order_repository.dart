@@ -1,16 +1,15 @@
 import '../models/order.dart';
-import '../models/product.dart';
 
 class ManualOrder {
-  const ManualOrder({required this.customerName, required this.phone, required this.city, required this.productId, required this.metal});
+  const ManualOrder({required this.customerName, required this.phone, required this.city, required this.variantId});
 
   final String customerName;
 
   /// Already normalized (`+212 661 23 45 67`).
   final String phone;
   final String city;
-  final String productId;
-  final Metal metal;
+  /// The variant sold (a product without option has a single one).
+  final String variantId;
 }
 
 abstract interface class OrderRepository {

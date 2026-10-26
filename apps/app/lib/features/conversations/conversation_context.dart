@@ -70,7 +70,7 @@ class _AdCard extends StatelessWidget {
       decoration: BoxDecoration(color: c.whatsappSoft, borderRadius: BorderRadius.circular(12)),
       child: Row(
         children: [
-          CodPhoto(category: product.category, metal: ad.metal, background: c.surface),
+          CodPhoto(background: c.surface),
           const SizedBox(width: CodSpace.space3),
           Expanded(
             child: Column(

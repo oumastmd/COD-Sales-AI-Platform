@@ -139,3 +139,6 @@ Stream<T> watchQuery<T>(
   );
   return controller.stream;
 }
+
+/// The label of a variant read through `variant:variants(option1, option2)`: its option values joined (`Doré · 54`).
+String variantLabelOf(Row? variant) => variant == null ? '' : [variant['option1'], variant['option2']].whereType<String>().join(' · ');

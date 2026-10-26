@@ -10,8 +10,9 @@ import '../../ui/components/cod_card.dart';
 import '../../ui/components/cod_chip.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_photo.dart';
+import '../../ui/components/cod_stored_image.dart';
 
-/// A jewel of the catalog grid (`tile`): its drawing, name, price and finishes, stock, and what needs attention.
+/// A product of the grid (`tile`): its photo, name, price and category, stock, and what needs attention.
 class ProductTile extends StatelessWidget {
   const ProductTile({super.key, required this.product, required this.onTap});
 
@@ -44,7 +45,7 @@ class ProductTile extends StatelessWidget {
                 child: Stack(
                   alignment: Alignment.center,
                   children: [
-                    CodJewelArt(category: product.category, color: metalColor(c, product.metals.first), size: 96),
+                    _Picture(product: product),
                     if (product.bestSeller)
                       PositionedDirectional(
                         top: CodSpace.space2,
@@ -65,13 +66,13 @@ class ProductTile extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: CodSpace.space1),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: CodSpace.space2,
                 children: [
                   Flexible(
                     child: Text(context.ltr(dh(product.price)), maxLines: 1, overflow: TextOverflow.ellipsis, style: CodText.price.copyWith(color: c.text)),
                   ),
-                  Row(
-                    spacing: CodSpace.space1,
-                    children: [for (final metal in product.metals) CodMetalDot(metal)],
+                  Flexible(
+                    child: Text(product.categoryName, maxLines: 1, overflow: TextOverflow.ellipsis, style: CodText.caption.copyWith(color: c.textMuted)),
                   ),
                 ],
               ),
@@ -97,6 +98,24 @@ class ProductTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The real photo of the first variant that has one, else the product icon.
+class _Picture extends StatelessWidget {
+  const _Picture({required this.product});
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    const art = CodProductArt(size: 56);
+    final path = product.variants.where((v) => v.photoPath != null).map((v) => v.photoPath!).firstOrNull;
+    if (path == null) return art;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: CodStoredImage(bucket: 'product-media', path: path, width: double.infinity, height: double.infinity, fallback: art),
     );
   }
 }

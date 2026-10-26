@@ -15,7 +15,7 @@
 //     offset. Duration: whole seconds, in a key ending in `_seconds` (`video` becomes `video_seconds`). Enums: their Dart `name`.
 //     Ids as in the app (`c1`, `p1`, 1045). Decimals are the app's doubles as they are (`1.6800000000000002`): round them when loading.
 //   * Lists keep the order of the store: conversations by last activity (latest first), orders and activity newest first.
-//   * Top level: _meta, settings, rules, products (with variants), packs, offers, ads, cities, couriers, customers, orders (with items
+//   * Top level: _meta, settings, rules, categories, products (with variants), packs, offers, ads, cities, couriers, customers, orders (with items
 //     and events), conversations (with messages), escalations (with suggestions), human_requests, learned_answers, costs (the
 //     ledger: extra_today and the 30 days), shop_stats, activity.
 //   * Packs and cities have no id in the app: their name identifies them. Customers' `city` and couriers' `cities` are names that
@@ -23,7 +23,7 @@
 //   * A message has the same keys whatever its `kind` (text, voice, image, recap, system); a key its kind does not have is null:
 //       text   status, text, translation, why, relayed, original, template
 //       voice  translation, duration_seconds, transcript
-//       image  status, why, product_id, metal, caption
+//       image  status, why, product_id, variant_label, caption
 //       recap  status, why, lines [{label, amount}], total, address, question
 //       system event, ad_id, reason, order_id, order_status, word, request_kind
 //   * An activity line points to its screen with `target_type` (conversation, escalation or order) and `target_id`.
@@ -46,7 +46,7 @@ import 'package:cod_sales_app/data/models/order.dart';
 import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/models/settings.dart';
 import 'package:cod_sales_app/data/models/stats.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Relative to apps/app, the working directory of `flutter test`.
@@ -103,6 +103,7 @@ _Json _export(MockStore s) => {
   },
   'settings': _settings(s.settings.value),
   'rules': _rules(s.rules.value),
+  'categories': [for (final c in s.categories.value) _category(c)],
   'products': [for (final p in s.products.value) _product(p)],
   'packs': [for (final p in s.packs.value) _pack(p)],
   'offers': [for (final o in s.offers.value) _offer(o)],
@@ -124,6 +125,7 @@ _Json _export(MockStore s) => {
 _Json _counts(MockStore s) {
   int sum<T>(List<T> items, int Function(T item) count) => items.fold(0, (n, item) => n + count(item));
   return {
+    'categories': s.categories.value.length,
     'products': s.products.value.length,
     'variants': sum(s.products.value, (p) => p.variants.length),
     'packs': s.packs.value.length,
@@ -183,18 +185,20 @@ _Json _rules(ShopRules r) => {'quality': r.quality, 'banned': r.banned, 'return_
 _Json _product(Product p) => {
   'id': p.id,
   'name': p.name,
-  'category': p.category.name,
+  'category': p.categoryId,
+  'option_names': p.optionNames,
   'price': p.price,
   'best_seller': p.bestSeller,
   'description': p.description,
   'alt_names': p.altNames,
   'points': p.points,
   'video_seconds': _seconds(p.video),
-  'metals': [for (final m in p.metals) m.name],
   'variants': [for (final v in p.variants) _variant(v)],
 };
 
-_Json _variant(Variant v) => {'id': v.id, 'metal': v.metal.name, 'size': v.size, 'stock': v.stock, 'has_photo': v.hasPhoto};
+_Json _category(Category c) => {'id': c.id, 'name': c.name, 'description': c.description, 'active': c.active, 'sort_order': c.sortOrder};
+
+_Json _variant(Variant v) => {'id': v.id, 'options': v.options, 'stock': v.stock, 'has_photo': v.hasPhoto};
 
 _Json _pack(Pack p) => {
   'name': p.name,
@@ -203,7 +207,6 @@ _Json _pack(Pack p) => {
   'separate_price': p.separatePrice,
   'sold_this_month': p.soldThisMonth,
   'masculine_name': p.masculineName,
-  'category': p.category.name,
   'is_new': p.isNew,
 };
 
@@ -223,7 +226,7 @@ _Json _ad(Ad a) => {
   'format': a.format.name,
   'date': _time(a.date),
   'product_id': a.productId,
-  'metal': a.metal.name,
+  'variant_label': a.variantLabel,
 };
 
 _Json _city(City c) => {
@@ -262,7 +265,7 @@ _Json _order(Order o) => {
   'events': [for (final e in o.events) _orderEvent(e)],
 };
 
-_Json _orderItem(OrderItem i) => {'product_id': i.productId, 'metal': i.metal.name, 'size': i.size, 'quantity': i.quantity};
+_Json _orderItem(OrderItem i) => {'product_id': i.productId, 'variant_label': i.variantLabel, 'quantity': i.quantity};
 
 _Json _orderEvent(OrderEvent e) => {
   'actor': e.actor.name,
@@ -302,7 +305,7 @@ _Json _message(Message m) => switch (m) {
     template: m.template,
   ),
   VoiceMessage() => _messageRow(m, 'voice', translation: m.translation, durationSeconds: _seconds(m.duration), transcript: m.transcript),
-  ImageMessage() => _messageRow(m, 'image', status: m.status, why: m.why, productId: m.productId, metal: m.metal, caption: m.caption),
+  ImageMessage() => _messageRow(m, 'image', status: m.status, why: m.why, productId: m.productId, variantLabel: m.variantLabel, caption: m.caption),
   RecapMessage() => _messageRow(
     m,
     'recap',
@@ -340,7 +343,7 @@ _Json _messageRow(
   int? durationSeconds,
   String? transcript,
   String? productId,
-  Metal? metal,
+  String? variantLabel,
   String? caption,
   List<RecapLine>? lines,
   String? total,
@@ -368,7 +371,7 @@ _Json _messageRow(
   'duration_seconds': durationSeconds,
   'transcript': transcript,
   'product_id': productId,
-  'metal': metal?.name,
+  'variant_label': variantLabel,
   'caption': caption,
   'lines': lines == null ? null : [for (final l in lines) _recapLine(l)],
   'total': total,
@@ -475,7 +478,7 @@ _Json _activity(Activity a) {
     'amount': a.amount,
     'word': a.word,
     'product_id': a.productId,
-    'metal': a.metal?.name,
+    'variant_label': a.variantLabel,
     'remembered': a.remembered,
   };
 }
@@ -512,6 +515,7 @@ void _expectCounts(Map<String, dynamic> data) {
       items.fold(0, (n, item) => n + ((item as Map<String, dynamic>)[key] as List<dynamic>).length);
   final meta = data['_meta'] as Map<String, dynamic>;
   expect(meta['counts'], {
+    'categories': list('categories').length,
     'products': list('products').length,
     'variants': inside(list('products'), 'variants'),
     'packs': list('packs').length,
