@@ -124,7 +124,7 @@ describe('learned answers (fake embeddings, local database)', () => {
       expect(JSON.stringify(fake.calls.at(-1))).toContain("R : Évitez l'eau, le parfum et la crème");
       expect((await db().selectFrom('knowledge_entries').select('uses').where('id', '=', id).executeTakeFirstOrThrow()).uses).toBe(1);
       const reply = await db().selectFrom('messages').select('why').where('conversation_id', '=', conversation.id).where('sender', '=', 'ai').executeTakeFirstOrThrow();
-      expect(reply.why).toContain(`Réponse apprise utilisée : « ${COLOR} »`);
+      expect(reply.why).toContain(`learned_used|${COLOR}`);
       await db().deleteFrom('ai_runs').where('shop_id', '=', shopId()).execute();
       await db().deleteFrom('domain_events').where('shop_id', '=', shopId()).execute();
       await db().deleteFrom('conversations').where('id', '=', conversation.id).execute();

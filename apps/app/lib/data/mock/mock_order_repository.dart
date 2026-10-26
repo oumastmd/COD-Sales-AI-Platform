@@ -46,7 +46,7 @@ class MockOrderRepository implements OrderRepository {
           text: 'Commande #$orderId confirmée. Total : ${dh(order.total)}. Le livreur vous appellera avant de passer. Merci !',
           status: DeliveryStatus.delivered,
           template: true,
-          why: const ['Modèle WhatsApp « confirmation » approuvé par Meta', 'Envoyé juste après votre validation'],
+          why: const ['template_approved', 'sent_after_validation'],
         ),
         bump: false,
       );

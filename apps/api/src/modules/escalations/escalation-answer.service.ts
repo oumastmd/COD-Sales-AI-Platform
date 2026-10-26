@@ -7,6 +7,7 @@ import { QueueService } from '../../queue/queue.service.js';
 import { EMBED_KNOWLEDGE_QUEUE } from '../knowledge/embed-knowledge.handler.js';
 import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { AnswerAdapterService } from './answer-adapter.service.js';
+import { why } from '../sales-agent/explain.js';
 import { RELAY_ANSWER_QUEUE } from './relay-answer.handler.js';
 
 export interface CityToAdd {
@@ -105,7 +106,7 @@ export class EscalationAnswerService {
             relayed: true,
             original_body: command.text,
             payload: JSON.stringify(later ? { relay_pending: true, question: escalation.question.slice(0, 1000) } : {}),
-            why: ['Réponse de la vendeuse, reformulée dans la langue de la cliente'],
+            why: [why('seller_relayed')],
           })
           .returning('id')
           .executeTakeFirstOrThrow();

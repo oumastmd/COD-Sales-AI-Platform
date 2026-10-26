@@ -8,9 +8,18 @@ library;
 /// subsets (Flutter web would then download a fallback font), so U+00A0 is used instead.
 const nbsp = '\u00A0';
 
-/// Dates are written into French sentences, which stay French in the Arabic interface (as in the prototype), so they
-/// are formatted in French whatever the interface language.
-const textLocale = 'fr';
+/// The interface language (`fr` or `ar`). The formats below are plain functions with no `BuildContext`, so the app keeps the
+/// language here (`CodApp` sets it); digits stay 0-9 in both languages, in the order of the prototype.
+String formatLanguage = 'fr';
+
+/// The locale of the dates and month names written into sentences.
+String get textLocale => formatLanguage;
+
+/// `DH` or `درهم`.
+String get unitDhText => formatLanguage == 'ar' ? 'درهم' : 'DH';
+
+/// `h` or `س` (hours of a delivery delay).
+String get unitHourText => formatLanguage == 'ar' ? 'س' : 'h';
 const _minus = '\u2212';
 final _thousands = RegExp(r'\B(?=(\d{3})+(?!\d))');
 
@@ -27,13 +36,13 @@ String fmtNum(num n) {
 }
 
 /// Amount in dirhams: `129 DH`, `1 500 DH`.
-String dh(num n) => '${fmtNum(n)}${nbsp}DH';
+String dh(num n) => '${fmtNum(n)}$nbsp$unitDhText';
 
 /// Delivery delay: `24 h`, `72 h`.
-String deliveryLabel(int hours) => '$hours${nbsp}h';
+String deliveryLabel(int hours) => '$hours$nbsp$unitHourText';
 
 /// Amount in dirhams with two decimals and no grouping: `1,35 DH`.
-String dh2(num n) => '${n.toStringAsFixed(2).replaceAll('.', ',')}${nbsp}DH';
+String dh2(num n) => '${n.toStringAsFixed(2).replaceAll('.', ',')}$nbsp$unitDhText';
 
 /// `0:14`, the length of a voice note or of a video.
 String mmss(Duration d) => '${d.inMinutes}:${pad2(d.inSeconds % 60)}';

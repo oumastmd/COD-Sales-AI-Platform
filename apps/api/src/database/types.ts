@@ -327,6 +327,10 @@ export interface Escalations {
   id: Generated<string>;
   proposed_scope: Generated<AnswerScope>;
   question: string;
+  /**
+   * The question for the seller in Arabic (question_fr translated); null until the translation job has run.
+   */
+  question_ar: string | null;
   question_fr: string;
   question_translation_fr: string | null;
   reason: EscalationReason;
@@ -334,6 +338,10 @@ export interface Escalations {
   status: Generated<EscalationStatus>;
   suggestions: Generated<Json>;
   summary: Generated<string>;
+  /**
+   * The summary of the situation in Arabic (summary translated); null until the translation job has run.
+   */
+  summary_ar: string | null;
 }
 
 export interface HumanRequests {
@@ -348,6 +356,10 @@ export interface HumanRequests {
   shop_id: string;
   status: Generated<HumanRequestStatus>;
   summary: Generated<string>;
+  /**
+   * The summary of the request in Arabic (summary translated); null until the translation job has run.
+   */
+  summary_ar: string | null;
 }
 
 export interface KnowledgeEmbeddings {

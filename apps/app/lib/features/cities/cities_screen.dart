@@ -215,7 +215,7 @@ class _CityRowState extends ConsumerState<_CityRow> {
                   key: ValueKey('${city.name}-fee'),
                   semanticLabel: l.citiesFeeLabel(city.name),
                   initialValue: '${city.fee}',
-                  suffix: 'DH',
+                  suffix: l.unitDh,
                   height: 44,
                   keyboardType: TextInputType.number,
                   onChanged: (text) {

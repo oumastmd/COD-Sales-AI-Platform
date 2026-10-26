@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../core/why.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../components/cod_icon.dart';
 import '../components/cod_pressable.dart';
-
-final _blocked = RegExp('bloqu|introuvable|Aucun', caseSensitive: false);
 
 /// « Pourquoi cette réponse ? » (`WhyTrail`): what the AI relied on and what the pre-send check found.
 class WhyTrail extends StatelessWidget {
@@ -74,12 +73,12 @@ class WhyTrail extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
-                        child: CodIcon(_blocked.hasMatch(reason) ? CodIcons.alert : CodIcons.check, size: 12, color: c.ai),
+                        child: CodIcon(whyIsAlert(reason) ? CodIcons.alert : CodIcons.check, size: 12, color: c.ai),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          reason,
+                          whyText(l, reason),
                           style: CodText.caption.copyWith(color: c.textMuted, fontWeight: FontWeight.w400),
                         ),
                       ),

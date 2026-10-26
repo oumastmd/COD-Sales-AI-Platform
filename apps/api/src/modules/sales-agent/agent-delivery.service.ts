@@ -8,7 +8,7 @@ import { SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
 import { conversationLanguageOf } from '../../text/language.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
-import { whyLines } from './explain.js';
+import { why as whyCode, whyLines } from './explain.js';
 import type { TurnDraft } from './sales-agent.service.js';
 import { SummarizeConversationHandler } from './summarize-conversation.handler.js';
 
@@ -89,7 +89,7 @@ export class AgentDeliveryService {
       for (const file of files) await insert({ id: file.id, kind: file.kind === 'photo' ? 'image' : 'video', product_id: file.productId, variant_id: file.variantId, media_path: this.storage.configured ? file.path : file.from, why: [] });
       const textId = draft.text ? await insert({ kind: 'text', body: draft.text, why }) : null;
       if (!blocked && draft.state.recap) {
-        await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: ['Récapitulatif écrit par le serveur', 'Montants vérifiés : catalogue et tableau des villes'] });
+        await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: [whyCode('recap_server'), whyCode('amounts_verified')] });
       }
 
       const language = conversationLanguageOf(draft.context.languageTexts);

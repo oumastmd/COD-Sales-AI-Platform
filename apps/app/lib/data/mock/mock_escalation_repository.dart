@@ -45,9 +45,9 @@ class MockEscalationRepository implements EscalationRepository {
           original: text,
           status: DeliveryStatus.delivered,
           why: [
-            'Votre réponse : « $text »',
-            'Adaptée par l’IA à la langue de la cliente',
-            general ? 'Retenue pour toutes les clientes' : 'Cas particulier : non retenue',
+            'seller_reply_shown|$text',
+            'adapted_to_language',
+            general ? 'remembered_for_all' : 'particular_not_remembered',
           ],
         ),
         bump: false,

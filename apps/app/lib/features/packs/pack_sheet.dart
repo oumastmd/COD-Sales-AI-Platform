@@ -87,7 +87,7 @@ class _PackFormState extends ConsumerState<_PackForm> {
           style: CodText.caption.copyWith(color: c.textMuted),
         ),
         const SizedBox(height: CodSpace.space3),
-        CodTextField(label: l.packPrice, controller: _price, suffix: 'DH', keyboardType: TextInputType.number),
+        CodTextField(label: l.packPrice, controller: _price, suffix: l.unitDh, keyboardType: TextInputType.number),
         const SizedBox(height: CodSpace.space3),
         CodButton(label: l.packCreate, size: CodButtonSize.large, onPressed: () => _create(products)),
       ],

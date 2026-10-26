@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:cod_sales_app/core/why.dart';
 import 'package:cod_sales_app/core/clock.dart';
 import 'package:cod_sales_app/core/deterministic.dart';
 import 'package:cod_sales_app/core/formats.dart';
@@ -15,10 +16,17 @@ import 'package:cod_sales_app/data/models/activity.dart';
 import 'package:cod_sales_app/data/models/message.dart';
 import 'package:cod_sales_app/data/models/order.dart';
 import 'package:cod_sales_app/l10n/app_localizations.dart';
+import 'package:cod_sales_app/l10n/app_localizations_fr.dart';
 import 'package:cod_sales_app/ui/labels/enum_labels.dart';
 import 'package:cod_sales_app/ui/labels/event_labels.dart';
 import 'package:cod_sales_app/ui/labels/time_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// The lines under an AI message are codes the app writes in the seller's language; in French they read as the prototype's.
+List<String> shown(List<String> codes) => [for (final code in codes) norm(whyText(AppLocalizationsFr(), code))];
+
+/// The prototype's lines, with its old name of the product information sheet.
+List<Object?> protoWhy(Object? lines) => [for (final line in (lines as List?) ?? const []) norm((line as String).replaceAll('Qualité et garantie', 'Informations produits et garanties'))];
 
 String norm(String? s) => (s ?? '').replaceAll(RegExp('[\u00A0\u202F]'), ' ');
 
@@ -225,8 +233,8 @@ void main() {
           case TextMessage():
             expect(m['type'], 'text', reason: where);
             expect(
-              [x.text, x.translation, x.why, deliveryKey(x.status)],
-              [m['text'], m['tr'], m['why'] ?? [], '${m['status']}'],
+              [x.text, x.translation, shown(x.why), deliveryKey(x.status)],
+              [m['text'], m['tr'], protoWhy(m['why']), '${m['status']}'],
               reason: where,
             );
           case VoiceMessage():
@@ -237,8 +245,8 @@ void main() {
             );
           case ImageMessage():
             expect(
-              [m['type'], x.productId, x.variantLabel.split(' · ').first, x.caption, x.why, x.status.name],
-              ['image', m['pid'], finishLabels[m['metal']], m['cap'], m['why'] ?? [], m['status']],
+              [m['type'], x.productId, x.variantLabel.split(' · ').first, x.caption, shown(x.why), x.status.name],
+              ['image', m['pid'], finishLabels[m['metal']], m['cap'], protoWhy(m['why']), m['status']],
               reason: where,
             );
           case RecapMessage():
@@ -252,10 +260,10 @@ void main() {
                 x.total,
                 x.address,
                 x.question,
-                x.why,
+                shown(x.why),
                 x.status.name,
               ],
-              ['recap', r['lines'], r['total'], r['addr'], r['ask'], m['why'] ?? [], m['status']],
+              ['recap', r['lines'], r['total'], r['addr'], r['ask'], protoWhy(m['why']), m['status']],
               reason: where,
             );
           case SystemMessage():

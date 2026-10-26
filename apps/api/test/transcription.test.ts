@@ -7,7 +7,7 @@ import { AiService } from '../src/modules/ai/ai.service.js';
 import { BudgetService } from '../src/modules/ai/budget.service.js';
 import { SalesAgentService } from '../src/modules/sales-agent/sales-agent.service.js';
 import { SalesContextService } from '../src/modules/sales-agent/context/sales-context.service.js';
-import { TranscribeFailedHandler, TranscribeHandler, TranslateMessageHandler } from '../src/modules/transcription/transcribe.handler.js';
+import { TranscribeFailedHandler, TranscribeHandler, TranslateMessageHandler, TranslateQuestionHandler } from '../src/modules/transcription/transcribe.handler.js';
 import { TranslationService } from '../src/modules/transcription/translation.service.js';
 import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
 import { QueueService } from '../src/queue/queue.service.js';
@@ -22,6 +22,7 @@ describe('voice notes and translations (fake models, local database)', () => {
   let backend: Awaited<ReturnType<typeof startBackend>>;
   let transcribe: TranscribeHandler;
   let translate: TranslateMessageHandler;
+  let translateQuestion: TranslateQuestionHandler;
   let failed: TranscribeFailedHandler;
   let agent: SalesAgentService;
   let conversationId: string;
@@ -38,6 +39,7 @@ describe('voice notes and translations (fake models, local database)', () => {
     const storage = { configured: false, download: async () => Buffer.alloc(8000, 1) } as unknown as MediaStorageService;
     transcribe = new TranscribeHandler(backend.database, ai, translation, storage, backend.get(QueueService));
     translate = new TranslateMessageHandler(backend.database, translation, backend.get(QueueService));
+    translateQuestion = new TranslateQuestionHandler(backend.database, translation, backend.get(QueueService));
     failed = new TranscribeFailedHandler(backend.database, backend.get(QueueService));
     agent = backend.get(SalesAgentService);
     const product = await addProduct(db(), shopId(), { name: 'Bague Soleil', price_dh: '99' });
@@ -184,6 +186,30 @@ describe('voice notes and translations (fake models, local database)', () => {
       expect((await load(arabic)).translation_fr).toBe('Bonjour, je voudrais une bague');
       expect((await load(french)).translation_fr).toBeNull();
       expect((await runs()).map((r) => r.purpose)).toEqual(['translation', 'translation']);
+    });
+  });
+
+  describe('translation of a question of the AI', () => {
+    const question = async () =>
+      (await db().insertInto('escalations').values({ shop_id: shopId(), conversation_id: conversationId, reason: 'unknown', question: 'wach kayn l’garantie ?', question_fr: 'Y a-t-il une garantie ?', summary: 'test' } as never).returning('id').executeTakeFirstOrThrow()).id;
+    const arabicOf = async (id: string) => (await db().selectFrom('escalations').select('question_ar').where('id', '=', id).executeTakeFirstOrThrow()).question_ar;
+
+    it('writes the question in Arabic once, so the app in Arabic can show it', async () => {
+      const id = await question();
+      expect(await arabicOf(id)).toBeNull();
+      fake.replies.push({ text: 'هل هناك ضمان؟', usage: { input: 50, output: 10 } });
+      await translateQuestion.handle({ escalationId: id });
+      expect(await arabicOf(id)).toBe('هل هناك ضمان؟');
+      expect(JSON.stringify(fake.calls[0])).toContain('Y a-t-il une garantie ?');
+      // Delivered twice, translated once.
+      await translateQuestion.handle({ escalationId: id });
+      expect(fake.calls).toHaveLength(1);
+      expect((await runs()).map((r) => r.purpose)).toEqual(['translation']);
+    });
+
+    it('does nothing for a question that is gone', async () => {
+      await translateQuestion.handle({ escalationId: '00000000-0000-4000-8000-000000000000' });
+      expect(fake.calls).toHaveLength(0);
     });
   });
 

@@ -177,7 +177,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
           CodTextField(label: l.productCategoryNewName, controller: _newCategoryName),
           const SizedBox(height: CodSpace.space3),
         ],
-        CodTextField(label: l.productPrice, controller: _price, suffix: 'DH', keyboardType: TextInputType.number),
+        CodTextField(label: l.productPrice, controller: _price, suffix: l.unitDh, keyboardType: TextInputType.number),
         const SizedBox(height: CodSpace.space3),
         CodTextField(label: l.productDescription, controller: _description, multiline: true),
       ],

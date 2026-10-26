@@ -4673,7 +4673,7 @@ abstract class AppLocalizations {
   /// No description provided for @sandboxLogQualityRead.
   ///
   /// In fr, this message translates to:
-  /// **'Fiche « Qualité et garantie » lue'**
+  /// **'Fiche « Informations produits et garanties » lue'**
   String get sandboxLogQualityRead;
 
   /// No description provided for @sandboxLogDraft.
@@ -5876,12 +5876,6 @@ abstract class AppLocalizations {
   /// **'{variant} · photo réelle'**
   String productPhotoTag(String variant);
 
-  /// No description provided for @productOptionsEditHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les options se choisissent à la création du produit.'**
-  String get productOptionsEditHint;
-
   /// No description provided for @navAiConfig.
   ///
   /// In fr, this message translates to:
@@ -6025,6 +6019,396 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L’IA applique la nouvelle configuration dès le prochain message.'**
   String get aiConfigSaved;
+
+  /// No description provided for @whyStockChecked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock vérifié : {item} ({state})'**
+  String whyStockChecked(String item, String state);
+
+  /// No description provided for @whyStockIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{stock} en stock'**
+  String whyStockIn(int stock);
+
+  /// No description provided for @whyStockOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'rupture'**
+  String get whyStockOut;
+
+  /// No description provided for @whyDeliveryFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livraison {city} : {fee} · {delay} (tableau des villes)'**
+  String whyDeliveryFee(String city, String fee, String delay);
+
+  /// No description provided for @whyDeliveryUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville absente du tableau ou non desservie : question posée à la vendeuse'**
+  String get whyDeliveryUnknown;
+
+  /// No description provided for @whyTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total calculé par le serveur : {amount}'**
+  String whyTotal(String amount);
+
+  /// No description provided for @whyOffer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre appliquée : {offer}'**
+  String whyOffer(String offer);
+
+  /// No description provided for @whyVideoSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidéo réelle du produit envoyée'**
+  String get whyVideoSent;
+
+  /// No description provided for @whyPhotoSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo réelle de la variante envoyée'**
+  String get whyPhotoSent;
+
+  /// No description provided for @whyOrderUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{number} mise à jour ({state})'**
+  String whyOrderUpdated(int number, String state);
+
+  /// No description provided for @whyOrderComplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'complète'**
+  String get whyOrderComplete;
+
+  /// No description provided for @whyOrderMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'il manque : {fields}'**
+  String whyOrderMissing(String fields);
+
+  /// No description provided for @whyFieldItems.
+  ///
+  /// In fr, this message translates to:
+  /// **'articles'**
+  String get whyFieldItems;
+
+  /// No description provided for @whyFieldName.
+  ///
+  /// In fr, this message translates to:
+  /// **'nom'**
+  String get whyFieldName;
+
+  /// No description provided for @whyFieldPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'téléphone'**
+  String get whyFieldPhone;
+
+  /// No description provided for @whyFieldCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'ville'**
+  String get whyFieldCity;
+
+  /// No description provided for @whyFieldAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'adresse'**
+  String get whyFieldAddress;
+
+  /// No description provided for @whyPhoneRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de téléphone refusé : non valide'**
+  String get whyPhoneRefused;
+
+  /// No description provided for @whyRecapServer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Récapitulatif écrit par le serveur'**
+  String get whyRecapServer;
+
+  /// No description provided for @whyOrderSubmitted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commande #{number} envoyée à la vendeuse (À valider)'**
+  String whyOrderSubmitted(int number);
+
+  /// No description provided for @whyQuestionAsked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question posée à la vendeuse'**
+  String get whyQuestionAsked;
+
+  /// No description provided for @whyHandedToSeller.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passé à la vendeuse'**
+  String get whyHandedToSeller;
+
+  /// No description provided for @whyLearnedUsed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse apprise utilisée : « {question} »'**
+  String whyLearnedUsed(String question);
+
+  /// No description provided for @whyAdOrigin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pub d’origine : {name}'**
+  String whyAdOrigin(String name);
+
+  /// No description provided for @whyReplyCorrected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse corrigée après le contrôle avant envoi'**
+  String get whyReplyCorrected;
+
+  /// No description provided for @whyAmountsVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montants vérifiés : catalogue et tableau des villes'**
+  String get whyAmountsVerified;
+
+  /// No description provided for @whyReplyBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse bloquée par le contrôle : {details}'**
+  String whyReplyBlocked(String details);
+
+  /// No description provided for @whySellerRelayed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse de la vendeuse, reformulée dans la langue de la cliente'**
+  String get whySellerRelayed;
+
+  /// No description provided for @whyNoFeeInvented.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun tarif inventé'**
+  String get whyNoFeeInvented;
+
+  /// No description provided for @whyNoPromise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune promesse faite'**
+  String get whyNoPromise;
+
+  /// No description provided for @whyNoKnownAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse connue pour « {topic} »'**
+  String whyNoKnownAnswer(String topic);
+
+  /// No description provided for @whyCatalogAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue · {amount}'**
+  String whyCatalogAmount(String amount);
+
+  /// No description provided for @whyCatalogAmountOptions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue · {amount} · {options}'**
+  String whyCatalogAmountOptions(String amount, String options);
+
+  /// No description provided for @whyCatalogStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue · {item} : {stock} en stock'**
+  String whyCatalogStock(String item, int stock);
+
+  /// No description provided for @whyCatalogCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue · {item} : {count}'**
+  String whyCatalogCount(String item, int count);
+
+  /// No description provided for @whyCatalogItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue · {item}'**
+  String whyCatalogItem(String item);
+
+  /// No description provided for @whyCheckPassed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle réussi'**
+  String get whyCheckPassed;
+
+  /// No description provided for @whyCheckPassedBanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contrôle réussi · aucune phrase interdite'**
+  String get whyCheckPassedBanned;
+
+  /// No description provided for @whyRoutedToHuman.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée à « À traiter par un humain »'**
+  String get whyRoutedToHuman;
+
+  /// No description provided for @whyAmountsOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montants vérifiés'**
+  String get whyAmountsOk;
+
+  /// No description provided for @whyOfferActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre active · {offer}'**
+  String whyOfferActive(String offer);
+
+  /// No description provided for @whyOfferNamed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offre · {offer}'**
+  String whyOfferNamed(String offer);
+
+  /// No description provided for @whyNoNegotiation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de négociation'**
+  String get whyNoNegotiation;
+
+  /// No description provided for @whyAdRecognized.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pub reconnue · {product}'**
+  String whyAdRecognized(String product);
+
+  /// No description provided for @whyQuestionSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Question envoyée à la vendeuse'**
+  String get whyQuestionSent;
+
+  /// No description provided for @whyComplaintDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réclamation détectée'**
+  String get whyComplaintDetected;
+
+  /// No description provided for @whyExchangeDetected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Échange détecté'**
+  String get whyExchangeDetected;
+
+  /// No description provided for @whyDraftBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réponse préparée bloquée par le contrôle'**
+  String get whyDraftBlocked;
+
+  /// No description provided for @whySourceSheet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Source : fiche « Informations produits et garanties »'**
+  String get whySourceSheet;
+
+  /// No description provided for @whyCityMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'{city} absente du tableau des villes'**
+  String whyCityMissing(String city);
+
+  /// No description provided for @whyPhoneValid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone valide et normalisé'**
+  String get whyPhoneValid;
+
+  /// No description provided for @whyVariantPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variante {variant} · photo réelle disponible'**
+  String whyVariantPhoto(String variant);
+
+  /// No description provided for @whyCityKnown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville reconnue · {city} · {fee}'**
+  String whyCityKnown(String city, String fee);
+
+  /// No description provided for @whyCityRow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Villes · {city} {fee} · {delay}'**
+  String whyCityRow(String city, String fee, String delay);
+
+  /// No description provided for @whyCityRowFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Villes · {city} {fee}'**
+  String whyCityRowFee(String city, String fee);
+
+  /// No description provided for @whyVoiceConfident.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal transcrit · confiance élevée'**
+  String get whyVoiceConfident;
+
+  /// No description provided for @whyVoiceLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vocal transcrit · {language}'**
+  String whyVoiceLanguage(String language);
+
+  /// No description provided for @whyNoLearnedAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réponse dans ce que l’IA a appris'**
+  String get whyNoLearnedAnswer;
+
+  /// No description provided for @whyAmountsChecked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montants vérifiés par le contrôle'**
+  String get whyAmountsChecked;
+
+  /// No description provided for @whySellerReplyShown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre réponse : « {text} »'**
+  String whySellerReplyShown(String text);
+
+  /// No description provided for @whyAdaptedToLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adaptée par l’IA à la langue de la cliente'**
+  String get whyAdaptedToLanguage;
+
+  /// No description provided for @whyRememberedForAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retenue pour toutes les clientes'**
+  String get whyRememberedForAll;
+
+  /// No description provided for @whyParticularNotRemembered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cas particulier : non retenue'**
+  String get whyParticularNotRemembered;
+
+  /// No description provided for @whyTemplateApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modèle WhatsApp « confirmation » approuvé par Meta'**
+  String get whyTemplateApproved;
+
+  /// No description provided for @whySentAfterValidation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé juste après votre validation'**
+  String get whySentAfterValidation;
 }
 
 class _AppLocalizationsDelegate

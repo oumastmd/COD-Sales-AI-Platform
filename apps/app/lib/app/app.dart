@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/formats.dart';
 import '../data/providers.dart';
 import '../l10n/app_localizations.dart';
 import '../features/demo/demo_host.dart';
@@ -15,13 +16,16 @@ class CodApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    // The number and date formats are plain functions: they follow the interface language through this.
+    formatLanguage = locale.languageCode;
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: CodTheme.light(),
       darkTheme: CodTheme.dark(),
       // The prototype opens in light and in French; the sidebar and « Plus » switch both.
       themeMode: ref.watch(themeModeProvider),
-      locale: ref.watch(localeProvider),
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),

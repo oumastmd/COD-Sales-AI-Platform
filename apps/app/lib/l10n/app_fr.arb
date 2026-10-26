@@ -1847,7 +1847,7 @@
   "sandboxNoteRouted": "Conversation placée dans « À traiter par un humain »",
   "sandboxNoteCity": "Ville inconnue · question envoyée à la vendeuse",
   "sandboxNoteUnknown": "Question inconnue · envoyée à la vendeuse",
-  "sandboxLogQualityRead": "Fiche « Qualité et garantie » lue",
+  "sandboxLogQualityRead": "Fiche « Informations produits et garanties » lue",
   "sandboxLogDraft": "« Ah, hada or massif, ma kaytbeddelch lloun. »",
   "sandboxLogBlockedPhrase": "Bloqué : phrase interdite « or massif ». Rien n’est envoyé.",
   "sandboxLogQuestionCreated": "Question créée pour la vendeuse",
@@ -2411,7 +2411,6 @@
       }
     }
   },
-  "productOptionsEditHint": "Les options se choisissent à la création du produit.",
   "navAiConfig": "Configuration de l’IA",
   "aiConfigIntro": "Dites à l’IA qui vous êtes et comment vendre. Les règles fixes de la plateforme restent au-dessus de tout ce que vous écrivez.",
   "aiConfigSectionShop": "La boutique",
@@ -2442,5 +2441,292 @@
   "aiConfigSectionTry": "Essayer",
   "aiConfigTry": "Tester dans le bac à sable",
   "aiConfigTrySub": "Essayez la nouvelle configuration avant qu’elle serve à de vraies clientes.",
-  "aiConfigSaved": "L’IA applique la nouvelle configuration dès le prochain message."
+  "aiConfigSaved": "L’IA applique la nouvelle configuration dès le prochain message.",
+  "whyStockChecked": "Stock vérifié : {item} ({state})",
+  "@whyStockChecked": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "whyStockIn": "{stock} en stock",
+  "@whyStockIn": {
+    "placeholders": {
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "whyStockOut": "rupture",
+  "whyDeliveryFee": "Livraison {city} : {fee} · {delay} (tableau des villes)",
+  "@whyDeliveryFee": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "whyDeliveryUnknown": "Ville absente du tableau ou non desservie : question posée à la vendeuse",
+  "whyTotal": "Total calculé par le serveur : {amount}",
+  "@whyTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOffer": "Offre appliquée : {offer}",
+  "@whyOffer": {
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      }
+    }
+  },
+  "whyVideoSent": "Vidéo réelle du produit envoyée",
+  "whyPhotoSent": "Photo réelle de la variante envoyée",
+  "whyOrderUpdated": "Commande #{number} mise à jour ({state})",
+  "@whyOrderUpdated": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOrderComplete": "complète",
+  "whyOrderMissing": "il manque : {fields}",
+  "@whyOrderMissing": {
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "whyFieldItems": "articles",
+  "whyFieldName": "nom",
+  "whyFieldPhone": "téléphone",
+  "whyFieldCity": "ville",
+  "whyFieldAddress": "adresse",
+  "whyPhoneRefused": "Numéro de téléphone refusé : non valide",
+  "whyRecapServer": "Récapitulatif écrit par le serveur",
+  "whyOrderSubmitted": "Commande #{number} envoyée à la vendeuse (À valider)",
+  "@whyOrderSubmitted": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "whyQuestionAsked": "Question posée à la vendeuse",
+  "whyHandedToSeller": "Passé à la vendeuse",
+  "whyLearnedUsed": "Réponse apprise utilisée : « {question} »",
+  "@whyLearnedUsed": {
+    "placeholders": {
+      "question": {
+        "type": "String"
+      }
+    }
+  },
+  "whyAdOrigin": "Pub d’origine : {name}",
+  "@whyAdOrigin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whyReplyCorrected": "Réponse corrigée après le contrôle avant envoi",
+  "whyAmountsVerified": "Montants vérifiés : catalogue et tableau des villes",
+  "whyReplyBlocked": "Réponse bloquée par le contrôle : {details}",
+  "@whyReplyBlocked": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "whySellerRelayed": "Réponse de la vendeuse, reformulée dans la langue de la cliente",
+  "whyNoFeeInvented": "Aucun tarif inventé",
+  "whyNoPromise": "Aucune promesse faite",
+  "whyNoKnownAnswer": "Aucune réponse connue pour « {topic} »",
+  "@whyNoKnownAnswer": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCatalogAmount": "Catalogue · {amount}",
+  "@whyCatalogAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCatalogAmountOptions": "Catalogue · {amount} · {options}",
+  "@whyCatalogAmountOptions": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "options": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCatalogStock": "Catalogue · {item} : {stock} en stock",
+  "@whyCatalogStock": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "whyCatalogCount": "Catalogue · {item} : {count}",
+  "@whyCatalogCount": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whyCatalogItem": "Catalogue · {item}",
+  "@whyCatalogItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCheckPassed": "Contrôle réussi",
+  "whyCheckPassedBanned": "Contrôle réussi · aucune phrase interdite",
+  "whyRoutedToHuman": "Envoyée à « À traiter par un humain »",
+  "whyAmountsOk": "Montants vérifiés",
+  "whyOfferActive": "Offre active · {offer}",
+  "@whyOfferActive": {
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      }
+    }
+  },
+  "whyOfferNamed": "Offre · {offer}",
+  "@whyOfferNamed": {
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      }
+    }
+  },
+  "whyNoNegotiation": "Pas de négociation",
+  "whyAdRecognized": "Pub reconnue · {product}",
+  "@whyAdRecognized": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "whyQuestionSent": "Question envoyée à la vendeuse",
+  "whyComplaintDetected": "Réclamation détectée",
+  "whyExchangeDetected": "Échange détecté",
+  "whyDraftBlocked": "Réponse préparée bloquée par le contrôle",
+  "whySourceSheet": "Source : fiche « Informations produits et garanties »",
+  "whyCityMissing": "{city} absente du tableau des villes",
+  "@whyCityMissing": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "whyPhoneValid": "Téléphone valide et normalisé",
+  "whyVariantPhoto": "Variante {variant} · photo réelle disponible",
+  "@whyVariantPhoto": {
+    "placeholders": {
+      "variant": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCityKnown": "Ville reconnue · {city} · {fee}",
+  "@whyCityKnown": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCityRow": "Villes · {city} {fee} · {delay}",
+  "@whyCityRow": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "delay": {
+        "type": "String"
+      }
+    }
+  },
+  "whyCityRowFee": "Villes · {city} {fee}",
+  "@whyCityRowFee": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      }
+    }
+  },
+  "whyVoiceConfident": "Vocal transcrit · confiance élevée",
+  "whyVoiceLanguage": "Vocal transcrit · {language}",
+  "@whyVoiceLanguage": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "whyNoLearnedAnswer": "Aucune réponse dans ce que l’IA a appris",
+  "whyAmountsChecked": "Montants vérifiés par le contrôle",
+  "whySellerReplyShown": "Votre réponse : « {text} »",
+  "@whySellerReplyShown": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whyAdaptedToLanguage": "Adaptée par l’IA à la langue de la cliente",
+  "whyRememberedForAll": "Retenue pour toutes les clientes",
+  "whyParticularNotRemembered": "Cas particulier : non retenue",
+  "whyTemplateApproved": "Modèle WhatsApp « confirmation » approuvé par Meta",
+  "whySentAfterValidation": "Envoyé juste après votre validation"
 }

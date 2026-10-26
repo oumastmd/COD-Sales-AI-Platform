@@ -62,10 +62,10 @@ class _CodPulseState extends State<CodPulse> with SingleTickerProviderStateMixin
               animation: _ring,
               builder: (context, _) {
                 final t = Curves.easeOut.transform(_ring.value);
-                return Positioned(
-                  left: -4,
+                return PositionedDirectional(
+                  start: -4,
                   top: -4,
-                  right: -4,
+                  end: -4,
                   bottom: -4,
                   child: Opacity(
                     opacity: _ring.isAnimating ? 0.7 * (1 - t) : 0,

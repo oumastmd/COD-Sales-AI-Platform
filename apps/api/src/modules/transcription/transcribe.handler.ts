@@ -8,7 +8,7 @@ import { QueueService } from '../../queue/queue.service.js';
 import { BudgetExceededError } from '../ai/ai-pricing.js';
 import { AiService } from '../ai/ai.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
-import { TRANSCRIBE_FAILED_QUEUE, TRANSCRIBE_QUEUE, TRANSLATE_MESSAGE_QUEUE } from './queues.js';
+import { TRANSCRIBE_FAILED_QUEUE, TRANSCRIBE_QUEUE, TRANSLATE_MESSAGE_QUEUE, TRANSLATE_QUESTION_QUEUE, TRANSLATE_HUMAN_QUEUE } from './queues.js';
 import { assessTranscript, sameTranscript } from './transcript-quality.js';
 import { needsFrenchTranslation, TranslationService } from './translation.service.js';
 
@@ -167,5 +167,103 @@ export class TranslateTrigger implements EventSubscriber, OnModuleInit {
   async handle(event: DeliveredEvent): Promise<void> {
     const messageId = event.payload.messageId;
     if (event.payload.kind === 'text' && typeof messageId === 'string') await this.jobs.enqueue(TRANSLATE_MESSAGE_QUEUE, { messageId });
+  }
+}
+
+interface QuestionJob {
+  escalationId: string;
+}
+
+interface HumanRequestJob {
+  requestId: string;
+}
+
+/** The Arabic text of a question of the AI and of its summary, for a seller whose app is in Arabic. */
+@Injectable()
+export class TranslateQuestionHandler implements JobHandler<QuestionJob>, OnModuleInit {
+  readonly queue = TRANSLATE_QUESTION_QUEUE;
+
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly translation: TranslationService,
+    private readonly jobs: QueueService,
+  ) {}
+
+  onModuleInit(): void {
+    this.jobs.register(this);
+  }
+
+  async handle({ escalationId }: QuestionJob): Promise<void> {
+    const escalation = await this.database.db
+      .selectFrom('escalations')
+      .select(['shop_id', 'conversation_id', 'from_sandbox', 'question_fr', 'question_ar', 'summary', 'summary_ar'])
+      .where('id', '=', escalationId)
+      .executeTakeFirst();
+    if (!escalation) return;
+    const context = { shopId: escalation.shop_id, conversationId: escalation.conversation_id, sandbox: escalation.from_sandbox };
+    try {
+      const question = escalation.question_ar === null && escalation.question_fr?.trim() ? await this.translation.toArabic(context, escalation.question_fr) : null;
+      if (question) await this.database.db.updateTable('escalations').set({ question_ar: question }).where('id', '=', escalationId).where('question_ar', 'is', null).execute();
+      const summary = escalation.summary_ar === null && escalation.summary.trim() ? await this.translation.toArabic(context, escalation.summary) : null;
+      if (summary) await this.database.db.updateTable('escalations').set({ summary_ar: summary }).where('id', '=', escalationId).where('summary_ar', 'is', null).execute();
+    } catch (error) {
+      if (error instanceof BudgetExceededError) return; // the app shows the French text
+      throw error;
+    }
+  }
+}
+
+/** The Arabic text of the summary of a request for a human. */
+@Injectable()
+export class TranslateHumanRequestHandler implements JobHandler<HumanRequestJob>, OnModuleInit {
+  readonly queue = TRANSLATE_HUMAN_QUEUE;
+
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly translation: TranslationService,
+    private readonly jobs: QueueService,
+  ) {}
+
+  onModuleInit(): void {
+    this.jobs.register(this);
+  }
+
+  async handle({ requestId }: HumanRequestJob): Promise<void> {
+    const request = await this.database.db
+      .selectFrom('human_requests')
+      .innerJoin('conversations', (join) => join.onRef('conversations.id', '=', 'human_requests.conversation_id').onRef('conversations.shop_id', '=', 'human_requests.shop_id'))
+      .select(['human_requests.shop_id', 'human_requests.conversation_id', 'human_requests.summary', 'human_requests.summary_ar', 'conversations.is_sandbox'])
+      .where('human_requests.id', '=', requestId)
+      .executeTakeFirst();
+    if (!request || request.summary_ar !== null || !request.summary.trim()) return;
+    let translated: string | null;
+    try {
+      translated = await this.translation.toArabic({ shopId: request.shop_id, conversationId: request.conversation_id, sandbox: request.is_sandbox }, request.summary);
+    } catch (error) {
+      if (error instanceof BudgetExceededError) return;
+      throw error;
+    }
+    if (translated) await this.database.db.updateTable('human_requests').set({ summary_ar: translated }).where('id', '=', requestId).where('summary_ar', 'is', null).execute();
+  }
+}
+
+/** A question of the AI or a request for a human was created: queue its Arabic translation. */
+@Injectable()
+export class TranslateQuestionTrigger implements EventSubscriber, OnModuleInit {
+  readonly name = 'question-translation';
+  readonly types = ['EscalationCreated', 'HumanRequestCreated'] as const;
+
+  constructor(
+    private readonly jobs: QueueService,
+    private readonly events: EventsService,
+  ) {}
+
+  onModuleInit(): void {
+    this.events.subscribe(this);
+  }
+
+  async handle(event: DeliveredEvent): Promise<void> {
+    if (event.type === 'EscalationCreated') await this.jobs.enqueue(TRANSLATE_QUESTION_QUEUE, { escalationId: event.subjectId }, { singletonKey: event.subjectId });
+    else await this.jobs.enqueue(TRANSLATE_HUMAN_QUEUE, { requestId: event.subjectId }, { singletonKey: event.subjectId });
   }
 }

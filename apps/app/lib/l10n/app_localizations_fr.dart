@@ -2790,7 +2790,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sandboxNoteUnknown => 'Question inconnue · envoyée à la vendeuse';
 
   @override
-  String get sandboxLogQualityRead => 'Fiche « Qualité et garantie » lue';
+  String get sandboxLogQualityRead =>
+      'Fiche « Informations produits et garanties » lue';
 
   @override
   String get sandboxLogDraft =>
@@ -3538,10 +3539,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get productOptionsEditHint =>
-      'Les options se choisissent à la création du produit.';
-
-  @override
   String get navAiConfig => 'Configuration de l’IA';
 
   @override
@@ -3625,4 +3622,261 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get aiConfigSaved =>
       'L’IA applique la nouvelle configuration dès le prochain message.';
+
+  @override
+  String whyStockChecked(String item, String state) {
+    return 'Stock vérifié : $item ($state)';
+  }
+
+  @override
+  String whyStockIn(int stock) {
+    return '$stock en stock';
+  }
+
+  @override
+  String get whyStockOut => 'rupture';
+
+  @override
+  String whyDeliveryFee(String city, String fee, String delay) {
+    return 'Livraison $city : $fee · $delay (tableau des villes)';
+  }
+
+  @override
+  String get whyDeliveryUnknown =>
+      'Ville absente du tableau ou non desservie : question posée à la vendeuse';
+
+  @override
+  String whyTotal(String amount) {
+    return 'Total calculé par le serveur : $amount';
+  }
+
+  @override
+  String whyOffer(String offer) {
+    return 'Offre appliquée : $offer';
+  }
+
+  @override
+  String get whyVideoSent => 'Vidéo réelle du produit envoyée';
+
+  @override
+  String get whyPhotoSent => 'Photo réelle de la variante envoyée';
+
+  @override
+  String whyOrderUpdated(int number, String state) {
+    return 'Commande #$number mise à jour ($state)';
+  }
+
+  @override
+  String get whyOrderComplete => 'complète';
+
+  @override
+  String whyOrderMissing(String fields) {
+    return 'il manque : $fields';
+  }
+
+  @override
+  String get whyFieldItems => 'articles';
+
+  @override
+  String get whyFieldName => 'nom';
+
+  @override
+  String get whyFieldPhone => 'téléphone';
+
+  @override
+  String get whyFieldCity => 'ville';
+
+  @override
+  String get whyFieldAddress => 'adresse';
+
+  @override
+  String get whyPhoneRefused => 'Numéro de téléphone refusé : non valide';
+
+  @override
+  String get whyRecapServer => 'Récapitulatif écrit par le serveur';
+
+  @override
+  String whyOrderSubmitted(int number) {
+    return 'Commande #$number envoyée à la vendeuse (À valider)';
+  }
+
+  @override
+  String get whyQuestionAsked => 'Question posée à la vendeuse';
+
+  @override
+  String get whyHandedToSeller => 'Passé à la vendeuse';
+
+  @override
+  String whyLearnedUsed(String question) {
+    return 'Réponse apprise utilisée : « $question »';
+  }
+
+  @override
+  String whyAdOrigin(String name) {
+    return 'Pub d’origine : $name';
+  }
+
+  @override
+  String get whyReplyCorrected =>
+      'Réponse corrigée après le contrôle avant envoi';
+
+  @override
+  String get whyAmountsVerified =>
+      'Montants vérifiés : catalogue et tableau des villes';
+
+  @override
+  String whyReplyBlocked(String details) {
+    return 'Réponse bloquée par le contrôle : $details';
+  }
+
+  @override
+  String get whySellerRelayed =>
+      'Réponse de la vendeuse, reformulée dans la langue de la cliente';
+
+  @override
+  String get whyNoFeeInvented => 'Aucun tarif inventé';
+
+  @override
+  String get whyNoPromise => 'Aucune promesse faite';
+
+  @override
+  String whyNoKnownAnswer(String topic) {
+    return 'Aucune réponse connue pour « $topic »';
+  }
+
+  @override
+  String whyCatalogAmount(String amount) {
+    return 'Catalogue · $amount';
+  }
+
+  @override
+  String whyCatalogAmountOptions(String amount, String options) {
+    return 'Catalogue · $amount · $options';
+  }
+
+  @override
+  String whyCatalogStock(String item, int stock) {
+    return 'Catalogue · $item : $stock en stock';
+  }
+
+  @override
+  String whyCatalogCount(String item, int count) {
+    return 'Catalogue · $item : $count';
+  }
+
+  @override
+  String whyCatalogItem(String item) {
+    return 'Catalogue · $item';
+  }
+
+  @override
+  String get whyCheckPassed => 'Contrôle réussi';
+
+  @override
+  String get whyCheckPassedBanned =>
+      'Contrôle réussi · aucune phrase interdite';
+
+  @override
+  String get whyRoutedToHuman => 'Envoyée à « À traiter par un humain »';
+
+  @override
+  String get whyAmountsOk => 'Montants vérifiés';
+
+  @override
+  String whyOfferActive(String offer) {
+    return 'Offre active · $offer';
+  }
+
+  @override
+  String whyOfferNamed(String offer) {
+    return 'Offre · $offer';
+  }
+
+  @override
+  String get whyNoNegotiation => 'Pas de négociation';
+
+  @override
+  String whyAdRecognized(String product) {
+    return 'Pub reconnue · $product';
+  }
+
+  @override
+  String get whyQuestionSent => 'Question envoyée à la vendeuse';
+
+  @override
+  String get whyComplaintDetected => 'Réclamation détectée';
+
+  @override
+  String get whyExchangeDetected => 'Échange détecté';
+
+  @override
+  String get whyDraftBlocked => 'Réponse préparée bloquée par le contrôle';
+
+  @override
+  String get whySourceSheet =>
+      'Source : fiche « Informations produits et garanties »';
+
+  @override
+  String whyCityMissing(String city) {
+    return '$city absente du tableau des villes';
+  }
+
+  @override
+  String get whyPhoneValid => 'Téléphone valide et normalisé';
+
+  @override
+  String whyVariantPhoto(String variant) {
+    return 'Variante $variant · photo réelle disponible';
+  }
+
+  @override
+  String whyCityKnown(String city, String fee) {
+    return 'Ville reconnue · $city · $fee';
+  }
+
+  @override
+  String whyCityRow(String city, String fee, String delay) {
+    return 'Villes · $city $fee · $delay';
+  }
+
+  @override
+  String whyCityRowFee(String city, String fee) {
+    return 'Villes · $city $fee';
+  }
+
+  @override
+  String get whyVoiceConfident => 'Vocal transcrit · confiance élevée';
+
+  @override
+  String whyVoiceLanguage(String language) {
+    return 'Vocal transcrit · $language';
+  }
+
+  @override
+  String get whyNoLearnedAnswer => 'Aucune réponse dans ce que l’IA a appris';
+
+  @override
+  String get whyAmountsChecked => 'Montants vérifiés par le contrôle';
+
+  @override
+  String whySellerReplyShown(String text) {
+    return 'Votre réponse : « $text »';
+  }
+
+  @override
+  String get whyAdaptedToLanguage =>
+      'Adaptée par l’IA à la langue de la cliente';
+
+  @override
+  String get whyRememberedForAll => 'Retenue pour toutes les clientes';
+
+  @override
+  String get whyParticularNotRemembered => 'Cas particulier : non retenue';
+
+  @override
+  String get whyTemplateApproved =>
+      'Modèle WhatsApp « confirmation » approuvé par Meta';
+
+  @override
+  String get whySentAfterValidation => 'Envoyé juste après votre validation';
 }

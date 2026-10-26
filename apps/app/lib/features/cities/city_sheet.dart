@@ -77,7 +77,7 @@ class _CityFormState extends ConsumerState<_CityForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: CodSpace.space3,
           children: [
-            Expanded(child: CodTextField(label: l.cityFee, controller: _fee, suffix: 'DH', keyboardType: TextInputType.number)),
+            Expanded(child: CodTextField(label: l.cityFee, controller: _fee, suffix: l.unitDh, keyboardType: TextInputType.number)),
             Expanded(child: CodTextField(label: l.cityDelay, controller: _delay)),
           ],
         ),

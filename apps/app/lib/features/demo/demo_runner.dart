@@ -156,7 +156,7 @@ class DemoRunner {
       _write(
         () => _server.aiWrites(
           'Wa alaykoum salam, merhba bik. Bague Soleil b 129 DH. Kayna f doré, argenté o or rose. Hahiya f or rose :',
-          why: const ['Pub reconnue · Bague Soleil', 'Catalogue · 129 DH · 3 couleurs', 'Contrôle réussi · aucune phrase interdite'],
+          why: const ['ad_recognized|Bague Soleil', 'catalog_amount_options|129|3 couleurs', 'check_passed_banned'],
         ),
       );
     }),
@@ -165,7 +165,7 @@ class DemoRunner {
         productId: 'p1',
         variantLabel: 'Or rose · 52',
         caption: 'Photo réelle · Bague Soleil · Or rose',
-        why: const ['Variante or rose · photo réelle disponible'],
+        why: const ['variant_photo|or rose'],
       );
       _ref.read(messageUiProvider.notifier).update((ui) => ui.toggleReasons(id));
     }),
@@ -183,7 +183,7 @@ class DemoRunner {
       _write(
         () => _server.aiWrites(
           'Ghadi nt2akkd lik mn hadchi o nrje3 lik daba.',
-          why: const ['Aucune réponse dans ce que l’IA a appris', 'Question envoyée à la vendeuse'],
+          why: const ['no_learned_answer', 'question_sent'],
         ),
       );
       _server.askSeller();
@@ -223,7 +223,7 @@ class DemoRunner {
           total: '148 DH',
           address: 'Rania El Idrissi · Hay Dakhla, rue 12, n° 8 · Agadir · +212 661 23 45 67',
           question: 'Wach nconfirmi lik ?',
-          why: const ['Catalogue · Or rose 54 : 3 en stock', 'Villes · Agadir 19 DH · 24 h', 'Montants vérifiés par le contrôle'],
+          why: const ['catalog_stock|Or rose 54|3', 'city_row|Agadir|19|24', 'amounts_checked'],
         ),
       );
     }),

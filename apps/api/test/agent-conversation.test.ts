@@ -137,10 +137,10 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     const ai = messages.filter((m) => m.sender === 'ai');
     expect(ai.map((m) => m.kind)).toEqual(['image', 'text', 'text', 'text', 'recap', 'text']);
     expect(ai.every((m) => m.wa_message_id !== null && m.status === 'sent')).toBe(true);
-    expect(ai[1]?.why).toEqual(expect.arrayContaining(['Photo réelle de la variante envoyée', 'Montants vérifiés : catalogue et tableau des villes']));
-    expect(ai[2]?.why).toEqual(expect.arrayContaining(['Livraison Agadir : 19 DH · 24 h (tableau des villes)', 'Total calculé par le serveur : 118 DH']));
-    expect(ai[4]?.why).toContain('Récapitulatif écrit par le serveur');
-    expect(ai[5]?.why).toContain(`Commande #${order.number} envoyée à la vendeuse (À valider)`);
+    expect(ai[1]?.why).toEqual(expect.arrayContaining(['photo_sent', 'amounts_verified']));
+    expect(ai[2]?.why).toEqual(expect.arrayContaining(['delivery_fee|Agadir|19|24', 'total_computed|118']));
+    expect(ai[4]?.why).toContain('recap_server');
+    expect(ai[5]?.why).toContain(`order_submitted|${order.number}`);
     const photo = ai[0]!;
     expect(photo.media_path).toMatch(new RegExp(`^${shop.shopId}/[0-9a-f-]{36}/[0-9a-f-]{36}\\.jpg$`));
     const { data } = await storage().from('chat-media').download(photo.media_path!);

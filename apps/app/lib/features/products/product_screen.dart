@@ -105,7 +105,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
       CodTextField(
         label: l.productPrice,
         controller: _price,
-        suffix: 'DH',
+        suffix: l.unitDh,
         keyboardType: TextInputType.number,
         onChanged: (text) => _edit((p) => p.copyWith(price: int.tryParse(text.trim()) ?? 0)),
       ),

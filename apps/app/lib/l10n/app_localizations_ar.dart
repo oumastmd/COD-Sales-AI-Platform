@@ -12,302 +12,300 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'COD Agent';
 
   @override
-  String get galleryTitle => 'Galerie des composants';
+  String get galleryTitle => 'معرض المكوّنات';
 
   @override
-  String get galleryThemeLight => 'Clair';
+  String get galleryThemeLight => 'فاتح';
 
   @override
-  String get galleryThemeDark => 'Sombre';
+  String get galleryThemeDark => 'داكن';
 
   @override
-  String get gallerySectionButtons => 'Boutons';
+  String get gallerySectionButtons => 'الأزرار';
 
   @override
-  String get gallerySectionFields => 'Champs';
+  String get gallerySectionFields => 'الحقول';
 
   @override
-  String get gallerySectionChips => 'Puces et étiquettes';
+  String get gallerySectionChips => 'الشارات والوسوم';
 
   @override
-  String get gallerySectionBadges => 'Badges';
+  String get gallerySectionBadges => 'العدّادات';
 
   @override
-  String get gallerySectionCards => 'Cartes';
+  String get gallerySectionCards => 'البطاقات';
 
   @override
-  String get gallerySectionLists => 'Listes';
+  String get gallerySectionLists => 'القوائم';
 
   @override
-  String get gallerySectionAvatars => 'Avatars';
+  String get gallerySectionAvatars => 'الصور الرمزية';
 
   @override
-  String get gallerySectionChoices => 'Contrôle segmenté et interrupteurs';
+  String get gallerySectionChoices => 'التحكم المقسّم والمفاتيح';
 
   @override
-  String get gallerySectionSheet => 'Feuille du bas';
+  String get gallerySectionSheet => 'النافذة السفلية';
 
   @override
-  String get gallerySectionToasts => 'Toasts';
+  String get gallerySectionToasts => 'الإشعارات المؤقتة';
 
   @override
-  String get gallerySectionBanners => 'Bandeaux';
+  String get gallerySectionBanners => 'الشرائط';
 
   @override
-  String get gallerySectionStates => 'États';
+  String get gallerySectionStates => 'الحالات';
 
   @override
-  String get gallerySectionIcons => 'Icônes';
+  String get gallerySectionIcons => 'الأيقونات';
 
   @override
-  String get gallerySectionLogo => 'Logo';
+  String get gallerySectionLogo => 'الشعار';
 
   @override
-  String get gallerySectionIllustrations => 'Illustrations';
+  String get gallerySectionIllustrations => 'الرسوم التوضيحية';
 
   @override
-  String get galleryStateDisabled => 'Désactivé';
+  String get galleryStateDisabled => 'معطّل';
 
   @override
-  String get galleryStateLoading => 'Chargement';
+  String get galleryStateLoading => 'جارٍ التحميل';
 
   @override
-  String get sampleValidateOrder => 'Valider la commande';
+  String get sampleValidateOrder => 'تأكيد الطلب';
 
   @override
-  String get sampleEdit => 'Modifier';
+  String get sampleEdit => 'تعديل';
 
   @override
-  String get sampleExport => 'Exporter';
+  String get sampleExport => 'تصدير';
 
   @override
-  String get sampleSeeConversation => 'Voir la conversation';
+  String get sampleSeeConversation => 'عرض المحادثة';
 
   @override
-  String get sampleDeleteCity => 'Supprimer la ville';
+  String get sampleDeleteCity => 'حذف المدينة';
 
   @override
-  String get sampleCancelOrder => 'Annuler la commande';
+  String get sampleCancelOrder => 'إلغاء الطلب';
 
   @override
-  String get sampleRetry => 'Réessayer';
+  String get sampleRetry => 'إعادة المحاولة';
 
   @override
-  String get sampleSendToCustomer => 'Envoyer à la cliente';
+  String get sampleSendToCustomer => 'إرسال للزبونة';
 
   @override
-  String get samplePauseAi => 'Mettre l’IA en pause';
+  String get samplePauseAi => 'إيقاف المساعد مؤقتًا';
 
   @override
-  String get sampleTakeOver => 'Prendre la main';
+  String get sampleTakeOver => 'تولّي المحادثة';
 
   @override
-  String get sampleLater => 'Plus tard';
+  String get sampleLater => 'لاحقًا';
 
   @override
-  String get sampleNotifications => 'Notifications, 7 nouvelles';
+  String get sampleNotifications => 'الإشعارات، 7 جديدة';
 
   @override
-  String get sampleBack => 'Retour';
+  String get sampleBack => 'رجوع';
 
   @override
-  String get sampleSearch => 'Rechercher';
+  String get sampleSearch => 'بحث';
 
   @override
-  String get sampleEmail => 'Adresse e-mail';
+  String get sampleEmail => 'البريد الإلكتروني';
 
   @override
   String get sampleEmailValue => 'salma@boutique.ma';
 
   @override
-  String get samplePhone => 'Téléphone';
+  String get samplePhone => 'الهاتف';
 
   @override
-  String get samplePhoneHelp => '10 chiffres, en commençant par 6 ou 7.';
+  String get samplePhoneHelp => '10 أرقام، تبدأ بـ 6 أو 7.';
 
   @override
   String get samplePhoneError =>
-      'Téléphone invalide : 10 chiffres commençant par 06 ou 07.';
+      'رقم هاتف غير صالح: 10 أرقام تبدأ بـ 06 أو 07.';
 
   @override
-  String get sampleFee => 'Tarif';
+  String get sampleFee => 'الثمن';
 
   @override
-  String get sampleShopName => 'Nom de la boutique';
+  String get sampleShopName => 'اسم المتجر';
 
   @override
-  String get sampleQuality => 'Fiche qualité';
+  String get sampleQuality => 'بطاقة المعلومات';
 
   @override
   String get sampleQualityPlaceholder =>
-      'Ce que l’IA a le droit de dire sur la qualité et la garantie.';
+      'ما يحق للمساعد قوله عن الجودة والضمان.';
 
   @override
-  String get sampleComposePlaceholder => 'Écrire comme une cliente…';
+  String get sampleComposePlaceholder => 'اكتبي كأنك زبونة…';
 
   @override
-  String get sampleChipAll => 'Toutes';
+  String get sampleChipAll => 'الكل';
 
   @override
-  String get sampleChipUnread => 'Non lues';
+  String get sampleChipUnread => 'غير المقروءة';
 
   @override
-  String get sampleChipQuestions => 'Questions';
+  String get sampleChipQuestions => 'الأسئلة';
 
   @override
-  String get sampleChipTodo => 'À traiter';
+  String get sampleChipTodo => 'للمعالجة';
 
   @override
-  String get sampleChipWithOrder => 'Avec commande';
+  String get sampleChipWithOrder => 'مع طلب';
 
   @override
   String get sampleChipCasa => 'casa';
 
   @override
-  String get sampleChipRemoveCasa => 'Retirer casa';
+  String get sampleChipRemoveCasa => 'إزالة casa';
 
   @override
-  String get sampleTagYou => 'Vous';
+  String get sampleTagYou => 'أنتِ';
 
   @override
-  String get sampleTagAi => 'IA';
+  String get sampleTagAi => 'المساعد';
 
   @override
-  String get sampleTagFree => 'Message gratuit';
+  String get sampleTagFree => 'رسالة مجانية';
 
   @override
-  String get sampleTagWaiting => 'Question en attente';
+  String get sampleTagWaiting => 'سؤال في الانتظار';
 
   @override
-  String get sampleTagOutOfStock => 'Rupture';
+  String get sampleTagOutOfStock => 'نفاد المخزون';
 
   @override
-  String get sampleTagReady => 'Prêt pour l’IA';
+  String get sampleTagReady => 'جاهز للمساعد';
 
   @override
-  String get sampleTagUnknown => 'Question inconnue';
+  String get sampleTagUnknown => 'سؤال غير معروف';
 
   @override
-  String get sampleTagBestSeller => 'Meilleure vente';
+  String get sampleTagBestSeller => 'الأكثر مبيعًا';
 
   @override
-  String get sampleTagNew => 'Nouvelle';
+  String get sampleTagNew => 'جديدة';
 
   @override
-  String get sampleCardTitle => 'Commandes à valider';
+  String get sampleCardTitle => 'طلبات للتأكيد';
 
   @override
-  String get sampleCardText => '640 DH · il y a 2 h 40';
+  String get sampleCardText => '640 درهم · منذ ساعتين و40 دقيقة';
 
   @override
-  String get sampleCardInteractive => 'Questions de l’IA';
+  String get sampleCardInteractive => 'أسئلة المساعد';
 
   @override
-  String get sampleCardInteractiveText => 'La plus ancienne : il y a 2 h';
+  String get sampleCardInteractiveText => 'الأقدم: منذ ساعتين';
 
   @override
-  String get sampleCardSelected => 'Carte sélectionnée';
+  String get sampleCardSelected => 'بطاقة محددة';
 
   @override
-  String get sampleRowNora => 'Nora A. · Marrakech';
+  String get sampleRowNora => 'Nora A. · مراكش';
 
   @override
-  String get sampleRowNoraText =>
-      'IA : Je vérifie et je reviens vers vous très vite.';
+  String get sampleRowNoraText => 'المساعد: نتأكد ونرجع إليك قريبًا جدًا.';
 
   @override
-  String get sampleRowHajar => 'Hajar M. · Casablanca';
+  String get sampleRowHajar => 'Hajar M. · الدار البيضاء';
 
   @override
-  String get sampleRowHajarText => 'IA : Ghadi nt2akkd lik o nrje3 lik daba.';
+  String get sampleRowHajarText =>
+      'المساعد: Ghadi nt2akkd lik o nrje3 lik daba.';
 
   @override
-  String get sampleRowKhadija => 'Khadija E. · Agadir';
+  String get sampleRowKhadija => 'Khadija E. · أكادير';
 
   @override
   String get sampleRowKhadijaText => 'Ah confirmi';
 
   @override
-  String get sampleRemember => 'Retenir pour toutes les clientes';
+  String get sampleRemember => 'الاحتفاظ بالجواب لكل الزبونات';
 
   @override
-  String get sampleParticular => 'Cas particulier';
+  String get sampleParticular => 'حالة خاصة';
 
   @override
-  String get sample7Days => '7 jours';
+  String get sample7Days => '7 أيام';
 
   @override
-  String get sample30Days => '30 jours';
+  String get sample30Days => '30 يومًا';
 
   @override
-  String get sampleQuietHours => 'Horaires calmes';
+  String get sampleQuietHours => 'الساعات الهادئة';
 
   @override
-  String get sampleAgadirServed => 'Agadir desservie';
+  String get sampleAgadirServed => 'أكادير مشمولة بالتوصيل';
 
   @override
-  String get sampleEveningRecap => 'Récapitulatif du soir';
+  String get sampleEveningRecap => 'ملخص المساء';
 
   @override
-  String get sampleAddCity => 'Ajouter une ville';
+  String get sampleAddCity => 'إضافة مدينة';
 
   @override
-  String get sampleCity => 'Ville';
+  String get sampleCity => 'المدينة';
 
   @override
-  String get sampleAddCityConfirm => 'Ajouter la ville';
+  String get sampleAddCityConfirm => 'إضافة المدينة';
 
   @override
-  String get sampleShowToast => 'Afficher un toast';
+  String get sampleShowToast => 'إظهار إشعار';
 
   @override
-  String get sampleToastSent => 'Réponse envoyée à la cliente.';
+  String get sampleToastSent => 'تم إرسال الجواب إلى الزبونة.';
 
   @override
-  String get sampleToastValidated =>
-      'Commande validée. La cliente a été prévenue.';
+  String get sampleToastValidated => 'تم تأكيد الطلب. تم إخبار الزبونة.';
 
   @override
-  String get sampleUndo => 'Annuler';
+  String get sampleUndo => 'تراجع';
 
   @override
-  String get sampleToastPhoto =>
-      'Photo ajoutée. L’IA peut maintenant l’envoyer.';
+  String get sampleToastPhoto => 'تمت إضافة الصورة. يمكن للمساعد إرسالها الآن.';
 
   @override
   String get sampleBannerQuiet =>
-      'Horaires calmes · notifications suspendues jusqu’à 08:00. Les clientes sont prévenues d’une réponse le matin.';
+      'الساعات الهادئة · الإشعارات متوقفة إلى غاية 08:00. تُخبَر الزبونات بأن الجواب سيصلهن في الصباح.';
 
   @override
   String get sampleBannerPaused =>
-      'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.';
+      'المساعد متوقف مؤقتًا. لا تتلقى الزبونات أي جواب تلقائي.';
 
   @override
-  String get sampleResume => 'Réactiver';
+  String get sampleResume => 'إعادة التشغيل';
 
   @override
   String get sampleBannerOffline =>
-      'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.';
+      'بدون اتصال · إعادة الاتصال جارية. ستظهر الرسائل المستلمة بمجرد عودة الشبكة.';
 
   @override
-  String get sampleEmptyTitle => 'Aucune conversation ici.';
+  String get sampleEmptyTitle => 'لا توجد محادثات هنا.';
 
   @override
-  String get sampleEmptyText => 'Changez de filtre ou de recherche.';
+  String get sampleEmptyText => 'غيّري المرشّح أو البحث.';
 
   @override
-  String get sampleEmptyEscTitle => 'Aucune escalade en attente.';
+  String get sampleEmptyEscTitle => 'لا توجد أسئلة في الانتظار.';
 
   @override
   String get sampleEmptyEscText =>
-      'L’IA gère tout. Vous serez prévenue dès qu’elle a une question.';
+      'المساعد يتكفّل بكل شيء. سنخبرك بمجرد أن يكون لديه سؤال.';
 
   @override
-  String get sampleErrorTitle => 'Impossible de charger les conversations.';
+  String get sampleErrorTitle => 'تعذّر تحميل المحادثات.';
 
   @override
   String get sampleErrorText =>
-      'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.';
+      'تحققي من الاتصال، لم يضع شيء: ستصل الرسائل بمجرد عودة الشبكة.';
 
   @override
   String get unitDh => 'درهم';
@@ -316,273 +314,271 @@ class AppLocalizationsAr extends AppLocalizations {
   String get phonePrefix => '+212';
 
   @override
-  String get timeJustNow => 'à l’instant';
+  String get timeJustNow => 'الآن';
 
   @override
-  String get timeYesterday => 'hier';
+  String get timeYesterday => 'أمس';
 
   @override
-  String get timeToday => 'Aujourd’hui';
+  String get timeToday => 'اليوم';
 
   @override
   String timeAgo(String duration) {
-    return 'il y a $duration';
+    return 'منذ $duration';
   }
 
   @override
   String durationMinutes(int minutes) {
-    return '$minutes min';
+    return '$minutes د';
   }
 
   @override
   String durationHours(int hours) {
-    return '$hours h';
+    return '$hours س';
   }
 
   @override
   String durationHoursMinutes(int hours, String minutes) {
-    return '$hours h $minutes';
+    return '$hours س $minutes';
   }
 
   @override
   String durationDays(int days) {
-    return '$days j';
+    return '$days ي';
   }
 
   @override
-  String get orderStatusNew => 'Nouvelle';
+  String get orderStatusNew => 'جديدة';
 
   @override
-  String get orderStatusToValidate => 'À valider';
+  String get orderStatusToValidate => 'للتأكيد';
 
   @override
-  String get orderStatusConfirmed => 'Confirmée';
+  String get orderStatusConfirmed => 'مؤكدة';
 
   @override
-  String get orderStatusPreparing => 'En préparation';
+  String get orderStatusPreparing => 'قيد التحضير';
 
   @override
-  String get orderStatusShipped => 'Expédiée';
+  String get orderStatusShipped => 'تم الشحن';
 
   @override
-  String get orderStatusDelivered => 'Livrée';
+  String get orderStatusDelivered => 'تم التسليم';
 
   @override
-  String get orderStatusPaid => 'Payée';
+  String get orderStatusPaid => 'مدفوعة';
 
   @override
-  String get orderStatusUnreachable => 'Injoignable';
+  String get orderStatusUnreachable => 'لا يمكن الاتصال بها';
 
   @override
-  String get orderStatusPostponed => 'Reportée';
+  String get orderStatusPostponed => 'مؤجلة';
 
   @override
-  String get orderStatusCancelled => 'Annulée';
+  String get orderStatusCancelled => 'ملغاة';
 
   @override
-  String get orderStatusReturned => 'Refusée / Retournée';
+  String get orderStatusReturned => 'مرفوضة / مُرجَعة';
 
   @override
-  String get orderStatusDuplicate => 'Doublon suspect';
+  String get orderStatusDuplicate => 'تكرار مشتبه به';
 
   @override
-  String get languageDarijaLatin => 'Darija latine';
+  String get languageDarijaLatin => 'دارجة بحروف لاتينية';
 
   @override
-  String get languageDarijaArabic => 'Darija arabe';
+  String get languageDarijaArabic => 'دارجة بحروف عربية';
 
   @override
-  String get languageFrench => 'Français';
+  String get languageFrench => 'الفرنسية';
 
   @override
-  String get escalationReasonUnknown => 'Question inconnue';
+  String get escalationReasonUnknown => 'سؤال غير معروف';
 
   @override
-  String get escalationReasonCity => 'Ville inconnue';
+  String get escalationReasonCity => 'مدينة غير معروفة';
 
   @override
-  String get escalationReasonBlocked => 'Réponse bloquée';
+  String get escalationReasonBlocked => 'جواب محظور';
 
   @override
-  String get escalationReasonComplaint => 'Réclamation';
+  String get escalationReasonComplaint => 'شكاية';
 
   @override
-  String get humanKindComplaint => 'Réclamation';
+  String get humanKindComplaint => 'شكاية';
 
   @override
-  String get humanKindExchange => 'Échange';
+  String get humanKindExchange => 'استبدال';
 
   @override
-  String get humanKindReturn => 'Retour';
+  String get humanKindReturn => 'إرجاع';
 
   @override
-  String get adNetworkInstagram => 'Instagram';
+  String get adNetworkInstagram => 'إنستغرام';
 
   @override
-  String get adNetworkFacebook => 'Facebook';
+  String get adNetworkFacebook => 'فيسبوك';
 
   @override
-  String get adFormatStory => 'Story';
+  String get adFormatStory => 'ستوري';
 
   @override
-  String get adFormatReel => 'Reel';
+  String get adFormatReel => 'ريلز';
 
   @override
-  String get adFormatPost => 'Publication';
+  String get adFormatPost => 'منشور';
 
   @override
-  String get orderEventCreated =>
-      'L’IA a créé la commande après la confirmation de la cliente';
+  String get orderEventCreated => 'أنشأ المساعد الطلب بعد تأكيد الزبونة';
 
   @override
-  String get orderEventValidated =>
-      'Vous avez validé la commande · confirmation envoyée';
+  String get orderEventValidated => 'أكّدتِ الطلب · تم إرسال التأكيد';
 
   @override
   String orderEventCourierPreparing(String courier) {
-    return 'Livreur assigné : $courier · en préparation';
+    return 'تم تعيين الموزع: $courier · قيد التحضير';
   }
 
   @override
   String orderEventPickedUp(String courier) {
-    return 'Colis récupéré par $courier';
+    return 'استلم $courier الطرد';
   }
 
   @override
-  String get orderEventDelivered => 'Livrée à la cliente';
+  String get orderEventDelivered => 'تم تسليمه للزبونة';
 
   @override
   String orderEventPaid(String amount) {
-    return 'Paiement encaissé : $amount';
+    return 'تم قبض المبلغ: $amount';
   }
 
   @override
   String orderEventDuplicateCheck(String note) {
-    return 'Contrôle : $note';
+    return 'تحقق: $note';
   }
 
   @override
   String orderEventStatus(String status) {
-    return 'Statut : $status';
+    return 'الحالة: $status';
   }
 
   @override
   String orderEventCourier(String courier) {
-    return 'Livreur assigné : $courier';
+    return 'تم تعيين الموزع: $courier';
   }
 
   @override
-  String get orderEventManual => 'Vous avez créé la commande manuellement';
+  String get orderEventManual => 'أنشأتِ الطلب يدويًا';
 
   @override
   String systemAdArrival(String ad, String network) {
-    return 'Arrivée par la pub « $ad » · $network';
+    return 'وصلت عبر إعلان «$ad» · $network';
   }
 
   @override
   String systemEscalated(String reason) {
-    return 'Question envoyée à la vendeuse · $reason';
+    return 'تم إرسال السؤال إلى البائعة · $reason';
   }
 
   @override
   String systemAwaitingPhone(int id, String status) {
-    return 'L’IA attend le numéro de téléphone · commande #$id « $status »';
+    return 'المساعد ينتظر رقم الهاتف · الطلب #$id «$status»';
   }
 
   @override
   String systemIncompleteDetails(int id, String status) {
-    return 'Commande #$id « $status » · informations incomplètes';
+    return 'الطلب #$id «$status» · معلومات ناقصة';
   }
 
   @override
   String get systemTakenOver =>
-      'Vous avez pris la main · l’IA est en pause pour cette cliente';
+      'توليتِ المحادثة · المساعد متوقف مع هذه الزبونة';
 
   @override
-  String get systemHandedBack => 'Vous avez rendu la main à l’IA';
+  String get systemHandedBack => 'أعدتِ المحادثة إلى المساعد';
 
   @override
   String systemOrderCreated(int id, String status) {
-    return 'L’IA a créé la commande #$id · $status';
+    return 'أنشأ المساعد الطلب #$id · $status';
   }
 
   @override
   String systemReplyBlocked(String word) {
-    return 'Contrôle : réponse bloquée (« $word ») · rien n’a été envoyé';
+    return 'تحقق: تم حظر الجواب («$word») · لم يُرسَل شيء';
   }
 
   @override
   String systemRoutedToHuman(String kind) {
-    return 'Envoyée dans « À traiter par un humain » · $kind';
+    return 'أُرسلت إلى «للمعالجة يدويًا» · $kind';
   }
 
   @override
   String activityOrderAwaitingPhone(int id, String customer) {
-    return 'L’IA a créé la commande #$id · $customer · en attente du téléphone';
+    return 'أنشأ المساعد الطلب #$id · $customer · في انتظار رقم الهاتف';
   }
 
   @override
   String activityAiAsked(String customer) {
-    return 'L’IA a répondu à $customer puis vous a posé une question';
+    return 'أجاب المساعد $customer ثم طرح عليك سؤالًا';
   }
 
   @override
   String activityOrderToValidate(int id, String customer, String amount) {
-    return 'Commande #$id confirmée par $customer · $amount à valider';
+    return 'الطلب #$id أكّدته $customer · $amount للتأكيد';
   }
 
   @override
   String activityReplyBlocked(String word, String customer) {
-    return 'Contrôle : réponse bloquée (« $word ») pour $customer';
+    return 'تحقق: تم حظر جواب («$word») موجّه إلى $customer';
   }
 
   @override
   String activityPhotoSent(String product, String customer) {
-    return 'Photo $product envoyée à $customer';
+    return 'أُرسلت صورة $product إلى $customer';
   }
 
   @override
   String activitySellerAnswered(String customer) {
-    return 'Vous avez répondu à $customer';
+    return 'أجبتِ $customer';
   }
 
   @override
   String activitySellerAnsweredRemembered(String customer) {
-    return 'Vous avez répondu à $customer · retenu pour toutes';
+    return 'أجبتِ $customer · تم الاحتفاظ بالجواب للجميع';
   }
 
   @override
   String activitySellerValidated(int id, String customer) {
-    return 'Vous avez validé la commande #$id · $customer';
+    return 'أكّدتِ الطلب #$id · $customer';
   }
 
   @override
-  String get testCustomer => 'une cliente test';
+  String get testCustomer => 'زبونة تجريبية';
 
   @override
   String learnedFrom(String customer) {
-    return 'Réponse à $customer';
+    return 'جواب إلى $customer';
   }
 
   @override
   String offerDates(String from, String to) {
-    return 'Du $from au $to';
+    return 'من $from إلى $to';
   }
 
   @override
   String packSold(int count, String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'masculine': 'vendus',
-      'other': 'vendues',
+      'masculine': 'مباعة',
+      'other': 'مباعة',
     });
-    return '$count $_temp0 ce mois';
+    return '$count $_temp0 هذا الشهر';
   }
 
   @override
-  String get packSoldNew => 'Nouvelle';
+  String get packSoldNew => 'جديدة';
 
   @override
-  String get navMain => 'Navigation principale';
+  String get navMain => 'التنقل الرئيسي';
 
   @override
   String get navHome => 'الرئيسية';
@@ -594,7 +590,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navConversations => 'المحادثات';
 
   @override
-  String get navConversation => 'Conversation';
+  String get navConversation => 'المحادثة';
 
   @override
   String get navOrders => 'الطلبات';
@@ -621,7 +617,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navValidation => 'تأكيد الطلبات';
 
   @override
-  String get navPacks => 'الأطقم والعروض';
+  String get navPacks => 'الباقات والعروض';
 
   @override
   String get navCities => 'المدن والتوصيل';
@@ -633,7 +629,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navSettings => 'إعدادات المساعد';
 
   @override
-  String get navRules => 'الجودة والقواعد';
+  String get navRules => 'معلومات المنتجات والقواعد';
 
   @override
   String get navLearned => 'ما تعلّمه المساعد';
@@ -651,13 +647,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navNotifications => 'الإشعارات';
 
   @override
-  String get navIntro => 'Bienvenue';
+  String get navIntro => 'مرحبًا';
 
   @override
-  String get navLogin => 'Connexion';
+  String get navLogin => 'تسجيل الدخول';
 
   @override
-  String get navLock => 'Écran verrouillé';
+  String get navLock => 'شاشة القفل';
 
   @override
   String get navSectionShop => 'المتجر';
@@ -669,13 +665,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navSectionTracking => 'المتابعة';
 
   @override
-  String get navBack => 'Retour';
+  String get navBack => 'رجوع';
 
   @override
-  String get navClose => 'Fermer';
+  String get navClose => 'إغلاق';
 
   @override
-  String get sidebarPoweredBy => 'propulsé par COD Agent';
+  String get sidebarPoweredBy => 'بدعم من COD Agent';
 
   @override
   String get aiActive => 'المساعد نشط';
@@ -687,163 +683,153 @@ class AppLocalizationsAr extends AppLocalizations {
   String get demoGuided => 'عرض توضيحي';
 
   @override
-  String get demoStarting => 'La démo commence.';
+  String get demoStarting => 'بدأ العرض التوضيحي.';
 
   @override
-  String get demoChapter1 => 'La cliente arrive';
+  String get demoChapter1 => 'وصول الزبونة';
 
   @override
-  String get demoChapter2 => 'Une question pour vous';
+  String get demoChapter2 => 'سؤال لك';
 
   @override
-  String get demoChapter3 => 'Commande validée';
+  String get demoChapter3 => 'تأكيد الطلب';
 
   @override
-  String get demoChapter4 => 'Le suivi';
+  String get demoChapter4 => 'المتابعة';
 
   @override
-  String get demoChapter5 => 'Sous contrôle';
+  String get demoChapter5 => 'تحت المراقبة';
 
   @override
   String demoBarTitle(String chapter) {
-    return 'Démo · $chapter';
+    return 'عرض توضيحي · $chapter';
   }
 
   @override
-  String get demoPause => 'Mettre la démo en pause';
+  String get demoPause => 'إيقاف العرض مؤقتًا';
 
   @override
-  String get demoResume => 'Reprendre la démo';
+  String get demoResume => 'استئناف العرض';
 
   @override
-  String get demoNext => 'Étape suivante';
+  String get demoNext => 'الخطوة التالية';
 
   @override
-  String get demoQuit => 'Quitter la démo';
+  String get demoQuit => 'إنهاء العرض';
 
   @override
-  String get demoEndLabel => 'Fin de la démo';
+  String get demoEndLabel => 'نهاية العرض';
 
   @override
-  String get demoEndTitle =>
-      'Votre boutique répond toute seule, vous gardez la main.';
+  String get demoEndTitle => 'متجرك يجيب وحده، وأنتِ تتحكمين في كل شيء.';
 
   @override
   String demoEndText(String sale, String whatsapp) {
-    return 'Une vente de $sale, une question apprise pour toujours, $whatsapp de WhatsApp.';
+    return 'عملية بيع بقيمة $sale، وسؤال تعلّمه المساعد إلى الأبد، و$whatsapp من واتساب.';
   }
 
   @override
-  String get demoReplay => 'Rejouer';
+  String get demoReplay => 'إعادة العرض';
 
   @override
-  String get demoExplore => 'Explorer librement';
+  String get demoExplore => 'الاستكشاف بحرية';
 
   @override
-  String get demoPushConversationTitle => 'Nouvelle conversation';
+  String get demoPushConversationTitle => 'محادثة جديدة';
 
   @override
-  String get demoPushConversationBody =>
-      'Rania E. · via la pub « Bague Soleil »';
+  String get demoPushConversationBody => 'Rania E. · عبر إعلان «Bague Soleil»';
 
   @override
-  String get demoPushQuestionBody => 'Rania E. : une carte avec un prénom ?';
+  String get demoPushQuestionBody => 'Rania E.: بطاقة بالاسم الأول؟';
 
   @override
-  String get demoPushOrderTitle => 'Commande à valider';
+  String get demoPushOrderTitle => 'طلب للتأكيد';
 
   @override
-  String get demoPushOrderBody => '#1049 · Rania E. · 148 DH';
+  String get demoPushOrderBody => '#1049 · Rania E. · 148 درهم';
 
   @override
   String get demoCapArrives =>
-      'Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».';
+      'الساعة 21:42. زبونة تنقر على إعلان إنستغرام «Bague Soleil».';
 
   @override
   String get demoCapOpens =>
-      'La conversation s’ouvre : l’IA sait déjà de quel produit elle parle.';
+      'تُفتح المحادثة: المساعد يعرف مسبقًا أي منتج تقصده.';
 
   @override
   String get demoCapVoice =>
-      'Elle envoie un vocal en darija. L’IA le transcrit.';
+      'ترسل رسالة صوتية بالدارجة. المساعد يحوّلها إلى نص.';
 
   @override
   String get demoCapAiAnswers =>
-      'L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.';
+      'المساعد يجيب وحده، انطلاقًا من منتجاتك، ويرسل الصورة الحقيقية.';
 
   @override
-  String get demoCapUnknown =>
-      'La cliente pose une question que l’IA ne connaît pas.';
+  String get demoCapUnknown => 'تطرح الزبونة سؤالًا لا يعرفه المساعد.';
 
   @override
   String get demoCapEscalates =>
-      'Au lieu d’inventer, l’IA prévient la cliente et vous pose la question.';
+      'بدل أن يخترع جوابًا، يُخبر المساعد الزبونة ويطرح السؤال عليك.';
 
   @override
-  String get demoCapNotifyQuestion => 'Notification. Un geste pour répondre.';
+  String get demoCapNotifyQuestion => 'إشعار. حركة واحدة للإجابة.';
 
   @override
   String get demoCapAnswerFrench =>
-      'Vous répondez en français. L’IA l’adapte en darija pour la cliente.';
+      'تجيبين بالفرنسية. المساعد يحوّل جوابك إلى الدارجة للزبونة.';
 
   @override
   String get demoCapRemember =>
-      '« Retenir pour toutes les clientes » : l’IA saura répondre la prochaine fois.';
+      '«الاحتفاظ بالجواب لكل الزبونات»: سيعرف المساعد كيف يجيب في المرة القادمة.';
 
   @override
-  String get demoCapLearned =>
-      'La réponse est déjà dans « Ce que l’IA a appris ».';
+  String get demoCapLearned => 'الجواب موجود الآن في «ما تعلّمه المساعد».';
 
   @override
-  String get demoCapInfo => 'La cliente donne ses informations.';
+  String get demoCapInfo => 'تعطي الزبونة معلوماتها.';
 
   @override
   String get demoCapRecap =>
-      'Un seul récapitulatif, avec le tarif d’Agadir lu dans votre tableau.';
+      'ملخص واحد، بسعر التوصيل إلى أكادير كما هو في جدولك.';
 
   @override
-  String get demoCapToValidate =>
-      'La commande passe « À valider ». Notification.';
+  String get demoCapToValidate => 'يصبح الطلب «للتأكيد». إشعار.';
 
   @override
-  String get demoCapValidate => 'Validation en un geste.';
+  String get demoCapValidate => 'تأكيد بحركة واحدة.';
 
   @override
-  String get demoCapConfirmation =>
-      'La cliente reçoit sa confirmation, aussitôt.';
+  String get demoCapConfirmation => 'تتلقى الزبونة تأكيدها على الفور.';
 
   @override
-  String get demoCapTracking =>
-      'La commande avance dans le suivi des commandes.';
+  String get demoCapTracking => 'يتقدم الطلب في متابعة الطلبات.';
 
   @override
-  String get demoCapPreparing =>
-      'Livreur assigné : elle passe « En préparation ».';
+  String get demoCapPreparing => 'تم تعيين الموزع: يصبح الطلب «قيد التحضير».';
 
   @override
-  String get demoCapShipped => 'Puis « Expédiée ».';
+  String get demoCapShipped => 'ثم «تم الشحن».';
 
   @override
-  String get demoCapTrace =>
-      'Chaque étape est tracée : qui a fait quoi, et quand.';
+  String get demoCapTrace => 'كل خطوة موثّقة: من فعل ماذا ومتى.';
 
   @override
   String get demoCapHome =>
-      'L’accueil : compteurs à jour, coût du jour visible, l’IA travaille.';
+      'الرئيسية: العدّادات محدّثة، تكلفة اليوم ظاهرة، والمساعد يشتغل.';
 
   @override
   String get demoCapCosts =>
-      'Coûts : cette vente a coûté 0 DH de WhatsApp, grâce à la fenêtre gratuite de la pub.';
+      'التكاليف: كلّفت هذه العملية 0 درهم من واتساب، بفضل النافذة المجانية للإعلان.';
 
   @override
-  String get demoCapEnd =>
-      'Votre boutique répond toute seule, vous gardez la main.';
+  String get demoCapEnd => 'متجرك يجيب وحده، وأنتِ تتحكمين في كل شيء.';
 
   @override
-  String get themeDark => 'Thème sombre';
+  String get themeDark => 'المظهر الداكن';
 
   @override
-  String get themeLight => 'Thème clair';
+  String get themeLight => 'المظهر الفاتح';
 
   @override
   String get languageToArabic => 'العربية · RTL';
@@ -852,84 +838,84 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageToFrench => 'Interface en français';
 
   @override
-  String get nightSimulate => 'Simuler la nuit (01:12)';
+  String get nightSimulate => 'محاكاة الليل (01:12)';
 
   @override
-  String get nightBack => 'Revenir au soir (21:42)';
+  String get nightBack => 'العودة إلى المساء (21:42)';
 
   @override
   String get bannerPaused =>
-      'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.';
+      'المساعد متوقف مؤقتًا. لا تتلقى الزبونات أي جواب تلقائي.';
 
   @override
-  String get bannerResume => 'Réactiver';
+  String get bannerResume => 'إعادة التشغيل';
 
   @override
   String bannerQuiet(String time) {
-    return 'Horaires calmes · notifications suspendues jusqu’à $time. Les clientes sont prévenues d’une réponse le matin.';
+    return 'الساعات الهادئة · الإشعارات متوقفة إلى غاية $time. تُخبَر الزبونات بأن الجواب سيصلهن في الصباح.';
   }
 
   @override
   String get bannerOffline =>
-      'Hors ligne · reconnexion en cours. Les messages reçus s’afficheront dès le retour du réseau.';
+      'بدون اتصال · إعادة الاتصال جارية. ستظهر الرسائل المستلمة بمجرد عودة الشبكة.';
 
   @override
-  String get pauseSheetTitle => 'Mettre l’IA en pause ?';
+  String get pauseSheetTitle => 'إيقاف المساعد مؤقتًا؟';
 
   @override
   String get pauseSheetText =>
-      'L’IA est en pause. Les clientes ne reçoivent aucune réponse automatique.';
+      'المساعد متوقف مؤقتًا. لا تتلقى الزبونات أي جواب تلقائي.';
 
   @override
   String get pauseSheetHint =>
-      'Les messages arrivent toujours dans Conversations. Vous répondez vous-même jusqu’à la réactivation.';
+      'تستمر الرسائل في الوصول إلى المحادثات. تجيبين بنفسك إلى حين إعادة التشغيل.';
 
   @override
-  String get pauseConfirm => 'Mettre l’IA en pause';
+  String get pauseConfirm => 'إيقاف المساعد مؤقتًا';
 
   @override
-  String get pauseCancel => 'Laisser l’IA répondre';
+  String get pauseCancel => 'ترك المساعد يجيب';
 
   @override
-  String get toastPaused => 'L’IA est en pause. Vous répondez vous-même.';
+  String get toastPaused => 'المساعد متوقف مؤقتًا. تجيبين بنفسك.';
 
   @override
-  String get toastResumed => 'L’IA est réactivée. Elle répond de nouveau.';
+  String get toastResumed => 'تمت إعادة تشغيل المساعد. يجيب من جديد.';
 
   @override
-  String get moreDemoSubtitle => '3 minutes : de la pub à la commande validée';
+  String get moreDemoSubtitle => '3 دقائق: من الإعلان إلى الطلب المؤكَّد';
 
   @override
-  String get moreDisplay => 'Affichage';
+  String get moreDisplay => 'العرض';
 
   @override
-  String get moreArabic => 'Interface en arabe (droite à gauche)';
+  String get moreArabic => 'الواجهة بالعربية (من اليمين إلى اليسار)';
 
   @override
-  String get moreNightSubtitle => 'Pour voir les horaires calmes';
+  String get moreNightSubtitle => 'لرؤية الساعات الهادئة';
 
   @override
-  String get moreLogout => 'Se déconnecter';
+  String get moreLogout => 'تسجيل الخروج';
 
   @override
-  String get screenComingSoon => 'Écran à venir.';
+  String get screenComingSoon => 'الشاشة قادمة قريبًا.';
 
   @override
-  String get enterApp => 'Ouvrir COD Agent';
+  String get enterApp => 'فتح COD Agent';
 
   @override
   String valueSeconds(String value) {
-    return '$value s';
+    return '$value ث';
   }
 
   @override
   String valuePercent(String value) {
-    return '$value %';
+    return '$value %';
   }
 
   @override
   String valuePoints(String value) {
-    return '$value pts';
+    return '$value نقطة';
   }
 
   @override
@@ -948,68 +934,71 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeDemoLabel => 'Lancer la démo guidée';
+  String get homeDemoLabel => 'بدء العرض التوضيحي';
 
   @override
-  String get homePulseTitle => 'L’IA répond en ce moment';
+  String get homePulseTitle => 'المساعد يجيب الآن';
 
   @override
   String homePulseSub(int count, int seconds) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count conversations en cours',
-      one: '1 conversation en cours',
-      zero: '0 conversation en cours',
+      other: '$count محادثة جارية',
+      many: '$count محادثة جارية',
+      few: '$count محادثات جارية',
+      two: 'محادثتان جاريتان',
+      one: 'محادثة واحدة جارية',
+      zero: 'لا محادثات جارية',
     );
-    return '$_temp0 · dernière réponse il y a $seconds s';
+    return '$_temp0 · آخر جواب منذ $seconds ث';
   }
 
   @override
-  String get homePulsePausedTitle => 'L’IA est en pause';
+  String get homePulsePausedTitle => 'المساعد متوقف مؤقتًا';
 
   @override
-  String get homePulsePausedSub =>
-      'Aucune réponse automatique. Vous répondez vous-même.';
+  String get homePulsePausedSub => 'لا جواب تلقائي. تجيبين بنفسك.';
 
   @override
-  String get homePulseQuietTitle => 'L’IA répond, vous dormez';
+  String get homePulseQuietTitle => 'المساعد يجيب وأنتِ نائمة';
 
   @override
   String homePulseQuietSub(String time) {
-    return 'Questions gardées pour $time · clientes prévenues';
+    return 'الأسئلة محفوظة إلى $time · الزبونات على علم';
   }
 
   @override
-  String get homePause => 'Pause';
+  String get homePause => 'إيقاف';
 
   @override
   String get homeTodoTitle => 'المطلوب الآن';
 
   @override
-  String get homeTodoNothing => 'Rien en attente';
+  String get homeTodoNothing => 'لا شيء في الانتظار';
 
   @override
   String homeTodoCount(int count) {
-    return '$count éléments';
+    return '$count عناصر';
   }
 
   @override
-  String get homeAllClearTitle => 'Tout est à jour.';
+  String get homeAllClearTitle => 'كل شيء محدّث.';
 
   @override
-  String get homeAllClearText => 'Aucune question en attente. L’IA gère tout.';
+  String get homeAllClearText =>
+      'لا أسئلة في الانتظار. المساعد يتكفّل بكل شيء.';
 
   @override
   String homeOldestQuestionSub(String ago) {
-    return 'La plus ancienne : $ago';
+    return 'الأقدم: $ago';
   }
 
   @override
-  String get homeNoQuestion => 'Aucune en attente';
+  String get homeNoQuestion => 'لا شيء في الانتظار';
 
   @override
-  String get homeToValidateTitle => 'Commandes à valider';
+  String get homeToValidateTitle => 'طلبات للتأكيد';
 
   @override
   String homeToValidateSub(String amount, String age) {
@@ -1017,56 +1006,59 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeAllValidated => 'Tout est validé';
+  String get homeAllValidated => 'كل الطلبات مؤكدة';
 
   @override
   String homeHumanTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count demandes à traiter par un humain',
-      one: '1 demande à traiter par un humain',
-      zero: '0 demande à traiter par un humain',
+      other: '$count طلب للمعالجة يدويًا',
+      many: '$count طلبًا للمعالجة يدويًا',
+      few: '$count طلبات للمعالجة يدويًا',
+      two: 'طلبان للمعالجة يدويًا',
+      one: 'طلب واحد للمعالجة يدويًا',
+      zero: 'لا طلبات للمعالجة يدويًا',
     );
     return '$_temp0';
   }
 
   @override
-  String get homeOldestQuestionTitle => 'Question la plus ancienne';
+  String get homeOldestQuestionTitle => 'أقدم سؤال';
 
   @override
-  String get homeAnswer => 'Répondre';
+  String get homeAnswer => 'الإجابة';
 
   @override
-  String get homeSandboxWho => 'Bac à sable';
+  String get homeSandboxWho => 'تجربة المساعد';
 
   @override
-  String get homeActivityTitle => 'Ce que l’IA vient de faire';
+  String get homeActivityTitle => 'ما فعله المساعد للتو';
 
   @override
-  String get homeSeeAll => 'Tout voir';
+  String get homeSeeAll => 'عرض الكل';
 
   @override
   String get homeToday => 'اليوم';
 
   @override
-  String get homeStats => 'Statistiques';
+  String get homeStats => 'الإحصائيات';
 
   @override
-  String get homeKpiOrders => 'Commandes';
+  String get homeKpiOrders => 'الطلبات';
 
   @override
-  String get homeKpiRevenue => 'Chiffre du jour';
+  String get homeKpiRevenue => 'رقم معاملات اليوم';
 
   @override
-  String get homeKpiFirstReply => '1re réponse';
+  String get homeKpiFirstReply => 'أول جواب';
 
   @override
-  String get homeKpiAiHandled => 'Gérées par l’IA';
+  String get homeKpiAiHandled => 'يتكفّل بها المساعد';
 
   @override
   String homeDeltaVsYesterday(String value) {
-    return '$value vs hier';
+    return '$value مقارنة بالأمس';
   }
 
   @override
@@ -1074,117 +1066,116 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String homePerOrder(String amount) {
-    return '$amount par commande';
+    return '$amount لكل طلب';
   }
 
   @override
   String homeFreeShare(String percent) {
-    return '$percent gratuites';
+    return '$percent مجانية';
   }
 
   @override
   String homeMonthSoFar(String amount, String budget) {
-    return 'Ce mois : $amount sur $budget';
+    return 'هذا الشهر: $amount من أصل $budget';
   }
 
   @override
   String homeBudgetAlert(int percent) {
-    return 'Alerte à $percent %';
+    return 'تنبيه عند $percent %';
   }
 
   @override
-  String get homeShortcuts => 'Raccourcis';
+  String get homeShortcuts => 'اختصارات';
 
   @override
-  String get homeShortcutSandbox => 'Tester l’IA dans le bac à sable';
+  String get homeShortcutSandbox => 'تجربة المساعد في فضاء الاختبار';
 
   @override
-  String get homeShortcutLock => 'Voir l’écran verrouillé';
+  String get homeShortcutLock => 'عرض شاشة القفل';
 
   @override
-  String get actionRetry => 'Réessayer';
+  String get actionRetry => 'إعادة المحاولة';
 
   @override
   String get listErrorHint =>
-      'Vérifiez la connexion, rien n’est perdu : les messages arriveront dès le retour du réseau.';
+      'تحققي من الاتصال، لم يضع شيء: ستصل الرسائل بمجرد عودة الشبكة.';
 
   @override
   String convCount(int count) {
-    return '$count au total';
+    return '$count في المجموع';
   }
 
   @override
-  String get convSearchPlaceholder =>
-      'Rechercher une cliente, une ville, un produit';
+  String get convSearchPlaceholder => 'ابحثي عن زبونة أو مدينة أو منتج';
 
   @override
-  String get convSearchLabel => 'Rechercher';
+  String get convSearchLabel => 'بحث';
 
   @override
-  String get convFilterAll => 'Toutes';
+  String get convFilterAll => 'الكل';
 
   @override
-  String get convFilterUnread => 'Non lues';
+  String get convFilterUnread => 'غير المقروءة';
 
   @override
-  String get convFilterQuestions => 'Questions';
+  String get convFilterQuestions => 'الأسئلة';
 
   @override
-  String get convFilterToHandle => 'À traiter';
+  String get convFilterToHandle => 'للمعالجة';
 
   @override
-  String get convFilterWithOrder => 'Avec commande';
+  String get convFilterWithOrder => 'مع طلب';
 
   @override
-  String get convFilterSeller => 'Vous';
+  String get convFilterSeller => 'أنتِ';
 
   @override
-  String get convFilterAi => 'IA';
+  String get convFilterAi => 'المساعد';
 
   @override
-  String get modeSeller => 'Vous';
+  String get modeSeller => 'أنتِ';
 
   @override
-  String get modeWaiting => 'Question en attente';
+  String get modeWaiting => 'سؤال في الانتظار';
 
   @override
-  String get modeToHandle => 'À traiter';
+  String get modeToHandle => 'للمعالجة';
 
   @override
-  String get modeAiPaused => 'IA en pause';
+  String get modeAiPaused => 'المساعد متوقف';
 
   @override
-  String get modeAi => 'IA';
+  String get modeAi => 'المساعد';
 
   @override
   String previewAi(String text) {
-    return 'IA : $text';
+    return 'المساعد: $text';
   }
 
   @override
   String previewSeller(String text) {
-    return 'Vous : $text';
+    return 'أنتِ: $text';
   }
 
   @override
   String previewVoice(String duration) {
-    return 'Vocal · $duration';
+    return 'رسالة صوتية · $duration';
   }
 
   @override
-  String get previewPhoto => 'Photo envoyée';
+  String get previewPhoto => 'تم إرسال صورة';
 
   @override
-  String get previewRecap => 'Récapitulatif de commande';
+  String get previewRecap => 'ملخص الطلب';
 
   @override
-  String get convLoadError => 'Impossible de charger les conversations.';
+  String get convLoadError => 'تعذّر تحميل المحادثات.';
 
   @override
-  String get convEmptyTitle => 'Aucune conversation ici.';
+  String get convEmptyTitle => 'لا توجد محادثات هنا.';
 
   @override
-  String get convEmptyHint => 'Changez de filtre ou de recherche.';
+  String get convEmptyHint => 'غيّري المرشّح أو البحث.';
 
   @override
   String convOrderTag(int id, String status) {
@@ -1197,126 +1188,123 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get convAdArrival => 'Arrivée par une publicité';
+  String get convAdArrival => 'وصلت عبر إعلان';
 
   @override
   String convAdTitle(String name, String network, String format) {
-    return '« $name » · $network $format';
+    return '«$name» · $network $format';
   }
 
   @override
   String convAdProduct(String product, String date) {
-    return 'Produit reconnu : $product · $date';
+    return 'المنتج المعروف: $product · $date';
   }
 
   @override
   String convCostFree(String date, String amount) {
-    return 'Gratuit jusqu’au $date · $amount';
+    return 'مجانية إلى غاية $date · $amount';
   }
 
   @override
   String convCost(String amount) {
-    return 'Coût : $amount';
+    return 'التكلفة: $amount';
   }
 
   @override
-  String get whoAi => 'IA';
+  String get whoAi => 'المساعد';
 
   @override
-  String get whoAiTemplate => 'IA · confirmation automatique';
+  String get whoAiTemplate => 'المساعد · تأكيد تلقائي';
 
   @override
-  String get whoSeller => 'Vous';
+  String get whoSeller => 'أنتِ';
 
   @override
-  String get whoSellerRelayed => 'Vous · reformulé par l’IA';
+  String get whoSellerRelayed => 'أنتِ · أعاد المساعد صياغته';
 
   @override
-  String get convAiTyping => 'L’IA écrit…';
+  String get convAiTyping => 'المساعد يكتب…';
 
   @override
-  String get voicePlay => 'Écouter le vocal';
+  String get voicePlay => 'الاستماع إلى الرسالة الصوتية';
 
   @override
-  String get voicePause => 'Mettre en pause le vocal';
+  String get voicePause => 'إيقاف الرسالة الصوتية مؤقتًا';
 
   @override
-  String get transcriptShow => 'Lire la transcription';
+  String get transcriptShow => 'قراءة النص المكتوب';
 
   @override
-  String get transcriptHide => 'Masquer la transcription';
+  String get transcriptHide => 'إخفاء النص المكتوب';
 
   @override
-  String get photoReal => 'Photo réelle';
+  String get photoReal => 'صورة حقيقية';
 
   @override
-  String get recapTitle => 'Récapitulatif de commande';
+  String get recapTitle => 'ملخص الطلب';
 
   @override
-  String get recapTotal => 'Total';
+  String get recapTotal => 'المجموع';
 
   @override
-  String get recapParcelOpening =>
-      'Vous pourrez ouvrir le colis avant de payer.';
+  String get recapParcelOpening => 'يمكنك فتح الطرد قبل الدفع.';
 
   @override
-  String get metaFree => 'Message gratuit';
+  String get metaFree => 'رسالة مجانية';
 
   @override
-  String get metaTemplate => 'Modèle WhatsApp';
+  String get metaTemplate => 'قالب واتساب';
 
   @override
-  String get deliveryRead => 'Lu';
+  String get deliveryRead => 'مقروءة';
 
   @override
-  String get deliveryDelivered => 'Livré';
+  String get deliveryDelivered => 'وصلت';
 
   @override
-  String get deliveryFailed => 'Échec';
+  String get deliveryFailed => 'فشل';
 
   @override
   String get sendFailNotAllowed =>
-      'Ce numéro n’est pas dans la liste des destinataires autorisés du numéro de test Meta.';
+      'هذا الرقم غير موجود في قائمة المستلمين المسموح بهم لرقم الاختبار من Meta.';
 
   @override
   String get sendFailToken =>
-      'Le jeton d’accès WhatsApp a expiré : il faut le renouveler chez Meta.';
+      'انتهت صلاحية رمز الوصول إلى واتساب: يجب تجديده لدى Meta.';
 
   @override
   String get sendFailTemplate =>
-      'Le modèle de message n’existe pas encore chez Meta (ou n’est pas approuvé).';
+      'قالب الرسالة غير موجود بعد لدى Meta (أو لم تتم الموافقة عليه).';
 
   @override
   String get sendFailWindow =>
-      'Plus de 24 h depuis son dernier message : seul un modèle approuvé peut lui être envoyé.';
+      'مرّت أكثر من 24 ساعة على آخر رسالة منها: لا يمكن إرسال سوى قالب معتمد.';
 
   @override
-  String get sendFailNoNumber =>
-      'Aucun numéro WhatsApp actif pour envoyer ce message.';
+  String get sendFailNoNumber => 'لا يوجد رقم واتساب نشط لإرسال هذه الرسالة.';
 
   @override
-  String get sendFailOther => 'WhatsApp a refusé ce message.';
+  String get sendFailOther => 'رفض واتساب هذه الرسالة.';
 
   @override
-  String get deliverySent => 'Envoyé';
+  String get deliverySent => 'أُرسلت';
 
   @override
-  String get whyButton => 'Pourquoi cette réponse ?';
+  String get whyButton => 'لماذا هذا الجواب؟';
 
   @override
   String convComposePlaceholder(String name) {
-    return 'Écrire à $name…';
+    return 'اكتبي إلى $name…';
   }
 
   @override
-  String get convComposeLabel => 'Votre message';
+  String get convComposeLabel => 'رسالتك';
 
   @override
-  String get convSend => 'Envoyer';
+  String get convSend => 'إرسال';
 
   @override
-  String get convSellerReplying =>
-      'Vous répondez. L’IA est en pause pour cette cliente.';
+  String get convSellerReplying => 'أنتِ تجيبين. المساعد متوقف مع هذه الزبونة.';
 
   @override
   String get convGiveBack => 'إرجاعها للمساعد';
@@ -1325,228 +1313,225 @@ class AppLocalizationsAr extends AppLocalizations {
   String get convTakeOver => 'تولّي المحادثة';
 
   @override
-  String get convAiReplying => 'L’IA répond à cette cliente.';
+  String get convAiReplying => 'المساعد يجيب هذه الزبونة.';
 
   @override
-  String get convAiPausedShop => 'L’IA est en pause pour toute la boutique.';
+  String get convAiPausedShop => 'المساعد متوقف مؤقتًا في المتجر كله.';
 
   @override
-  String get convQuietNote =>
-      'Réponse prévue le matin : la cliente a été prévenue.';
+  String get convQuietNote => 'الجواب مرتقب في الصباح: تم إخبار الزبونة.';
 
   @override
-  String get convWaiting => 'L’IA attend votre réponse pour continuer.';
+  String get convWaiting => 'المساعد ينتظر جوابك ليواصل.';
 
   @override
-  String get convToHandle => 'À traiter par un humain. L’IA ne promet rien.';
+  String get convToHandle => 'للمعالجة يدويًا. المساعد لا يعد بشيء.';
 
   @override
   String get toastTakenOver =>
-      'Vous avez la main. L’IA ne répond plus à cette cliente.';
+      'المحادثة بيدك. المساعد لم يعد يجيب هذه الزبونة.';
 
   @override
-  String get toastHandedBack => 'L’IA reprend la conversation.';
+  String get toastHandedBack => 'المساعد يستأنف المحادثة.';
 
   @override
   String questionsPending(int count) {
-    return '$count en attente';
+    return '$count في الانتظار';
   }
 
   @override
-  String get questionsLoadError => 'Impossible de charger les questions.';
+  String get questionsLoadError => 'تعذّر تحميل الأسئلة.';
 
   @override
-  String get questionsEmptyTitle => 'Aucune question en attente.';
+  String get questionsEmptyTitle => 'لا توجد أسئلة في الانتظار.';
 
   @override
   String get questionsEmptyText =>
-      'L’IA gère tout. Vous serez prévenue dès qu’elle aura besoin de vous.';
+      'المساعد يتكفّل بكل شيء. سنخبرك بمجرد أن يحتاج إليك.';
 
   @override
-  String get questionsSeeLearned => 'Voir ce que l’IA a appris';
+  String get questionsSeeLearned => 'عرض ما تعلّمه المساعد';
 
   @override
   String questionPosition(int pos, int count) {
-    return 'Question $pos sur $count';
+    return 'السؤال $pos من $count';
   }
 
   @override
-  String get questionPrev => 'Question précédente';
+  String get questionPrev => 'السؤال السابق';
 
   @override
-  String get questionNext => 'Question suivante';
+  String get questionNext => 'السؤال التالي';
 
   @override
-  String get questionSeeConversation => 'Voir la conversation';
+  String get questionSeeConversation => 'عرض المحادثة';
 
   @override
-  String get questionWrote => 'La cliente a écrit';
+  String get questionWrote => 'كتبت الزبونة';
 
   @override
-  String get questionSandboxCustomer => 'Cliente test (bac à sable)';
+  String get questionSandboxCustomer => 'زبونة تجريبية (فضاء الاختبار)';
 
   @override
   String questionBlockedReason(String reason) {
-    return 'Bloquée par le contrôle : $reason. La cliente n’a rien reçu de faux.';
+    return 'حظرها المراقب: $reason. لم تتلقَّ الزبونة أي شيء خاطئ.';
   }
 
   @override
-  String get questionBlockedTitle => 'Réponse de l’IA bloquée avant envoi';
+  String get questionBlockedTitle => 'جواب المساعد محظور قبل الإرسال';
 
   @override
   String questionBlockedWord(String word) {
-    return 'Phrase interdite : « $word ». La cliente n’a rien reçu de faux.';
+    return 'عبارة ممنوعة: «$word». لم تتلقَّ الزبونة أي شيء خاطئ.';
   }
 
   @override
-  String get questionManageBanned => 'Gérer les phrases interdites';
+  String get questionManageBanned => 'تدبير العبارات الممنوعة';
 
   @override
   String questionCityMissing(String city) {
-    return '$city n’est pas dans votre tableau des villes.';
+    return '$city غير موجودة في جدول مدنك.';
   }
 
   @override
-  String get questionCityFee => 'Tarif de livraison';
+  String get questionCityFee => 'ثمن التوصيل';
 
   @override
-  String get questionCityFeeLabel => 'Tarif';
+  String get questionCityFeeLabel => 'الثمن';
 
   @override
-  String get questionCityDelay => 'Délai';
+  String get questionCityDelay => 'المدة';
 
   @override
   String questionCityAdd(String city) {
-    return 'Ajouter $city au tableau des villes en envoyant';
+    return 'إضافة $city إلى جدول المدن عند الإرسال';
   }
 
   @override
   String get questionComplaintNote =>
-      'Cette demande reste aussi dans « À traiter par un humain ».';
+      'يبقى هذا الطلب أيضًا في «للمعالجة يدويًا».';
 
   @override
-  String get questionYourReply => 'Votre réponse';
+  String get questionYourReply => 'جوابك';
 
   @override
   String get questionReplyPlaceholder =>
-      'Écrivez en français, l’IA l’adapte à la cliente.';
+      'اكتبي بالفرنسية أو العربية، والمساعد يكيّفه مع الزبونة.';
 
   @override
-  String get questionPreviewTitle => 'Ce que la cliente recevra';
+  String get questionPreviewTitle => 'ما ستتلقاه الزبونة';
 
   @override
-  String get questionPreviewAdapted =>
-      'Adapté par l’IA à la langue et au ton de la cliente.';
+  String get questionPreviewAdapted => 'كيّفه المساعد مع لغة الزبونة وأسلوبها.';
 
   @override
   String get questionPreviewWillAdapt =>
-      'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.';
+      'سيكيّف المساعد نصك مع لغة الزبونة قبل الإرسال.';
 
   @override
-  String get questionRememberTitle => 'L’IA doit-elle retenir cette réponse ?';
+  String get questionRememberTitle => 'هل يجب أن يحتفظ المساعد بهذا الجواب؟';
 
   @override
-  String get questionRememberAll => 'Retenir pour toutes les clientes';
+  String get questionRememberAll => 'الاحتفاظ به لكل الزبونات';
 
   @override
-  String get questionParticular => 'Cas particulier';
+  String get questionParticular => 'حالة خاصة';
 
   @override
   String get questionScopeGeneral =>
-      'La réponse ira dans « Ce que l’IA a appris ». Vous pourrez la modifier ou la supprimer.';
+      'سيُضاف الجواب إلى «ما تعلّمه المساعد». يمكنك تعديله أو حذفه.';
 
   @override
   String get questionScopeParticular =>
-      'Réponse envoyée à cette cliente seulement. L’IA ne la réutilisera pas.';
+      'يُرسل الجواب إلى هذه الزبونة فقط. لن يعيد المساعد استعماله.';
 
   @override
   String get questionSend => 'إرسال للزبونة';
 
   @override
   String questionSendAddCity(String city) {
-    return 'Ajouter $city et répondre';
+    return 'إضافة $city والجواب';
   }
 
   @override
-  String get questionNeedText =>
-      'Écrivez une réponse ou choisissez une suggestion.';
+  String get questionNeedText => 'اكتبي جوابًا أو اختاري اقتراحًا.';
 
   @override
   String get questionSentGeneral =>
-      'Réponse envoyée. L’IA la retient pour toutes les clientes.';
+      'تم إرسال الجواب. المساعد يحتفظ به لكل الزبونات.';
 
   @override
-  String get questionSentParticular => 'Réponse envoyée à la cliente.';
+  String get questionSentParticular => 'تم إرسال الجواب إلى الزبونة.';
 
   @override
-  String get questionAlreadyAnswered =>
-      'Cette question a déjà reçu une réponse.';
+  String get questionAlreadyAnswered => 'سبق أن تمت الإجابة عن هذا السؤال.';
 
   @override
   String questionCityAdded(String city) {
-    return '$city ajoutée aux villes.';
+    return 'تمت إضافة $city إلى المدن.';
   }
 
   @override
-  String get actionSee => 'Voir';
+  String get actionSee => 'عرض';
 
   @override
   String validationLeft(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count restantes',
-      one: '1 restante',
-      zero: '0 restante',
+      other: '$count متبقٍّ',
+      many: '$count متبقيًّا',
+      few: '$count متبقية',
+      two: 'اثنان متبقيان',
+      one: 'واحد متبقٍّ',
+      zero: 'لا شيء متبقٍّ',
     );
     return '$_temp0';
   }
 
   @override
-  String get validationDoneTitle => 'Tout est validé.';
+  String get validationDoneTitle => 'كل شيء مؤكَّد.';
 
   @override
   String get validationDoneText =>
-      'Les clientes ont reçu leur confirmation. Les commandes attendent le livreur.';
+      'تلقت الزبونات تأكيدهن. الطلبات في انتظار الموزع.';
 
   @override
-  String get validationSeeOrders => 'Voir les commandes';
+  String get validationSeeOrders => 'عرض الطلبات';
 
   @override
   String validationConfirmedBy(int id, String ago) {
-    return '#$id · confirmée par la cliente $ago';
+    return '#$id · أكدتها الزبونة $ago';
   }
 
   @override
   String validationCheckPhone(String phone) {
-    return 'Téléphone valide · $phone';
+    return 'هاتف صالح · $phone';
   }
 
   @override
   String validationCheckCity(String city, String fee, String delay) {
-    return 'Ville connue · $city · $fee · $delay';
+    return 'مدينة معروفة · $city · $fee · $delay';
   }
 
   @override
-  String get validationFreeShipping => 'livraison offerte';
+  String get validationFreeShipping => 'توصيل مجاني';
 
   @override
-  String get validationCheckCityMissing => 'Ville hors tableau';
+  String get validationCheckCityMissing => 'مدينة خارج الجدول';
 
   @override
   String get validationCheckStock =>
-      'Variantes en stock · montants vérifiés par le contrôle';
+      'الأصناف متوفرة · المبالغ تحقق منها المراقب';
 
   @override
-  String get validationCheckRecap =>
-      'Récapitulatif confirmé par la cliente dans WhatsApp';
+  String get validationCheckRecap => 'الملخص أكدته الزبونة في واتساب';
 
   @override
-  String get validationCheckOther =>
-      'Autre commande en cours pour cette cliente';
+  String get validationCheckOther => 'طلب آخر جارٍ لهذه الزبونة';
 
   @override
-  String get validationCheckFirst => 'Première commande de cette cliente';
+  String get validationCheckFirst => 'أول طلب لهذه الزبونة';
 
   @override
   String validationAddress(String street, String city) {
@@ -1554,70 +1539,69 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get validationAddressDefault =>
-      'Adresse complète dans le récapitulatif';
+  String get validationAddressDefault => 'العنوان الكامل في الملخص';
 
   @override
-  String get validationReread => 'Relire la conversation';
+  String get validationReread => 'إعادة قراءة المحادثة';
 
   @override
   String get validationCta => 'تأكيد الطلب';
 
   @override
-  String get validationLater => 'Plus tard';
+  String get validationLater => 'لاحقًا';
 
   @override
-  String get validationCancel => 'Annuler la commande';
+  String get validationCancel => 'إلغاء الطلب';
 
   @override
   String validationConvWith(String name) {
-    return 'Conversation avec $name';
+    return 'المحادثة مع $name';
   }
 
   @override
   String validationConvFromAd(String ad, String language) {
-    return 'Venue de la pub « $ad » · $language';
+    return 'جاءت من إعلان «$ad» · $language';
   }
 
   @override
-  String get validationConvNoWhatsapp => 'Commande créée hors WhatsApp';
+  String get validationConvNoWhatsapp => 'طلب أُنشئ خارج واتساب';
 
   @override
-  String get validationOpen => 'Ouvrir';
+  String get validationOpen => 'فتح';
 
   @override
-  String get validationWhoCustomer => 'Cliente · ';
+  String get validationWhoCustomer => 'الزبونة · ';
 
   @override
-  String get validationWhoAi => 'IA · ';
+  String get validationWhoAi => 'المساعد · ';
 
   @override
-  String get validationWhoSeller => 'Vous · ';
+  String get validationWhoSeller => 'أنتِ · ';
 
   @override
   String validationVoiceText(String duration, String transcript) {
-    return 'Vocal $duration : « $transcript »';
+    return 'رسالة صوتية $duration: «$transcript»';
   }
 
   @override
   String validationPhotoText(String caption) {
-    return 'Photo envoyée · $caption';
+    return 'تم إرسال صورة · $caption';
   }
 
   @override
   String validationRecapText(String total, String address) {
-    return 'Récapitulatif · total $total · $address';
+    return 'ملخص · المجموع $total · $address';
   }
 
   @override
-  String get toastValidated => 'Commande validée. La cliente a été prévenue.';
+  String get toastValidated => 'تم تأكيد الطلب. تم إخبار الزبونة.';
 
   @override
-  String get toastUndo => 'Annuler';
+  String get toastUndo => 'تراجع';
 
   @override
   String get toastValidationUndone =>
-      'Validation annulée. La commande attend de nouveau.';
+      'تم التراجع عن التأكيد. الطلب في الانتظار من جديد.';
 
   @override
   String toastOrderStatus(int id, String status) {
@@ -1625,150 +1609,156 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ordersNew => 'Nouvelle';
+  String get ordersNew => 'جديد';
 
   @override
-  String get ordersExport => 'Exporter';
+  String get ordersExport => 'تصدير';
 
   @override
   String ordersToValidateTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count commandes à valider',
-      one: '1 commande à valider',
-      zero: '0 commande à valider',
+      other: '$count طلب للتأكيد',
+      many: '$count طلبًا للتأكيد',
+      few: '$count طلبات للتأكيد',
+      two: 'طلبان للتأكيد',
+      one: 'طلب واحد للتأكيد',
+      zero: 'لا طلبات للتأكيد',
     );
     return '$_temp0';
   }
 
   @override
   String ordersToValidateSub(String amount) {
-    return '$amount au total · validez en un geste';
+    return '$amount في المجموع · أكّديها بحركة واحدة';
   }
 
   @override
-  String get ordersToValidateAction => 'Valider';
+  String get ordersToValidateAction => 'تأكيد';
 
   @override
-  String get ordersTabStuck => 'Bloquées';
+  String get ordersTabStuck => 'المتعثرة';
 
   @override
-  String get ordersEmptyTitle => 'Aucune commande dans ce statut.';
+  String get ordersEmptyTitle => 'لا توجد طلبات في هذه الحالة.';
 
   @override
-  String get ordersLoadError => 'Impossible de charger les commandes.';
+  String get ordersLoadError => 'تعذّر تحميل الطلبات.';
 
   @override
-  String get orderAdTag => 'Pub';
+  String get orderAdTag => 'إعلان';
 
   @override
   String orderStuckWaiting(String age) {
-    return 'En attente depuis $age';
+    return 'في الانتظار منذ $age';
   }
 
   @override
   String orderStuckShipped(String age) {
-    return 'Expédiée depuis $age';
+    return 'مشحونة منذ $age';
   }
 
   @override
-  String get orderStuckCheck => 'À vérifier';
+  String get orderStuckCheck => 'للتحقق';
 
   @override
-  String get orderStuckBlocked => 'Bloquée';
+  String get orderStuckBlocked => 'متعثرة';
 
   @override
   String orderNext(String status) {
-    return 'Passer à « $status »';
+    return 'الانتقال إلى «$status»';
   }
 
   @override
-  String get ordersColumnDone => 'Livrée · Payée';
+  String get ordersColumnDone => 'مسلَّمة · مدفوعة';
 
   @override
-  String get ordersColumnExceptions => 'Exceptions';
+  String get ordersColumnExceptions => 'استثناءات';
 
   @override
-  String get ordersColumnDrop => 'Déposez une commande ici';
+  String get ordersColumnDrop => 'أفلتي طلبًا هنا';
 
   @override
-  String get orderStatusSheetTitle => 'Changer le statut';
+  String get orderStatusSheetTitle => 'تغيير الحالة';
 
   @override
-  String get orderStatusCurrent => 'Statut actuel';
+  String get orderStatusCurrent => 'الحالة الحالية';
 
   @override
-  String get newOrderTitle => 'Nouvelle commande';
+  String get newOrderTitle => 'طلب جديد';
 
   @override
-  String get newOrderCustomer => 'Cliente';
+  String get newOrderCustomer => 'الزبونة';
 
   @override
-  String get newOrderCustomerPlaceholder => 'Prénom et nom';
+  String get newOrderCustomerPlaceholder => 'الاسم الشخصي والعائلي';
 
   @override
-  String get newOrderPhone => 'Téléphone';
+  String get newOrderPhone => 'الهاتف';
 
   @override
   String get newOrderPhonePlaceholder => '06 12 34 56 78';
 
   @override
-  String get newOrderCity => 'Ville';
+  String get newOrderCity => 'المدينة';
 
   @override
-  String get newOrderProduct => 'Produit';
+  String get newOrderProduct => 'المنتج';
 
   @override
-  String get newOrderVariant => 'Variante';
+  String get newOrderVariant => 'الصنف';
 
   @override
   String newOrderSummary(String product, String city) {
-    return '$product + livraison $city';
+    return '$product + التوصيل إلى $city';
   }
 
   @override
   String get newOrderHint =>
-      'Commande prise par téléphone ou en boutique : elle est créée « Confirmée » et suit le même parcours.';
+      'طلب مأخوذ عبر الهاتف أو في المتجر: يُنشأ «مؤكدًا» ويتبع المسار نفسه.';
 
   @override
-  String get newOrderCreate => 'Créer la commande';
+  String get newOrderCreate => 'إنشاء الطلب';
 
   @override
-  String get toastOrderNameMissing => 'Indiquez le nom de la cliente.';
+  String get toastOrderNameMissing => 'أدخلي اسم الزبونة.';
 
   @override
   String get toastOrderPhoneInvalid =>
-      'Téléphone invalide : 10 chiffres commençant par 06 ou 07.';
+      'رقم هاتف غير صالح: 10 أرقام تبدأ بـ 06 أو 07.';
 
   @override
   String toastOrderCreated(int id, String amount) {
-    return 'Commande #$id créée · $amount.';
+    return 'تم إنشاء الطلب #$id · $amount.';
   }
 
   @override
-  String get actionOpen => 'Ouvrir';
+  String get actionOpen => 'فتح';
 
   @override
-  String get catalogAdd => 'Ajouter';
+  String get catalogAdd => 'إضافة';
 
   @override
-  String get catalogFilterAll => 'Tous';
+  String get catalogFilterAll => 'الكل';
 
   @override
-  String get catalogFilterOut => 'Ruptures';
+  String get catalogFilterOut => 'نفاد المخزون';
 
   @override
-  String get catalogFilterPhoto => 'Photos manquantes';
+  String get catalogFilterPhoto => 'صور ناقصة';
 
   @override
   String catalogPacksCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count packs',
-      one: '1 pack',
-      zero: '0 pack',
+      other: '$count باقة',
+      many: '$count باقة',
+      few: '$count باقات',
+      two: 'باقتان',
+      one: 'باقة واحدة',
+      zero: 'لا باقات',
     );
     return '$_temp0';
   }
@@ -1778,9 +1768,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count offres actives',
-      one: '1 offre active',
-      zero: '0 offre active',
+      other: '$count عرض نشط',
+      many: '$count عرضًا نشطًا',
+      few: '$count عروض نشطة',
+      two: 'عرضان نشطان',
+      one: 'عرض نشط واحد',
+      zero: 'لا عروض نشطة',
     );
     return '$_temp0';
   }
@@ -1790,9 +1783,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count variantes en rupture',
-      one: '1 variante en rupture',
-      zero: '0 variante en rupture',
+      other: '$count صنف منتهي المخزون',
+      many: '$count صنفًا منتهي المخزون',
+      few: '$count أصناف منتهية المخزون',
+      two: 'صنفان منتهيا المخزون',
+      one: 'صنف واحد منتهي المخزون',
+      zero: 'لا أصناف منتهية المخزون',
     );
     return '$_temp0';
   }
@@ -1802,50 +1798,55 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count photos manquantes (l’IA ne peut pas l’envoyer)',
-      one: '1 photo manquante (l’IA ne peut pas l’envoyer)',
-      zero: '0 photo manquante (l’IA ne peut pas l’envoyer)',
+      other: '$count صورة ناقصة (لا يستطيع المساعد إرسالها)',
+      many: '$count صورة ناقصة (لا يستطيع المساعد إرسالها)',
+      few: '$count صور ناقصة (لا يستطيع المساعد إرسالها)',
+      two: 'صورتان ناقصتان (لا يستطيع المساعد إرسالهما)',
+      one: 'صورة ناقصة واحدة (لا يستطيع المساعد إرسالها)',
+      zero: 'لا صور ناقصة (لا يستطيع المساعد إرسالها)',
     );
     return '$_temp0';
   }
 
   @override
-  String get catalogEmptyTitle => 'Aucun produit ici.';
+  String get catalogEmptyTitle => 'لا توجد منتجات هنا.';
 
   @override
-  String get catalogEmptyHint =>
-      'Ajoutez votre premier produit avec une photo réelle par variante.';
+  String get catalogEmptyHint => 'أضيفي منتجك الأول مع صورة حقيقية لكل صنف.';
 
   @override
-  String get catalogLoadError => 'Impossible de charger le catalogue.';
+  String get catalogLoadError => 'تعذّر تحميل المنتجات.';
 
   @override
-  String get catalogBestSeller => 'Meilleure vente';
+  String get catalogBestSeller => 'الأكثر مبيعًا';
 
   @override
   String catalogStockLine(int stock, String variants) {
-    return '$stock en stock · $variants';
+    return '$stock في المخزون · $variants';
   }
 
   @override
   String catalogOutBadge(int count) {
-    return '$count en rupture';
+    return '$count نفد مخزونها';
   }
 
   @override
-  String get catalogMissingPhoto => 'Photo manquante';
+  String get catalogMissingPhoto => 'صورة ناقصة';
 
   @override
-  String get catalogReady => 'Prêt pour l’IA';
+  String get catalogReady => 'جاهز للمساعد';
 
   @override
   String variantCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count variantes',
-      one: '1 variante',
-      zero: '0 variante',
+      other: '$count صنف',
+      many: '$count صنفًا',
+      few: '$count أصناف',
+      two: 'صنفان',
+      one: 'صنف واحد',
+      zero: 'لا أصناف',
     );
     return '$_temp0';
   }
@@ -1855,474 +1856,471 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count pièces',
-      one: '1 pièce',
-      zero: '0 pièce',
+      other: '$count قطعة',
+      many: '$count قطعة',
+      few: '$count قطع',
+      two: 'قطعتان',
+      one: 'قطعة واحدة',
+      zero: 'لا قطع',
     );
     return '$_temp0';
   }
 
   @override
-  String get productSave => 'Enregistrer';
+  String get productSave => 'حفظ';
 
   @override
   String get productPhotoNote =>
-      'Une photo réelle par variante est obligatoire. La vidéo portée est envoyée si la cliente hésite.';
+      'صورة حقيقية لكل صنف إلزامية. يُرسَل الفيديو المرفق إذا ترددت الزبونة.';
 
   @override
-  String get productName => 'Nom';
+  String get productName => 'الاسم';
 
   @override
-  String get productPrice => 'Prix';
+  String get productPrice => 'الثمن';
 
   @override
-  String get productDescription => 'Description';
+  String get productDescription => 'الوصف';
 
   @override
-  String get productAltNames => 'Noms alternatifs';
+  String get productAltNames => 'أسماء أخرى';
 
   @override
   String get productAltHint =>
-      'Comme les clientes l’écrivent. L’IA reconnaît le produit avec ces mots.';
+      'كما تكتبها الزبونات. يتعرف المساعد على المنتج بهذه الكلمات.';
 
   @override
-  String get productAltPlaceholder => 'Ex. khatem, خاتم';
+  String get productAltPlaceholder => 'مثال: khatem, خاتم';
 
   @override
-  String get productAltFieldLabel => 'Nouveau nom alternatif';
+  String get productAltFieldLabel => 'اسم آخر جديد';
 
   @override
-  String get productAltAdd => 'Ajouter';
+  String get productAltAdd => 'إضافة';
 
   @override
   String productAltRemove(String name) {
-    return 'Retirer $name';
+    return 'إزالة $name';
   }
 
   @override
-  String get productPoints => 'Points forts';
+  String get productPoints => 'نقاط القوة';
 
   @override
-  String get productVariants => 'Variantes et stock';
+  String get productVariants => 'الأصناف والمخزون';
 
   @override
-  String get productVariantOut => 'Rupture · l’IA propose une autre variante';
+  String get productVariantOut => 'نفد المخزون · المساعد يقترح صنفًا آخر';
 
   @override
-  String get productVariantLow => 'Stock faible';
+  String get productVariantLow => 'مخزون ضعيف';
 
   @override
-  String get productStockLess => 'Retirer une pièce';
+  String get productStockLess => 'سحب قطعة';
 
   @override
-  String get productStockMore => 'Ajouter une pièce';
+  String get productStockMore => 'إضافة قطعة';
 
   @override
-  String get productAddPhoto => 'Ajouter la photo';
+  String get productAddPhoto => 'إضافة الصورة';
 
   @override
-  String get productRealPhoto => 'Photo réelle';
+  String get productRealPhoto => 'صورة حقيقية';
 
   @override
-  String get productAddVariant => 'Ajouter une variante :';
+  String get productAddVariant => 'إضافة صنف:';
 
   @override
   String get productMissingWarning =>
-      'Photo manquante pour une variante. L’IA ne peut pas l’envoyer.';
+      'صورة ناقصة لأحد الأصناف. لا يستطيع المساعد إرساله.';
 
   @override
   String get toastProductSaved =>
-      'Produit enregistré. L’IA utilise déjà ces informations.';
+      'تم حفظ المنتج. المساعد يستعمل هذه المعلومات من الآن.';
 
   @override
   String get toastProductCreated =>
-      'Produit créé. Ajoutez la photo réelle de chaque variante.';
+      'تم إنشاء المنتج. أضيفي الصورة الحقيقية لكل صنف.';
 
   @override
-  String get toastPhotoAdded =>
-      'Photo ajoutée. L’IA peut maintenant l’envoyer.';
+  String get toastPhotoAdded => 'تمت إضافة الصورة. يمكن للمساعد إرسالها الآن.';
 
   @override
   String toastVariantAdded(String label) {
-    return 'Variante $label ajoutée. Photo réelle obligatoire avant la mise en ligne.';
+    return 'تمت إضافة الصنف $label. الصورة الحقيقية إلزامية قبل النشر.';
   }
 
   @override
-  String get packsCreateOffer => 'Créer une offre';
+  String get packsCreateOffer => 'إنشاء عرض';
 
   @override
-  String get packsSectionPacks => 'Packs';
+  String get packsSectionPacks => 'الباقات';
 
   @override
-  String get packsCreatePack => 'Créer un pack';
+  String get packsCreatePack => 'إنشاء باقة';
 
   @override
   String get packsFixedPrices =>
-      'Prix fixes : l’IA propose le pack, elle ne négocie pas.';
+      'أثمنة ثابتة: المساعد يقترح الباقة ولا يفاوض عليها.';
 
   @override
-  String get packsSectionOffers => 'Offres';
+  String get packsSectionOffers => 'العروض';
 
   @override
-  String get packsOffersHint => 'Proposées par l’IA pendant leurs dates';
+  String get packsOffersHint => 'يقترحها المساعد خلال مدة صلاحيتها';
 
   @override
-  String get offerStateEnded => 'Terminée';
+  String get offerStateEnded => 'منتهية';
 
   @override
-  String get offerStateScheduled => 'Programmée';
+  String get offerStateScheduled => 'مبرمجة';
 
   @override
-  String get offerStateActive => 'Active';
+  String get offerStateActive => 'نشطة';
 
   @override
-  String get offerStateOff => 'Désactivée';
+  String get offerStateOff => 'معطّلة';
 
   @override
   String offerToggle(String name) {
-    return 'Activer $name';
+    return 'تفعيل $name';
   }
 
   @override
-  String get packSheetTitle => 'Créer un pack';
+  String get packSheetTitle => 'إنشاء باقة';
 
   @override
-  String get packName => 'Nom du pack';
+  String get packName => 'اسم الباقة';
 
   @override
-  String get packNamePlaceholder => 'Ex. Pack Duo';
+  String get packNamePlaceholder => 'مثال: باقة الثنائي';
 
   @override
-  String get packItems => 'Produits inclus';
+  String get packItems => 'المنتجات المشمولة';
 
   @override
   String packItemsSummary(int count, String sum) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count produits',
-      one: '1 produit',
-      zero: '0 produit',
+      other: '$count منتج',
+      many: '$count منتجًا',
+      few: '$count منتجات',
+      two: 'منتجان',
+      one: 'منتج واحد',
+      zero: 'لا منتجات',
     );
-    return '$_temp0 · $sum séparément';
+    return '$_temp0 · $sum منفصلة';
   }
 
   @override
-  String get packItemsNone => 'Choisissez au moins deux produits.';
+  String get packItemsNone => 'اختاري منتجين على الأقل.';
 
   @override
-  String get packPrice => 'Prix du pack';
+  String get packPrice => 'ثمن الباقة';
 
   @override
-  String get packCreate => 'Créer le pack';
+  String get packCreate => 'إنشاء الباقة';
 
   @override
-  String get toastPackInvalid =>
-      'Donnez un nom, au moins deux produits et un prix.';
+  String get toastPackInvalid => 'أدخلي اسمًا ومنتجين على الأقل وثمنًا.';
 
   @override
   String get toastPackCreated =>
-      'Pack créé. L’IA peut le proposer dès maintenant.';
+      'تم إنشاء الباقة. يمكن للمساعد اقتراحها من الآن.';
 
   @override
-  String get offerSheetTitle => 'Créer une offre';
+  String get offerSheetTitle => 'إنشاء عرض';
 
   @override
-  String get offerType => 'Type d’offre';
+  String get offerType => 'نوع العرض';
 
   @override
-  String get offerTypeShip => 'Livraison offerte';
+  String get offerTypeShip => 'توصيل مجاني';
 
   @override
-  String get offerTypeHalf => '2e à −50 %';
+  String get offerTypeHalf => 'الثانية بخصم 50 %';
 
   @override
-  String get offerTypePrice => 'Prix spécial';
+  String get offerTypePrice => 'ثمن خاص';
 
   @override
-  String get offerFrom => 'Début';
+  String get offerFrom => 'البداية';
 
   @override
-  String get offerTo => 'Fin';
+  String get offerTo => 'النهاية';
 
   @override
   String get offerHint =>
-      'L’IA proposera cette offre pendant ces dates, sans jamais négocier au-delà.';
+      'سيقترح المساعد هذا العرض خلال هذه التواريخ، دون أن يفاوض أبعد منه أبدًا.';
 
   @override
-  String get offerCreate => 'Créer l’offre';
+  String get offerCreate => 'إنشاء العرض';
 
   @override
   String get toastOfferCreated =>
-      'Offre créée. L’IA la proposera pendant ces dates.';
+      'تم إنشاء العرض. سيقترحه المساعد خلال هذه التواريخ.';
 
   @override
   String get toastOfferDatesInvalid =>
-      'Indiquez les dates au format jour/mois, par exemple 01/11.';
+      'أدخلي التواريخ بصيغة يوم/شهر، مثلًا 01/11.';
 
   @override
-  String get citiesAdd => 'Ajouter';
+  String get citiesAdd => 'إضافة';
 
   @override
   String citiesRequestTitle(String city, String customer) {
-    return '$city demandée par $customer';
+    return '$city طلبتها $customer';
   }
 
   @override
-  String get citiesRequestSub =>
-      'L’IA n’a donné aucun tarif : elle attend le vôtre.';
+  String get citiesRequestSub => 'لم يعطِ المساعد أي ثمن: ينتظر ثمنك.';
 
   @override
   String get citiesRule =>
-      'L’IA ne donne jamais un tarif absent de ce tableau. Une ville inconnue devient une question pour vous.';
+      'لا يعطي المساعد أبدًا ثمن توصيل غير موجود في هذا الجدول. المدينة غير المعروفة تصبح سؤالًا لك.';
 
   @override
-  String get citiesNewTag => 'Nouvelle';
+  String get citiesNewTag => 'جديدة';
 
   @override
   String citiesFeeLabel(String name) {
-    return 'Tarif $name';
+    return 'ثمن $name';
   }
 
   @override
   String citiesServedLabel(String name) {
-    return '$name desservie';
+    return '$name مشمولة بالتوصيل';
   }
 
   @override
   String get citiesCaption =>
-      'Interrupteur : ville desservie. Tarifs modifiables directement.';
+      'المفتاح: مدينة مشمولة بالتوصيل. يمكن تعديل الأثمنة مباشرة.';
 
   @override
-  String get citiesEmptyTitle => 'Aucune ville.';
+  String get citiesEmptyTitle => 'لا توجد مدن.';
 
   @override
-  String get citiesEmptyHint => 'Commencez par Agadir, 19 DH, 24 h.';
+  String get citiesEmptyHint => 'ابدئي بأكادير، 19 درهمًا، 24 ساعة.';
 
   @override
-  String get citiesLoadError => 'Impossible de charger les villes.';
+  String get citiesLoadError => 'تعذّر تحميل المدن.';
 
   @override
-  String get citySheetTitle => 'Ajouter une ville';
+  String get citySheetTitle => 'إضافة مدينة';
 
   @override
   String cityAltSheetTitle(String city) {
-    return 'Autre écriture de $city';
+    return 'كتابة أخرى لـ $city';
   }
 
   @override
-  String get cityAltAdd => 'Ajouter l’écriture';
+  String get cityAltAdd => 'إضافة الكتابة';
 
   @override
-  String get citiesAddAlt => '+ Écriture';
+  String get citiesAddAlt => '+ كتابة';
 
   @override
   String toastCityAltAdded(String alt, String city) {
-    return '« $alt » reconnue pour $city.';
+    return 'تم التعرف على «$alt» لـ $city.';
   }
 
   @override
-  String get cityName => 'Ville';
+  String get cityName => 'المدينة';
 
   @override
-  String get cityAlts => 'Variantes d’écriture';
+  String get cityAlts => 'طرق الكتابة';
 
   @override
-  String get cityAltsPlaceholder => 'Séparées par des virgules';
+  String get cityAltsPlaceholder => 'مفصولة بفواصل';
 
   @override
-  String get cityFee => 'Tarif';
+  String get cityFee => 'الثمن';
 
   @override
-  String get cityDelay => 'Délai';
+  String get cityDelay => 'المدة';
 
   @override
-  String get cityAddButton => 'Ajouter la ville';
+  String get cityAddButton => 'إضافة المدينة';
 
   @override
-  String get toastCityInvalid => 'Indiquez la ville et son tarif.';
+  String get toastCityInvalid => 'أدخلي المدينة وثمنها.';
 
   @override
   String toastCityAdded(String city) {
-    return '$city ajoutée. L’IA peut maintenant donner ce tarif.';
+    return 'تمت إضافة $city. يمكن للمساعد الآن إعطاء هذا الثمن.';
   }
 
   @override
   String toastCityOff(String city) {
-    return '$city n’est plus desservie. L’IA le dira aux clientes.';
+    return 'لم تعد $city مشمولة بالتوصيل. سيخبر المساعد الزبونات بذلك.';
   }
 
   @override
   String toastCityOn(String city) {
-    return '$city est de nouveau desservie.';
+    return '$city مشمولة بالتوصيل من جديد.';
   }
 
   @override
-  String get settingsPauseOnTitle => 'L’IA répond aux clientes';
+  String get settingsPauseOnTitle => 'المساعد يجيب الزبونات';
 
   @override
-  String get settingsPauseOnSub =>
-      'Coupez-la d’un geste, partout dans l’application.';
+  String get settingsPauseOnSub => 'أوقفيه بحركة واحدة، في كل أنحاء التطبيق.';
 
   @override
-  String get settingsPausedTitle => 'L’IA est en pause';
+  String get settingsPausedTitle => 'المساعد متوقف مؤقتًا';
 
   @override
-  String get settingsPausedSub =>
-      'Aucune réponse automatique. Réactivez-la d’un geste.';
+  String get settingsPausedSub => 'لا جواب تلقائي. أعيدي تشغيله بحركة واحدة.';
 
   @override
-  String get settingsAiSwitch => 'IA active';
+  String get settingsAiSwitch => 'المساعد نشط';
 
   @override
-  String get settingsSectionShop => 'Boutique et ton';
+  String get settingsSectionShop => 'المتجر والأسلوب';
 
   @override
-  String get settingsShopName => 'Nom de la boutique';
+  String get settingsShopName => 'اسم المتجر';
 
   @override
   String get settingsShopHint =>
-      'Affiché aux clientes. « propulsé par COD Agent » reste en petit.';
+      'يظهر للزبونات. تبقى عبارة «بدعم من COD Agent» صغيرة.';
 
   @override
-  String get settingsTone => 'Ton de l’IA';
+  String get settingsTone => 'أسلوب المساعد';
 
   @override
-  String get settingsToneMirror => 'Imite la cliente';
+  String get settingsToneMirror => 'يحاكي الزبونة';
 
   @override
-  String get settingsToneWarm => 'Chaleureux';
+  String get settingsToneWarm => 'ودود';
 
   @override
-  String get settingsToneSober => 'Sobre';
+  String get settingsToneSober => 'رصين';
 
   @override
   String get settingsToneMirrorHint =>
-      'Neutre, reprend la langue et le style de la cliente (par défaut).';
+      'محايد، يتبنى لغة الزبونة وأسلوبها (الافتراضي).';
 
   @override
-  String get settingsToneWarmHint =>
-      'Plus de formules de politesse, toujours court.';
+  String get settingsToneWarmHint => 'مزيد من عبارات اللطف، وقصير دائمًا.';
 
   @override
-  String get settingsToneSoberHint => 'Phrases brèves, sans formule.';
+  String get settingsToneSoberHint => 'جمل قصيرة، دون عبارات مجاملة.';
 
   @override
-  String get settingsEmojis => 'Emojis dans les réponses';
+  String get settingsEmojis => 'رموز تعبيرية في الأجوبة';
 
   @override
-  String get settingsEmojisSub => 'Légers, jamais plus d’un par message';
+  String get settingsEmojisSub => 'خفيفة، رمز واحد على الأكثر في الرسالة';
 
   @override
-  String get settingsParcel => '« Ouverture du colis autorisée »';
+  String get settingsParcel => '«فتح الطرد مسموح»';
 
   @override
-  String get settingsParcelSub =>
-      'Mention ajoutée au récapitulatif de commande';
+  String get settingsParcelSub => 'عبارة تُضاف إلى ملخص الطلب';
 
   @override
-  String get settingsSectionQuiet => 'Horaires calmes et alertes';
+  String get settingsSectionQuiet => 'الساعات الهادئة والتنبيهات';
 
   @override
-  String get settingsQuiet => 'Horaires calmes';
+  String get settingsQuiet => 'الساعات الهادئة';
 
   @override
   String get settingsQuietSub =>
-      'Pas de notification ; la cliente est prévenue d’une réponse le matin.';
+      'بلا إشعارات؛ تُخبَر الزبونة بأن الجواب سيصلها في الصباح.';
 
   @override
-  String get settingsFrom => 'De';
+  String get settingsFrom => 'من';
 
   @override
-  String get settingsTo => 'À';
+  String get settingsTo => 'إلى';
 
   @override
-  String get settingsFallback => 'Alerte WhatsApp de secours';
+  String get settingsFallback => 'تنبيه واتساب احتياطي';
 
   @override
   String get settingsFallbackSub =>
-      'Si vous ne répondez pas à une question de l’IA après ce délai (hors horaires calmes).';
+      'إذا لم تجيبي عن سؤال المساعد بعد هذه المدة (خارج الساعات الهادئة).';
 
   @override
-  String get settingsSectionBudget => 'Budget';
+  String get settingsSectionBudget => 'الميزانية';
 
   @override
-  String get settingsBudget => 'Budget mensuel de l’IA';
+  String get settingsBudget => 'ميزانية المساعد الشهرية';
 
   @override
-  String get settingsBudgetHint =>
-      'L’écran Coûts compare le mois à ce montant.';
+  String get settingsBudgetHint => 'تقارن شاشة التكاليف الشهر بهذا المبلغ.';
 
   @override
-  String get settingsBudgetAlert => 'Seuil d’alerte';
+  String get settingsBudgetAlert => 'عتبة التنبيه';
 
   @override
   String get settingsBudgetAlertSub =>
-      'Vous êtes prévenue quand le mois atteint ce pourcentage du budget.';
+      'نخبرك عندما يبلغ الشهر هذه النسبة من الميزانية.';
 
   @override
-  String get settingsSectionNegotiation => 'Négociation';
+  String get settingsSectionNegotiation => 'التفاوض';
 
   @override
-  String get settingsNegotiationMax => 'Remise maximale que l’IA peut accorder';
+  String get settingsNegotiationMax => 'أقصى خصم يمكن للمساعد منحه';
 
   @override
   String get settingsNegotiationMaxSub =>
-      'L’IA marchande comme une vraie vendeuse : elle résiste d’abord, puis lâche par paliers jusqu’à cette limite. Au-delà, elle vous pose la question. « Aucune » : prix ferme.';
+      'يساوم المساعد كبائعة حقيقية: يقاوم أولًا، ثم يتنازل على مراحل إلى هذا الحد. وبعده يطرح السؤال عليك. «لا شيء»: ثمن ثابت.';
 
   @override
-  String get settingsNegotiationNone => 'Aucune';
+  String get settingsNegotiationNone => 'لا شيء';
 
   @override
-  String get settingsFreeDelivery => 'Livraison offerte dès';
+  String get settingsFreeDelivery => 'توصيل مجاني ابتداءً من';
 
   @override
   String get settingsFreeDeliveryHint =>
-      'Montant d’achat à partir duquel la livraison est offerte. Laissez vide pour ne jamais l’offrir.';
+      'مبلغ الشراء الذي يصبح التوصيل بعده مجانيًا. اتركيه فارغًا حتى لا يكون مجانيًا أبدًا.';
 
   @override
-  String get settingsSectionPush => 'Notifications push';
+  String get settingsSectionPush => 'الإشعارات';
 
   @override
-  String get settingsNotifQuestions => 'Questions de l’IA';
+  String get settingsNotifQuestions => 'أسئلة المساعد';
 
   @override
-  String get settingsNotifQuestionsSub => 'Avec le bouton « Répondre »';
+  String get settingsNotifQuestionsSub => 'مع زر «الإجابة»';
 
   @override
-  String get settingsNotifOrders => 'Commandes à valider';
+  String get settingsNotifOrders => 'طلبات للتأكيد';
 
   @override
-  String get settingsNotifOrdersSub => 'Avec le bouton « Valider »';
+  String get settingsNotifOrdersSub => 'مع زر «تأكيد»';
 
   @override
-  String get settingsNotifBudget => 'Alerte de budget';
+  String get settingsNotifBudget => 'تنبيه الميزانية';
 
   @override
-  String get settingsNotifBudgetSub => 'À 80 % du budget du mois';
+  String get settingsNotifBudgetSub => 'عند 80 % من ميزانية الشهر';
 
   @override
-  String get settingsNotifRecap => 'Récapitulatif du soir';
+  String get settingsNotifRecap => 'ملخص المساء';
 
   @override
-  String get settingsNotifRecapSub => 'Chaque jour à 22:00';
+  String get settingsNotifRecapSub => 'كل يوم في الساعة 22:00';
 
   @override
-  String get settingsSectionMore => 'Aller plus loin';
+  String get settingsSectionMore => 'للمزيد';
 
   @override
-  String get rulesQualityLabel =>
-      'Fiche « Informations produits et garanties »';
+  String get rulesQualityLabel => 'بطاقة «معلومات المنتجات والضمانات»';
 
   @override
   String get rulesQualityHelp =>
-      'La seule source des réponses de l’IA sur la matière, la qualité et la garantie.';
+      'المصدر الوحيد لأجوبة المساعد عن المادة والجودة والضمان.';
 
   @override
-  String get rulesQualityField => 'Fiche d’informations produits';
+  String get rulesQualityField => 'بطاقة معلومات المنتجات';
 
   @override
-  String get rulesPreviewTitle => 'Aperçu · « Wach kayn l’garantie ? »';
+  String get rulesPreviewTitle => 'معاينة · «Wach kayn l’garantie ?»';
 
   @override
   String get rulesPreviewReply =>
@@ -2330,28 +2328,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String rulesPreviewFallback(String text) {
-    return 'L’IA répondra uniquement avec ce que dit votre fiche : « $text… »';
+    return 'لن يجيب المساعد إلا بما تقوله بطاقتك: «$text…»';
   }
 
   @override
-  String get rulesBannedLabel => 'Phrases interdites';
+  String get rulesBannedLabel => 'عبارات ممنوعة';
 
   @override
   String get rulesBannedHelp =>
-      'Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.';
+      'يتحقق منها الخادم قبل كل إرسال. الجواب الذي يحتويها يُحظر.';
 
   @override
-  String get rulesBannedPlaceholder => 'Ex. garanti à vie';
+  String get rulesBannedPlaceholder => 'مثال: ضمان مدى الحياة';
 
   @override
-  String get rulesBannedField => 'Nouvelle phrase interdite';
+  String get rulesBannedField => 'عبارة ممنوعة جديدة';
 
   @override
-  String get rulesBannedAdd => 'Ajouter';
+  String get rulesBannedAdd => 'إضافة';
 
   @override
   String rulesBannedRemove(String phrase) {
-    return 'Retirer $phrase';
+    return 'إزالة $phrase';
   }
 
   @override
@@ -2359,85 +2357,92 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count réponses bloquées cette semaine',
-      one: '$count réponse bloquée cette semaine',
+      other: '$count جواب محظور هذا الأسبوع',
+      many: '$count جوابًا محظورًا هذا الأسبوع',
+      few: '$count أجوبة محظورة هذا الأسبوع',
+      two: 'جوابان محظوران هذا الأسبوع',
+      one: 'جواب واحد محظور هذا الأسبوع',
+      zero: 'لا أجوبة محظورة هذا الأسبوع',
     );
-    return '$_temp0, dont $top pour « $word ».';
+    return '$_temp0، منها $top بسبب «$word».';
   }
 
   @override
-  String get rulesPolicyTitle => 'Échanges, retours et réclamations';
+  String get rulesPolicyTitle => 'الاستبدال والإرجاع والشكايات';
 
   @override
   String get rulesPolicyText =>
-      'L’IA ne promet jamais d’échange ni de remboursement. Elle répond « quelqu’un de l’équipe va vous contacter » et place la conversation dans « À traiter par un humain ».';
+      'لا يَعِد المساعد أبدًا باستبدال أو استرجاع. يجيب «سيتصل بك أحد من الفريق» ويضع المحادثة في «للمعالجة يدويًا».';
 
   @override
-  String get rulesPolicyLabel => 'Votre politique (pour vous et votre équipe)';
+  String get rulesPolicyLabel => 'سياستك (لك ولفريقك)';
 
   @override
-  String get rulesGoHuman => 'Voir la file « À traiter »';
+  String get rulesGoHuman => 'عرض قائمة «للمعالجة»';
 
   @override
-  String get rulesSave => 'Enregistrer';
+  String get rulesSave => 'حفظ';
 
   @override
-  String get toastRulesSaved =>
-      'Règles enregistrées. L’IA les applique dès maintenant.';
+  String get toastRulesSaved => 'تم حفظ القواعد. المساعد يطبّقها من الآن.';
 
   @override
   String toastBannedRemoved(String phrase) {
-    return '« $phrase » retirée des phrases interdites.';
+    return 'تمت إزالة «$phrase» من العبارات الممنوعة.';
   }
 
   @override
   String get toastBannedAdded =>
-      'Phrase interdite ajoutée. Le contrôle s’applique tout de suite.';
+      'تمت إضافة عبارة ممنوعة. يُطبَّق التحقق فورًا.';
 
   @override
   String learnedCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count réponses',
-      one: '$count réponse',
+      other: '$count جواب',
+      many: '$count جوابًا',
+      few: '$count أجوبة',
+      two: 'جوابان',
+      one: 'جواب واحد',
+      zero: 'لا أجوبة',
     );
     return '$_temp0';
   }
 
   @override
-  String get learnedSearchLabel => 'Chercher';
+  String get learnedSearchLabel => 'بحث';
 
   @override
-  String get learnedSearchPlaceholder => 'Chercher une question ou une réponse';
+  String get learnedSearchPlaceholder => 'ابحثي عن سؤال أو جواب';
 
   @override
   String get learnedIntro =>
-      'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.';
+      'كل جواب اخترتِ «الاحتفاظ به لكل الزبونات». يستعمله المساعد كما هو، مكيّفًا مع لغة الزبونة.';
 
   @override
-  String get learnedEmptyTitle => 'Rien pour l’instant.';
+  String get learnedEmptyTitle => 'لا شيء حتى الآن.';
 
   @override
   String get learnedEmptyHint =>
-      'Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».';
+      'عندما تجيبين عن سؤال للمساعد، اختاري «الاحتفاظ به لكل الزبونات».';
 
   @override
-  String get learnedLoadError => 'Impossible de charger les connaissances.';
+  String get learnedLoadError => 'تعذّر تحميل المعارف.';
 
   @override
-  String get learnedQuestion => 'Question';
+  String get learnedQuestion => 'السؤال';
 
   @override
-  String get learnedNew => 'Nouveau';
+  String get learnedNew => 'جديد';
 
   @override
   String learnedUses(String count) {
-    return 'Utilisée $count fois';
+    return 'استُعمل $count مرات';
   }
 
   @override
-  String get learnedAnswerField => 'Réponse';
+  String get learnedAnswerField => 'الجواب';
 
   @override
   String learnedFooter(String from, String date) {
@@ -2445,78 +2450,79 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get learnedSave => 'Enregistrer';
+  String get learnedSave => 'حفظ';
 
   @override
-  String get learnedCancel => 'Annuler';
+  String get learnedCancel => 'إلغاء';
 
   @override
-  String get learnedEdit => 'Modifier';
+  String get learnedEdit => 'تعديل';
 
   @override
-  String get learnedDelete => 'Supprimer';
+  String get learnedDelete => 'حذف';
 
   @override
   String get toastLearnedFixed =>
-      'Réponse corrigée. L’IA utilise la nouvelle version.';
+      'تم تصحيح الجواب. المساعد يستعمل النسخة الجديدة.';
 
   @override
   String get toastLearnedDeleted =>
-      'Réponse supprimée. L’IA ne l’utilisera plus.';
+      'تم حذف الجواب. لن يستعمله المساعد بعد الآن.';
 
   @override
   String get humanIntro =>
-      'L’IA ne promet jamais d’échange ni de remboursement : elle vous transmet la demande.';
+      'لا يَعِد المساعد أبدًا باستبدال أو استرجاع: يحوّل الطلب إليك.';
 
   @override
-  String get humanFilterComplaints => 'Réclamations';
+  String get humanFilterComplaints => 'الشكايات';
 
   @override
-  String get humanFilterExchanges => 'Échanges';
+  String get humanFilterExchanges => 'الاستبدالات';
 
   @override
-  String get humanFilterReturns => 'Retours';
+  String get humanFilterReturns => 'الإرجاعات';
 
   @override
-  String get humanLoadError => 'Impossible de charger la file.';
+  String get humanLoadError => 'تعذّر تحميل القائمة.';
 
   @override
-  String get humanEmptyTitle => 'Rien à traiter.';
+  String get humanEmptyTitle => 'لا شيء للمعالجة.';
 
   @override
-  String get humanEmptyHint =>
-      'Aucun échange, retour ou réclamation en attente.';
+  String get humanEmptyHint => 'لا استبدال ولا إرجاع ولا شكاية في الانتظار.';
 
   @override
   String humanAiSaid(String text) {
-    return 'L’IA a répondu : « $text »';
+    return 'أجاب المساعد: «$text»';
   }
 
   @override
-  String get humanSeeOrder => 'Voir la commande';
+  String get humanSeeOrder => 'عرض الطلب';
 
   @override
-  String get humanMarkDone => 'Marquer comme traité';
+  String get humanMarkDone => 'وضع علامة «تمت المعالجة»';
 
   @override
-  String get toastHumanComplaintDone => 'Réclamation marquée comme traitée.';
+  String get toastHumanComplaintDone =>
+      'تم وضع علامة «تمت المعالجة» على الشكاية.';
 
   @override
-  String get toastHumanExchangeDone => 'Échange marqué comme traité.';
+  String get toastHumanExchangeDone =>
+      'تم وضع علامة «تمت المعالجة» على الاستبدال.';
 
   @override
-  String get toastHumanReturnDone => 'Retour marqué comme traité.';
+  String get toastHumanReturnDone => 'تم وضع علامة «تمت المعالجة» على الإرجاع.';
 
   @override
   String orderPhoneValid(String phone) {
-    return '$phone · Téléphone valide';
+    return '$phone · هاتف صالح';
   }
 
   @override
-  String get orderOpenConversation => 'Conversation';
+  String get orderOpenConversation => 'المحادثة';
 
   @override
-  String get orderAddressSent => 'Adresse complète transmise au livreur';
+  String get orderAddressSent => 'العنوان الكامل أُرسل إلى الموزع';
 
   @override
   String orderAddressLine(String address, String city) {
@@ -2524,26 +2530,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get orderHistoryFirst => 'Première commande';
+  String get orderHistoryFirst => 'الطلب الأول';
 
   @override
   String orderHistoryNth(int n, int delivered) {
     String _temp0 = intl.Intl.pluralLogic(
       delivered,
       locale: localeName,
-      other: '$delivered livrées',
-      one: '$delivered livrée',
+      other: '$delivered طلب مسلَّم',
+      many: '$delivered طلبًا مسلَّمًا',
+      few: '$delivered طلبات مسلَّمة',
+      two: 'طلبان مسلَّمان',
+      one: 'طلب واحد مسلَّم',
+      zero: 'لا طلبات مسلَّمة',
     );
-    return '${n}e commande · $_temp0';
+    return 'الطلب رقم $n · $_temp0';
   }
 
   @override
   String orderFromAd(String name) {
-    return 'Pub « $name »';
+    return 'إعلان «$name»';
   }
 
   @override
-  String get orderRecapSection => 'Récapitulatif';
+  String get orderRecapSection => 'الملخص';
 
   @override
   String orderItemVariant(String variant, int qty) {
@@ -2552,27 +2562,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String orderDeliveryLine(String city, String delay) {
-    return 'Livraison $city · $delay';
+    return 'التوصيل إلى $city · $delay';
   }
 
   @override
-  String get orderFeeFree => 'offerte';
+  String get orderFeeFree => 'مجاني';
 
   @override
-  String get orderOfferLine => 'Offre « 2 pièces = livraison gratuite »';
+  String get orderOfferLine => 'عرض «قطعتان = توصيل مجاني»';
 
   @override
-  String get orderOfferApplied => 'appliquée';
+  String get orderOfferApplied => 'مطبَّق';
 
   @override
-  String get orderTotal => 'Total à encaisser';
+  String get orderTotal => 'المجموع المطلوب قبضه';
 
   @override
-  String get orderParcelOpening =>
-      'Ouverture du colis autorisée avant paiement';
+  String get orderParcelOpening => 'فتح الطرد مسموح قبل الدفع';
 
   @override
-  String get orderCourierSection => 'Livreur';
+  String get orderCourierSection => 'الموزع';
 
   @override
   String orderCourierSub(String contact, String cities) {
@@ -2581,33 +2590,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String orderCostTitle(String cost) {
-    return 'Coût de cette commande : $cost';
+    return 'تكلفة هذا الطلب: $cost';
   }
 
   @override
   String orderCostSubAd(String ai, String wa) {
-    return 'IA $ai · WhatsApp $wa (fenêtre gratuite de la pub)';
+    return 'المساعد $ai · واتساب $wa (النافذة المجانية للإعلان)';
   }
 
   @override
   String orderCostSub(String ai, String wa) {
-    return 'IA $ai · WhatsApp $wa';
+    return 'المساعد $ai · واتساب $wa';
   }
 
   @override
-  String get orderHistorySection => 'Historique';
+  String get orderHistorySection => 'السجل';
 
   @override
-  String get orderWhoAi => 'L’IA';
+  String get orderWhoAi => 'المساعد';
 
   @override
-  String get orderWhoSeller => 'Vous';
+  String get orderWhoSeller => 'أنتِ';
 
   @override
-  String get orderWhoCourier => 'Livreur';
+  String get orderWhoCourier => 'الموزع';
 
   @override
-  String get orderWhoCustomer => 'Cliente';
+  String get orderWhoCustomer => 'الزبونة';
 
   @override
   String orderEventWhen(String who, String when) {
@@ -2615,42 +2624,46 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get orderChangeStatus => 'Changer le statut';
+  String get orderChangeStatus => 'تغيير الحالة';
 
   @override
   String toastCourierAssigned(String name) {
-    return 'Livreur assigné : $name.';
+    return 'تم تعيين الموزع: $name.';
   }
 
   @override
-  String get couriersSection => 'Livreurs';
+  String get couriersSection => 'الموزعون';
 
   @override
-  String get couriersAdd => 'Ajouter';
+  String get couriersAdd => 'إضافة';
 
   @override
   String couriersAvailable(String name) {
-    return '$name disponible';
+    return '$name متاح';
   }
 
   @override
   String couriersLoad(int count) {
-    return '$count colis en cours';
+    return '$count طرود جارية';
   }
 
   @override
-  String get exportSection => 'Export';
+  String get exportSection => 'التصدير';
 
   @override
-  String get exportHint => 'En attendant l’intégration du livreur';
+  String get exportHint => 'في انتظار ربط الموزع';
 
   @override
   String exportReady(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'commandes confirmées prêtes à partir',
-      one: 'commande confirmée prête à partir',
+      other: 'طلب مؤكد جاهز للانطلاق',
+      many: 'طلبًا مؤكدًا جاهزًا للانطلاق',
+      few: 'طلبات مؤكدة جاهزة للانطلاق',
+      two: 'طلبان مؤكدان جاهزان للانطلاق',
+      one: 'طلب مؤكد جاهز للانطلاق',
+      zero: 'لا طلبات مؤكدة جاهزة للانطلاق',
     );
     return '$_temp0';
   }
@@ -2662,24 +2675,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get exportExcel => 'Excel';
 
   @override
-  String get exportColNumber => 'N°';
+  String get exportColNumber => 'الرقم';
 
   @override
-  String get exportColCustomer => 'Cliente';
+  String get exportColCustomer => 'الزبونة';
 
   @override
-  String get exportColCity => 'Ville';
+  String get exportColCity => 'المدينة';
 
   @override
-  String get exportColTotal => 'Total';
+  String get exportColTotal => 'المجموع';
 
   @override
   String exportButton(int count, String format) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Exporter $count commandes ($format)',
-      one: 'Exporter $count commande ($format)',
+      other: 'تصدير $count طلب ($format)',
+      many: 'تصدير $count طلبًا ($format)',
+      few: 'تصدير $count طلبات ($format)',
+      two: 'تصدير طلبين ($format)',
+      one: 'تصدير طلب واحد ($format)',
+      zero: 'تصدير 0 طلب ($format)',
     );
     return '$_temp0';
   }
@@ -2689,128 +2706,130 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count commandes',
-      one: '$count commande',
+      other: '$count طلب',
+      many: '$count طلبًا',
+      few: '$count طلبات',
+      two: 'طلبان',
+      one: 'طلب واحد',
+      zero: 'لا طلبات',
     );
-    return 'Fichier prêt : $file · $_temp0.';
+    return 'الملف جاهز: $file · $_temp0.';
   }
 
   @override
-  String get courierSheetTitle => 'Ajouter un livreur';
+  String get courierSheetTitle => 'إضافة موزع';
 
   @override
-  String get courierName => 'Nom du livreur ou de la société';
+  String get courierName => 'اسم الموزع أو الشركة';
 
   @override
-  String get courierPhone => 'Téléphone';
+  String get courierPhone => 'الهاتف';
 
   @override
-  String get courierCities => 'Villes desservies';
+  String get courierCities => 'المدن المشمولة';
 
   @override
-  String get courierSave => 'Ajouter le livreur';
+  String get courierSave => 'إضافة الموزع';
 
   @override
-  String get toastCourierAdded => 'Livreur ajouté.';
+  String get toastCourierAdded => 'تمت إضافة الموزع.';
 
   @override
-  String get sandboxReset => 'Réinitialiser';
+  String get sandboxReset => 'إعادة التعيين';
 
   @override
   String get sandboxBanner =>
-      'Vous écrivez comme une cliente. Rien n’est envoyé à une vraie cliente.';
+      'تكتبين كأنك زبونة. لا يُرسل شيء إلى زبونة حقيقية.';
 
   @override
-  String get sandboxTabChat => 'Discussion';
+  String get sandboxTabChat => 'المحادثة';
 
   @override
   String sandboxTabLog(int count) {
-    return 'Journal de l’IA · $count';
+    return 'سجل المساعد · $count';
   }
 
   @override
-  String get sandboxNewChat => 'Nouvelle discussion de test · Agadir';
+  String get sandboxNewChat => 'محادثة اختبار جديدة · أكادير';
 
   @override
-  String get sandboxInputPlaceholder => 'Écrire comme une cliente…';
+  String get sandboxInputPlaceholder => 'اكتبي كأنك زبونة…';
 
   @override
-  String get sandboxInputLabel => 'Message test';
+  String get sandboxInputLabel => 'رسالة اختبار';
 
   @override
-  String get sandboxSend => 'Envoyer';
+  String get sandboxSend => 'إرسال';
 
   @override
-  String get sandboxAiTyping => 'L’IA écrit';
+  String get sandboxAiTyping => 'المساعد يكتب';
 
   @override
-  String get sandboxLogEmptyTitle => 'Le journal est vide.';
+  String get sandboxLogEmptyTitle => 'السجل فارغ.';
 
   @override
   String get sandboxLogEmptyHint =>
-      'Envoyez un message : vous verrez chaque outil utilisé et chaque contrôle.';
+      'أرسلي رسالة: سترين كل أداة استعملت وكل تحقق أُجري.';
 
   @override
-  String get sandboxLogPassed => 'Réussi';
+  String get sandboxLogPassed => 'نجح';
 
   @override
-  String get sandboxLogBlocked => 'Bloqué';
+  String get sandboxLogBlocked => 'محظور';
 
   @override
-  String get sandboxSuggestionPrice => 'Bch7al l’bague soleil ?';
+  String get sandboxSuggestionPrice => 'Bch7al l’bague soleil ?';
 
   @override
-  String get sandboxSuggestionCity => 'Wach kat siftou l Agadir ?';
+  String get sandboxSuggestionCity => 'Wach kat siftou l Agadir ?';
 
   @override
-  String get sandboxSuggestionGold => 'Wach hada or massif ?';
+  String get sandboxSuggestionGold => 'Wach hada or massif ?';
 
   @override
-  String get sandboxSuggestionUnknownCity => 'Kat siftou l Tiznit ?';
+  String get sandboxSuggestionUnknownCity => 'Kat siftou l Tiznit ?';
 
   @override
   String get sandboxSuggestionExchange => 'Bghit nbeddel l’bague';
 
   @override
-  String get sandboxSuggestionSunday => 'Vous livrez le dimanche ?';
+  String get sandboxSuggestionSunday => 'هل توصلون يوم الأحد؟';
 
   @override
   String get sandboxNoteBlocked =>
-      'Réponse bloquée par le contrôle · question envoyée à la vendeuse';
+      'جواب حظره المراقب · أُرسل السؤال إلى البائعة';
 
   @override
-  String get sandboxNoteRouted =>
-      'Conversation placée dans « À traiter par un humain »';
+  String get sandboxNoteRouted => 'وُضعت المحادثة في «للمعالجة يدويًا»';
 
   @override
-  String get sandboxNoteCity =>
-      'Ville inconnue · question envoyée à la vendeuse';
+  String get sandboxNoteCity => 'مدينة غير معروفة · أُرسل السؤال إلى البائعة';
 
   @override
-  String get sandboxNoteUnknown => 'Question inconnue · envoyée à la vendeuse';
+  String get sandboxNoteUnknown => 'سؤال غير معروف · أُرسل إلى البائعة';
 
   @override
-  String get sandboxLogQualityRead => 'Fiche « Qualité et garantie » lue';
+  String get sandboxLogQualityRead =>
+      'قُرئت بطاقة «معلومات المنتجات والضمانات»';
 
   @override
-  String get sandboxLogDraft =>
-      '« Ah, hada or massif, ma kaytbeddelch lloun. »';
+  String get sandboxLogDraft => '«Ah, hada or massif, ma kaytbeddelch lloun.»';
 
   @override
   String get sandboxLogBlockedPhrase =>
-      'Bloqué : phrase interdite « or massif ». Rien n’est envoyé.';
+      'محظور: عبارة ممنوعة «or massif». لم يُرسل شيء.';
 
   @override
-  String get sandboxLogQuestionCreated => 'Question créée pour la vendeuse';
+  String get sandboxLogQuestionCreated => 'تم إنشاء سؤال للبائعة';
 
   @override
-  String get sandboxLogIntentExchange => 'Échange ou retour';
+  String get sandboxLogIntentExchange => 'استبدال أو إرجاع';
 
   @override
-  String get sandboxLogAddedToHuman => 'Ajouté à « À traiter par un humain »';
+  String get sandboxLogAddedToHuman => 'أُضيف إلى «للمعالجة يدويًا»';
 
   @override
-  String get sandboxLogNoPromise => 'Réussi · aucune promesse';
+  String get sandboxLogNoPromise => 'نجح · دون أي وعد';
 
   @override
   String sandboxLogCityFee(String fee, String delay) {
@@ -2818,136 +2837,135 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sandboxLogCityPassed => 'Réussi · tarif conforme au tableau';
+  String get sandboxLogCityPassed => 'نجح · الثمن مطابق للجدول';
 
   @override
-  String get sandboxLogCityMissing => 'Introuvable dans le tableau des villes';
+  String get sandboxLogCityMissing => 'غير موجودة في جدول المدن';
 
   @override
-  String get sandboxLogNoFeeInvented => 'Question créée · aucun tarif inventé';
+  String get sandboxLogNoFeeInvented => 'تم إنشاء سؤال · لم يُخترع أي ثمن';
 
   @override
   String sandboxLogProduct(String price, int stock) {
-    return '$price · doré, argenté, or rose · $stock en stock';
+    return '$price · $stock في المخزون';
   }
 
   @override
-  String get sandboxLogPricePassed => 'Réussi · prix conforme au catalogue';
+  String get sandboxLogPricePassed => 'نجح · الثمن مطابق للمنتجات';
 
   @override
   String sandboxLogFound(String question) {
-    return 'Trouvé : « $question »';
+    return 'وُجد: «$question»';
   }
 
   @override
   String sandboxLogCost(String cost, String model, int tokens) {
-    return '$cost · $model · $tokens jetons';
+    return '$cost · $model · $tokens رمز';
   }
 
   @override
   String sandboxLogCheckBlocked(String detail) {
-    return 'Bloqué : $detail. Rien n’est envoyé.';
+    return 'محظور: $detail. لم يُرسل شيء.';
   }
 
   @override
-  String get sandboxLogCheckRetried => 'Réécrit une fois, puis accepté';
+  String get sandboxLogCheckRetried => 'أُعيدت كتابته مرة واحدة ثم قُبل';
 
   @override
   String sandboxNoReply(String reason) {
-    return 'L’IA n’a pas répondu ($reason).';
+    return 'لم يجب المساعد ($reason).';
   }
 
   @override
-  String get sandboxNothing => 'Aucun résultat';
+  String get sandboxNothing => 'لا نتيجة';
 
   @override
-  String get sandboxLogNothing => 'Aucun résultat';
+  String get sandboxLogNothing => 'لا نتيجة';
 
   @override
   String get pushBrand => 'COD AGENT';
 
   @override
-  String get pushNow => 'maintenant';
+  String get pushNow => 'الآن';
 
   @override
-  String get pushQuestionTitle => 'L’IA a une question';
+  String get pushQuestionTitle => 'لدى المساعد سؤال';
 
   @override
-  String get pushSandboxBlocked =>
-      'Bac à sable : réponse bloquée (« or massif »)';
+  String get pushSandboxBlocked => 'فضاء الاختبار: جواب محظور («or massif»)';
 
   @override
-  String get pushCtaAnswer => 'Répondre';
+  String get pushCtaAnswer => 'الإجابة';
 
   @override
-  String get pushCtaValidate => 'Valider';
+  String get pushCtaValidate => 'تأكيد';
 
   @override
-  String get pushCtaOpen => 'Ouvrir';
+  String get pushCtaOpen => 'فتح';
 
   @override
   String toastPushHeld(String time) {
-    return 'Horaires calmes : notification gardée pour $time.';
+    return 'الساعات الهادئة: الإشعار محفوظ إلى $time.';
   }
 
   @override
   String costsMonth(String month) {
-    return 'Ce mois · $month';
+    return 'هذا الشهر · $month';
   }
 
   @override
   String costsBudget(String budget) {
-    return 'sur un budget de $budget';
+    return 'من ميزانية قدرها $budget';
   }
 
   @override
   String costsOfBudget(String percent) {
-    return '$percent % du budget';
+    return '$percent % من الميزانية';
   }
 
   @override
   String costsAlertAt(String percent) {
-    return 'Alerte à $percent %';
+    return 'تنبيه عند $percent %';
   }
 
   @override
   String costsProjectionUnder(String month, String amount) {
-    return 'Projection fin $month : environ $amount, sous le budget.';
+    return 'توقع نهاية $month: حوالي $amount، تحت الميزانية.';
   }
 
   @override
   String costsProjectionOver(String month, String amount) {
-    return 'Projection fin $month : environ $amount, au-dessus du budget.';
+    return 'توقع نهاية $month: حوالي $amount، فوق الميزانية.';
   }
 
   @override
-  String get costsPerOrder => 'Par commande';
+  String get costsPerOrder => 'لكل طلب';
 
   @override
   String costsGoal(String amount) {
-    return 'Objectif : moins de $amount';
+    return 'الهدف: أقل من $amount';
   }
 
   @override
-  String get costsPerConversation => 'Par conversation';
+  String get costsPerConversation => 'لكل محادثة';
 
   @override
   String costsConversations(String count) {
-    return '$count conversations';
+    return '$count محادثة';
   }
 
   @override
-  String get costsLastDays => '30 derniers jours';
+  String get costsLastDays => 'آخر 30 يومًا';
 
   @override
-  String get costsLegendWhatsapp => 'WhatsApp';
+  String get costsLegendWhatsapp => 'واتساب';
 
   @override
-  String get costsChartLabel => 'Coût quotidien sur 30 jours';
+  String get costsChartLabel => 'التكلفة اليومية على 30 يومًا';
 
   @override
   String costsBarLabel(String day, String amount) {
-    return '$day : $amount';
+    return '$day: $amount';
   }
 
   @override
@@ -2955,148 +2973,156 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       orders,
       locale: localeName,
-      other: '$orders commandes',
-      one: '$orders commande',
+      other: '$orders طلب',
+      many: '$orders طلبًا',
+      few: '$orders طلبات',
+      two: 'طلبان',
+      one: 'طلب واحد',
+      zero: 'لا طلبات',
     );
     String _temp1 = intl.Intl.pluralLogic(
       conversations,
       locale: localeName,
-      other: '$conversations conversations',
-      one: '$conversations conversation',
+      other: '$conversations محادثة',
+      many: '$conversations محادثة',
+      few: '$conversations محادثات',
+      two: 'محادثتان',
+      one: 'محادثة واحدة',
+      zero: 'لا محادثات',
     );
-    return '$_temp0 · $_temp1 · $free % gratuites';
+    return '$_temp0 · $_temp1 · $free % مجانية';
   }
 
   @override
-  String get costsSplitTitle => 'D’où vient le coût';
+  String get costsSplitTitle => 'من أين تأتي التكلفة';
 
   @override
-  String get costsSplitWhatsapp => 'WhatsApp · messages payants';
+  String get costsSplitWhatsapp => 'واتساب · الرسائل المدفوعة';
 
   @override
-  String get costsSplitAi => 'IA · réponses et vocaux';
+  String get costsSplitAi => 'المساعد · الأجوبة والرسائل الصوتية';
 
   @override
-  String get costsSplitHosting => 'Hébergement';
+  String get costsSplitHosting => 'الاستضافة';
 
   @override
-  String get costsFreeTitle => 'Conversations gratuites';
+  String get costsFreeTitle => 'المحادثات المجانية';
 
   @override
   String costsFreeShare(int percent) {
-    return '$percent % gratuites';
+    return '$percent % مجانية';
   }
 
   @override
   String costsPaidShare(int percent) {
-    return '$percent % payantes';
+    return '$percent % مدفوعة';
   }
 
   @override
   String get costsFreeExplain =>
-      'Une cliente qui arrive par une pub Click-to-WhatsApp sur mobile ouvre une fenêtre gratuite jusqu’à 7 jours, si l’IA répond dans les 24 h. C’est ce qui garde la facture basse.';
+      'الزبونة التي تصل عبر إعلان Click-to-WhatsApp من الهاتف تفتح نافذة مجانية تصل إلى 7 أيام، إذا أجاب المساعد خلال 24 ساعة. وهذا ما يُبقي الفاتورة منخفضة.';
 
   @override
-  String get costsTipsTitle => 'Comment dépenser moins';
+  String get costsTipsTitle => 'كيف تنفقين أقل';
 
   @override
   String get costsTipAds =>
-      'Répondez aux clientes venues des pubs dans les 24 h : leurs messages sont gratuits jusqu’à 7 jours.';
+      'أجيبي الزبونات القادمات من الإعلانات خلال 24 ساعة: رسائلهن مجانية إلى غاية 7 أيام.';
 
   @override
   String get costsTipBatch =>
-      'L’IA regroupe les messages envoyés à la suite : une seule réponse, un seul message payé.';
+      'يجمع المساعد الرسائل المرسلة تباعًا: جواب واحد، ورسالة مدفوعة واحدة.';
 
   @override
   String get costsTipConfirm =>
-      'Une seule confirmation par commande (modèle WhatsApp), plutôt que plusieurs relances.';
+      'تأكيد واحد لكل طلب (قالب واتساب)، بدل عدة تذكيرات.';
 
   @override
-  String get costsTopTitle => 'Conversations les plus coûteuses';
+  String get costsTopTitle => 'المحادثات الأكثر تكلفة';
 
   @override
-  String get costsOutsideFree => 'hors fenêtre gratuite';
+  String get costsOutsideFree => 'خارج النافذة المجانية';
 
   @override
-  String get statsPeriod7 => '7 jours';
+  String get statsPeriod7 => '7 أيام';
 
   @override
-  String get statsPeriod30 => '30 jours';
+  String get statsPeriod30 => '30 يومًا';
 
   @override
-  String get statsKpiFirstReply => '1re réponse';
+  String get statsKpiFirstReply => 'أول جواب';
 
   @override
-  String get statsKpiAiAlone => 'Gérées seule par l’IA';
+  String get statsKpiAiAlone => 'يتكفّل بها المساعد وحده';
 
   @override
-  String get statsKpiConversion => 'Conversion';
+  String get statsKpiConversion => 'التحويل';
 
   @override
-  String get statsKpiConfirmation => 'Confirmation';
+  String get statsKpiConfirmation => 'التأكيد';
 
   @override
-  String get statsKpiDelivery => 'Livraison';
+  String get statsKpiDelivery => 'التسليم';
 
   @override
-  String get statsKpiReturns => 'Retours';
+  String get statsKpiReturns => 'الإرجاعات';
 
   @override
-  String get statsKpiCostPerOrder => 'Coût par commande';
+  String get statsKpiCostPerOrder => 'التكلفة لكل طلب';
 
   @override
-  String get statsKpiConversations => 'Conversations';
+  String get statsKpiConversations => 'المحادثات';
 
   @override
   String statsGoalBelow(String amount) {
-    return 'objectif < $amount';
+    return 'الهدف < $amount';
   }
 
   @override
   String valuePoint(String value) {
-    return '$value pt';
+    return '$value نقطة';
   }
 
   @override
-  String get statsChartTitle => 'Conversations et commandes par jour';
+  String get statsChartTitle => 'المحادثات والطلبات في اليوم';
 
   @override
-  String get statsLegendConversations => 'Conversations';
+  String get statsLegendConversations => 'المحادثات';
 
   @override
-  String get statsLegendOrders => 'Commandes';
+  String get statsLegendOrders => 'الطلبات';
 
   @override
-  String get statsChartLabel => 'Courbes conversations et commandes';
+  String get statsChartLabel => 'منحنيات المحادثات والطلبات';
 
   @override
-  String get statsQualityTitle => 'Qualité de l’IA cette semaine';
+  String get statsQualityTitle => 'جودة المساعد هذا الأسبوع';
 
   @override
-  String get statsQualityQuestions => 'Questions posées à vous';
+  String get statsQualityQuestions => 'أسئلة طُرحت عليك';
 
   @override
-  String get statsQualityBlocked => 'Réponses bloquées par le contrôle';
+  String get statsQualityBlocked => 'أجوبة حظرها المراقب';
 
   @override
-  String get statsQualityLearned => 'Réponses retenues pour toutes';
+  String get statsQualityLearned => 'أجوبة احتُفظ بها للجميع';
 
   @override
-  String get statsQualityVoice => 'Vocaux transcrits';
+  String get statsQualityVoice => 'رسائل صوتية حُوّلت إلى نص';
 
   @override
-  String get notifsLock => 'Écran verrouillé';
+  String get notifsLock => 'شاشة القفل';
 
   @override
-  String get notifsQuestionTitle => 'L’IA a une question';
+  String get notifsQuestionTitle => 'لدى المساعد سؤال';
 
   @override
   String notifsQuestionBody(String customer, String question) {
-    return '$customer : « $question »';
+    return '$customer: «$question»';
   }
 
   @override
-  String get notifsOrderTitle => 'Commande à valider';
+  String get notifsOrderTitle => 'طلب للتأكيد';
 
   @override
   String notifsOrderBody(int id, String customer, String amount) {
@@ -3104,272 +3130,270 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get notifsBudgetTitle => 'Budget du mois';
+  String get notifsBudgetTitle => 'ميزانية الشهر';
 
   @override
   String notifsBudgetBody(String percent, String alert) {
-    return 'Vous avez utilisé $percent % du budget. Alerte prévue à $alert %.';
+    return 'استعملتِ $percent % من الميزانية. التنبيه مبرمج عند $alert %.';
   }
 
   @override
   String get notifsBudgetTime => '09:00';
 
   @override
-  String get notifsChoose => 'Choisir les notifications';
+  String get notifsChoose => 'اختيار الإشعارات';
 
   @override
-  String get notifsEmptyTitle => 'Aucune notification.';
+  String get notifsEmptyTitle => 'لا توجد إشعارات.';
 
   @override
   String get notifsEmptyHint =>
-      'Les questions de l’IA et les commandes à valider apparaîtront ici.';
+      'ستظهر هنا أسئلة المساعد والطلبات المطلوب تأكيدها.';
 
   @override
-  String get rulesBlockedNone => 'Aucune réponse bloquée cette semaine.';
+  String get rulesBlockedNone => 'لا أجوبة محظورة هذا الأسبوع.';
 
   @override
-  String get introSkip => 'Passer';
+  String get introSkip => 'تخطّي';
 
   @override
-  String get introContinue => 'Continuer';
+  String get introContinue => 'متابعة';
 
   @override
-  String get introStart => 'Commencer';
+  String get introStart => 'ابدئي';
 
   @override
-  String get introKicker1 => '1 / 3 · L’agent';
+  String get introKicker1 => '1 / 3 · الوكيل';
 
   @override
-  String get introKicker2 => '2 / 3 · Vous';
+  String get introKicker2 => '2 / 3 · أنتِ';
 
   @override
-  String get introKicker3 => '3 / 3 · Les commandes';
+  String get introKicker3 => '3 / 3 · الطلبات';
 
   @override
-  String get introTitle1 => 'Votre boutique répond toute seule.';
+  String get introTitle1 => 'متجرك يجيب وحده.';
 
   @override
-  String get introTitle2 => 'Vous gardez la main.';
+  String get introTitle2 => 'وأنتِ تتحكمين في كل شيء.';
 
   @override
-  String get introTitle3 => 'Vous validez en un geste.';
+  String get introTitle3 => 'تؤكدين بحركة واحدة.';
 
   @override
   String get introBody1 =>
-      'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.';
+      'يجيب المساعد زبوناتك على واتساب، 24 ساعة على 24، بلغتهن: الدارجة والفرنسية والإنجليزية. وبأثمنتك وصورك وقواعدك فقط.';
 
   @override
   String get introBody2 =>
-      'Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.';
+      'عندما لا يعرف المساعد، يطرح عليك السؤال. تجيبين في ثوانٍ، وتختارين هل يجب أن يتذكّر الجواب.';
 
   @override
   String get introBody3 =>
-      'La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.';
+      'تؤكد الزبونة، وتؤكدين أنتِ، وينطلق الموزع. كل خطوة وكل درهم ظاهر.';
 
   @override
-  String get introWhatsapp => 'WhatsApp';
+  String get introWhatsapp => 'واتساب';
 
   @override
-  String get introCustomerMessage => 'Salam, bch7al hadi ?';
+  String get introCustomerMessage => 'Salam, bch7al hadi ?';
 
   @override
-  String get introAiWho => 'IA · 8 s plus tard';
+  String get introAiWho => 'المساعد · بعد 8 ثوانٍ';
 
   @override
-  String get introAiReply => 'Eau de rose b 250 DH. Kayna f 50 o 100 ml.';
+  String get introAiReply => 'Eau de rose b 250 DH. Kayna f 50 o 100 ml.';
 
   @override
-  String get introQuestionTag => 'Question de l’IA';
+  String get introQuestionTag => 'سؤال المساعد';
 
   @override
-  String get introQuote => '« Vous pouvez faire un paquet cadeau ? »';
+  String get introQuote => '«هل يمكنكم تغليفه كهدية؟»';
 
   @override
-  String get introRememberAll => 'Retenir pour toutes';
+  String get introRememberAll => 'الاحتفاظ به للجميع';
 
   @override
-  String get introOrderWho => 'Khadija E. · Agadir';
+  String get introOrderWho => 'Khadija E. · أكادير';
 
   @override
-  String get introOrderTotal => '218 DH';
+  String get introOrderTotal => '218 درهم';
 
   @override
-  String get introOrderDetail => 'Eau de rose · 50 ml · livraison 19 DH';
+  String get introOrderDetail => 'ماء الورد · 50 مل · التوصيل 19 درهمًا';
 
   @override
-  String get loginTitle => 'Bon retour';
+  String get loginTitle => 'مرحبًا بعودتك';
 
   @override
-  String get loginSubtitle =>
-      'Votre boutique répond toute seule, vous gardez la main.';
+  String get loginSubtitle => 'متجرك يجيب وحده، وأنتِ تتحكمين في كل شيء.';
 
   @override
-  String get loginEmail => 'Adresse e-mail';
+  String get loginEmail => 'البريد الإلكتروني';
 
   @override
-  String get loginPassword => 'Mot de passe';
+  String get loginPassword => 'كلمة المرور';
 
   @override
-  String get loginForgot => 'Mot de passe oublié ?';
+  String get loginForgot => 'نسيتِ كلمة المرور؟';
 
   @override
-  String get loginSubmit => 'Se connecter';
+  String get loginSubmit => 'تسجيل الدخول';
 
   @override
-  String get loginPowered => 'propulsé par COD Agent';
+  String get loginPowered => 'بدعم من COD Agent';
 
   @override
-  String get apiErrorSession => 'Votre session a expiré. Reconnectez-vous.';
+  String get apiErrorSession => 'انتهت جلستك. سجّلي الدخول من جديد.';
 
   @override
-  String get apiErrorForbidden => 'Vous n’avez pas le droit de faire cela.';
+  String get apiErrorForbidden => 'ليس لك الحق في القيام بهذا.';
 
   @override
   String get apiErrorConflict =>
-      'Cet élément a changé entre-temps. Il vient d’être rechargé, réessayez.';
+      'تغيّر هذا العنصر في الأثناء. تم تحميله من جديد، أعيدي المحاولة.';
 
   @override
   String get apiErrorServer =>
-      'Le serveur ne répond pas correctement. Réessayez dans un instant.';
+      'الخادم لا يستجيب كما ينبغي. أعيدي المحاولة بعد لحظة.';
 
   @override
-  String get apiErrorOffline => 'Pas de connexion au serveur. Réessayez.';
+  String get apiErrorOffline => 'لا يوجد اتصال بالخادم. أعيدي المحاولة.';
 
   @override
-  String get apiErrorRejected => 'Action refusée par le serveur.';
+  String get apiErrorRejected => 'رفض الخادم هذا الإجراء.';
 
   @override
   String get loginErrorCredentials =>
-      'Adresse e-mail ou mot de passe incorrect.';
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
 
   @override
   String get loginErrorOffline =>
-      'Pas de connexion. Vérifiez votre réseau et réessayez.';
+      'لا يوجد اتصال. تحققي من شبكتك وأعيدي المحاولة.';
 
   @override
-  String get loginErrorNoShop => 'Ce compte n’est rattaché à aucune boutique.';
+  String get loginErrorNoShop => 'هذا الحساب غير مرتبط بأي متجر.';
 
   @override
   String get loginErrorOther =>
-      'Connexion impossible pour le moment. Réessayez dans un instant.';
+      'تعذّر تسجيل الدخول حاليًا. أعيدي المحاولة بعد لحظة.';
 
   @override
   String get loginDone =>
-      'Connectée. L’IA travaille depuis 3 h sans interruption.';
+      'تم تسجيل الدخول. المساعد يشتغل منذ 3 ساعات دون توقف.';
 
   @override
   String lockQuiet(String time) {
-    return 'Horaires calmes : COD Agent vous préviendra à $time';
+    return 'الساعات الهادئة: سينبّهك COD Agent عند $time';
   }
 
   @override
-  String get catalogNoCategoryTitle => 'Commencez par créer une catégorie';
+  String get catalogNoCategoryTitle => 'ابدئي بإنشاء فئة';
 
   @override
   String get catalogNoCategoryHint =>
-      'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.';
+      'رتّبي منتجاتك في فئات (مثلًا العطور، الأجهزة المنزلية): يعرض المساعد الفئات أولًا.';
 
   @override
-  String get catalogNoCategoryAction => 'Créer une catégorie';
+  String get catalogNoCategoryAction => 'إنشاء فئة';
 
   @override
-  String get catalogSearch => 'Rechercher un produit';
+  String get catalogSearch => 'ابحثي عن منتج';
 
   @override
-  String get catalogNoResult => 'Aucun produit ne correspond.';
+  String get catalogNoResult => 'لا يوجد أي منتج مطابق.';
 
   @override
-  String get productCategory => 'Catégorie';
+  String get productCategory => 'الفئة';
 
   @override
-  String get productOptions => 'Options';
+  String get productOptions => 'الخصائص';
 
   @override
-  String get productOptionsNone => 'Pas d’option : une seule variante.';
+  String get productOptionsNone => 'بلا خصائص: صنف واحد فقط.';
 
   @override
-  String get productSheetTitle => 'Ajouter un produit';
+  String get productSheetTitle => 'إضافة منتج';
 
   @override
   String productSheetStep(int step, int total) {
-    return 'Étape $step sur $total';
+    return 'الخطوة $step من $total';
   }
 
   @override
-  String get productSheetNext => 'Suivant';
+  String get productSheetNext => 'التالي';
 
   @override
-  String get productSheetBack => 'Retour';
+  String get productSheetBack => 'رجوع';
 
   @override
-  String get productSheetCreate => 'Créer le produit';
+  String get productSheetCreate => 'إنشاء المنتج';
 
   @override
-  String get productSheetInvalid =>
-      'Donnez au moins un nom, une catégorie et un prix.';
+  String get productSheetInvalid => 'أدخلي على الأقل اسمًا وفئة وثمنًا.';
 
   @override
   String get productSheetOptionsInvalid =>
-      'Donnez un nom et au moins une valeur à chaque option.';
+      'أدخلي اسمًا وقيمة واحدة على الأقل لكل خاصية.';
 
   @override
-  String get productCategoryNew => 'Nouvelle catégorie…';
+  String get productCategoryNew => 'فئة جديدة…';
 
   @override
-  String get productCategoryNewName => 'Nom de la nouvelle catégorie';
+  String get productCategoryNewName => 'اسم الفئة الجديدة';
 
   @override
-  String get productOptionsQuestion => 'Ce produit a-t-il des déclinaisons ?';
+  String get productOptionsQuestion => 'هل لهذا المنتج أصناف مختلفة؟';
 
   @override
-  String get productOptionsChoiceNone => 'Non, un seul modèle';
+  String get productOptionsChoiceNone => 'لا، نموذج واحد';
 
   @override
-  String get productOptionsChoiceOne => 'Oui, 1 option';
+  String get productOptionsChoiceOne => 'نعم، خاصية واحدة';
 
   @override
-  String get productOptionsChoiceTwo => 'Oui, 2 options';
+  String get productOptionsChoiceTwo => 'نعم، خاصيتان';
 
   @override
   String productOptionName(int n) {
-    return 'Option $n';
+    return 'الخاصية $n';
   }
 
   @override
-  String get productOptionNameHint => 'Ex. Couleur, Taille, Contenance';
+  String get productOptionNameHint => 'مثال: اللون، المقاس، الحجم';
 
   @override
-  String get optionSuggestColor => 'Couleur';
+  String get optionSuggestColor => 'اللون';
 
   @override
-  String get optionSuggestSize => 'Taille';
+  String get optionSuggestSize => 'المقاس';
 
   @override
-  String get optionSuggestVolume => 'Contenance';
+  String get optionSuggestVolume => 'الحجم';
 
   @override
-  String get optionSuggestCapacity => 'Capacité';
+  String get optionSuggestCapacity => 'السعة';
 
   @override
-  String get optionSuggestFinish => 'Finition';
+  String get optionSuggestFinish => 'اللمسة النهائية';
 
   @override
-  String get optionSuggestModel => 'Modèle';
+  String get optionSuggestModel => 'الطراز';
 
   @override
   String productOptionValues(String name) {
-    return 'Valeurs de « $name »';
+    return 'قيم «$name»';
   }
 
   @override
-  String get productOptionValuePlaceholder => 'Ex. Noir';
+  String get productOptionValuePlaceholder => 'مثال: أسود';
 
   @override
-  String get productOptionValueAdd => 'Ajouter';
+  String get productOptionValueAdd => 'إضافة';
 
   @override
   String productOptionValueRemove(String value) {
-    return 'Retirer $value';
+    return 'إزالة $value';
   }
 
   @override
@@ -3377,147 +3401,152 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count variantes seront créées',
-      one: '1 variante sera créée',
-      zero: 'Aucune variante',
+      other: 'سيُنشأ $count صنف',
+      many: 'سيُنشأ $count صنفًا',
+      few: 'سيُنشأ $count أصناف',
+      two: 'سيُنشأ صنفان',
+      one: 'سيُنشأ صنف واحد',
+      zero: 'لن يُنشأ أي صنف',
     );
     return '$_temp0';
   }
 
   @override
-  String get productSheetStockTitle => 'Stock de départ de chaque variante';
+  String get productSheetStockTitle => 'المخزون الأولي لكل صنف';
 
   @override
   String productSheetStockLabel(String variant) {
-    return 'Stock de $variant';
+    return 'مخزون $variant';
   }
 
   @override
   String get productSheetPhotoLater =>
-      'La photo réelle de chaque variante se pose sur la fiche du produit.';
+      'الصورة الحقيقية لكل صنف تُضاف من بطاقة المنتج.';
 
   @override
-  String get productSheetSingleVariant => 'Variante unique';
+  String get productSheetSingleVariant => 'صنف وحيد';
 
   @override
   String productAddVariantValue(String option) {
-    return '$option de la nouvelle variante';
+    return '$option للصنف الجديد';
   }
 
   @override
-  String get productAddVariantButton => 'Ajouter la variante';
+  String get productAddVariantButton => 'إضافة الصنف';
 
   @override
-  String get productAddVariantInvalid =>
-      'Remplissez chaque option de la variante.';
+  String get productAddVariantInvalid => 'املئي كل خاصية من خصائص الصنف.';
 
   @override
-  String get categoriesAdd => 'Ajouter';
+  String get categoriesAdd => 'إضافة';
 
   @override
   String get categoriesIntro =>
-      'L’IA présente d’abord vos catégories, puis les produits de celle qui intéresse la cliente.';
+      'يعرض المساعد فئاتك أولًا، ثم منتجات الفئة التي تهم الزبونة.';
 
   @override
-  String get categoriesEmptyTitle => 'Aucune catégorie.';
+  String get categoriesEmptyTitle => 'لا توجد فئات.';
 
   @override
-  String get categoriesEmptyHint => 'Créez-en une pour ranger vos produits.';
+  String get categoriesEmptyHint => 'أنشئي فئة لترتيب منتجاتك.';
 
   @override
-  String get categoriesLoadError => 'Impossible de charger les catégories.';
+  String get categoriesLoadError => 'تعذّر تحميل الفئات.';
 
   @override
   String categoryProducts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count produits',
-      one: '1 produit',
-      zero: 'aucun produit',
+      other: '$count منتج',
+      many: '$count منتجًا',
+      few: '$count منتجات',
+      two: 'منتجان',
+      one: 'منتج واحد',
+      zero: 'لا منتجات',
     );
     return '$_temp0';
   }
 
   @override
-  String get categoryInactiveTag => 'Inactive';
+  String get categoryInactiveTag => 'غير نشطة';
 
   @override
   String categoryActiveLabel(String name) {
-    return '$name : active';
+    return '$name: نشطة';
   }
 
   @override
   String categoryDragLabel(String name) {
-    return 'Déplacer $name';
+    return 'نقل $name';
   }
 
   @override
   String categoryMoveUp(String name) {
-    return 'Monter $name';
+    return 'رفع $name';
   }
 
   @override
   String categoryMoveDown(String name) {
-    return 'Descendre $name';
+    return 'إنزال $name';
   }
 
   @override
   String categoryOpenProducts(String name) {
-    return 'Voir les produits de $name';
+    return 'عرض منتجات $name';
   }
 
   @override
-  String get categorySheetNew => 'Nouvelle catégorie';
+  String get categorySheetNew => 'فئة جديدة';
 
   @override
-  String get categorySheetEdit => 'Modifier la catégorie';
+  String get categorySheetEdit => 'تعديل الفئة';
 
   @override
-  String get categoryName => 'Nom';
+  String get categoryName => 'الاسم';
 
   @override
-  String get categoryNamePlaceholder => 'Ex. Parfums femme';
+  String get categoryNamePlaceholder => 'مثال: عطور نسائية';
 
   @override
-  String get categoryDescription => 'Description (facultative)';
+  String get categoryDescription => 'الوصف (اختياري)';
 
   @override
-  String get categoryCreate => 'Créer la catégorie';
+  String get categoryCreate => 'إنشاء الفئة';
 
   @override
-  String get categorySave => 'Enregistrer';
+  String get categorySave => 'حفظ';
 
   @override
-  String get categoryDelete => 'Supprimer la catégorie';
+  String get categoryDelete => 'حذف الفئة';
 
   @override
-  String get categoryInvalid => 'Donnez un nom à la catégorie.';
+  String get categoryInvalid => 'أعطي الفئة اسمًا.';
 
   @override
-  String get categoryNotEmpty => 'Déplacez ou désactivez d’abord ses produits.';
+  String get categoryNotEmpty => 'انقلي منتجاتها أو عطّلي الفئة أولًا.';
 
   @override
   String toastCategoryCreated(String name) {
-    return 'Catégorie « $name » créée.';
+    return 'تم إنشاء الفئة «$name».';
   }
 
   @override
-  String get toastCategorySaved => 'Catégorie enregistrée.';
+  String get toastCategorySaved => 'تم حفظ الفئة.';
 
   @override
   String toastCategoryDeleted(String name) {
-    return 'Catégorie « $name » supprimée.';
+    return 'تم حذف الفئة «$name».';
   }
 
   @override
   String toastCategoryOff(String name) {
-    return '« $name » est désactivée : l’IA ne vend plus ses produits.';
+    return '«$name» معطّلة: لم يعد المساعد يبيع منتجاتها.';
   }
 
   @override
   String toastCategoryOn(String name) {
-    return '« $name » est active : l’IA présente à nouveau ses produits.';
+    return '«$name» نشطة: يعرض المساعد منتجاتها من جديد.';
   }
 
   @override
@@ -3525,104 +3554,351 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count catégories',
-      one: '1 catégorie',
-      zero: '0 catégorie',
+      other: '$count فئة',
+      many: '$count فئة',
+      few: '$count فئات',
+      two: 'فئتان',
+      one: 'فئة واحدة',
+      zero: 'لا فئات',
     );
     return '$_temp0';
   }
 
   @override
   String productPhotoTag(String variant) {
-    return '$variant · photo réelle';
+    return '$variant · صورة حقيقية';
   }
 
   @override
-  String get productOptionsEditHint =>
-      'Les options se choisissent à la création du produit.';
-
-  @override
-  String get navAiConfig => 'Configuration de l’IA';
+  String get navAiConfig => 'تهيئة المساعد';
 
   @override
   String get aiConfigIntro =>
-      'Dites à l’IA qui vous êtes et comment vendre. Les règles fixes de la plateforme restent au-dessus de tout ce que vous écrivez.';
+      'عرّفي المساعد بنفسك وبطريقتك في البيع. القواعد الثابتة للمنصة تبقى فوق كل ما تكتبينه.';
 
   @override
-  String get aiConfigSectionShop => 'La boutique';
+  String get aiConfigSectionShop => 'المتجر';
 
   @override
-  String get aiConfigKind => 'Votre métier';
+  String get aiConfigKind => 'نشاطك';
 
   @override
-  String get aiConfigKindPlaceholder =>
-      'Ex. Parfums, Électroménager, Vêtements';
+  String get aiConfigKindPlaceholder => 'مثال: عطور، أجهزة منزلية، ملابس';
 
   @override
-  String get aiConfigProfile => 'Ce que vend la boutique';
+  String get aiConfigProfile => 'ما يبيعه المتجر';
 
   @override
   String get aiConfigProfileHint =>
-      'Qui vous êtes, ce que vous vendez, à qui, vos points forts. L’IA s’en sert pour présenter la boutique.';
+      'من أنتِ، ماذا تبيعين، لمن، ونقاط قوتك. يستعين بها المساعد لتقديم المتجر.';
 
   @override
-  String get aiConfigSectionInstructions => 'Instructions de vente';
+  String get aiConfigSectionInstructions => 'تعليمات البيع';
 
   @override
-  String get aiConfigInstructions => 'Vos instructions à l’IA';
+  String get aiConfigInstructions => 'تعليماتك للمساعد';
 
   @override
   String get aiConfigInstructionsHint =>
-      'Votre façon de vendre : style, arguments, ce qu’il faut proposer ou éviter. Si une instruction contredit une règle fixe, la règle fixe gagne.';
+      'طريقتك في البيع: الأسلوب، الحجج، ما يجب اقتراحه أو تجنّبه. إذا تعارضت تعليمة مع قاعدة ثابتة، تغلب القاعدة الثابتة.';
 
   @override
   String get aiConfigInstructionsExample =>
-      'Ex. Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.';
+      'مثال: كوني ودودة وموجزة. اقترحي منتجًا مكملًا عندما يكون ذلك طبيعيًا. لا تضغطي أبدًا على الزبونة لتشتري.';
 
   @override
   String get aiConfigInstructionsDefault =>
-      'Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.';
+      'كوني ودودة وموجزة. اقترحي منتجًا مكملًا عندما يكون ذلك طبيعيًا. لا تضغطي أبدًا على الزبونة لتشتري.';
 
   @override
-  String get aiConfigInstructionsReset => 'Revenir au texte par défaut';
+  String get aiConfigInstructionsReset => 'العودة إلى النص الافتراضي';
 
   @override
-  String get aiConfigSectionTone => 'Ton et emojis';
+  String get aiConfigSectionTone => 'الأسلوب والرموز التعبيرية';
 
   @override
-  String get aiConfigSectionRules => 'Règles fixes de la plateforme';
+  String get aiConfigSectionRules => 'القواعد الثابتة للمنصة';
 
   @override
   String get aiConfigRulesExplain =>
-      'Ces règles protègent vos prix et vos clientes : elles ne se modifient pas. L’IA les suit avant vos instructions.';
+      'تحمي هذه القواعد أثمنتك وزبوناتك: لا يمكن تعديلها. يتبعها المساعد قبل تعليماتك.';
 
   @override
-  String get aiConfigRulesLabel =>
-      'Règles fixes de la plateforme, lecture seule';
+  String get aiConfigRulesLabel => 'القواعد الثابتة للمنصة، للقراءة فقط';
 
   @override
-  String get aiConfigRulesError =>
-      'Impossible de charger les règles pour le moment.';
+  String get aiConfigRulesError => 'تعذّر تحميل القواعد حاليًا.';
 
   @override
-  String get aiConfigRulesLanguage => 'Ces règles sont écrites en français.';
+  String get aiConfigRulesLanguage => 'هذه القواعد مكتوبة بالفرنسية.';
 
   @override
   String aiConfigRulesVersion(String version) {
-    return 'Version des règles : $version';
+    return 'نسخة القواعد: $version';
   }
 
   @override
-  String get aiConfigSectionTry => 'Essayer';
+  String get aiConfigSectionTry => 'التجربة';
 
   @override
-  String get aiConfigTry => 'Tester dans le bac à sable';
+  String get aiConfigTry => 'التجربة في فضاء الاختبار';
 
   @override
   String get aiConfigTrySub =>
-      'Essayez la nouvelle configuration avant qu’elle serve à de vraies clientes.';
+      'جرّبي الإعدادات الجديدة قبل أن تُستعمل مع زبونات حقيقيات.';
 
   @override
   String get aiConfigSaved =>
-      'L’IA applique la nouvelle configuration dès le prochain message.';
+      'يطبّق المساعد الإعدادات الجديدة ابتداءً من الرسالة القادمة.';
+
+  @override
+  String whyStockChecked(String item, String state) {
+    return 'تم التحقق من المخزون: $item ($state)';
+  }
+
+  @override
+  String whyStockIn(int stock) {
+    return '$stock في المخزون';
+  }
+
+  @override
+  String get whyStockOut => 'نفد المخزون';
+
+  @override
+  String whyDeliveryFee(String city, String fee, String delay) {
+    return 'التوصيل إلى $city: $fee · $delay (جدول المدن)';
+  }
+
+  @override
+  String get whyDeliveryUnknown =>
+      'المدينة غير موجودة في الجدول أو غير مشمولة بالتوصيل: طُرح السؤال على البائعة';
+
+  @override
+  String whyTotal(String amount) {
+    return 'المجموع حسبه الخادم: $amount';
+  }
+
+  @override
+  String whyOffer(String offer) {
+    return 'العرض المطبَّق: $offer';
+  }
+
+  @override
+  String get whyVideoSent => 'تم إرسال فيديو حقيقي للمنتج';
+
+  @override
+  String get whyPhotoSent => 'تم إرسال الصورة الحقيقية للصنف';
+
+  @override
+  String whyOrderUpdated(int number, String state) {
+    return 'تم تحديث الطلب #$number ($state)';
+  }
+
+  @override
+  String get whyOrderComplete => 'مكتمل';
+
+  @override
+  String whyOrderMissing(String fields) {
+    return 'ينقص: $fields';
+  }
+
+  @override
+  String get whyFieldItems => 'المنتجات';
+
+  @override
+  String get whyFieldName => 'الاسم';
+
+  @override
+  String get whyFieldPhone => 'الهاتف';
+
+  @override
+  String get whyFieldCity => 'المدينة';
+
+  @override
+  String get whyFieldAddress => 'العنوان';
+
+  @override
+  String get whyPhoneRefused => 'رقم الهاتف مرفوض: غير صالح';
+
+  @override
+  String get whyRecapServer => 'الملخص كتبه الخادم';
+
+  @override
+  String whyOrderSubmitted(int number) {
+    return 'أُرسل الطلب #$number إلى البائعة (للتأكيد)';
+  }
+
+  @override
+  String get whyQuestionAsked => 'طُرح سؤال على البائعة';
+
+  @override
+  String get whyHandedToSeller => 'تم تحويله إلى البائعة';
+
+  @override
+  String whyLearnedUsed(String question) {
+    return 'استُعمل جواب متعلَّم: «$question»';
+  }
+
+  @override
+  String whyAdOrigin(String name) {
+    return 'الإعلان الأصلي: $name';
+  }
+
+  @override
+  String get whyReplyCorrected => 'صُحّح الجواب بعد المراقبة قبل الإرسال';
+
+  @override
+  String get whyAmountsVerified =>
+      'المبالغ تم التحقق منها: المنتجات وجدول المدن';
+
+  @override
+  String whyReplyBlocked(String details) {
+    return 'جواب حظره المراقب: $details';
+  }
+
+  @override
+  String get whySellerRelayed => 'جواب البائعة، مُعاد صياغته بلغة الزبونة';
+
+  @override
+  String get whyNoFeeInvented => 'لم يُخترع أي ثمن';
+
+  @override
+  String get whyNoPromise => 'لم يُقدَّم أي وعد';
+
+  @override
+  String whyNoKnownAnswer(String topic) {
+    return 'لا يوجد جواب معروف عن «$topic»';
+  }
+
+  @override
+  String whyCatalogAmount(String amount) {
+    return 'المنتجات · $amount';
+  }
+
+  @override
+  String whyCatalogAmountOptions(String amount, String options) {
+    return 'المنتجات · $amount · $options';
+  }
+
+  @override
+  String whyCatalogStock(String item, int stock) {
+    return 'المنتجات · $item: $stock في المخزون';
+  }
+
+  @override
+  String whyCatalogCount(String item, int count) {
+    return 'المنتجات · $item: $count';
+  }
+
+  @override
+  String whyCatalogItem(String item) {
+    return 'المنتجات · $item';
+  }
+
+  @override
+  String get whyCheckPassed => 'نجحت المراقبة';
+
+  @override
+  String get whyCheckPassedBanned => 'نجحت المراقبة · لا عبارة ممنوعة';
+
+  @override
+  String get whyRoutedToHuman => 'أُرسلت إلى «للمعالجة يدويًا»';
+
+  @override
+  String get whyAmountsOk => 'المبالغ تم التحقق منها';
+
+  @override
+  String whyOfferActive(String offer) {
+    return 'عرض نشط · $offer';
+  }
+
+  @override
+  String whyOfferNamed(String offer) {
+    return 'عرض · $offer';
+  }
+
+  @override
+  String get whyNoNegotiation => 'بلا مفاوضة';
+
+  @override
+  String whyAdRecognized(String product) {
+    return 'إعلان معروف · $product';
+  }
+
+  @override
+  String get whyQuestionSent => 'أُرسل السؤال إلى البائعة';
+
+  @override
+  String get whyComplaintDetected => 'تم رصد شكاية';
+
+  @override
+  String get whyExchangeDetected => 'تم رصد طلب استبدال';
+
+  @override
+  String get whyDraftBlocked => 'جواب مُعدّ حظره المراقب';
+
+  @override
+  String get whySourceSheet => 'المصدر: بطاقة «معلومات المنتجات والضمانات»';
+
+  @override
+  String whyCityMissing(String city) {
+    return '$city غير موجودة في جدول المدن';
+  }
+
+  @override
+  String get whyPhoneValid => 'هاتف صالح ومُوحَّد الصيغة';
+
+  @override
+  String whyVariantPhoto(String variant) {
+    return 'الصنف $variant · صورة حقيقية متوفرة';
+  }
+
+  @override
+  String whyCityKnown(String city, String fee) {
+    return 'مدينة معروفة · $city · $fee';
+  }
+
+  @override
+  String whyCityRow(String city, String fee, String delay) {
+    return 'المدن · $city $fee · $delay';
+  }
+
+  @override
+  String whyCityRowFee(String city, String fee) {
+    return 'المدن · $city $fee';
+  }
+
+  @override
+  String get whyVoiceConfident => 'رسالة صوتية محوّلة إلى نص · ثقة عالية';
+
+  @override
+  String whyVoiceLanguage(String language) {
+    return 'رسالة صوتية محوّلة إلى نص · $language';
+  }
+
+  @override
+  String get whyNoLearnedAnswer => 'لا يوجد جواب في ما تعلّمه المساعد';
+
+  @override
+  String get whyAmountsChecked => 'المبالغ تحقق منها المراقب';
+
+  @override
+  String whySellerReplyShown(String text) {
+    return 'جوابك: «$text»';
+  }
+
+  @override
+  String get whyAdaptedToLanguage => 'كيّفها المساعد مع لغة الزبونة';
+
+  @override
+  String get whyRememberedForAll => 'احتُفظ بها لكل الزبونات';
+
+  @override
+  String get whyParticularNotRemembered => 'حالة خاصة: لم يُحتفظ بها';
+
+  @override
+  String get whyTemplateApproved => 'قالب واتساب «التأكيد» معتمد من Meta';
+
+  @override
+  String get whySentAfterValidation => 'أُرسل مباشرة بعد تأكيدك';
 }

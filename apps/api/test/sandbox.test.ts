@@ -141,7 +141,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     const result = await ask('salam, chhal taman dyal bague soleil ?');
     expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
     expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['سلام ! الخاتم ب 99 درهم.']);
-    expect(result.messages[0].why).toContain('Montants vérifiés : catalogue et tableau des villes');
+    expect(result.messages[0].why).toContain('amounts_verified');
     expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v2.0', inputTokens: 3000, cachedInputTokens: 2800 });
     expect(result.cost.dh).toBeGreaterThan(0);
   });
