@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { replyLanguageFor } from '../../../text/language.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { ModelMessage } from 'ai';
@@ -12,7 +13,7 @@ import { toModelMessages, type HistoryMessage } from './history.js';
 import { loadCustomerOrders, type CustomerOrder } from './customer-orders.js';
 import { variantLabel } from '../../catalog/catalog.service.js';
 import { buildVariablePart, type OrderInContext } from './variable-part.js';
-import { PROMPT_VERSION } from '../prompt/v1.js';
+import { PROMPT_VERSION } from '../prompt/v2.js';
 
 /** Messages read for the prompt (the last ones; older ones live in the summary). */
 const HISTORY_LIMIT = 10;
@@ -73,7 +74,7 @@ export class SalesContextService {
     const shop = await db
       .selectFrom('shops')
       .innerJoin('shop_settings', 'shop_settings.shop_id', 'shops.id')
-      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.quality_sheet', 'shop_settings.return_policy', 'shop_settings.free_delivery_from_dh', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end'])
+      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.store_kind', 'shop_settings.store_profile', 'shop_settings.ai_instructions', 'shop_settings.quality_sheet', 'shop_settings.return_policy', 'shop_settings.free_delivery_from_dh', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end'])
       .where('shops.id', '=', shopId)
       .executeTakeFirst();
     if (!shop) throw new NotFoundException('shop not found');
@@ -161,8 +162,9 @@ export class SalesContextService {
     });
 
     return {
-      promptVersion: PROMPT_VERSION,
-      system: buildFixedPart({ shop: { name: shop.name, tone: shop.ai_tone, useEmojis: shop.use_emojis, qualitySheet: shop.quality_sheet, returnPolicy: shop.return_policy, freeDeliveryFromDh: shop.free_delivery_from_dh === null ? null : Number(shop.free_delivery_from_dh) }, catalog, cities }),
+      // Which instructions of the seller wrote the answer: the version, then the start of their hash.
+      promptVersion: shop.ai_instructions.trim() ? `${PROMPT_VERSION}+${createHash('sha256').update(shop.ai_instructions).digest('hex').slice(0, 8)}` : PROMPT_VERSION,
+      system: buildFixedPart({ shop: { name: shop.name, tone: shop.ai_tone, useEmojis: shop.use_emojis, storeKind: shop.store_kind, storeProfile: shop.store_profile, aiInstructions: shop.ai_instructions, qualitySheet: shop.quality_sheet, returnPolicy: shop.return_policy, freeDeliveryFromDh: shop.free_delivery_from_dh === null ? null : Number(shop.free_delivery_from_dh) }, catalog, cities }),
       messages: [{ role: 'user', content: variable }, ...toModelMessages(history, HISTORY_LIMIT)],
       catalog,
       cities,

@@ -10,7 +10,7 @@ export const checkStock = (deps: ToolDeps, state: TurnState) =>
   defineTool(
     state,
     'check_stock',
-    "Stock réel d'une variante (bijou + finition + taille). À appeler avant de promettre un bijou, quand la cliente demande s'il en reste, et pour toute QUANTITÉ demandée (passe quantity) : le résultat dit si c'est assez, combien il y en a, et le stock des autres tailles et finitions du même bijou.",
+    "Stock réel d'une variante (produit + déclinaison). À appeler avant de promettre un produit, quand la cliente demande s'il en reste, et pour toute QUANTITÉ demandée (passe quantity) : le résultat dit si c'est assez, combien il y en a, et le stock des autres déclinaisons du même produit.",
     z.object({
       variant: z.string().describe('Référence de la variante dans le catalogue, du type v_1a2b3c4d'),
       quantity: z.number().int().min(1).max(50).optional().describe('La quantité que la cliente demande'),

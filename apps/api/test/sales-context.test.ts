@@ -25,7 +25,8 @@ describe('prompt context on the demo data', () => {
 
   it('puts the right data in the fixed part', async () => {
     const { system, promptVersion } = await context.build(db(), DEMO_SHOP, KHADIJA, { now: NOON });
-    expect(promptVersion).toBe('v1.4');
+    // The demo shop has instructions of its own: the version carries the start of their hash.
+    expect(promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
     expect(system).toContain('Tu es l\'assistante de vente');
     expect(system).toContain('Parure Lune');
     expect(system).toContain('- Agadir : 19 DH · 24 h');
@@ -35,6 +36,13 @@ describe('prompt context on the demo data', () => {
     expect(system).not.toContain('La 2e pièce à −50 %');
     expect(system).toContain('Ce ne sont pas des bijoux en or massif');
     expect(system).toContain('RUPTURE');
+    // The shop's profile and the seller's instructions, after the fixed rules.
+    expect(system).toContain('## La boutique\nMétier : Bijoux fantaisie');
+    expect(system.indexOf('## Chiffres : jamais de calcul de ta part')).toBeLessThan(system.indexOf('## Instructions de la vendeuse'));
+    expect(system).toContain('la règle fixe gagne');
+    // The catalog is grouped by category, each product under its own.
+    expect(system).toMatch(/### Bagues[\s\S]*Bague Soleil[\s\S]*### Colliers/);
+    expect(system).toContain('Options : Finition · Taille');
   });
 
   it('puts Khadija\'s conversation in the variable part and the turns', async () => {
@@ -102,6 +110,38 @@ describe('prompt context: cache and history (throw-away shop)', () => {
     expect(after.system).not.toBe(before.system);
     expect(after.system).toContain('RUPTURE');
     await db().updateTable('variants').set({ stock: 5 }).where('id', '=', variantId).execute();
+  });
+
+  it('writes the shop profile, the instructions and the categories of a throw-away shop, and hashes the instructions into the version', async () => {
+    const bare = await context.build(db(), shopId(), conversationId, { now: NOON });
+    expect(bare.promptVersion).toBe('v2.0');
+    expect(bare.system).not.toContain('## La boutique');
+    expect(bare.system).not.toContain('## Instructions de la vendeuse');
+    expect(bare.system).toContain('### Bagues');
+
+    await db().updateTable('shop_settings').set({ store_kind: 'Parfums', store_profile: 'Parfums de Grasse pour femmes.', ai_instructions: 'Propose toujours la livraison express.' }).where('shop_id', '=', shopId()).execute();
+    const set = await context.build(db(), shopId(), conversationId, { now: NOON });
+    expect(set.system).toContain('## La boutique\nMétier : Parfums\nParfums de Grasse pour femmes.');
+    expect(set.system).toContain('## Instructions de la vendeuse');
+    expect(set.system).toContain('Propose toujours la livraison express.');
+    expect(set.promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
+    // Same text, same bytes; another text, another version.
+    expect((await context.build(db(), shopId(), conversationId, { now: NOON })).system).toBe(set.system);
+    await db().updateTable('shop_settings').set({ ai_instructions: 'Sois brève.' }).where('shop_id', '=', shopId()).execute();
+    expect((await context.build(db(), shopId(), conversationId, { now: NOON })).promptVersion).not.toBe(set.promptVersion);
+    await db().updateTable('shop_settings').set({ store_kind: '', store_profile: '', ai_instructions: '' }).where('shop_id', '=', shopId()).execute();
+  });
+
+  it('puts the products of two categories under their own heading, and leaves out a category with no product', async () => {
+    const lamp = await addProduct(db(), shopId(), { name: 'Lampe', category: 'Maison', price_dh: '150', option1_name: null, option2_name: null });
+    await db().insertInto('variants').values({ shop_id: shopId(), product_id: lamp.id, stock: 2 }).execute();
+    await db().insertInto('categories').values({ shop_id: shopId(), name: 'Vide', sort_order: 99 }).execute();
+    const { system } = await context.build(db(), shopId(), conversationId, { now: NOON });
+    expect(system).toMatch(/### Bagues\n[^#]*Bague Test[\s\S]*### Maison\n[^#]*Lampe/);
+    expect(system).not.toContain('### Vide');
+    await db().deleteFrom('variants').where('product_id', '=', lamp.id).execute();
+    await db().deleteFrom('products').where('id', '=', lamp.id).execute();
+    await db().deleteFrom('categories').where('shop_id', '=', shopId()).where('name', 'in', ['Maison', 'Vide']).execute();
   });
 
   it('sends the last 10 messages as turns, oldest first, the seller\'s words marked', async () => {

@@ -9,7 +9,7 @@ export const sendMedia = (deps: ToolDeps, state: TurnState) =>
   defineTool(
     state,
     'send_media',
-    "Envoie à la cliente la vraie photo d'une variante (ou la vidéo du bijou si elle hésite encore). Si le fichier n'existe pas, le dit : n'invente jamais une photo.",
+    "Envoie à la cliente la vraie photo d'une variante (ou la vidéo du produit si elle hésite encore). Si le fichier n'existe pas, le dit : n'invente jamais une photo.",
     z.object({ variant: z.string().describe('Référence v_xxxxxxxx de la variante'), kind: z.enum(['photo', 'video']).default('photo') }),
     async ({ variant, kind }) => {
       const catalog = await deps.catalogs.catalogFor(deps.database.db, state.shopId, state.today);

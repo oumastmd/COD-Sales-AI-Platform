@@ -112,14 +112,14 @@ export const negotiate = (deps: ToolDeps, state: TurnState) =>
       switch (decision.kind) {
         case 'firm':
           await save(currentPercent);
-          return { ok: true, decision: 'firm', standardTotalDh: referenceDh, next: 'le prix est ferme : dis-le gentiment, en valorisant la qualité, la garantie de la couleur, le paiement à la livraison et l\'ouverture du colis ; ne propose aucune remise' };
+          return { ok: true, decision: 'firm', standardTotalDh: referenceDh, next: 'le prix est ferme : dis-le gentiment, en valorisant la qualité du produit, sa garantie si la fiche en donne une, le paiement à la livraison et l\'ouverture du colis ; ne propose aucune remise' };
         case 'resist':
           await save(currentPercent);
           return {
             ok: true,
             decision: 'resist',
             standardTotalDh: referenceDh,
-            next: "NE BAISSE PAS ENCORE le prix : montre ce qu'il vaut (qualité, garantie de la couleur, paiement à la livraison, ouverture du colis) et propose, s'ils existent, un pack ou une offre en cours qui lui fait gagner de l'argent ; garde ton chiffre et demande si elle le prend à ces conditions",
+            next: "NE BAISSE PAS ENCORE le prix : montre ce qu'il vaut (qualité du produit, garantie si la fiche en donne une, paiement à la livraison, ouverture du colis) et propose, s'ils existent, un pack ou une offre en cours qui lui fait gagner de l'argent ; garde ton chiffre et demande si elle le prend à ces conditions",
           };
         case 'hold':
           await save(currentPercent);

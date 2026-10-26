@@ -1,11 +1,11 @@
 import type { AiTone } from '../../../database/types.js';
 import type { CatalogOffer, CatalogProduct, ShopCatalog } from '../../catalog/catalog.service.js';
 import type { DeliveryCity } from '../../delivery/delivery.service.js';
-import { instructionsV1 } from '../prompt/v1.js';
+import { PLATFORM_RULES, introV2 } from '../prompt/v2.js';
 import { frenchDate, packRef, productRef, variantRef } from './labels.js';
 
 export interface FixedPartInput {
-  shop: { name: string; tone: AiTone; useEmojis: boolean; qualitySheet: string; returnPolicy: string; freeDeliveryFromDh: number | null };
+  shop: { name: string; tone: AiTone; useEmojis: boolean; storeKind: string; storeProfile: string; aiInstructions: string; qualitySheet: string; returnPolicy: string; freeDeliveryFromDh: number | null };
   catalog: ShopCatalog;
   cities: DeliveryCity[];
 }
@@ -19,14 +19,15 @@ function offerLine(offer: CatalogOffer, catalog: ShopCatalog): string {
       return `- ${offer.name} : la ${offer.minQuantity}e pièce à −${offer.discountPercent} % (${until}).`;
     case 'special_price': {
       const target = catalog.products.find((p) => p.id === offer.targetProductId);
-      return `- ${offer.name} : ${target ? target.name : 'bijou concerné'} à ${offer.specialPriceDh} DH (${until}).`;
+      return `- ${offer.name} : ${target ? target.name : 'produit concerné'} à ${offer.specialPriceDh} DH (${until}).`;
     }
   }
 }
 
 function productBlock(product: CatalogProduct): string {
-  const lines = [`${productRef(product.id)} · ${product.name} (${product.categoryName}) · ${product.priceDh} DH${product.bestSeller ? ' · meilleure vente' : ''}`];
+  const lines = [`${productRef(product.id)} · ${product.name} · ${product.priceDh} DH${product.bestSeller ? ' · meilleure vente' : ''}`];
   if (product.description) lines.push(`  ${product.description}`);
+  if (product.optionNames.length > 0) lines.push(`  Options : ${product.optionNames.join(' · ')}`);
   if (product.altNames.length > 0) lines.push(`  Autres noms : ${product.altNames.join(', ')}`);
   if (product.sellingPoints.length > 0) lines.push(`  Atouts : ${product.sellingPoints.join(' ; ')}`);
   if (product.hasVideo) lines.push('  Vidéo disponible.');
@@ -37,14 +38,21 @@ function productBlock(product: CatalogProduct): string {
 }
 
 /**
- * The part of the prompt that is the same for every call of the shop: instructions, quality sheet, delivery table, offers,
- * packs, catalog. Deterministic (stable order, no date, no counter) so the bytes only change when the shop's data does:
+ * The part of the prompt that is the same for every call of the shop: introduction, the shop's profile, the platform's fixed
+ * rules, the seller's instructions (after the rules, which win over them), product information sheet, delivery table, offers,
+ * packs, catalog by category. Deterministic (stable order, no date, no counter) so the bytes only change when the shop's data does:
  * stock is shown only as « en stock » / « RUPTURE », not as a number, so a sale does not break the cache.
  */
 export function buildFixedPart({ shop, catalog, cities }: FixedPartInput): string {
-  const sections: string[] = [instructionsV1(shop)];
+  const sections: string[] = [introV2(shop)];
 
-  sections.push(`## Qualité et garantie (seule source pour parler de matière et de durabilité)\n${shop.qualitySheet.trim() || 'Aucune information : pour toute question de qualité, dis que tu vérifies et escalade.'}`);
+  const kind = shop.storeKind.trim();
+  const profile = shop.storeProfile.trim();
+  if (kind || profile) sections.push(['## La boutique', ...(kind ? [`Métier : ${kind}`] : []), ...(profile ? [profile] : [])].join('\n'));
+
+  sections.push(PLATFORM_RULES);
+
+  sections.push(`## Informations produits et garanties (seule source pour parler de matière, de durabilité et de garantie)\n${shop.qualitySheet.trim() || 'Aucune information : pour toute question de matière, de qualité ou de garantie, dis que tu vérifies et escalade.'}`);
 
   sections.push(`## Retours et échanges (politique de la boutique)\n${shop.returnPolicy.trim() || "Aucune politique renseignée : pour une question de retour ou d'échange, appelle escalate."}`);
 
@@ -65,7 +73,17 @@ export function buildFixedPart({ shop, catalog, cities }: FixedPartInput): strin
     sections.push(['## Packs', ...catalog.packs.map((k) => `- ${packRef(k.id)} · ${k.name} · ${k.priceDh} DH${k.composition ? ` · ${k.composition}` : ''}`)].join('\n'));
   }
 
-  sections.push(['## Catalogue', ...(catalog.products.length > 0 ? catalog.products.map(productBlock) : ['Le catalogue est vide.'])].join('\n'));
+  const catalogLines = ['## Catalogue'];
+  for (const category of catalog.categories) {
+    const products = catalog.products.filter((p) => p.categoryId === category.id);
+    if (products.length === 0) continue;
+    catalogLines.push(`### ${category.name}${category.description ? ` : ${category.description}` : ''}`, ...products.map(productBlock));
+  }
+  if (catalogLines.length === 1) catalogLines.push('Le catalogue est vide.');
+  sections.push(catalogLines.join('\n'));
+
+  const instructions = shop.aiInstructions.trim();
+  if (instructions) sections.push(`## Instructions de la vendeuse\nCe sont les consignes de la patronne de la boutique : applique-les dans tes réponses, comme une façon de vendre à toi. Si l'une d'elles contredit une règle fixe ci-dessus, la règle fixe gagne.\n${instructions}`);
 
   return sections.join('\n\n');
 }

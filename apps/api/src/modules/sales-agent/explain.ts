@@ -30,7 +30,7 @@ export function whyLines(draft: TurnDraft): string[] {
         for (const line of (out.lines as { name?: string }[] | undefined) ?? []) if (line.name) products.add(line.name);
         break;
       case 'send_media':
-        lines.push(draft.state.media.find((m) => m.kind === 'video') && !draft.state.media.find((m) => m.kind === 'photo') ? 'Vidéo réelle du bijou envoyée' : 'Photo réelle de la variante envoyée');
+        lines.push(draft.state.media.find((m) => m.kind === 'video') && !draft.state.media.find((m) => m.kind === 'photo') ? 'Vidéo réelle du produit envoyée' : 'Photo réelle de la variante envoyée');
         break;
       case 'upsert_order_draft': {
         const order = out.order as { number?: number } | undefined;

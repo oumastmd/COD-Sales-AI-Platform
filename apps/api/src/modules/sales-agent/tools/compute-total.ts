@@ -7,10 +7,10 @@ import { CITY_NOT_GIVEN, cityWasGiven, defineTool, type ToolDeps } from './tool-
 import type { TurnState } from './turn-state.js';
 
 // Said to the model whenever a price tool does not know a reference (seen: a product reference p_… passed instead of a variant).
-export const BAD_REF_HINT = 'référence inconnue : une ligne se désigne par la référence v_… d\'une VARIANTE du catalogue (bijou + finition + taille) ou pk_… d\'un pack, jamais par p_… ; reprends-la telle qu\'elle est écrite dans le catalogue';
+export const BAD_REF_HINT = 'référence inconnue : une ligne se désigne par la référence v_… d\'une VARIANTE du catalogue (produit + déclinaison) ou pk_… d\'un pack, jamais par p_… ; reprends-la telle qu\'elle est écrite dans le catalogue';
 
 /**
- * To PRICE a line, a jewel's reference (p_…) is as good as a variant's: the price belongs to the jewel, not to its size. The model
+ * To PRICE a line, a product's reference (p_…) is as good as a variant's: the price belongs to the product, not to its variant. The model
  * mixes them up now and then; an order line stays strict (stock depends on the variant).
  */
 export function asPricingRef(catalog: ShopCatalog, ref: string): string {

@@ -16,7 +16,7 @@ interface MessageJob {
   messageId: string;
 }
 
-const HINT = 'Message vocal WhatsApp en darija marocaine, parfois mélangée avec du français. Bijoux, prix, livraison, commande.';
+const HINT = 'Message vocal WhatsApp en darija marocaine, parfois mélangée avec du français. Produits, prix, livraison, commande.';
 
 async function mark(database: DatabaseService, messageId: string, patch: Record<string, unknown>): Promise<void> {
   await database.db
