@@ -24,6 +24,11 @@ function offerLine(offer: CatalogOffer, catalog: ShopCatalog): string {
   }
 }
 
+/** Above this many active products the prompt carries the categories and the best sellers only, and the AI searches the rest. */
+export const LARGE_CATALOG_PRODUCTS = 80;
+/** Best sellers shown per category when the catalog is large. */
+const TOP_PER_CATEGORY = 3;
+
 function productBlock(product: CatalogProduct): string {
   const lines = [`${productRef(product.id)} · ${product.name} · ${product.priceDh} DH${product.bestSeller ? ' · meilleure vente' : ''}`];
   if (product.description) lines.push(`  ${product.description}`);
@@ -73,11 +78,20 @@ export function buildFixedPart({ shop, catalog, cities }: FixedPartInput): strin
     sections.push(['## Packs', ...catalog.packs.map((k) => `- ${packRef(k.id)} · ${k.name} · ${k.priceDh} DH${k.composition ? ` · ${k.composition}` : ''}`)].join('\n'));
   }
 
+  const large = catalog.products.length > LARGE_CATALOG_PRODUCTS;
   const catalogLines = ['## Catalogue'];
+  if (large) catalogLines.push(`Le catalogue compte ${catalog.products.length} produits : voici les catégories et leurs meilleures ventes. Pour tout autre produit (ou pour avoir ses déclinaisons, son stock et sa photo), appelle search_products.`);
   for (const category of catalog.categories) {
     const products = catalog.products.filter((p) => p.categoryId === category.id);
     if (products.length === 0) continue;
-    catalogLines.push(`### ${category.name}${category.description ? ` : ${category.description}` : ''}`, ...products.map(productBlock));
+    const heading = `### ${category.name}${category.description ? ` : ${category.description}` : ''}`;
+    if (!large) {
+      catalogLines.push(heading, ...products.map(productBlock));
+      continue;
+    }
+    // Best sellers first, then the shop's own order; stable.
+    const top = [...products.keys()].sort((a, b) => Number(products[b]!.bestSeller) - Number(products[a]!.bestSeller) || a - b).slice(0, TOP_PER_CATEGORY).map((i) => products[i]!);
+    catalogLines.push(`${heading} (${products.length} produits)`, ...top.map((p) => `- ${productRef(p.id)} · ${p.name} · ${p.priceDh} DH${p.bestSeller ? ' · meilleure vente' : ''}`));
   }
   if (catalogLines.length === 1) catalogLines.push('Le catalogue est vide.');
   sections.push(catalogLines.join('\n'));
