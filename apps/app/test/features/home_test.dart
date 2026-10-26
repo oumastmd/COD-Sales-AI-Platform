@@ -97,12 +97,13 @@ void main() {
     expect(find.text('Réactiver'), findsNWidgets(2)); // the global banner and the card
   });
 
-  testWidgets('in Arabic the date stays French, like the text it is written in', (tester) async {
+  testWidgets('in Arabic the date is written in Arabic', (tester) async {
     final container = await pumpCodApp(tester);
     container.read(localeProvider.notifier).set(const Locale('ar'));
     await settle(tester);
     expect(find.text('مساء الخير Salma'), findsOneWidget);
-    expect(find.text('MERCREDI 21 OCTOBRE · 21:42'), findsOneWidget);
+    expect(find.textContaining('أكتوبر'), findsOneWidget);
+    expect(find.textContaining('OCTOBRE'), findsNothing);
   });
 
   testWidgets('at night the card says the AI answers while the seller sleeps', (tester) async {

@@ -222,7 +222,7 @@ void main() {
       expect(find.text('Pub reconnue · Parure Lune'), findsNothing);
       await tapVisible(tester, find.text(fr('Pourquoi cette réponse ?')).first);
       expect(find.text('Pub reconnue · Parure Lune'), findsOneWidget);
-      expect(find.text('Catalogue · 199 DH · doré, argenté'), findsOneWidget);
+      expect(find.text(fr('Catalogue · 199 DH · doré, argenté')), findsOneWidget);
     });
 
     testWidgets('free messages, the order tag and the ad the customer came from', (tester) async {

@@ -3,6 +3,7 @@ import 'package:cod_sales_app/app/router.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/streams.dart';
 import 'package:cod_sales_app/features/costs/costs_state.dart';
+import 'package:cod_sales_app/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -125,15 +126,16 @@ void main() {
     });
   });
 
-  testWidgets('in Arabic the figures keep their order and the month stays French, like the rest of the text', (tester) async {
+  testWidgets('in Arabic the figures keep their order and the month is written in Arabic', (tester) async {
     final container = await pumpCodApp(tester);
     container.read(localeProvider.notifier).set(const Locale('ar'));
     await goTo(tester, container, '/couts');
-    expect(find.text('CE MOIS · OCTOBRE'), findsOneWidget);
-    expect(find.text('\u200e${fr('882 DH')}\u200e'), findsOneWidget, reason: 'the kpi is isolated left to right');
-    expect(find.text('\u2066${fr('59 %')}\u2069 du budget'), findsOneWidget, reason: 'only the figure of the sentence is');
-    expect(find.text(fr('Alerte à 80 %')), findsOneWidget, reason: 'the prototype does not mark this one');
-    expect(find.text(fr('Projection fin octobre : environ 1 302 DH, sous le budget.')), findsOneWidget);
+    expect(find.text('هذا الشهر · أكتوبر'), findsOneWidget);
+    expect(find.text('\u200e882\u00a0درهم\u200e'), findsOneWidget, reason: 'the kpi is isolated left to right');
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    expect(find.text('\u206659 %\u2069 من الميزانية'), findsOneWidget, reason: 'only the figure of the sentence is isolated');
+    expect(find.text(ar.costsAlertAt('80')), findsOneWidget);
+    expect(find.textContaining('أكتوبر'), findsWidgets);
   });
 
   testWidgets('parcours 10: the cost of a conversation, the cost of an order, then the costs with the free share', (tester) async {

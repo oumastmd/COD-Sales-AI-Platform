@@ -2670,9 +2670,9 @@
           "text": "Salam ! Boucles Perle doré b 119 DH, tawsil l Marrakech 30 DH. 3tini smitek o l3onwan 3afak.",
           "translation": null,
           "why": [
-            "Catalogue · Boucles Perle",
-            "Villes · Marrakech 30 DH",
-            "Contrôle réussi · aucune phrase interdite"
+            "catalog_item|Boucles Perle",
+            "city_row_fee|Marrakech|30",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -2833,9 +2833,9 @@
           "text": "Bonsoir ! Oui, la Bague Soleil existe en argenté, à 129 DH. Tailles 52 à 58.",
           "translation": null,
           "why": [
-            "Pub reconnue · Bague Soleil",
-            "Catalogue · argenté : 12 en stock",
-            "Contrôle réussi · aucune phrase interdite"
+            "ad_recognized|Bague Soleil",
+            "catalog_stock|argenté|12",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -2924,8 +2924,8 @@
           "text": "Je vérifie et je reviens vers vous très vite.",
           "translation": null,
           "why": [
-            "Aucune réponse connue pour « gravure »",
-            "Question envoyée à la vendeuse"
+            "no_known_answer|gravure",
+            "question_sent"
           ],
           "relayed": false,
           "original": null,
@@ -3028,8 +3028,8 @@
           "text": "Ma kaynch tkhfid f l’unité, walakin kayn l’offre : 2 pièces = tawsil b blash.",
           "translation": null,
           "why": [
-            "Pas de négociation",
-            "Offre active · 2 pièces = livraison gratuite"
+            "no_negotiation",
+            "offer_active|2 pièces = livraison gratuite"
           ],
           "relayed": false,
           "original": null,
@@ -3190,9 +3190,9 @@
           "text": "Avec plaisir ! Jonc Torsadé doré, 139 DH, livraison Rabat 35 DH. Il me manque votre adresse et votre téléphone.",
           "translation": null,
           "why": [
-            "Catalogue · Jonc Torsadé doré : 4",
-            "Villes · Rabat 35 DH",
-            "Contrôle réussi · aucune phrase interdite"
+            "catalog_count|Jonc Torsadé doré|4",
+            "city_row_fee|Rabat|35",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -3353,9 +3353,9 @@
           "text": "Wa alaykoum salam, merhba bik. Parure Lune (collier + boucles) b 199 DH. Kayna f doré o argenté. Bghiti nsiftlik tsawer ?",
           "translation": null,
           "why": [
-            "Pub reconnue · Parure Lune",
-            "Catalogue · 199 DH · doré, argenté",
-            "Contrôle réussi · aucune phrase interdite"
+            "ad_recognized|Parure Lune",
+            "catalog_amount_options|199|doré, argenté",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -3415,9 +3415,9 @@
           "text": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. Bach t3ich ktar, b3ediha 3la lma o l’parfum.",
           "translation": null,
           "why": [
-            "Vocal transcrit · confiance élevée",
-            "Source : fiche « Qualité et garantie »",
-            "Contrôle réussi · aucune phrase interdite"
+            "voice_confident",
+            "source_sheet",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -3448,7 +3448,7 @@
           "text": null,
           "translation": null,
           "why": [
-            "Variante doré · photo réelle disponible"
+            "variant_photo|doré"
           ],
           "relayed": null,
           "original": null,
@@ -3508,7 +3508,7 @@
           "text": "Mzyan ! 3tini smitek kamla, l3onwan o nmra dyal tilifoun 3afak.",
           "translation": null,
           "why": [
-            "Ville reconnue · Agadir · 19 DH"
+            "city_known|Agadir|19"
           ],
           "relayed": false,
           "original": null,
@@ -3568,8 +3568,8 @@
           "text": null,
           "translation": null,
           "why": [
-            "Téléphone valide et normalisé",
-            "Montants vérifiés : catalogue et tableau des villes"
+            "phone_valid",
+            "amounts_verified"
           ],
           "relayed": null,
           "original": null,
@@ -3739,9 +3739,9 @@
           "text": "Salam ! Collier Étoile b 159 DH, f doré o argenté. Kayn 40, 45 o 50 cm.",
           "translation": null,
           "why": [
-            "Pub reconnue · Collier Étoile",
-            "Catalogue · 159 DH",
-            "Contrôle réussi · aucune phrase interdite"
+            "ad_recognized|Collier Étoile",
+            "catalog_amount|159",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -3830,8 +3830,8 @@
           "text": "Ghadi nt2akkd lik o nrje3 lik daba.",
           "translation": null,
           "why": [
-            "Réponse préparée bloquée par le contrôle",
-            "Question envoyée à la vendeuse"
+            "draft_blocked",
+            "question_sent"
           ],
           "relayed": false,
           "original": null,
@@ -3934,8 +3934,8 @@
           "text": "Bonjour ! Oui, le Collier Étoile existe en 45 cm, en doré et en argenté, à 159 DH.",
           "translation": null,
           "why": [
-            "Catalogue · 45 cm doré : 8 en stock",
-            "Contrôle réussi · aucune phrase interdite"
+            "catalog_stock|45 cm doré|8",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -3995,8 +3995,8 @@
           "text": null,
           "translation": null,
           "why": [
-            "Montants vérifiés",
-            "Contrôle réussi · aucune phrase interdite"
+            "amounts_ok",
+            "check_passed_banned"
           ],
           "relayed": null,
           "original": null,
@@ -4137,10 +4137,10 @@
           "text": "مرحبا بيك. خاتم الشمس كاين ف الفضي ب 129 درهم. التوصيل لفاس 35 درهم ف 72 ساعة.",
           "translation": null,
           "why": [
-            "Vocal transcrit · darija arabe",
-            "Catalogue · Bague Soleil argenté",
-            "Villes · Fès 35 DH · 72 h",
-            "Contrôle réussi · aucune phrase interdite"
+            "voice_language|darija_arabic",
+            "catalog_item|Bague Soleil argenté",
+            "city_row|Fès|35|72",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -4229,7 +4229,7 @@
           "text": "مرحبا، أنا هنا إلى احتجتي شي حاجة.",
           "translation": null,
           "why": [
-            "Contrôle réussi · aucune phrase interdite"
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -4303,8 +4303,8 @@
           "text": "Salam ! Ah, Jonc Torsadé b 139 DH, f doré o or rose.",
           "translation": null,
           "why": [
-            "Catalogue · Jonc Torsadé",
-            "Contrôle réussi · aucune phrase interdite"
+            "catalog_item|Jonc Torsadé",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -4364,9 +4364,9 @@
           "text": "Ghadi nt2akkd lik mn tawsil l Tiznit o nrje3 lik daba.",
           "translation": null,
           "why": [
-            "Tiznit absente du tableau des villes",
-            "Aucun tarif inventé",
-            "Question envoyée à la vendeuse"
+            "city_missing|Tiznit",
+            "no_fee_invented",
+            "question_sent"
           ],
           "relayed": false,
           "original": null,
@@ -4469,9 +4469,9 @@
           "text": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak bach n7llo lmochkil.",
           "translation": null,
           "why": [
-            "Réclamation détectée",
-            "Aucune promesse faite",
-            "Envoyée à « À traiter par un humain »"
+            "complaint_detected",
+            "no_promise",
+            "routed_to_human"
           ],
           "relayed": false,
           "original": null,
@@ -4574,8 +4574,8 @@
           "text": "Mzyan ! B jouj d les pièces, tawsil b blash. Total 228 DH.",
           "translation": null,
           "why": [
-            "Offre · 2 pièces = livraison gratuite",
-            "Contrôle réussi · aucune phrase interdite"
+            "offer_named|2 pièces = livraison gratuite",
+            "check_passed_banned"
           ],
           "relayed": false,
           "original": null,
@@ -4707,7 +4707,7 @@
           "text": "Bague Fine Duo b 79 DH, jouj d les bagues. Kayna f doré o argenté.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -4781,8 +4781,8 @@
           "text": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
           "translation": null,
           "why": [
-            "Échange détecté",
-            "Aucune promesse faite"
+            "exchange_detected",
+            "no_promise"
           ],
           "relayed": false,
           "original": null,
@@ -4885,7 +4885,7 @@
           "text": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -4959,7 +4959,7 @@
           "text": "Commande #1041 confirmée. Ghadi tweslek f 72 sa3a.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5033,7 +5033,7 @@
           "text": "Avec plaisir ! Le livreur vous appellera avant de passer.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5107,7 +5107,7 @@
           "text": "Ghadi ywslek ghda f Agadir, l livreur ghadi y3iyet lik 9bel.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5181,7 +5181,7 @@
           "text": "Rah m3a l livreur Colis Atlas, ghadi ywslek f 24 sa3a.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5255,7 +5255,7 @@
           "text": "Bsaha a Btissam ! Ila bghiti chi 7aja khra ana hna.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5329,7 +5329,7 @@
           "text": "Le livreur Colis Atlas vous appellera avant de passer, en général l’après-midi.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5403,7 +5403,7 @@
           "text": "Salam Loubna ! L livreur 7awel y3iyet lik, wach n9dro n3awdo ghda ?",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5477,7 +5477,7 @@
           "text": "Ah, Collier Étoile 50 cm kayn f doré, 159 DH.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5551,7 +5551,7 @@
           "text": "Salam Najat, l livreur ma l9akch. Imta n9dro n3awdo ?",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,
@@ -5625,7 +5625,7 @@
           "text": "Votre colis est en route avec Colis Atlas.",
           "translation": null,
           "why": [
-            "Contrôle réussi"
+            "check_passed"
           ],
           "relayed": false,
           "original": null,

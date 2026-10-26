@@ -192,19 +192,19 @@ describe('voice notes and translations (fake models, local database)', () => {
   describe('translation of a question of the AI', () => {
     const question = async () =>
       (await db().insertInto('escalations').values({ shop_id: shopId(), conversation_id: conversationId, reason: 'unknown', question: 'wach kayn l’garantie ?', question_fr: 'Y a-t-il une garantie ?', summary: 'test' } as never).returning('id').executeTakeFirstOrThrow()).id;
-    const arabicOf = async (id: string) => (await db().selectFrom('escalations').select('question_ar').where('id', '=', id).executeTakeFirstOrThrow()).question_ar;
+    const arabicOf = async (id: string) => (await db().selectFrom('escalations').select(['question_ar', 'summary_ar']).where('id', '=', id).executeTakeFirstOrThrow());
 
     it('writes the question in Arabic once, so the app in Arabic can show it', async () => {
       const id = await question();
-      expect(await arabicOf(id)).toBeNull();
-      fake.replies.push({ text: 'هل هناك ضمان؟', usage: { input: 50, output: 10 } });
+      expect(await arabicOf(id)).toEqual({ question_ar: null, summary_ar: null });
+      fake.replies.push({ text: 'هل هناك ضمان؟', usage: { input: 50, output: 10 } }, { text: 'اختبار', usage: { input: 50, output: 10 } });
       await translateQuestion.handle({ escalationId: id });
-      expect(await arabicOf(id)).toBe('هل هناك ضمان؟');
+      expect(await arabicOf(id)).toEqual({ question_ar: 'هل هناك ضمان؟', summary_ar: 'اختبار' });
       expect(JSON.stringify(fake.calls[0])).toContain('Y a-t-il une garantie ?');
       // Delivered twice, translated once.
       await translateQuestion.handle({ escalationId: id });
-      expect(fake.calls).toHaveLength(1);
-      expect((await runs()).map((r) => r.purpose)).toEqual(['translation']);
+      expect(fake.calls).toHaveLength(2);
+      expect((await runs()).map((r) => r.purpose)).toEqual(['translation', 'translation']);
     });
 
     it('does nothing for a question that is gone', async () => {

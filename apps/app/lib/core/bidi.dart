@@ -20,7 +20,12 @@ extension BidiContext on BuildContext {
   /// [ltr] for the first [part] of a longer [text] (`<span class="ltr">86 %</span> gratuites`): the sentence keeps its place,
   /// only the figure keeps its order. [text] comes back as it is when it has no such part.
   String ltrIn(String text, String part) {
-    final at = Directionality.of(this) == TextDirection.rtl && part.isNotEmpty ? text.indexOf(part) : -1;
-    return at < 0 ? text : '${text.substring(0, at)}${isolateLtr(part)}${text.substring(at + part.length)}';
+    if (Directionality.of(this) != TextDirection.rtl || part.isEmpty) return text;
+    // The Arabic texts write the space before « % » as a plain one, the French ones as a no-break one.
+    for (final candidate in {part, part.replaceAll('\u00a0', ' ')}) {
+      final at = text.indexOf(candidate);
+      if (at >= 0) return '${text.substring(0, at)}${isolateLtr(candidate)}${text.substring(at + candidate.length)}';
+    }
+    return text;
   }
 }
