@@ -3499,6 +3499,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get categoryInvalid => 'Donnez un nom à la catégorie.';
 
   @override
+  String get categoryNameTaken => 'Une catégorie porte déjà ce nom.';
+
+  @override
+  String get saveFailed => 'L’enregistrement a échoué. Réessayez.';
+
+  @override
   String get categoryNotEmpty => 'Déplacez ou désactivez d’abord ses produits.';
 
   @override
@@ -3882,4 +3888,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whySentAfterValidation => 'Envoyé juste après votre validation';
+
+  @override
+  String get whyNoticeConfirmed =>
+      'Confirmation envoyée juste après votre validation';
+
+  @override
+  String get whyNoticeShipped => 'Prévenue que sa commande est expédiée';
+
+  @override
+  String get whyNoticeLanguage => 'Dans sa langue et son écriture';
+
+  @override
+  String whyTemplateNamed(String name) {
+    return 'Fenêtre de 24 h fermée : modèle WhatsApp « $name » approuvé par Meta';
+  }
+
+  @override
+  String get whySentAfterAction => 'Envoyé juste après votre action';
 }

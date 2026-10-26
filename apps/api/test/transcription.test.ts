@@ -7,10 +7,11 @@ import { AiService } from '../src/modules/ai/ai.service.js';
 import { BudgetService } from '../src/modules/ai/budget.service.js';
 import { SalesAgentService } from '../src/modules/sales-agent/sales-agent.service.js';
 import { SalesContextService } from '../src/modules/sales-agent/context/sales-context.service.js';
-import { TranscribeFailedHandler, TranscribeHandler, TranslateMessageHandler, TranslateQuestionHandler } from '../src/modules/transcription/transcribe.handler.js';
+import { TranscribeFailedHandler, TranscribeHandler, TranslateHumanRequestHandler, TranslateMessageHandler, TranslateQuestionHandler, TranslateQuestionTrigger } from '../src/modules/transcription/transcribe.handler.js';
 import { TranslationService } from '../src/modules/transcription/translation.service.js';
 import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
 import { QueueService } from '../src/queue/queue.service.js';
+import { EventsService } from '../src/events/events.service.js';
 import { startBackend } from './support/app.js';
 import { FakeAiProvider } from './support/fake-ai.js';
 import { addProduct } from './support/fixtures.js';
@@ -23,6 +24,7 @@ describe('voice notes and translations (fake models, local database)', () => {
   let transcribe: TranscribeHandler;
   let translate: TranslateMessageHandler;
   let translateQuestion: TranslateQuestionHandler;
+  let translateRequest: TranslateHumanRequestHandler;
   let failed: TranscribeFailedHandler;
   let agent: SalesAgentService;
   let conversationId: string;
@@ -40,6 +42,7 @@ describe('voice notes and translations (fake models, local database)', () => {
     transcribe = new TranscribeHandler(backend.database, ai, translation, storage, backend.get(QueueService));
     translate = new TranslateMessageHandler(backend.database, translation, backend.get(QueueService));
     translateQuestion = new TranslateQuestionHandler(backend.database, translation, backend.get(QueueService));
+    translateRequest = new TranslateHumanRequestHandler(backend.database, translation, backend.get(QueueService));
     failed = new TranscribeFailedHandler(backend.database, backend.get(QueueService));
     agent = backend.get(SalesAgentService);
     const product = await addProduct(db(), shopId(), { name: 'Bague Soleil', price_dh: '99' });
@@ -210,6 +213,29 @@ describe('voice notes and translations (fake models, local database)', () => {
     it('does nothing for a question that is gone', async () => {
       await translateQuestion.handle({ escalationId: '00000000-0000-4000-8000-000000000000' });
       expect(fake.calls).toHaveLength(0);
+    });
+
+    it('writes the summary of a request for a human in Arabic once', async () => {
+      const id = (await db().insertInto('human_requests').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'complaint', summary: 'Bracelet reçu cassé.' }).returning('id').executeTakeFirstOrThrow()).id;
+      fake.replies.push({ text: 'وصل السوار مكسورًا.', usage: { input: 50, output: 10 } });
+      await translateRequest.handle({ requestId: id });
+      await translateRequest.handle({ requestId: id });
+      expect((await db().selectFrom('human_requests').select('summary_ar').where('id', '=', id).executeTakeFirstOrThrow()).summary_ar).toBe('وصل السوار مكسورًا.');
+      expect(fake.calls).toHaveLength(1);
+      await db().deleteFrom('human_requests').where('id', '=', id).execute();
+    });
+
+    it('a new question or request queues its translation, once per row', async () => {
+      const queued: unknown[][] = [];
+      const jobs = { enqueue: async (...args: unknown[]) => void queued.push(args) } as unknown as QueueService;
+      const trigger = new TranslateQuestionTrigger(jobs, backend.get(EventsService));
+      const event = (type: string, subjectId: string) => ({ type, subjectId, payload: {} }) as never;
+      await trigger.handle(event('EscalationCreated', 'e-1'));
+      await trigger.handle(event('HumanRequestCreated', 'h-1'));
+      expect(queued).toEqual([
+        ['translate-question', { escalationId: 'e-1' }, { singletonKey: 'e-1' }],
+        ['translate-human-request', { requestId: 'h-1' }, { singletonKey: 'h-1' }],
+      ]);
     });
   });
 

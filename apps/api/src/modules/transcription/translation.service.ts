@@ -25,7 +25,7 @@ export class TranslationService {
 
   /** The question for the seller in Arabic (translated from its French text), or null when it is empty. One `translation` run in the journal. */
   async toArabic(context: AiContext, text: string): Promise<string | null> {
-    const call = await this.ai.generateText(context, { system: ARABIC_INSTRUCTIONS, prompt: text.slice(0, 1000), maxOutputTokens: 600, temperature: 0 });
+    const call = await this.ai.generateText(context, { system: ARABIC_INSTRUCTIONS, prompt: text.slice(0, 2000), maxOutputTokens: 1500, temperature: 0 });
     await this.runs.record({ ...context, purpose: 'translation', model: call.model, usage: call.usage, costDh: call.costDh, durationMs: call.durationMs });
     return call.value.text.trim().slice(0, 2000) || null;
   }

@@ -89,6 +89,12 @@ describe('a catalog too big for the prompt (120 generated products)', () => {
     expect(await call('search_products', { query: 'trampoline' })).toMatchObject({ ok: true, total: 0, results: [] });
   });
 
+  it('still finds the product when the customer adds words or writes a plural', async () => {
+    const { call } = await turn();
+    const result = await call('search_products', { query: 'bghit mixeurs plongeants pas cher' });
+    expect(result.results[0]).toMatchObject({ name: 'Mixeur plongeant Atlas' });
+  });
+
   it('filters by category, caps the number of results and refuses an empty search', async () => {
     const { call } = await turn();
     const result = await call('search_products', { category: 'parfum', limit: 4 });

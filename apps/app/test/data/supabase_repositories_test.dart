@@ -118,10 +118,10 @@ void main() {
     final mock = MockCatalogRepository(store);
     final products = await firstOf(live.watchProducts());
     final mockProducts = await firstOf(mock.watchProducts());
-    // The demo keeps the prototype's order of variants (gold, silver, rose); the database lists them by label.
+    // The variants in the order they were made, in the demo and in the database.
     List<Object?> product(dynamic p) => [
       p.name, p.categoryName, p.optionNames, p.price, p.bestSeller, p.description, p.altNames, p.points, p.video,
-      [for (final v in [...p.variants as List<Variant>]..sort((a, b) => a.label.compareTo(b.label))) [v.label, v.stock, v.hasPhoto]],
+      [for (final v in p.variants as List<Variant>) [v.label, v.stock, v.hasPhoto]],
     ];
     final categories = await firstOf(live.watchCategories());
     final mockCategories = await firstOf(mock.watchCategories());
@@ -261,7 +261,7 @@ void main() {
     final liveEscalations = SupabaseEscalationRepository(scope, noApi);
     final mockEscalations = MockEscalationRepository(store);
     List<Object?> question(Escalation e, Map<String, String?> owner) => [
-      owner[e.conversationId], e.reason, e.at, e.question, e.translation, e.questionFr, e.summary,
+      owner[e.conversationId], e.reason, e.at, e.question, e.translation, e.questionFr, e.summary, e.questionAr, e.summaryAr,
       [for (final s in e.suggestions) [s.text, s.adapted]],
       e.scope, e.city, e.blockedDraft == null ? null : [e.blockedDraft!.before, e.blockedDraft!.word, e.blockedDraft!.after],
     ];
@@ -270,7 +270,7 @@ void main() {
       [for (final e in await firstOf(liveEscalations.watchEscalations())) question(e, liveOwner)],
       [for (final e in await firstOf(mockEscalations.watchEscalations())) question(e, mockOwner)],
     );
-    List<Object?> request(HumanRequest r, Map<String, String?> owner) => [owner[r.conversationId], r.kind, r.orderId, r.since, r.summary, r.aiSaid, r.done];
+    List<Object?> request(HumanRequest r, Map<String, String?> owner) => [owner[r.conversationId], r.kind, r.orderId, r.since, r.summary, r.summaryAr, r.aiSaid, r.done];
     expectSame(
       'human requests',
       [for (final r in await firstOf(liveEscalations.watchHumanRequests())) request(r, liveOwner)],
@@ -345,18 +345,18 @@ void main() {
 
         await catalog.addVariant(created.id, ['Argenté']);
         var product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect([for (final v in product.variants) [v.label, v.stock]], [['Argenté', 0], ['Doré', 0]]);
+        expect([for (final v in product.variants) [v.label, v.stock]], [['Doré', 0], ['Argenté', 0]]);
 
-        final silver = product.variants.first.id;
+        final silver = product.variants.last.id;
         await catalog.adjustStock(created.id, silver, 5);
         await catalog.adjustStock(created.id, silver, -2);
         await catalog.adjustStock(created.id, silver, -99);
         product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect(product.variants.first.stock, 0, reason: 'stock never goes below 0');
+        expect(product.variants.last.stock, 0, reason: 'stock never goes below 0');
         await catalog.adjustStock(created.id, silver, 4);
         await catalog.saveProduct(product.copyWith(name: 'Bague Test 2', price: 149, description: 'Jolie', altNames: ['test']));
         product = (await all(catalog.watchProducts())).firstWhere((p) => p.id == created.id);
-        expect([product.name, product.price, product.description, product.altNames, product.variants.first.stock], ['Bague Test 2', 149, 'Jolie', ['test'], 4]);
+        expect([product.name, product.price, product.description, product.altNames, product.variants.last.stock], ['Bague Test 2', 149, 'Jolie', ['test'], 4]);
 
         for (final kind in OfferKind.values) {
           await catalog.createOffer(kind: kind, name: 'Offre test ${kind.name}', from: DateTime.utc(2026, 11), to: DateTime.utc(2026, 11, 30));

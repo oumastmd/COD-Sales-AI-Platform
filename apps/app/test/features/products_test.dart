@@ -4,6 +4,7 @@ import 'package:cod_sales_app/data/models/product.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/streams.dart';
 import 'package:cod_sales_app/features/products/products_state.dart';
+import 'package:cod_sales_app/ui/components/cod_chip.dart';
 import 'package:cod_sales_app/ui/components/cod_list_state.dart';
 import 'package:cod_sales_app/ui/components/cod_photo.dart';
 import 'package:cod_sales_app/ui/components/cod_sheet.dart';
@@ -100,6 +101,31 @@ void main() {
       await tester.enterText(find.byType(EditableText).first, 'zzz');
       await settle(tester);
       expect(find.text('Aucun produit ne correspond.'), findsOneWidget);
+    });
+
+    testWidgets('coming back to the products, the search box shows the search that still filters', (tester) async {
+      final container = await pumpCodApp(tester);
+      await goTo(tester, container, '/produits');
+      await tester.enterText(find.byType(EditableText).first, 'khatem');
+      await settle(tester);
+      await goTo(tester, container, '/');
+      await goTo(tester, container, '/produits');
+      expect(tester.widget<EditableText>(find.byType(EditableText).first).controller.text, 'khatem');
+      expect(find.text('Collier Étoile'), findsNothing);
+    });
+
+    testWidgets('a category turned off stays as the selected chip; a deleted one filters nothing', (tester) async {
+      final container = await pumpCodApp(tester);
+      final categories = await latest(tester, container, categoriesProvider);
+      final rings = categories.firstWhere((c) => c.name == 'Bagues');
+      await container.read(catalogRepositoryProvider).saveCategory(rings.copyWith(active: false));
+      container.read(productsCategoryProvider.notifier).set(rings.id);
+      await goTo(tester, container, '/produits');
+      expect(find.widgetWithText(CodChip, 'Bagues'), findsOneWidget);
+      expect(find.text('Collier Étoile'), findsNothing);
+      container.read(productsCategoryProvider.notifier).set('gone');
+      await settle(tester);
+      expect(find.text('Collier Étoile'), findsOneWidget);
     });
 
     testWidgets('mobile: two columns, the filters scroll', (tester) async {

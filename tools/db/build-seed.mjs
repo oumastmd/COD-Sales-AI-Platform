@@ -435,11 +435,11 @@ line()
 section('Questions of the AI, requests for a human, what the AI learned')
 insert(
   'public.escalations',
-  ['id', 'shop_id', 'conversation_id', 'reason', 'created_at', 'question', 'question_translation_fr', 'question_fr', 'summary', 'city_name', 'blocked_draft', 'blocked_phrase', 'suggestions', 'proposed_scope'],
+  ['id', 'shop_id', 'conversation_id', 'reason', 'created_at', 'question', 'question_translation_fr', 'question_fr', 'summary', 'question_ar', 'summary_ar', 'city_name', 'blocked_draft', 'blocked_phrase', 'suggestions', 'proposed_scope'],
   data.escalations.map((e) => ({
     values: [
       uuidLit(id('escalation', e.id)), uuidLit(SHOP_ID), uuidLit(id('conversation', must(conversations, e.conversation_id, `escalation ${e.id}`).id)), str(e.reason), ts(e.at),
-      str(e.question), str(e.translation), str(e.question_fr), str(e.summary), str(e.city),
+      str(e.question), str(e.translation), str(e.question_fr), str(e.summary), str(e.question_ar), str(e.summary_ar), str(e.city),
       str(e.blocked_draft ? `${e.blocked_draft.before}${e.blocked_draft.word}${e.blocked_draft.after}` : null), str(e.blocked_draft?.word), json(e.suggestions), str(e.scope),
     ],
     note: e.id,
@@ -447,11 +447,11 @@ insert(
 )
 insert(
   'public.human_requests',
-  ['id', 'shop_id', 'conversation_id', 'kind', 'order_id', 'status', 'created_at', 'summary', 'ai_said', 'handled_at'],
+  ['id', 'shop_id', 'conversation_id', 'kind', 'order_id', 'status', 'created_at', 'summary', 'summary_ar', 'ai_said', 'handled_at'],
   data.human_requests.map((h) => ({
     values: [
       uuidLit(id('human-request', h.id)), uuidLit(SHOP_ID), uuidLit(id('conversation', must(conversations, h.conversation_id, `request ${h.id}`).id)), str(mapped(HUMAN_KIND, h.kind, `request ${h.id}`)),
-      uuidLit(h.order_id != null ? id('order', must(orders, h.order_id, `request ${h.id}`).id) : null), str(h.done ? 'handled' : 'open'), ts(h.since), str(h.summary), str(h.ai_said), h.done ? ts(data._meta.reference_time) : 'null',
+      uuidLit(h.order_id != null ? id('order', must(orders, h.order_id, `request ${h.id}`).id) : null), str(h.done ? 'handled' : 'open'), ts(h.since), str(h.summary), str(h.summary_ar), str(h.ai_said), h.done ? ts(data._meta.reference_time) : 'null',
     ],
     note: h.id,
   })),

@@ -176,6 +176,9 @@ class _Quote extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
+    // Under her words, what they mean in the seller's language: the Arabic text of the question when the app is in Arabic.
+    final arabic = formatLanguage == 'ar' ? question.questionAr : null;
+    final meaning = arabic ?? question.translation;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: CodSpace.space3),
       decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
@@ -188,10 +191,10 @@ class _Quote extends StatelessWidget {
             '«$nbsp${question.question}$nbsp»',
             style: CodText.bodyLg.copyWith(color: c.text, fontSize: 17, height: 26 / 17),
           ),
-          if (question.translation != null) ...[
+          if (meaning != null && meaning != question.question) ...[
             const SizedBox(height: 6),
             Text(
-              question.translation!,
+              meaning,
               style: CodText.bodySm.copyWith(color: c.textMuted, height: 18 / 13),
             ),
           ],

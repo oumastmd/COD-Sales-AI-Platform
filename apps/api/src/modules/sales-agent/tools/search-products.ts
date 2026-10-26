@@ -7,17 +7,19 @@ import type { TurnState } from './turn-state.js';
 
 const MAX_RESULTS = 10;
 
-/** How well a product answers the words: 0 = not at all; a word in the name counts most, then its other names, then its description. */
+/** « parfums » finds « Parfum », « bijoux » finds « bijou ». */
+const singular = (word: string) => (word.length > 3 && /[sx]$/.test(word) ? word.slice(0, -1) : word);
+
+/**
+ * How well a product answers the words: 0 = not at all; a word in the name counts most, then its other names, then its
+ * description. Words the product does not have count for nothing (« parfum femme pas cher » still finds « Parfum Rose »).
+ */
 function score(product: CatalogProduct, words: string[]): number {
   const name = normalizeText(product.name);
   const alt = normalizeText(product.altNames.join(' '));
   const description = normalizeText(`${product.description} ${product.sellingPoints.join(' ')} ${product.categoryName}`);
   let total = 0;
-  for (const word of words) {
-    const points = name.includes(word) ? 3 : alt.includes(word) ? 2 : description.includes(word) ? 1 : 0;
-    if (points === 0) return 0;
-    total += points;
-  }
+  for (const word of words.map(singular)) total += name.includes(word) ? 3 : alt.includes(word) ? 2 : description.includes(word) ? 1 : 0;
   return total;
 }
 

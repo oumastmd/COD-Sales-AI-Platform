@@ -6,6 +6,7 @@ import { EventsService } from '../../events/events.service.js';
 import { QueueService } from '../../queue/queue.service.js';
 import { CatalogService, variantLabel } from '../catalog/catalog.service.js';
 import { CUSTOMER_SERVICE_WINDOW_MS, SEND_MESSAGE_QUEUE } from '../outbound/outbound-message.service.js';
+import { why } from '../sales-agent/explain.js';
 import { NOTICE_TEMPLATES, noticeTemplateParams, noticeText, type NoticeKind } from './order-notices.js';
 import { OrdersService, type OrderCommand, type OrderSummary } from './orders.service.js';
 
@@ -174,8 +175,8 @@ export class OrderActionsService {
         is_template: !open,
         payload: JSON.stringify({ notice: kind, order_number: order.number, ...(open ? {} : { template }) }),
         why: open
-          ? [kind === 'confirmed' ? 'Confirmation envoyée juste après votre validation' : 'Prévenue que sa commande est expédiée', 'Dans sa langue et son écriture']
-          : [`Fenêtre de 24 h fermée : modèle WhatsApp « ${template.name} » approuvé par Meta`, 'Envoyé juste après votre action'],
+          ? [why(kind === 'confirmed' ? 'notice_confirmed' : 'notice_shipped'), why('notice_language')]
+          : [why('template_named', template.name), why('sent_after_action')],
       })
       .returning('id')
       .executeTakeFirstOrThrow();

@@ -43,7 +43,8 @@ class MockOrderRepository implements OrderRepository {
           id: messageId,
           sender: MessageSender.ai,
           at: now,
-          text: 'Commande #$orderId confirmée. Total : ${dh(order.total)}. Le livreur vous appellera avant de passer. Merci !',
+          // What the customer receives: in French with « DH », whatever the language of the seller's app.
+          text: 'Commande #$orderId confirmée. Total : ${fmtNum(order.total)}${nbsp}DH. Le livreur vous appellera avant de passer. Merci !',
           status: DeliveryStatus.delivered,
           template: true,
           why: const ['template_approved', 'sent_after_validation'],

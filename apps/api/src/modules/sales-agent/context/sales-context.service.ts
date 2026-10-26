@@ -163,7 +163,7 @@ export class SalesContextService {
 
     return {
       // Which instructions of the seller wrote the answer: the version, then the start of their hash.
-      promptVersion: shop.ai_instructions.trim() ? `${PROMPT_VERSION}+${createHash('sha256').update(shop.ai_instructions).digest('hex').slice(0, 8)}` : PROMPT_VERSION,
+      promptVersion: shop.ai_instructions.trim() ? `${PROMPT_VERSION}+${createHash('sha256').update(shop.ai_instructions.trim()).digest('hex').slice(0, 8)}` : PROMPT_VERSION,
       system: buildFixedPart({ shop: { name: shop.name, tone: shop.ai_tone, useEmojis: shop.use_emojis, storeKind: shop.store_kind, storeProfile: shop.store_profile, aiInstructions: shop.ai_instructions, qualitySheet: shop.quality_sheet, returnPolicy: shop.return_policy, freeDeliveryFromDh: shop.free_delivery_from_dh === null ? null : Number(shop.free_delivery_from_dh) }, catalog, cities }),
       messages: [{ role: 'user', content: variable }, ...toModelMessages(history, HISTORY_LIMIT)],
       catalog,

@@ -58,6 +58,30 @@ void main() {
       expect(find.textContaining(fr('/ 4 000')), findsOneWidget);
     });
 
+    testWidgets('leaving right after typing still saves what was typed', (tester) async {
+      final container = await pumpCodApp(tester);
+      await goTo(tester, container, '/configuration-ia');
+      await tester.enterText(field(2), 'Écrit juste avant de partir.');
+      await goTo(tester, container, '/');
+      expect(tester.takeException(), isNull);
+      expect((await settingsOf(tester, container)).aiInstructions, 'Écrit juste avant de partir.');
+    });
+
+    testWidgets('a choice made while a field waits for its pause keeps both', (tester) async {
+      final container = await pumpCodApp(tester);
+      await goTo(tester, container, '/configuration-ia');
+      await tester.ensureVisible(field(3));
+      await settle(tester);
+      // Typed, then the negotiation chosen before the pause is over.
+      await tester.enterText(field(3), '300');
+      await tester.ensureVisible(find.text(fr('5 %')));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.text(fr('5 %')));
+      await pause(tester);
+      final saved = await settingsOf(tester, container);
+      expect([saved.freeDeliveryFromDh, saved.negotiationMaxPercent], [300, 5]);
+    });
+
     testWidgets('« Revenir au texte par défaut » puts the default instructions back and saves them', (tester) async {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/configuration-ia');

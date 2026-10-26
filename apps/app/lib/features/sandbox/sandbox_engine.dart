@@ -80,8 +80,10 @@ SandboxTurn answerInSandbox(
         reason: EscalationReason.blocked,
         at: now,
         question: text,
-        questionFr: 'Le bijou est en or véritable ?',
+        questionFr: 'Le produit est en or véritable ?',
         summary: 'Question posée dans le bac à sable. La réponse préparée contenait une phrase interdite.',
+        questionAr: 'هل المنتج من الذهب الحقيقي؟',
+        summaryAr: 'سؤال طُرح في فضاء الاختبار. الجواب المُعدّ كان يحتوي على عبارة ممنوعة.',
         blockedDraft: const BlockedDraft('Ah, hada ', 'or massif', ', ma kaytbeddelch lloun.'),
         suggestions: const [
           Suggestion(

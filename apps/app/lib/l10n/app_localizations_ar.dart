@@ -3527,6 +3527,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryInvalid => 'أعطي الفئة اسمًا.';
 
   @override
+  String get categoryNameTaken => 'توجد فئة بهذا الاسم.';
+
+  @override
+  String get saveFailed => 'تعذّر الحفظ. أعيدي المحاولة.';
+
+  @override
   String get categoryNotEmpty => 'انقلي منتجاتها أو عطّلي الفئة أولًا.';
 
   @override
@@ -3904,4 +3910,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whySentAfterValidation => 'أُرسل مباشرة بعد تأكيدك';
+
+  @override
+  String get whyNoticeConfirmed => 'أُرسل التأكيد مباشرة بعد تأكيدك';
+
+  @override
+  String get whyNoticeShipped => 'أُخبرت الزبونة بأن طلبها في الطريق';
+
+  @override
+  String get whyNoticeLanguage => 'بلغتها وبطريقة كتابتها';
+
+  @override
+  String whyTemplateNamed(String name) {
+    return 'نافذة 24 ساعة مغلقة: قالب واتساب «$name» معتمد من Meta';
+  }
+
+  @override
+  String get whySentAfterAction => 'أُرسل مباشرة بعد إجرائك';
 }

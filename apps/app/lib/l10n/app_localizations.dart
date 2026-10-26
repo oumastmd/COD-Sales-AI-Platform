@@ -5834,6 +5834,18 @@ abstract class AppLocalizations {
   /// **'Donnez un nom à la catégorie.'**
   String get categoryInvalid;
 
+  /// No description provided for @categoryNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une catégorie porte déjà ce nom.'**
+  String get categoryNameTaken;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’enregistrement a échoué. Réessayez.'**
+  String get saveFailed;
+
   /// No description provided for @categoryNotEmpty.
   ///
   /// In fr, this message translates to:
@@ -6415,6 +6427,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyé juste après votre validation'**
   String get whySentAfterValidation;
+
+  /// No description provided for @whyNoticeConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation envoyée juste après votre validation'**
+  String get whyNoticeConfirmed;
+
+  /// No description provided for @whyNoticeShipped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prévenue que sa commande est expédiée'**
+  String get whyNoticeShipped;
+
+  /// No description provided for @whyNoticeLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans sa langue et son écriture'**
+  String get whyNoticeLanguage;
+
+  /// No description provided for @whyTemplateNamed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fenêtre de 24 h fermée : modèle WhatsApp « {name} » approuvé par Meta'**
+  String whyTemplateNamed(String name);
+
+  /// No description provided for @whySentAfterAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé juste après votre action'**
+  String get whySentAfterAction;
 }
 
 class _AppLocalizationsDelegate

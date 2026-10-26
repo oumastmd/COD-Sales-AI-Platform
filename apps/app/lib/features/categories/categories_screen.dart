@@ -79,22 +79,52 @@ class CategoriesScreen extends ConsumerWidget {
   }
 }
 
-class _CategoryList extends ConsumerWidget {
+class _CategoryList extends ConsumerStatefulWidget {
   const _CategoryList({required this.categories, required this.counts});
 
   final List<Category> categories;
   final Map<String, int> counts;
 
-  void _move(WidgetRef ref, int from, int to) {
+  @override
+  ConsumerState<_CategoryList> createState() => _CategoryListState();
+}
+
+class _CategoryListState extends ConsumerState<_CategoryList> {
+  /// The order the seller just gave, shown until the database has it (it is written one row at a time, and a second move
+  /// starts from the first).
+  List<String>? _order;
+  Future<void> _writing = Future.value();
+
+  List<Category> get _shown {
+    final order = _order;
+    final categories = widget.categories;
+    if (order == null) return categories;
+    final ids = [for (final c in categories) c.id];
+    if (ids.join(',') == order.join(',')) {
+      _order = null;
+      return categories;
+    }
+    int at(Category c) {
+      final i = order.indexOf(c.id);
+      return i < 0 ? order.length : i;
+    }
+    return [...categories]..sort((a, b) => at(a).compareTo(at(b)));
+  }
+
+  void _move(List<Category> categories, int from, int to) {
     final ids = [for (final c in categories) c.id];
     if (to < 0 || to >= ids.length || from == to) return;
     ids.insert(to, ids.removeAt(from));
-    ref.read(catalogRepositoryProvider).reorderCategories(ids);
+    setState(() => _order = ids);
+    final repository = ref.read(catalogRepositoryProvider);
+    _writing = _writing.then((_) => repository.reorderCategories(ids));
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final c = context.cod;
+    final categories = _shown;
+    final counts = widget.counts;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(color: c.surface, border: Border.all(color: c.border), borderRadius: BorderRadius.circular(CodSpace.radiusLg)),
@@ -105,7 +135,7 @@ class _CategoryList extends ConsumerWidget {
         itemCount: categories.length,
         // The row being dragged keeps the card's look.
         proxyDecorator: (child, _, _) => Material(color: c.surface, child: child),
-        onReorderItem: (from, to) => _move(ref, from, to),
+        onReorderItem: (from, to) => _move(categories, from, to),
         itemBuilder: (context, index) {
           final category = categories[index];
           return CodListScope(
@@ -115,8 +145,8 @@ class _CategoryList extends ConsumerWidget {
               category: category,
               index: index,
               productCount: counts[category.id] ?? 0,
-              onUp: index == 0 ? null : () => _move(ref, index, index - 1),
-              onDown: index == categories.length - 1 ? null : () => _move(ref, index, index + 1),
+              onUp: index == 0 ? null : () => _move(categories, index, index - 1),
+              onDown: index == categories.length - 1 ? null : () => _move(categories, index, index + 1),
             ),
           );
         },

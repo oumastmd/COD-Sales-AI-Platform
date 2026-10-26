@@ -57,6 +57,19 @@ void main() {
       expect(find.text('aucun produit · Eaux de parfum'), findsOneWidget);
     });
 
+    testWidgets('a name already used is refused with a message, the sheet stays open', (tester) async {
+      final container = await pumpCodApp(tester);
+      await goTo(tester, container, '/categories');
+      await tester.tap(find.text('Ajouter'));
+      await settle(tester);
+      await tester.enterText(sheetFields().at(0), 'Bagues');
+      await tester.tap(find.text('Créer la catégorie'));
+      await settle(tester);
+      expect(find.text('Une catégorie porte déjà ce nom.'), findsOneWidget);
+      expect(find.byType(CodSheet), findsOneWidget);
+      expect((await categoriesOf(tester, container)).length, 6);
+    });
+
     testWidgets('a category can be renamed, and its products follow', (tester) async {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/categories');

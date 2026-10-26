@@ -45,10 +45,16 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
     if (name.isEmpty) return toast.show(CodToastData(l.categoryInvalid));
     final repository = ref.read(catalogRepositoryProvider);
     final category = widget.category;
-    if (category == null) {
-      await repository.createCategory(name: name, description: _description.text);
-    } else {
-      await repository.saveCategory(category.copyWith(name: name, description: _description.text));
+    try {
+      if (category == null) {
+        await repository.createCategory(name: name, description: _description.text);
+      } else {
+        await repository.saveCategory(category.copyWith(name: name, description: _description.text));
+      }
+    } on CategoryNameTakenException {
+      return toast.show(CodToastData(l.categoryNameTaken));
+    } on Object {
+      return toast.show(CodToastData(l.saveFailed));
     }
     if (!mounted) return;
     Navigator.of(context).pop();
@@ -76,7 +82,7 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CodTextField(label: l.categoryName, placeholder: l.categoryNamePlaceholder, controller: _name),
+        CodTextField(label: l.categoryName, placeholder: l.categoryNamePlaceholder, controller: _name, maxLength: categoryNameMax),
         const SizedBox(height: CodSpace.space3),
         CodTextField(label: l.categoryDescription, controller: _description, multiline: true, maxLength: 300),
         const SizedBox(height: CodSpace.space3),

@@ -643,6 +643,10 @@ export interface Variants {
   photo_path: string | null;
   product_id: string;
   shop_id: string;
+  /**
+   * Order of the variants of a product: the order they were made in.
+   */
+  sort_order: Generated<Int8>;
   stock: Generated<number>;
   updated_at: Generated<Timestamp>;
 }

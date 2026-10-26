@@ -45,7 +45,8 @@ class MockEscalationRepository implements EscalationRepository {
           original: text,
           status: DeliveryStatus.delivered,
           why: [
-            'seller_reply_shown|$text',
+            // A code line: its argument has no line break and no « | » (like the API's `why()`).
+            'seller_reply_shown|${text.replaceAll(RegExp(r'[|\s]+'), ' ').trim()}',
             'adapted_to_language',
             general ? 'remembered_for_all' : 'particular_not_remembered',
           ],

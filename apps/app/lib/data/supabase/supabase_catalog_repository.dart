@@ -3,7 +3,7 @@ import '../models/ad.dart';
 import '../models/offer.dart';
 import '../models/product.dart';
 import '../repositories/catalog_repository.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions;
+import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions, PostgrestException;
 
 import 'supabase_support.dart';
 
@@ -15,11 +15,13 @@ Category categoryFromRow(Row row) => Category(
   sortOrder: row['sort_order'] as int,
 );
 
-const _productColumns = '*, category:categories(name), variants(id, option1, option2, stock, photo_path)';
+const _productColumns = '*, category:categories(name), variants(id, option1, option2, stock, photo_path, sort_order)';
 
 Product productFromRow(Row row) {
+  // In the order the seller made them, like the demo.
+  final rows = (row['variants'] as List).cast<Row>().toList()..sort((a, b) => (a['sort_order'] as num).compareTo(b['sort_order'] as num));
   final variants = [
-    for (final v in (row['variants'] as List).cast<Row>())
+    for (final v in rows)
       Variant(
         id: v['id'] as String,
         options: [v['option1'], v['option2']].whereType<String>().toList(),
@@ -27,7 +29,7 @@ Product productFromRow(Row row) {
         hasPhoto: v['photo_path'] != null,
         photoPath: v['photo_path'] as String?,
       ),
-  ]..sort((a, b) => a.label.compareTo(b.label));
+  ];
   final seconds = row['video_seconds'] as int?;
   return Product(
     id: row['id'] as String,
@@ -131,13 +133,23 @@ class SupabaseCatalogRepository implements CatalogRepository {
 
   @override
   Future<Category> createCategory({required String name, String description = ''}) async {
-    final row = await _scope.client.from('categories').insert({'shop_id': _scope.shopId, 'name': name.trim(), 'description': description.trim()}).select().single();
+    final row = await _nameTaken(() => _scope.client.from('categories').insert({'shop_id': _scope.shopId, 'name': name.trim(), 'description': description.trim()}).select().single());
     return categoryFromRow(row);
   }
 
   @override
   Future<void> saveCategory(Category category) async {
-    await _scope.client.from('categories').update({'name': category.name.trim(), 'description': category.description.trim(), 'active': category.active}).eq('id', category.id);
+    await _nameTaken(() => _scope.client.from('categories').update({'name': category.name.trim(), 'description': category.description.trim(), 'active': category.active}).eq('id', category.id));
+  }
+
+  /// `unique (shop_id, name)` refused the write.
+  static Future<T> _nameTaken<T>(Future<T> Function() write) async {
+    try {
+      return await write();
+    } on PostgrestException catch (error) {
+      if (error.code == '23505') throw const CategoryNameTakenException();
+      rethrow;
+    }
   }
 
   @override

@@ -49,7 +49,8 @@ select is(
 
 select is(
   (select count(*)::int from pg_constraint c join pg_namespace n on n.oid = c.connamespace
-   where n.nspname = 'public' and c.contype = 'f' and array_length(c.conkey, 1) = 2 and c.confrelid <> 'public.shops'::regclass),
+   where n.nspname = 'public' and c.contype = 'f' and array_length(c.conkey, 1) >= 2 and c.confrelid <> 'public.shops'::regclass
+     and exists (select 1 from pg_attribute a where a.attrelid = c.conrelid and a.attnum = any (c.conkey) and a.attname = 'shop_id')),
   (select count(*)::int from pg_constraint c join pg_namespace n on n.oid = c.connamespace
    where n.nspname = 'public' and c.contype = 'f' and c.confrelid <> 'public.shops'::regclass and c.confrelid <> 'auth.users'::regclass),
   'every foreign key between business tables is composite (parent id, shop id)'

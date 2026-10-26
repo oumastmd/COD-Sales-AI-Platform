@@ -101,6 +101,8 @@ class MockDemoServer {
       translation: 'Pouvez-vous écrire le prénom de ma sœur sur une carte ? C’est un cadeau.',
       questionFr: 'Vous pouvez ajouter une carte avec un prénom ?',
       summary: 'Rania veut offrir la Bague Soleil or rose à sa sœur. Elle demande une carte avec le prénom.',
+      questionAr: 'هل يمكنكم إضافة بطاقة عليها اسم؟',
+      summaryAr: 'رانية تريد إهداء Bague Soleil بلون الذهب الوردي لأختها. تطلب بطاقة عليها الاسم.',
       suggestions: const [Suggestion(text: suggestedAnswer, adapted: 'Ah, nzidou lik carte sghira fiha smiya, b blash.')],
       scope: AnswerScope.general,
     );

@@ -2,7 +2,7 @@
 -- The conversion of the jewel data is checked on the demo data (seed), the rules on fixtures rolled back with the transaction.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(21);
 
 -- ---------------------------------------------------------------------------------------------------------------------
 -- The demo shop, converted: one category per jewel type, options « Finition » and « Taille », labels on the order lines
@@ -38,6 +38,11 @@ select is((select sort_order from public.categories where id = 'c0000004-0000-40
 select throws_ok($$insert into public.variants (shop_id, product_id, option1) values ('c0000000-0000-4000-8000-00000000000c', 'c0000001-0000-4000-8000-000000000001', '50 ml')$$, '23505', null, 'two variants of a product cannot share their options');
 select throws_ok($$insert into public.products (shop_id, name, category_id, price_dh, option2_name) values ('c0000000-0000-4000-8000-00000000000c', 'X', 'c0000004-0000-4000-8000-000000000001', 1, 'Taille')$$, '23514', null, 'a second option needs a first one');
 select throws_ok($$insert into public.products (shop_id, name, category_id, price_dh) values ('c0000000-0000-4000-8000-00000000000c', 'X', 'a0000004-0000-4000-8000-000000000001', 1)$$, '23503', null, 'a product cannot use the category of another shop');
+
+select throws_ok($$insert into public.variants (shop_id, product_id, option2) values ('c0000000-0000-4000-8000-00000000000c', 'c0000001-0000-4000-8000-000000000001', '100 ml')$$, '23514', null, 'a variant cannot have a second value without a first one');
+insert into public.products (id, shop_id, name, category_id, price_dh) values
+  ('c0000001-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-00000000000c', 'Savon', 'c0000004-0000-4000-8000-000000000001', 30);
+select throws_ok($$insert into public.ads (shop_id, name, network, format, launched_on, product_id, variant_id) values ('c0000000-0000-4000-8000-00000000000c', 'Pub', 'facebook', 'reel', current_date, 'c0000001-0000-4000-8000-000000000002', 'c0000002-0000-4000-8000-000000000001')$$, '23503', null, 'the variant of an ad belongs to the ad''s product');
 
 -- A category with no product can be deleted.
 insert into public.categories (id, shop_id, name) values ('c0000004-0000-4000-8000-000000000002', 'c0000000-0000-4000-8000-00000000000c', 'Vide');

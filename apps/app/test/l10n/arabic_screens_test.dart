@@ -82,4 +82,23 @@ void main() {
       }
     });
   }
+
+  testWidgets('in Arabic the questions and requests show the Arabic text the server wrote, in French the French one', (tester) async {
+    final container = await pumpCodApp(tester);
+    container.read(routerProvider).go('/questions');
+    await settle(tester);
+    expect(find.textContaining('première réclamation de Sanaa'), findsOneWidget);
+    container.read(localeProvider.notifier).set(const Locale('ar'));
+    await settle(tester);
+    expect(find.textContaining('أول شكوى من سناء'), findsOneWidget);
+    expect(find.text('وصل السوار مكسورًا'), findsOneWidget, reason: 'what her words mean, in Arabic');
+    expect(find.textContaining('reçu le bracelet cassé'), findsNothing);
+    expect(find.textContaining('première réclamation de Sanaa'), findsNothing);
+    container.read(routerProvider).go('/a-traiter');
+    await settle(tester);
+    expect(find.text('وصل السوار مكسورًا. سناء تنتظر حلًا.'), findsOneWidget);
+    container.read(routerProvider).go('/notifications');
+    await settle(tester);
+    expect(find.textContaining('هل توصلون إلى تزنيت؟'), findsWidgets);
+  });
 }

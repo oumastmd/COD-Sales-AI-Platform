@@ -4,7 +4,7 @@ import 'formats.dart';
 /// « Pourquoi cette réponse ? »: a line explaining an AI message is stored as a **code** the app writes in the seller's language:
 /// `code` or `code|argument|argument` (`stock_checked|Bague Soleil|Doré · 54|5|1`). The API writes these codes (and so does the
 /// demo data); a line that is not a code (a message stored before the codes, a free text) is shown as it is.
-final _code = RegExp(r'^([a-z][a-z0-9_]*)(?:\|(.*))?$');
+final _code = RegExp(r'^([a-z][a-z0-9_]*)(?:\|(.*))?$', dotAll: true);
 
 /// What the lines of a message look like in the seller's language.
 List<String> whyTexts(AppLocalizations l, List<String> lines) => [for (final line in lines) whyText(l, line)];
@@ -100,6 +100,11 @@ String whyText(AppLocalizations l, String line) {
     'particular_not_remembered' => l.whyParticularNotRemembered,
     'template_approved' => l.whyTemplateApproved,
     'sent_after_validation' => l.whySentAfterValidation,
+    'notice_confirmed' => l.whyNoticeConfirmed,
+    'notice_shipped' => l.whyNoticeShipped,
+    'notice_language' => l.whyNoticeLanguage,
+    'template_named' => l.whyTemplateNamed(a(0)),
+    'sent_after_action' => l.whySentAfterAction,
     _ => line,
   };
 }

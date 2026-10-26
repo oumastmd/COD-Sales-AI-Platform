@@ -43,14 +43,18 @@ class ProductsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final products = ref.watch(productsProvider).value ?? const <Product>[];
-    final categories = [for (final c in ref.watch(categoriesProvider).value ?? const <Category>[]) if (c.active) c];
-    final categoryId = ref.watch(productsCategoryProvider);
+    final chosen = ref.watch(productsCategoryProvider);
+    // The active categories, and the chosen one even when it is off (opened from « Catégories »): the filter always shows.
+    final allCategories = ref.watch(categoriesProvider).value ?? const <Category>[];
+    final categories = [for (final c in allCategories) if (c.active || c.id == chosen) c];
+    // A category deleted meanwhile filters nothing.
+    final categoryId = categories.any((c) => c.id == chosen) ? chosen : null;
     final status = ref.watch(productsStatusProvider);
     final search = ref.watch(productsSearchProvider);
     final display = ref.watch(listDisplayProvider);
     final visible = filterProducts(products, categoryId: categoryId, status: status, search: search);
     final desktop = context.isDesktop;
-    final noCategory = (ref.watch(categoriesProvider).value ?? const <Category>[]).isEmpty && products.isEmpty;
+    final noCategory = allCategories.isEmpty && products.isEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,6 +87,8 @@ class ProductsScreen extends ConsumerWidget {
                   semanticLabel: l.catalogSearch,
                   placeholder: l.catalogSearch,
                   prefixIcon: CodIcons.search,
+                  // The search is kept when the seller comes back to the screen: the box shows it.
+                  initialValue: search,
                   onChanged: (text) => ref.read(productsSearchProvider.notifier).set(text),
                 ),
                 CodChipStrip(

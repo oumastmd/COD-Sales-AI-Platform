@@ -400,6 +400,8 @@ _Json _escalation(Escalation e) => {
   'translation': e.translation,
   'question_fr': e.questionFr,
   'summary': e.summary,
+  'question_ar': e.questionAr,
+  'summary_ar': e.summaryAr,
   'scope': e.scope.name,
   'city': e.city,
   'blocked_draft': e.blockedDraft == null ? null : _blockedDraft(e.blockedDraft!),
@@ -415,6 +417,7 @@ _Json _humanRequest(HumanRequest h) => {
   'order_id': h.orderId,
   'since': _time(h.since),
   'summary': h.summary,
+  'summary_ar': h.summaryAr,
   'ai_said': h.aiSaid,
   'done': h.done,
 };

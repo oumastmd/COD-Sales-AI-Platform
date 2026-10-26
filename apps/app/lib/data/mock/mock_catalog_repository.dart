@@ -27,6 +27,7 @@ class MockCatalogRepository implements CatalogRepository {
   @override
   Future<Category> createCategory({required String name, String description = ''}) async {
     final list = _db.categories.value;
+    if (list.any((c) => c.name == name.trim())) throw const CategoryNameTakenException();
     final category = Category(id: _db.nextId('cat'), name: name.trim(), description: description.trim(), sortOrder: list.fold(0, (max, c) => c.sortOrder > max ? c.sortOrder : max) + 1);
     _db.categories.update((list) => List.unmodifiable([...list, category]));
     return category;
@@ -34,6 +35,7 @@ class MockCatalogRepository implements CatalogRepository {
 
   @override
   Future<void> saveCategory(Category category) async {
+    if (_db.categories.value.any((c) => c.id != category.id && c.name == category.name.trim())) throw const CategoryNameTakenException();
     _db.updateList(_db.categories, (c) => c.id == category.id, (c) => c.copyWith(name: category.name.trim(), description: category.description.trim(), active: category.active));
     // The products carry the name of their category for the lists.
     _db.products.update((list) => List.unmodifiable([for (final p in list) p.categoryId == category.id ? p.copyWith(categoryName: category.name.trim()) : p]));

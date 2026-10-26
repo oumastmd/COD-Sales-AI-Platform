@@ -109,8 +109,14 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     setState(() => _saving = true);
     try {
       final repository = ref.read(catalogRepositoryProvider);
-      final categoryId = _creatingCategory ? (await repository.createCategory(name: _newCategoryName.text)).id : _pickedCategory!;
-      final product = await repository.createProduct(
+      // A new category typed with the name of an existing one is that one.
+      final typed = _newCategoryName.text.trim();
+      final existing = _creatingCategory ? _categories.where((c) => c.name == typed).firstOrNull : null;
+      final created = _creatingCategory && existing == null ? await repository.createCategory(name: typed) : null;
+      final categoryId = created?.id ?? existing?.id ?? _pickedCategory!;
+      final Product product;
+      try {
+        product = await repository.createProduct(
         name: _name.text,
         categoryId: categoryId,
         price: int.parse(_price.text.trim()),
@@ -118,10 +124,19 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         optionNames: _names,
         optionValues: _optionValues,
         stocks: {for (final MapEntry(:key, :value) in _stocks.entries) key: int.tryParse(value.text.trim()) ?? 0},
-      );
+        );
+      } on Object {
+        // The category made for this product stays only with it.
+        if (created != null) await repository.deleteCategory(created.id);
+        rethrow;
+      }
       if (!mounted) return;
       Navigator.of(context).pop(product.id);
       _toast(l.toastProductCreated);
+    } on CategoryNameTakenException {
+      _toast(l.categoryNameTaken);
+    } on Object {
+      _toast(l.saveFailed);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -161,7 +176,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        CodTextField(label: l.productName, controller: _name),
+        CodTextField(label: l.productName, controller: _name, maxLength: productNameMax),
         const SizedBox(height: CodSpace.space3),
         if (categories.isNotEmpty) ...[
           CodSelect<String>(
@@ -174,7 +189,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
           const SizedBox(height: CodSpace.space3),
         ],
         if (_creatingCategory) ...[
-          CodTextField(label: l.productCategoryNewName, controller: _newCategoryName),
+          CodTextField(label: l.productCategoryNewName, controller: _newCategoryName, maxLength: categoryNameMax),
           const SizedBox(height: CodSpace.space3),
         ],
         CodTextField(label: l.productPrice, controller: _price, suffix: l.unitDh, keyboardType: TextInputType.number),
@@ -198,7 +213,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
         ),
         const SizedBox(height: CodChoiceField.gapAfter),
         for (var i = 0; i < _optionCount && i < _maxOptions; i++) ...[
-          CodTextField(label: l.productOptionName(i + 1), placeholder: l.productOptionNameHint, controller: _optionNames[i], onChanged: (_) => setState(() {})),
+          CodTextField(label: l.productOptionName(i + 1), placeholder: l.productOptionNameHint, controller: _optionNames[i], maxLength: optionNameMax, onChanged: (_) => setState(() {})),
           CodChipWrap(
             children: [
               for (final suggestion in suggestions)
@@ -217,7 +232,7 @@ class _ProductFormState extends ConsumerState<_ProductForm> {
             spacing: CodSpace.space2,
             children: [
               Expanded(
-                child: CodTextField(semanticLabel: l.productOptionValues(_optionNames[i].text.trim()), placeholder: l.productOptionValuePlaceholder, controller: _valueInputs[i], onSubmitted: (_) => _addValue(i)),
+                child: CodTextField(semanticLabel: l.productOptionValues(_optionNames[i].text.trim()), placeholder: l.productOptionValuePlaceholder, controller: _valueInputs[i], maxLength: optionValueMax, onSubmitted: (_) => _addValue(i)),
               ),
               CodButton(label: l.productOptionValueAdd, variant: CodButtonVariant.outline, onPressed: () => _addValue(i)),
             ],

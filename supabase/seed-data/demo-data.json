@@ -5660,6 +5660,8 @@
       "translation": "Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.",
       "question_fr": "Bracelet reçu cassé",
       "summary": "Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.",
+      "question_ar": "وصل السوار مكسورًا",
+      "summary_ar": "الطلب #1027 وصل أمس إلى الرباط · Bracelet Chaîne Fine ذهبي · أول شكوى من سناء.",
       "scope": "particular",
       "city": null,
       "blocked_draft": null,
@@ -5679,6 +5681,8 @@
       "translation": "Vous livrez à Tiznit ?",
       "question_fr": "Vous livrez à Tiznit ?",
       "summary": "Imane veut le Jonc Torsadé doré. Tiznit n’est pas dans votre tableau des villes : l’IA n’a donné aucun tarif.",
+      "question_ar": "هل توصلون إلى تزنيت؟",
+      "summary_ar": "إيمان تريد Jonc Torsadé الذهبي. تزنيت ليست في جدول المدن: لم يعطِ المساعد أي سعر.",
       "scope": "general",
       "city": "Tiznit",
       "blocked_draft": null,
@@ -5698,6 +5702,8 @@
       "translation": "Le collier Étoile, c’est de l’or véritable ?",
       "question_fr": "Le collier Étoile est en or véritable ?",
       "summary": "Hajar hésite sur le Collier Étoile doré. Elle veut savoir si c’est de l’or.",
+      "question_ar": "هل Collier Étoile من الذهب الحقيقي؟",
+      "summary_ar": "هاجر مترددة في Collier Étoile الذهبي. تريد أن تعرف هل هو ذهب.",
       "scope": "general",
       "city": null,
       "blocked_draft": {
@@ -5721,6 +5727,8 @@
       "translation": null,
       "question_fr": "Vous pouvez graver un prénom sur la bague ?",
       "summary": "Nora veut offrir la Bague Soleil argentée. Elle demande une gravure.",
+      "question_ar": "هل يمكنكم نقش اسم على الخاتم؟",
+      "summary_ar": "نورة تريد إهداء Bague Soleil الفضي. تطلب نقش اسم.",
       "scope": "general",
       "city": null,
       "blocked_draft": null,
@@ -5744,6 +5752,7 @@
       "order_id": 1027,
       "since": "2026-10-21T19:42:00.000Z",
       "summary": "Bracelet reçu cassé. Sanaa attend une solution.",
+      "summary_ar": "وصل السوار مكسورًا. سناء تنتظر حلًا.",
       "ai_said": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak.",
       "done": false
     },
@@ -5754,6 +5763,7 @@
       "order_id": 1026,
       "since": "2026-10-21T18:42:00.000Z",
       "summary": "Bague Fine Duo trop petite (52). Elle voudrait une 56.",
+      "summary_ar": "Bague Fine Duo صغير جدًا (52). تريد مقاس 56.",
       "ai_said": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
       "done": false
     },
@@ -5764,6 +5774,7 @@
       "order_id": 1028,
       "since": "2026-10-21T17:42:00.000Z",
       "summary": "Boucles Perle argentées : elles ne lui plaisent pas, elle veut les renvoyer.",
+      "summary_ar": "Boucles Perle الفضية: لم تعجبها، تريد إرجاعها.",
       "ai_said": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
       "done": false
     }

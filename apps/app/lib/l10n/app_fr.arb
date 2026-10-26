@@ -2362,6 +2362,8 @@
   "categorySave": "Enregistrer",
   "categoryDelete": "Supprimer la catégorie",
   "categoryInvalid": "Donnez un nom à la catégorie.",
+  "categoryNameTaken": "Une catégorie porte déjà ce nom.",
+  "saveFailed": "L’enregistrement a échoué. Réessayez.",
   "categoryNotEmpty": "Déplacez ou désactivez d’abord ses produits.",
   "toastCategoryCreated": "Catégorie « {name} » créée.",
   "@toastCategoryCreated": {
@@ -2729,5 +2731,15 @@
   "whyRememberedForAll": "Retenue pour toutes les clientes",
   "whyParticularNotRemembered": "Cas particulier : non retenue",
   "whyTemplateApproved": "Modèle WhatsApp « confirmation » approuvé par Meta",
-  "whySentAfterValidation": "Envoyé juste après votre validation"
+  "whySentAfterValidation": "Envoyé juste après votre validation",
+  "whyNoticeConfirmed": "Confirmation envoyée juste après votre validation",
+  "whyNoticeShipped": "Prévenue que sa commande est expédiée",
+  "whyNoticeLanguage": "Dans sa langue et son écriture",
+  "whyTemplateNamed": "Fenêtre de 24 h fermée : modèle WhatsApp « {name} » approuvé par Meta",
+  "@whyTemplateNamed": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "whySentAfterAction": "Envoyé juste après votre action"
 }

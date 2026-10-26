@@ -7,6 +7,17 @@ class CategoryNotEmptyException implements Exception {
   const CategoryNotEmptyException();
 }
 
+/// Two categories of a shop cannot have the same name.
+class CategoryNameTakenException implements Exception {
+  const CategoryNameTakenException();
+}
+
+/// Limits of the database columns, kept by the forms.
+const categoryNameMax = 60;
+const productNameMax = 120;
+const optionNameMax = 30;
+const optionValueMax = 40;
+
 /// Products and their variants, categories, packs, offers and the ads that point to them.
 abstract interface class CatalogRepository {
   /// All categories (active or not), in the seller's order.

@@ -58,7 +58,7 @@ class SupabaseEscalationRepository implements EscalationRepository {
   Stream<List<HumanRequest>> watchHumanRequests() => watchQuery(_scope, ['human_requests'], () async {
     final rows = await _scope.client
         .from('human_requests')
-        .select('id, conversation_id, kind, created_at, summary, ai_said, order:orders(number)')
+        .select('id, conversation_id, kind, created_at, summary, summary_ar, ai_said, order:orders(number)')
         .eq('status', 'open')
         .order('created_at', ascending: false)
         .order('id', ascending: true);

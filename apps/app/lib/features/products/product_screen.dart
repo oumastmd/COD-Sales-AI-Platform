@@ -5,6 +5,7 @@ import '../../app/navigation.dart';
 import '../../core/bidi.dart';
 import '../../data/models/product.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/catalog_repository.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -37,7 +38,9 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
   final _newAlt = TextEditingController();
   String? _variantId;
   final _newValues = [TextEditingController(), TextEditingController()];
-  bool _loaded = false;
+  /// The product the fields were filled from: just after « Créer », the list may not have the new product yet and the screen
+  /// shows another one meanwhile; the fields follow when the right one arrives.
+  String? _loadedId;
 
   @override
   void dispose() {
@@ -73,11 +76,11 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     final c = context.cod;
     final product = _find(ref.watch(productsProvider).value ?? const <Product>[]);
     if (product == null) return const SizedBox.shrink();
-    if (!_loaded) {
+    if (_loadedId != product.id) {
       _name.text = product.name;
       _price.text = '${product.price}';
       _description.text = product.description;
-      _loaded = true;
+      _loadedId = product.id;
     }
     final categories = [for (final c in ref.watch(categoriesProvider).value ?? const <Category>[]) if (c.active || c.id == product.categoryId) c];
     final variant = product.variants.where((v) => v.id == _variantId).firstOrNull ?? product.variants.firstOrNull;
@@ -88,7 +91,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
       const SizedBox(height: CodSpace.space3),
       Text(l.productPhotoNote, style: CodText.caption.copyWith(color: c.textMuted)),
       const SizedBox(height: CodSpace.space3),
-      CodTextField(label: l.productName, controller: _name, onChanged: (text) => _edit((p) => p.copyWith(name: text))),
+      CodTextField(label: l.productName, controller: _name, maxLength: productNameMax, onChanged: (text) => _edit((p) => p.copyWith(name: text))),
       const SizedBox(height: CodSpace.space3),
       CodChoiceField(
         label: l.productCategory,
@@ -139,7 +142,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
         Text(l.productAddVariant, style: CodText.bodySm.copyWith(color: c.textMuted)),
         const SizedBox(height: CodSpace.space2),
         for (var i = 0; i < product.optionNames.length; i++) ...[
-          CodTextField(label: product.optionNames[i], semanticLabel: l.productAddVariantValue(product.optionNames[i]), controller: _newValues[i]),
+          CodTextField(label: product.optionNames[i], semanticLabel: l.productAddVariantValue(product.optionNames[i]), controller: _newValues[i], maxLength: optionValueMax),
           const SizedBox(height: CodSpace.space2),
         ],
         CodButton(label: l.productAddVariantButton, variant: CodButtonVariant.outline, onPressed: () => _addVariant(product)),

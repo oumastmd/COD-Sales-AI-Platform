@@ -956,6 +956,8 @@
   "categorySave": "حفظ",
   "categoryDelete": "حذف الفئة",
   "categoryInvalid": "أعطي الفئة اسمًا.",
+  "categoryNameTaken": "توجد فئة بهذا الاسم.",
+  "saveFailed": "تعذّر الحفظ. أعيدي المحاولة.",
   "categoryNotEmpty": "انقلي منتجاتها أو عطّلي الفئة أولًا.",
   "toastCategoryCreated": "تم إنشاء الفئة «{name}».",
   "toastCategorySaved": "تم حفظ الفئة.",
@@ -1052,5 +1054,10 @@
   "whyRememberedForAll": "احتُفظ بها لكل الزبونات",
   "whyParticularNotRemembered": "حالة خاصة: لم يُحتفظ بها",
   "whyTemplateApproved": "قالب واتساب «التأكيد» معتمد من Meta",
-  "whySentAfterValidation": "أُرسل مباشرة بعد تأكيدك"
+  "whySentAfterValidation": "أُرسل مباشرة بعد تأكيدك",
+  "whyNoticeConfirmed": "أُرسل التأكيد مباشرة بعد تأكيدك",
+  "whyNoticeShipped": "أُخبرت الزبونة بأن طلبها في الطريق",
+  "whyNoticeLanguage": "بلغتها وبطريقة كتابتها",
+  "whyTemplateNamed": "نافذة 24 ساعة مغلقة: قالب واتساب «{name}» معتمد من Meta",
+  "whySentAfterAction": "أُرسل مباشرة بعد إجرائك"
 }

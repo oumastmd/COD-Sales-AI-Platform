@@ -6,6 +6,7 @@ import '../../app/screens.dart';
 import '../../core/debouncer.dart';
 import '../../data/models/settings.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -45,9 +46,22 @@ class _AiConfigScreenState extends ConsumerState<AiConfigScreen> {
   final _freeDelivery = TextEditingController();
   final _typing = Debouncer();
   bool _loaded = false;
+  bool _closing = false;
+
+  /// The settings as this screen last wrote them (or, when the database changed since, as it reads them): every change, typed
+  /// or chosen, applies on top of it, so a tone chosen while a field waits for its pause is not written back to the old one.
+  AiSettings? _current;
+  AiSettings? _seen;
+
+  /// The changes not written yet: applied again on top of the settings when the database sends a newer version meanwhile.
+  final _pending = <AiSettings Function(AiSettings settings)>[];
+  SettingsRepository? _repository;
+  AppLocalizations? _l;
 
   @override
   void dispose() {
+    // What was typed just before leaving is written too; no toast, the screen is gone (and `ref` with it).
+    _closing = true;
     _typing.dispose();
     _kind.dispose();
     _profile.dispose();
@@ -56,39 +70,47 @@ class _AiConfigScreenState extends ConsumerState<AiConfigScreen> {
     super.dispose();
   }
 
-  void _toast(AppLocalizations l) => ref.read(codToastProvider.notifier).show(CodToastData(l.aiConfigSaved));
-
-  /// A choice (tone, switch): saved at once.
-  void _save(AppLocalizations l, AiSettings Function(AiSettings settings) change) {
-    final settings = ref.read(settingsProvider).value;
+  void _write() {
+    final settings = _current;
+    _pending.clear();
     if (settings == null) return;
-    ref.read(settingsRepositoryProvider).saveSettings(change(settings));
-    _toast(l);
+    _repository?.saveSettings(settings);
+    if (!_closing && mounted && _l != null) ref.read(codToastProvider.notifier).show(CodToastData(_l!.aiConfigSaved));
   }
 
-  final _typedChanges = <AiSettings Function(AiSettings settings)>[];
+  /// A choice (tone, switch): saved at once, with whatever was typed and not written yet.
+  void _save(AppLocalizations l, AiSettings Function(AiSettings settings) change) {
+    final settings = _current;
+    if (settings == null) return;
+    _pending.add(change);
+    setState(() => _current = change(settings));
+    _typing.run(_write);
+    _typing.flush();
+  }
 
-  /// Typed text: written once the seller pauses. Every field typed in meanwhile is written together, from the settings as they
-  /// are then (a pause of 600 ms between two fields must not lose the first).
+  /// Typed text: written once the seller pauses. Every field typed in meanwhile goes into the same write (a pause of 600 ms
+  /// between two fields must not lose the first).
   void _saveTyped(AppLocalizations l, AiSettings Function(AiSettings settings) change) {
-    final repository = ref.read(settingsRepositoryProvider);
-    _typedChanges.add(change);
-    _typing.run(() {
-      final settings = ref.read(settingsProvider).value;
-      final changes = [..._typedChanges];
-      _typedChanges.clear();
-      if (settings == null || changes.isEmpty) return;
-      repository.saveSettings(changes.fold(settings, (current, apply) => apply(current)));
-      if (mounted) _toast(l);
-    });
+    final settings = _current;
+    if (settings == null) return;
+    _pending.add(change);
+    _current = change(settings);
+    _typing.run(_write);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = context.cod;
-    final settings = ref.watch(settingsProvider).value;
-    if (settings == null) return const SizedBox.shrink();
+    final read = ref.watch(settingsProvider).value;
+    _repository = ref.watch(settingsRepositoryProvider);
+    _l = l;
+    if (read == null) return const SizedBox.shrink();
+    if (read != _seen) {
+      _seen = read;
+      _current = _pending.fold<AiSettings>(read, (current, apply) => apply(current));
+    }
+    final settings = _current!;
     if (!_loaded) {
       _kind.text = settings.storeKind;
       _profile.text = settings.storeProfile;
