@@ -128,7 +128,9 @@ describe('the agent as a merchant (fake model, local database)', () => {
       await say('customer', 'Wach la commande 1002 wslat ?');
       const { call } = await turn();
       expect(await call('get_order_status', { order_number: 1001 })).toMatchObject({ ok: true, orders: [{ number: 1001, status: 'to_validate', totalDh: 316 }] });
-      expect(await call('get_order_status', { order_number: 1002 })).toMatchObject({ ok: false, error: 'order_not_found' });
+      const foreign = await call('get_order_status', { order_number: 1002 });
+      expect(foreign).toMatchObject({ ok: true, requestedNumberNotFound: 1002, orders: [{ number: 1001 }] });
+      expect(JSON.stringify(foreign)).not.toContain('"number":1002');
       expect(await call('get_order_status', {})).toMatchObject({ ok: true });
       await db().deleteFrom('orders').where('customer_id', '=', other.id).execute();
       await db().deleteFrom('customers').where('id', '=', other.id).execute();

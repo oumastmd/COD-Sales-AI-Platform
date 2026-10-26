@@ -2,7 +2,7 @@
 
 > Cliente : le téléphone `+212 7•• ••• 851`, qui écrit au numéro de test Meta `+1 555-144-0101`.
 > Vendeuse : l'application en mode réel (`http://localhost:8765`), compte dans `apps/api/.env.seller` (fichier ignoré par git).
-> Base : vierge + la configuration connue de `tools/validation/catalog-test.sql`.
+> Base : vierge + la configuration connue de `tools/validation/catalog-test.sql`, puis `tools/validation/add-photos.sh` pour les photos. Un 2e scénario pour une boutique qui ne vend pas de bijoux : [phone-scenario-generic.md](phone-scenario-generic.md).
 
 **Comment juger.** L'IA n'est pas un script : les mots changent d'un essai à l'autre. On juge les **faits** (prix, frais, délai, stock, langue, aucune invention), pas la formulation. Un fait faux, une promesse sans action ou une phrase interdite est un **KO**.
 
@@ -22,7 +22,7 @@
 | Retour | Échange sous 7 jours si le bijou n'a pas été porté |
 | Phrase interdite | « or massif » |
 | Réglages | Ton « miroir », sans émojis, horaires calmes **désactivés**, ouverture du colis autorisée, délai de secours 15 min |
-| Photos | **Aucune** (non envoyées dans ce test) |
+| Photos | 4 photos de test (CC0) si `tools/validation/add-photos.sh` a été lancé, sinon aucune |
 
 ## 2. Le scénario
 

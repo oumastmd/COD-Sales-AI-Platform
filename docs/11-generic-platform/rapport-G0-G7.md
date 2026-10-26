@@ -129,3 +129,19 @@ Deux relectures indépendantes du code ont été faites, l'une sur la base et l'
   - le vocal en darija a dépassé le délai de 60 s, puis il est passé au lancement suivant ;
   - le scénario 4 (commande jusqu'à « À valider ») plante sur les photos de démo absentes du stockage local.
 - **Lancements précédents** : 25/25 en G4, 24/25 en G3 et en G7. Les échecs venaient des variations du modèle, pas d'un changement de code.
+
+
+## Suite du 26/10/2026 : G8 et G9 (Claude)
+
+Vérifié après la relecture de l'agent, sur une base remise à zéro à chaque suite : **180** tests de base, **408** API, **410** application (`flutter analyze` sans erreur), `test:live` **25/25**.
+
+| Point | Fait |
+|---|---|
+| G8, catalogue de test bijoux | `tools/validation/catalog-test.sql` converti au nouveau modèle (catégories, options Finition / Taille, profil de la boutique), mêmes prix et stocks : le [scénario téléphone](../10-validation/phone-scenario.md) ne change pas |
+| G8, 2e boutique non bijou | `tools/validation/catalog-test-generic.sql` : parfums, petit électroménager, soins ; produits à 0, 1 et 2 options, ruptures, un pack, une offre, instructions de la vendeuse. Scénario : [phone-scenario-generic.md](../10-validation/phone-scenario-generic.md) |
+| G8, photos | `tools/validation/add-photos.sh` ne met les photos que sur les 4 bijoux ; les autres produits restent sans photo |
+| Photo absente du stockage | **Corrigé** : le tour ne plante plus, la réponse part sans la photo (test ajouté dans `agent-conversation`) |
+| `get_order_status` | **Corrigé** : quand le modèle passe un numéro que personne n'a donné, l'outil renvoie les vraies commandes de la cliente au lieu de « introuvable » (le scénario « où est ma commande » échouait 2 fois sur 3 avec le vrai modèle). Une commande d'une autre cliente n'est toujours jamais exposée (test) |
+| Tests de l'application | Un test a échoué une fois parce que j'avais lancé la suite API sur la même base (elle écrit des coûts) : relancé sur base neuve, il passe. Toujours une suite à la fois sur une base neuve |
+
+Reste pour le propriétaire : relire les captures arabes, choisir ce qui se fait des deux points ouverts (alertes du superviseur en français, test `agent-conversation` instable), puis demander la fusion.

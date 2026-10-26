@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { DatabaseService } from '../../database/database.service.js';
 import { EventsService } from '../../events/events.service.js';
@@ -28,6 +28,8 @@ export interface Delivery {
  */
 @Injectable()
 export class AgentDeliveryService {
+  private readonly logger = new Logger(AgentDeliveryService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly runs: AiRunsService,
@@ -44,13 +46,27 @@ export class AgentDeliveryService {
 
     // The jewel's files are copied next to the conversation's other media (where the app reads them), before the transaction:
     // an orphan copy after a failure is harmless, a message pointing at a missing file is not.
-    const files = blocked
+    const wanted = blocked
       ? []
       : draft.state.media.map((media) => {
           const id = randomUUID();
           return { ...media, id, path: `${shopId}/${conversationId}/${id}.${extensionOf(media.path, media.kind === 'photo' ? 'jpg' : 'mp4')}`, from: media.path };
         });
-    if (this.storage.configured) for (const file of files) await this.storage.copyProductMedia(file.from, file.path);
+    // A file missing from the storage must not lose the whole reply (validation 25/10/2026: the turn crashed and the customer got
+    // nothing): the text goes out without that photo or video.
+    const files: typeof wanted = [];
+    for (const file of wanted) {
+      if (!this.storage.configured) {
+        files.push(file);
+        continue;
+      }
+      try {
+        await this.storage.copyProductMedia(file.from, file.path);
+        files.push(file);
+      } catch (error) {
+        this.logger.warn(`media ${file.from} skipped: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
 
     const result = await this.database.transaction(async (tx) => {
       const conversation = await tx.selectFrom('conversations').select('id').where('id', '=', conversationId).where('shop_id', '=', shopId).forUpdate().executeTakeFirstOrThrow();

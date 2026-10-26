@@ -16,6 +16,18 @@ export const getOrderStatus = (deps: ToolDeps, state: TurnState) =>
         timeZone: shop.timezone,
         ...(order_number !== undefined ? { orderNumber: order_number, limit: 1 } : { limit: 3 }),
       });
+      if (orders.length === 0 && order_number !== undefined) {
+        // The model sometimes passes a number nobody gave (seen with the real model): her own orders answer the question.
+        const latest = await loadCustomerOrders(deps.database.db, state.shopId, state.context.conversation.customerId, { sandbox: state.context.conversation.sandbox, timeZone: shop.timezone, limit: 3 });
+        if (latest.length > 0) {
+          return {
+            ok: true,
+            orders: latest,
+            requestedNumberNotFound: order_number,
+            next: `aucune commande n'a le numéro ${order_number}. Si la cliente a elle-même écrit ce numéro, dis-lui qu'il ne correspond à aucune de ses commandes et donne celles de la liste ; sinon ignore ce numéro et réponds avec la commande la plus récente de la liste (numéro, état, livreur)`,
+          };
+        }
+      }
       if (orders.length === 0) {
         return {
           ok: false,

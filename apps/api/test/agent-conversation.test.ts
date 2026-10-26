@@ -156,4 +156,17 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     const day = await db.selectFrom('daily_stats').select('ai_cost_dh').where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(Number(day.ai_cost_dh)).toBeGreaterThan(0);
   }, 300_000);
+  it('still answers when the photo of a variant is missing from the storage: the text goes out without it', async () => {
+    const missing = `${shop.shopId}/missing/photo.jpg`;
+    await db.updateTable('variants').set({ photo_path: missing }).where('shop_id', '=', shop.shopId).execute();
+    const before = graph.sent.length;
+    fake.replies.push(
+      { toolCalls: [{ name: 'send_media', input: { variant, kind: 'photo' } }], usage: { input: 3000, cached: 0, output: 30 } },
+      { text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3100, cached: 2900, output: 25 } },
+    );
+    await customerWrites('salam, chhal taman dyal bague soleil w tswira ?');
+    await waitForSent(before + 1);
+    expect(graph.sent.slice(before).map((m) => m.body.type)).toEqual(['text']);
+    await db.updateTable('variants').set({ photo_path: photoPath }).where('shop_id', '=', shop.shopId).execute();
+  }, 120_000);
 });
