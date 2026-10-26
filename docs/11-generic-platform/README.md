@@ -39,6 +39,8 @@ Ce que cela demande, en cinq chantiers :
 | Fichier | Contenu |
 |---|---|
 | [plan.md](plan.md) | Les étapes G0 à G9 : pour chacune, ce qui change dans la base, l'API, l'agent, l'application, les tests, et quand l'étape est terminée |
+| [rapport-G0-G7.md](rapport-G0-G7.md) | Ce qui a été fait de G0 à G7, les corrections de la relecture, ce qui reste à faire |
+| [captures-ar/](captures-ar/) | Captures de chaque écran en arabe (mobile et bureau), pour la revue du propriétaire |
 
 ## Règles pour l'agent de développement
 
