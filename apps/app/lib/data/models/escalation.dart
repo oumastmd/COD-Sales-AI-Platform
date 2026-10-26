@@ -36,6 +36,8 @@ class Escalation {
     this.translation,
     required this.questionFr,
     required this.summary,
+    this.questionAr,
+    this.summaryAr,
     required this.suggestions,
     required this.scope,
     this.city,
@@ -56,6 +58,10 @@ class Escalation {
   /// The question in plain French, reused by notifications and « Ce que l’IA a appris ».
   final String questionFr;
   final String summary;
+
+  /// The question and its summary in Arabic, written by the server for a seller who uses the app in Arabic (null until translated).
+  final String? questionAr;
+  final String? summaryAr;
   final List<Suggestion> suggestions;
 
   /// The scope proposed by default.
@@ -66,6 +72,10 @@ class Escalation {
   final BlockedDraft? blockedDraft;
 
   static const sandboxConversationId = 'sandbox';
+
+  /// The question and the summary in the seller's language: the Arabic ones when she uses the app in Arabic and they exist.
+  String questionIn(String language) => language == 'ar' ? questionAr ?? questionFr : questionFr;
+  String summaryIn(String language) => language == 'ar' ? summaryAr ?? summary : summary;
 
   /// What the customer receives for the seller's [text]: the AI's adaptation when it is one of the suggestions,
   /// otherwise the text itself (the real AI adapts it to the customer's language).
@@ -90,6 +100,7 @@ class HumanRequest {
     required this.orderId,
     required this.since,
     required this.summary,
+    this.summaryAr,
     required this.aiSaid,
     this.done = false,
   });
@@ -100,6 +111,10 @@ class HumanRequest {
   final int orderId;
   final DateTime since;
   final String summary;
+
+  /// The summary in Arabic, written by the server (null until translated).
+  final String? summaryAr;
+  String summaryIn(String language) => language == 'ar' ? summaryAr ?? summary : summary;
 
   /// What the AI already told the customer.
   final String aiSaid;
@@ -112,6 +127,7 @@ class HumanRequest {
     orderId: orderId,
     since: since,
     summary: summary,
+    summaryAr: summaryAr,
     aiSaid: aiSaid,
     done: done ?? this.done,
   );

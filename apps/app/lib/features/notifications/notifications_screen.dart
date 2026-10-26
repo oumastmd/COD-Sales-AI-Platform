@@ -63,7 +63,7 @@ class NotificationsScreen extends ConsumerWidget {
           title: l.notifsQuestionTitle,
           body: l.notifsQuestionBody(
             customers[conversations[question.conversationId]?.customerId]?.shortName ?? l.homeSandboxWho,
-            question.questionFr,
+            question.questionIn(formatLanguage),
           ),
           time: timeAgo(l, question.at, now),
           onOpen: () => context.openQuestion(question.id),

@@ -100,7 +100,7 @@ class _RulesScreenState extends ConsumerState<RulesScreen> {
   }
 }
 
-/// The « Qualité et garantie » sheet: 168 px of text, counted against its 1 000 characters.
+/// The « Informations produits et garanties » sheet: 168 px of text, counted against its 1 000 characters.
 class _QualityField extends StatelessWidget {
   const _QualityField({required this.controller, required this.onChanged});
 

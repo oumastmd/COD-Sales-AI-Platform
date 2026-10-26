@@ -5,6 +5,7 @@ import '../../app/navigation.dart';
 import '../../app/screens.dart';
 import '../../core/bidi.dart';
 import '../../core/clock.dart';
+import '../../core/formats.dart';
 import '../../data/models/customer.dart';
 import '../../data/models/escalation.dart';
 import '../../l10n/app_localizations.dart';
@@ -74,7 +75,7 @@ class HumanCard extends ConsumerWidget {
                 ),
               ],
             ),
-          Text(request.summary, style: CodText.body.copyWith(color: c.text)),
+          Text(request.summaryIn(formatLanguage), style: CodText.body.copyWith(color: c.text)),
           if (request.aiSaid.trim().isNotEmpty)
             Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: CodSpace.space2),

@@ -37,7 +37,7 @@ class LearnedAnswer {
 class ShopRules {
   const ShopRules({required this.quality, required this.banned, required this.returnPolicy});
 
-  /// The « Qualité et garantie » sheet, the only source for material and durability answers.
+  /// The « Informations produits et garanties » sheet, the only source for material and durability answers.
   final String quality;
 
   /// Phrases the pre-send check blocks.

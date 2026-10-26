@@ -67,7 +67,7 @@ class QuestionCard extends ConsumerWidget {
           gap,
           _Quote(question: question),
           gap,
-          Text(question.summary, style: CodText.bodySm.copyWith(color: c.textMuted)),
+          Text(question.summaryIn(formatLanguage), style: CodText.bodySm.copyWith(color: c.textMuted)),
           if (question.reason == EscalationReason.blocked && question.blockedDraft != null) ...[
             gap,
             _BlockedDraft(

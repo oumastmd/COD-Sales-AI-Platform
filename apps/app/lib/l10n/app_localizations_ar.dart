@@ -69,6 +69,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get galleryStateDisabled => 'معطّل';
 
   @override
+  String get commonLoading => 'جارٍ التحميل';
+
+  @override
   String get galleryStateLoading => 'جارٍ التحميل';
 
   @override

@@ -21,6 +21,8 @@ Escalation escalationFromRow(Row row) => Escalation(
   translation: row['question_translation_fr'] as String?,
   questionFr: (row['question_fr'] as String?) ?? row['question'] as String,
   summary: (row['summary'] as String?) ?? '',
+  questionAr: row['question_ar'] as String?,
+  summaryAr: row['summary_ar'] as String?,
   suggestions: [
     for (final s in ((row['suggestions'] as List?) ?? const []).cast<Row>()) Suggestion(text: s['text'] as String, adapted: s['adapted'] as String),
   ],
@@ -36,6 +38,7 @@ HumanRequest humanRequestFromRow(Row row) => HumanRequest(
   orderId: (row['order'] as Row?)?['number'] as int? ?? 0,
   since: asTime(row['created_at']),
   summary: (row['summary'] as String?) ?? '',
+  summaryAr: row['summary_ar'] as String?,
   aiSaid: (row['ai_said'] as String?) ?? '',
 );
 

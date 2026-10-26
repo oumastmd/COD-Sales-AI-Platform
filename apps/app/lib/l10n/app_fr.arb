@@ -23,6 +23,7 @@
   "gallerySectionLogo": "Logo",
   "gallerySectionIllustrations": "Illustrations",
   "galleryStateDisabled": "Désactivé",
+  "commonLoading": "Chargement en cours",
   "galleryStateLoading": "Chargement",
   "sampleValidateOrder": "Valider la commande",
   "sampleEdit": "Modifier",

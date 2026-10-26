@@ -49,7 +49,7 @@ class LockScreen extends ConsumerWidget {
       for (final q in questions)
         _Notice(
           title: l.notifsQuestionTitle,
-          body: l.notifsQuestionBody(customers[conversations[q.conversationId]?.customerId]?.shortName ?? l.homeSandboxWho, q.questionFr),
+          body: l.notifsQuestionBody(customers[conversations[q.conversationId]?.customerId]?.shortName ?? l.homeSandboxWho, q.questionIn(formatLanguage)),
           time: timeAgo(l, q.at, now),
           cta: l.pushCtaAnswer,
           open: (router) => router.push('${AppScreen.questions.location()}?id=${q.id}'),

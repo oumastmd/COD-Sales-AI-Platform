@@ -69,6 +69,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get galleryStateDisabled => 'Désactivé';
 
   @override
+  String get commonLoading => 'Chargement en cours';
+
+  @override
   String get galleryStateLoading => 'Chargement';
 
   @override

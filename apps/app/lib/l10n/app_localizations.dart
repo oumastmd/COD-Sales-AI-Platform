@@ -218,6 +218,12 @@ abstract class AppLocalizations {
   /// **'Désactivé'**
   String get galleryStateDisabled;
 
+  /// No description provided for @commonLoading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement en cours'**
+  String get commonLoading;
+
   /// No description provided for @galleryStateLoading.
   ///
   /// In fr, this message translates to:

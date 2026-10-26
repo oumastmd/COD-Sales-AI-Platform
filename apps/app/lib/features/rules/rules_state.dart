@@ -6,7 +6,7 @@ import '../../l10n/app_localizations.dart';
 /// The banned phrase to highlight on « Qualité et règles » when coming from a blocked reply (`hlBanned`).
 final highlightedBannedPhraseProvider = valueProvider<String?>(null);
 
-/// Longest « Qualité et garantie » sheet.
+/// Longest « Informations produits et garanties » sheet.
 const qualityMaxLength = 1000;
 
 final _sixMonths = RegExp(r'6\smois');

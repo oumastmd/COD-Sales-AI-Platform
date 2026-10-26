@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../../theme/cod_tokens.dart';
 
 /// A thin bar along the top of the screen while the app waits for the server: every action reacts at once, however long the
@@ -17,7 +18,7 @@ class CodProgressBar extends StatelessWidget {
       builder: (context, count, _) {
         if (count <= 0) return const SizedBox.shrink();
         return Semantics(
-          label: 'loading',
+          label: AppLocalizations.of(context).commonLoading,
           child: LinearProgressIndicator(
             key: const ValueKey('cod-progress-bar'),
             minHeight: 3,
