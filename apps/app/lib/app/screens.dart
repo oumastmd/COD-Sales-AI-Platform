@@ -17,6 +17,7 @@ enum AppScreen {
   packs('/packs', CodIcons.tag),
   cities('/villes', CodIcons.city),
   couriers('/livreurs', CodIcons.truck),
+  aiConfig('/configuration-ia', CodIcons.ai),
   settings('/reglages', CodIcons.sliders),
   rules('/regles', CodIcons.shield),
   learned('/appris', CodIcons.book),
@@ -75,6 +76,7 @@ enum AppScreen {
     packs => l.navPacks,
     cities => l.navCities,
     couriers => l.navCouriers,
+    aiConfig => l.navAiConfig,
     settings => l.navSettings,
     rules => l.navRules,
     learned => l.navLearned,
@@ -114,12 +116,12 @@ const sideSections = {
     AppScreen.cities,
     AppScreen.couriers,
   ],
-  NavSection.ai: [AppScreen.settings, AppScreen.rules, AppScreen.learned, AppScreen.sandbox],
+  NavSection.ai: [AppScreen.aiConfig, AppScreen.settings, AppScreen.rules, AppScreen.learned, AppScreen.sandbox],
   NavSection.tracking: [AppScreen.costs, AppScreen.stats, AppScreen.notifications],
 };
 
 const moreSections = {
   NavSection.shop: [AppScreen.questions, AppScreen.human, AppScreen.validation, AppScreen.categories, AppScreen.packs, AppScreen.cities, AppScreen.couriers],
-  NavSection.ai: [AppScreen.settings, AppScreen.rules, AppScreen.learned, AppScreen.sandbox],
+  NavSection.ai: [AppScreen.aiConfig, AppScreen.settings, AppScreen.rules, AppScreen.learned, AppScreen.sandbox],
   NavSection.tracking: [AppScreen.costs, AppScreen.stats, AppScreen.notifications],
 };

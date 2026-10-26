@@ -166,6 +166,9 @@ int? _seconds(Duration? d) {
 
 _Json _settings(AiSettings s) => {
   'shop_name': s.shopName,
+  'store_kind': s.storeKind,
+  'store_profile': s.storeProfile,
+  'ai_instructions': s.aiInstructions,
   'tone': s.tone.name,
   'emojis': s.emojis,
   'quiet_hours_on': s.quietHoursOn,

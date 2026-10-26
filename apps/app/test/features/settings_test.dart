@@ -16,7 +16,7 @@ Future<AiSettings> settingsOf(WidgetTester tester, ProviderContainer container) 
     (await latest(tester, container, settingsProvider));
 
 void main() {
-  testWidgets('desktop: the pause card, the tone, quiet hours, notifications and the way on', (tester) async {
+  testWidgets('desktop: the pause card, the shop, quiet hours, notifications and the way on', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/reglages');
     expect(find.text('L’IA répond aux clientes'), findsOneWidget);
@@ -26,11 +26,10 @@ void main() {
     }
     expect(find.text('COD Agent'), findsWidgets);
     expect(find.text(fr('Affiché aux clientes. « propulsé par COD Agent » reste en petit.')), findsOneWidget);
-    for (final tone in ['Imite la cliente', 'Chaleureux', 'Sobre']) {
-      expect(find.text(tone), findsOneWidget, reason: tone);
+    // The tone, the emojis and the negotiation are in « Configuration de l’IA » now.
+    for (final moved in ['Imite la cliente', 'Chaleureux', 'Emojis dans les réponses', 'Négociation']) {
+      expect(find.text(moved), findsNothing, reason: moved);
     }
-    expect(find.text('Neutre, reprend la langue et le style de la cliente (par défaut).'), findsOneWidget);
-    expect(find.text('Emojis dans les réponses'), findsOneWidget);
     expect(find.text(fr('« Ouverture du colis autorisée »')), findsOneWidget);
     expect(find.text('Horaires calmes'), findsOneWidget);
     expect(find.text('23:00'), findsOneWidget);
@@ -42,18 +41,19 @@ void main() {
       expect(find.text(title), findsWidgets, reason: title);
     }
     expect(find.text(fr('À 80 % du budget du mois')), findsOneWidget);
-    expect(find.text('Qualité et règles'), findsWidgets);
+    expect(find.text('Configuration de l’IA'), findsWidgets);
+    expect(find.text('Informations produits et règles'), findsWidgets);
   });
 
   testWidgets('mobile', (tester) async {
     final container = await pumpCodApp(tester, size: mobileSize);
     await goTo(tester, container, '/reglages');
     expect(find.text('L’IA répond aux clientes'), findsOneWidget);
-    await tapVisible(tester, find.text('Sobre'));
-    expect((await settingsOf(tester, container)).tone, AiTone.sober);
+    await tapVisible(tester, find.text('Horaires calmes'));
+    expect((await settingsOf(tester, container)).quietHoursOn, isFalse);
   });
 
-  testWidgets('each change counts at once: shop, tone, emojis, parcel, quiet hours, fallback, notifications', (tester) async {
+  testWidgets('each change counts at once: shop, parcel, quiet hours, fallback, notifications', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/reglages');
 
@@ -62,13 +62,6 @@ void main() {
     expect((await settingsOf(tester, container)).shopName, 'Bijoux Salma');
     expect(find.text('Bijoux Salma'), findsWidgets);
 
-    await tapVisible(tester, find.text('Chaleureux'));
-    expect((await settingsOf(tester, container)).tone, AiTone.warm);
-    expect(find.text('Plus de formules de politesse, toujours court.'), findsOneWidget);
-    expect(find.text('Neutre, reprend la langue et le style de la cliente (par défaut).'), findsNothing);
-
-    await tapVisible(tester, find.text('Emojis dans les réponses'));
-    expect((await settingsOf(tester, container)).emojis, isTrue);
     await tapVisible(tester, find.text(fr('« Ouverture du colis autorisée »')));
     expect((await settingsOf(tester, container)).parcelOpeningAllowed, isFalse);
     await tapVisible(tester, find.text('Horaires calmes'));
@@ -83,30 +76,6 @@ void main() {
     expect((await settingsOf(tester, container)).notifyEveningRecap, isTrue);
     await tapVisible(tester, find.text('Alerte de budget'));
     expect((await settingsOf(tester, container)).notifyBudget, isFalse);
-  });
-
-  testWidgets('negotiation: how far the AI may haggle, and the basket from which delivery is free', (tester) async {
-    final container = await pumpCodApp(tester);
-    await goTo(tester, container, '/reglages');
-    expect(find.text('Négociation'), findsOneWidget);
-    expect(find.text('Remise maximale que l’IA peut accorder'), findsOneWidget);
-    expect((await settingsOf(tester, container)).negotiationMaxPercent, 10);
-    expect((await settingsOf(tester, container)).freeDeliveryFromDh, isNull);
-
-    await tapVisible(tester, find.text('Aucune'));
-    expect((await settingsOf(tester, container)).negotiationMaxPercent, 0);
-    await tapVisible(tester, find.text(fr('15 %')));
-    expect((await settingsOf(tester, container)).negotiationMaxPercent, 15);
-
-    await tester.ensureVisible(find.text('Livraison offerte dès'));
-    await tester.enterText(find.byType(TextField).last, '350');
-    await tester.pump(const Duration(seconds: 1));
-    await settle(tester);
-    expect((await settingsOf(tester, container)).freeDeliveryFromDh, 350);
-    await tester.enterText(find.byType(TextField).last, '');
-    await tester.pump(const Duration(seconds: 1));
-    await settle(tester);
-    expect((await settingsOf(tester, container)).freeDeliveryFromDh, isNull);
   });
 
   testWidgets('the quiet hours are picked from a list of hours', (tester) async {
@@ -147,9 +116,9 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('« Aller plus loin » leads to the rules, what the AI learned and the sandbox', (tester) async {
+  testWidgets('« Aller plus loin » leads to the configuration, the rules, what the AI learned and the sandbox', (tester) async {
     final container = await pumpCodApp(tester);
-    for (final (label, route) in [('Qualité et règles', '/regles'), ('Ce que l’IA a appris', '/appris'), ('Bac à sable', '/bac-a-sable')]) {
+    for (final (label, route) in [('Configuration de l’IA', '/configuration-ia'), ('Informations produits et règles', '/regles'), ('Ce que l’IA a appris', '/appris'), ('Bac à sable', '/bac-a-sable')]) {
       await goTo(tester, container, '/reglages');
       await tapVisible(tester, find.text(label).last);
       expect(routeLocation(tester), route, reason: label);

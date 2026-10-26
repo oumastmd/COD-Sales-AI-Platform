@@ -29,6 +29,9 @@
   },
   "settings": {
     "shop_name": "COD Agent",
+    "store_kind": "Bijoux fantaisie",
+    "store_profile": "Boutique en ligne de bijoux fantaisie en acier inoxydable (bagues, colliers, bracelets, boucles d'oreilles, parures), pour les femmes de 18 à 40 ans. Livraison dans tout le Maroc, paiement à la livraison.",
+    "ai_instructions": "Sois chaleureuse et brève. Pour une cliente qui hésite, propose une parure plutôt qu'une pièce seule. Parle toujours de l'ouverture du colis à la livraison.",
     "tone": "mirror",
     "emojis": false,
     "quiet_hours_on": true,
@@ -673,7 +676,7 @@
       "format": "reel",
       "date": "2026-10-15T00:00:00.000Z",
       "product_id": "p1",
-      "variant_label": "Or rose"
+      "variant_label": "Or rose · 52"
     },
     {
       "id": "ad3",
@@ -682,7 +685,7 @@
       "format": "post",
       "date": "2026-10-12T00:00:00.000Z",
       "product_id": "p2",
-      "variant_label": "Doré"
+      "variant_label": "Doré · 40 cm"
     }
   ],
   "cities": [
@@ -2869,7 +2872,7 @@
           "duration_seconds": null,
           "transcript": null,
           "product_id": "p1",
-          "variant_label": "Argenté",
+          "variant_label": "Argenté · 52",
           "caption": "Photo réelle · Bague Soleil · Argenté",
           "lines": null,
           "total": null,
@@ -4174,7 +4177,7 @@
           "duration_seconds": null,
           "transcript": null,
           "product_id": "p1",
-          "variant_label": "Argenté",
+          "variant_label": "Argenté · 52",
           "caption": "Photo réelle · Bague Soleil · Argenté",
           "lines": null,
           "total": null,
@@ -6301,7 +6304,7 @@
       "amount": null,
       "word": null,
       "product_id": "p1",
-      "variant_label": "Argenté",
+      "variant_label": "Argenté · 52",
       "remembered": false
     }
   ]

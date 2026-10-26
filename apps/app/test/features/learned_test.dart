@@ -53,8 +53,7 @@ void main() {
     testWidgets('desktop: 7 answers, with where they come from, how often they were used and the way to correct or remove them', (tester) async {
       await pumpCodApp(tester);
       // The sidebar entry (the home screen has a shortcut of the same name).
-      await tester.tap(find.text('Ce que l’IA a appris').first);
-      await settle(tester);
+      await tapVisible(tester, find.text('Ce que l’IA a appris').first);
       expect(routeLocation(tester), '/appris');
 
       expect(find.text('7 réponses'), findsOneWidget);

@@ -28,7 +28,7 @@ void main() {
       expect(find.text('1 / 3 · L’AGENT'), findsOneWidget);
       expect(find.text('Votre boutique répond toute seule.'), findsOneWidget);
       expect(find.text(fr('Salam, bch7al hadi ?')), findsOneWidget);
-      expect(find.text(fr('Parure Lune b 199 DH. Kayna f doré o argenté.')), findsOneWidget);
+      expect(find.text('Eau de rose b 250\u00a0DH. Kayna f 50 o 100\u00a0ml.'), findsOneWidget);
       expect(find.text('Continuer'), findsOneWidget);
 
       await tester.tap(find.text('Continuer'));
@@ -36,7 +36,7 @@ void main() {
       expect(find.text('2 / 3 · VOUS'), findsOneWidget);
       expect(find.text('Vous gardez la main.'), findsOneWidget);
       expect(find.text('Question de l’IA'), findsOneWidget);
-      expect(find.text(fr('« Vous pouvez graver un prénom sur la bague ? »')), findsOneWidget);
+      expect(find.text(fr('« Vous pouvez faire un paquet cadeau ? »')), findsOneWidget);
       expect(find.text('Retenir pour toutes'), findsOneWidget);
       expect(find.text('Cas particulier'), findsOneWidget);
 

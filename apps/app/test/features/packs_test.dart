@@ -29,11 +29,11 @@ void main() {
   });
 
   group('the page', () {
-    testWidgets('parures with their price against the sum of the jewels, and the offers with where they stand', (tester) async {
+    testWidgets('packs with their price against the sum of the products, and the offers with where they stand', (tester) async {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/packs');
-      expect(find.text('Parures et packs'), findsOneWidget);
-      expect(find.text(fr('Prix fixes : l’IA propose la parure, elle ne négocie pas.')), findsOneWidget);
+      expect(find.text('Packs'), findsOneWidget);
+      expect(find.text(fr('Prix fixes : l’IA propose le pack, elle ne négocie pas.')), findsOneWidget);
       for (final name in ['Parure Lune', 'Parure Reine', 'Duo Soleil']) {
         expect(find.text(name), findsWidgets, reason: name);
       }
@@ -73,14 +73,14 @@ void main() {
       final container = await pumpCodApp(tester, size: mobileSize);
       await goTo(tester, container, '/packs');
       expect(find.text('Créer une offre'), findsOneWidget);
-      expect(find.text('Créer une parure'), findsOneWidget);
+      expect(find.text('Créer un pack'), findsOneWidget);
       expect(find.text('Parure Lune'), findsOneWidget);
     });
   });
 
-  group('create a parure', () {
+  group('create a pack', () {
     Future<void> open(WidgetTester tester) async {
-      await tester.tap(find.text('Créer une parure'));
+      await tester.tap(find.text('Créer un pack'));
       await settle(tester);
     }
 
@@ -88,22 +88,22 @@ void main() {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/packs');
       await open(tester);
-      expect(find.text('Choisissez au moins deux bijoux.'), findsOneWidget);
+      expect(find.text('Choisissez au moins deux produits.'), findsOneWidget);
       // Every product can be part of a pack.
       expect(find.text('Bague Soleil'), findsOneWidget);
       expect(find.text('Jonc Torsadé'), findsOneWidget);
       expect(find.text('Parure Reine'), findsNWidgets(2)); // the card of the page behind, and the product in the sheet
 
-      await tapVisible(tester, find.text('Créer la parure'));
-      expect(find.text('Donnez un nom, au moins deux bijoux et un prix.'), findsOneWidget);
+      await tapVisible(tester, find.text('Créer le pack'));
+      expect(find.text('Donnez un nom, au moins deux produits et un prix.'), findsOneWidget);
       expect((await latest(tester, container, packsProvider)).length, 3);
 
       await tester.enterText(find.byType(EditableText).first, 'Parure Aurore');
       await tapVisible(tester, find.text('Bague Soleil'));
       await tester.enterText(find.byType(EditableText).last, '249');
       await settle(tester);
-      await tapVisible(tester, find.text('Créer la parure'));
-      expect(find.text('Donnez un nom, au moins deux bijoux et un prix.'), findsOneWidget);
+      await tapVisible(tester, find.text('Créer le pack'));
+      expect(find.text('Donnez un nom, au moins deux produits et un prix.'), findsOneWidget);
       expect((await latest(tester, container, packsProvider)).length, 3);
     });
 
@@ -114,13 +114,13 @@ void main() {
       await tester.enterText(find.byType(EditableText).first, '  Parure Aurore ');
       await tapVisible(tester, find.text('Bague Soleil'));
       await tapVisible(tester, find.text('Collier Étoile'));
-      expect(find.text(fr('2 bijoux · 288 DH séparément')), findsOneWidget);
+      expect(find.text(fr('2 produits · 288 DH séparément')), findsOneWidget);
       await tester.enterText(find.byType(EditableText).last, '249');
       await settle(tester);
-      await tapVisible(tester, find.text('Créer la parure'));
+      await tapVisible(tester, find.text('Créer le pack'));
 
-      expect(find.text('Créer la parure'), findsNothing);
-      expect(find.text('Parure créée. L’IA peut la proposer dès maintenant.'), findsOneWidget);
+      expect(find.text('Créer le pack'), findsNothing);
+      expect(find.text('Pack créé. L’IA peut le proposer dès maintenant.'), findsOneWidget);
       final packs = await latest(tester, container, packsProvider);
       expect(packs.length, 4);
       final pack = packs.first;

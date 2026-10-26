@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @navRules.
   ///
   /// In fr, this message translates to:
-  /// **'Qualité et règles'**
+  /// **'Informations produits et règles'**
   String get navRules;
 
   /// No description provided for @navLearned.
@@ -1439,7 +1439,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoCapOpens.
   ///
   /// In fr, this message translates to:
-  /// **'La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.'**
+  /// **'La conversation s’ouvre : l’IA sait déjà de quel produit elle parle.'**
   String get demoCapOpens;
 
   /// No description provided for @demoCapVoice.
@@ -1997,7 +1997,7 @@ abstract class AppLocalizations {
   /// No description provided for @convSearchPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Rechercher une cliente, une ville, un bijou'**
+  /// **'Rechercher une cliente, une ville, un produit'**
   String get convSearchPlaceholder;
 
   /// No description provided for @convSearchLabel.
@@ -3263,7 +3263,7 @@ abstract class AppLocalizations {
   /// No description provided for @productAddVariant.
   ///
   /// In fr, this message translates to:
-  /// **'Ajouter une variante :'**
+  /// **'Ajouter une variante :'**
   String get productAddVariant;
 
   /// No description provided for @productMissingWarning.
@@ -3305,19 +3305,19 @@ abstract class AppLocalizations {
   /// No description provided for @packsSectionPacks.
   ///
   /// In fr, this message translates to:
-  /// **'Parures et packs'**
+  /// **'Packs'**
   String get packsSectionPacks;
 
   /// No description provided for @packsCreatePack.
   ///
   /// In fr, this message translates to:
-  /// **'Créer une parure'**
+  /// **'Créer un pack'**
   String get packsCreatePack;
 
   /// No description provided for @packsFixedPrices.
   ///
   /// In fr, this message translates to:
-  /// **'Prix fixes : l’IA propose la parure, elle ne négocie pas.'**
+  /// **'Prix fixes : l’IA propose le pack, elle ne négocie pas.'**
   String get packsFixedPrices;
 
   /// No description provided for @packsSectionOffers.
@@ -3365,61 +3365,61 @@ abstract class AppLocalizations {
   /// No description provided for @packSheetTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Créer une parure'**
+  /// **'Créer un pack'**
   String get packSheetTitle;
 
   /// No description provided for @packName.
   ///
   /// In fr, this message translates to:
-  /// **'Nom de la parure'**
+  /// **'Nom du pack'**
   String get packName;
 
   /// No description provided for @packNamePlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Ex. Parure Soleil'**
+  /// **'Ex. Pack Duo'**
   String get packNamePlaceholder;
 
   /// No description provided for @packItems.
   ///
   /// In fr, this message translates to:
-  /// **'Bijoux inclus'**
+  /// **'Produits inclus'**
   String get packItems;
 
   /// No description provided for @packItemsSummary.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =0{0 bijou} =1{1 bijou} other{{count} bijoux}} · {sum} séparément'**
+  /// **'{count, plural, =0{0 produit} =1{1 produit} other{{count} produits}} · {sum} séparément'**
   String packItemsSummary(int count, String sum);
 
   /// No description provided for @packItemsNone.
   ///
   /// In fr, this message translates to:
-  /// **'Choisissez au moins deux bijoux.'**
+  /// **'Choisissez au moins deux produits.'**
   String get packItemsNone;
 
   /// No description provided for @packPrice.
   ///
   /// In fr, this message translates to:
-  /// **'Prix de la parure'**
+  /// **'Prix du pack'**
   String get packPrice;
 
   /// No description provided for @packCreate.
   ///
   /// In fr, this message translates to:
-  /// **'Créer la parure'**
+  /// **'Créer le pack'**
   String get packCreate;
 
   /// No description provided for @toastPackInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Donnez un nom, au moins deux bijoux et un prix.'**
+  /// **'Donnez un nom, au moins deux produits et un prix.'**
   String get toastPackInvalid;
 
   /// No description provided for @toastPackCreated.
   ///
   /// In fr, this message translates to:
-  /// **'Parure créée. L’IA peut la proposer dès maintenant.'**
+  /// **'Pack créé. L’IA peut le proposer dès maintenant.'**
   String get toastPackCreated;
 
   /// No description provided for @offerSheetTitle.
@@ -3929,31 +3929,31 @@ abstract class AppLocalizations {
   /// No description provided for @rulesQualityLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Fiche « Qualité et garantie »'**
+  /// **'Fiche « Informations produits et garanties »'**
   String get rulesQualityLabel;
 
   /// No description provided for @rulesQualityHelp.
   ///
   /// In fr, this message translates to:
-  /// **'La seule source des réponses de l’IA sur la qualité.'**
+  /// **'La seule source des réponses de l’IA sur la matière, la qualité et la garantie.'**
   String get rulesQualityHelp;
 
   /// No description provided for @rulesQualityField.
   ///
   /// In fr, this message translates to:
-  /// **'Fiche qualité'**
+  /// **'Fiche d’informations produits'**
   String get rulesQualityField;
 
   /// No description provided for @rulesPreviewTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Aperçu · « Wach kayt7ell l’or ? »'**
+  /// **'Aperçu · « Wach kayn l’garantie ? »'**
   String get rulesPreviewTitle;
 
   /// No description provided for @rulesPreviewReply.
   ///
   /// In fr, this message translates to:
-  /// **'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.'**
+  /// **'Iyeh, kayn garantie dyal 6 chhour f l’usage 3adi. Ila bghiti chi 7aja okhra, ana hna.'**
   String get rulesPreviewReply;
 
   /// No description provided for @rulesPreviewFallback.
@@ -3977,7 +3977,7 @@ abstract class AppLocalizations {
   /// No description provided for @rulesBannedPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Ex. ne noircit jamais'**
+  /// **'Ex. garanti à vie'**
   String get rulesBannedPlaceholder;
 
   /// No description provided for @rulesBannedField.
@@ -5303,7 +5303,7 @@ abstract class AppLocalizations {
   /// No description provided for @introAiReply.
   ///
   /// In fr, this message translates to:
-  /// **'Parure Lune b 199 DH. Kayna f doré o argenté.'**
+  /// **'Eau de rose b 250 DH. Kayna f 50 o 100 ml.'**
   String get introAiReply;
 
   /// No description provided for @introQuestionTag.
@@ -5315,7 +5315,7 @@ abstract class AppLocalizations {
   /// No description provided for @introQuote.
   ///
   /// In fr, this message translates to:
-  /// **'« Vous pouvez graver un prénom sur la bague ? »'**
+  /// **'« Vous pouvez faire un paquet cadeau ? »'**
   String get introQuote;
 
   /// No description provided for @introRememberAll.
@@ -5339,7 +5339,7 @@ abstract class AppLocalizations {
   /// No description provided for @introOrderDetail.
   ///
   /// In fr, this message translates to:
-  /// **'Parure Lune · Doré · livraison 19 DH'**
+  /// **'Eau de rose · 50 ml · livraison 19 DH'**
   String get introOrderDetail;
 
   /// No description provided for @loginTitle.
@@ -5465,7 +5465,7 @@ abstract class AppLocalizations {
   /// No description provided for @catalogNoCategoryHint.
   ///
   /// In fr, this message translates to:
-  /// **'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.'**
+  /// **'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.'**
   String get catalogNoCategoryHint;
 
   /// No description provided for @catalogNoCategoryAction.
@@ -5501,7 +5501,7 @@ abstract class AppLocalizations {
   /// No description provided for @productOptionsNone.
   ///
   /// In fr, this message translates to:
-  /// **'Pas d’option : une seule variante.'**
+  /// **'Pas d’option : une seule variante.'**
   String get productOptionsNone;
 
   /// No description provided for @productSheetTitle.
@@ -5561,7 +5561,7 @@ abstract class AppLocalizations {
   /// No description provided for @productOptionsQuestion.
   ///
   /// In fr, this message translates to:
-  /// **'Ce produit a-t-il des déclinaisons ?'**
+  /// **'Ce produit a-t-il des déclinaisons ?'**
   String get productOptionsQuestion;
 
   /// No description provided for @productOptionsChoiceNone.
@@ -5633,7 +5633,7 @@ abstract class AppLocalizations {
   /// No description provided for @productOptionValues.
   ///
   /// In fr, this message translates to:
-  /// **'Valeurs de « {name} »'**
+  /// **'Valeurs de « {name} »'**
   String productOptionValues(String name);
 
   /// No description provided for @productOptionValuePlaceholder.
@@ -5747,7 +5747,7 @@ abstract class AppLocalizations {
   /// No description provided for @categoryActiveLabel.
   ///
   /// In fr, this message translates to:
-  /// **'{name} : active'**
+  /// **'{name} : active'**
   String categoryActiveLabel(String name);
 
   /// No description provided for @categoryDragLabel.
@@ -5837,7 +5837,7 @@ abstract class AppLocalizations {
   /// No description provided for @toastCategoryCreated.
   ///
   /// In fr, this message translates to:
-  /// **'Catégorie « {name} » créée.'**
+  /// **'Catégorie « {name} » créée.'**
   String toastCategoryCreated(String name);
 
   /// No description provided for @toastCategorySaved.
@@ -5849,19 +5849,19 @@ abstract class AppLocalizations {
   /// No description provided for @toastCategoryDeleted.
   ///
   /// In fr, this message translates to:
-  /// **'Catégorie « {name} » supprimée.'**
+  /// **'Catégorie « {name} » supprimée.'**
   String toastCategoryDeleted(String name);
 
   /// No description provided for @toastCategoryOff.
   ///
   /// In fr, this message translates to:
-  /// **'« {name} » est désactivée : l’IA ne vend plus ses produits.'**
+  /// **'« {name} » est désactivée : l’IA ne vend plus ses produits.'**
   String toastCategoryOff(String name);
 
   /// No description provided for @toastCategoryOn.
   ///
   /// In fr, this message translates to:
-  /// **'« {name} » est active : l’IA présente à nouveau ses produits.'**
+  /// **'« {name} » est active : l’IA présente à nouveau ses produits.'**
   String toastCategoryOn(String name);
 
   /// No description provided for @categoriesCount.
@@ -5881,6 +5881,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les options se choisissent à la création du produit.'**
   String get productOptionsEditHint;
+
+  /// No description provided for @navAiConfig.
+  ///
+  /// In fr, this message translates to:
+  /// **'Configuration de l’IA'**
+  String get navAiConfig;
+
+  /// No description provided for @aiConfigIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dites à l’IA qui vous êtes et comment vendre. Les règles fixes de la plateforme restent au-dessus de tout ce que vous écrivez.'**
+  String get aiConfigIntro;
+
+  /// No description provided for @aiConfigSectionShop.
+  ///
+  /// In fr, this message translates to:
+  /// **'La boutique'**
+  String get aiConfigSectionShop;
+
+  /// No description provided for @aiConfigKind.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre métier'**
+  String get aiConfigKind;
+
+  /// No description provided for @aiConfigKindPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Parfums, Électroménager, Vêtements'**
+  String get aiConfigKindPlaceholder;
+
+  /// No description provided for @aiConfigProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vend la boutique'**
+  String get aiConfigProfile;
+
+  /// No description provided for @aiConfigProfileHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui vous êtes, ce que vous vendez, à qui, vos points forts. L’IA s’en sert pour présenter la boutique.'**
+  String get aiConfigProfileHint;
+
+  /// No description provided for @aiConfigSectionInstructions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instructions de vente'**
+  String get aiConfigSectionInstructions;
+
+  /// No description provided for @aiConfigInstructions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos instructions à l’IA'**
+  String get aiConfigInstructions;
+
+  /// No description provided for @aiConfigInstructionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre façon de vendre : style, arguments, ce qu’il faut proposer ou éviter. Si une instruction contredit une règle fixe, la règle fixe gagne.'**
+  String get aiConfigInstructionsHint;
+
+  /// No description provided for @aiConfigInstructionsExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.'**
+  String get aiConfigInstructionsExample;
+
+  /// No description provided for @aiConfigInstructionsDefault.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.'**
+  String get aiConfigInstructionsDefault;
+
+  /// No description provided for @aiConfigInstructionsReset.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir au texte par défaut'**
+  String get aiConfigInstructionsReset;
+
+  /// No description provided for @aiConfigSectionTone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton et emojis'**
+  String get aiConfigSectionTone;
+
+  /// No description provided for @aiConfigSectionRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles fixes de la plateforme'**
+  String get aiConfigSectionRules;
+
+  /// No description provided for @aiConfigRulesExplain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces règles protègent vos prix et vos clientes : elles ne se modifient pas. L’IA les suit avant vos instructions.'**
+  String get aiConfigRulesExplain;
+
+  /// No description provided for @aiConfigRulesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles fixes de la plateforme, lecture seule'**
+  String get aiConfigRulesLabel;
+
+  /// No description provided for @aiConfigRulesError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les règles pour le moment.'**
+  String get aiConfigRulesError;
+
+  /// No description provided for @aiConfigRulesLanguage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces règles sont écrites en français.'**
+  String get aiConfigRulesLanguage;
+
+  /// No description provided for @aiConfigRulesVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version des règles : {version}'**
+  String aiConfigRulesVersion(String version);
+
+  /// No description provided for @aiConfigSectionTry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer'**
+  String get aiConfigSectionTry;
+
+  /// No description provided for @aiConfigTry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tester dans le bac à sable'**
+  String get aiConfigTry;
+
+  /// No description provided for @aiConfigTrySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez la nouvelle configuration avant qu’elle serve à de vraies clientes.'**
+  String get aiConfigTrySub;
+
+  /// No description provided for @aiConfigSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’IA applique la nouvelle configuration dès le prochain message.'**
+  String get aiConfigSaved;
 }
 
 class _AppLocalizationsDelegate

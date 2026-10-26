@@ -6,6 +6,9 @@ enum AiTone { mirror, warm, sober }
 class AiSettings {
   const AiSettings({
     required this.shopName,
+    this.storeKind = '',
+    this.storeProfile = '',
+    this.aiInstructions = '',
     this.tone = AiTone.mirror,
     this.emojis = false,
     this.quietHoursOn = true,
@@ -25,6 +28,12 @@ class AiSettings {
   });
 
   final String shopName;
+
+  /// The shop's trade in a few words (« Bijoux fantaisie »), what it is and sells, and the seller's own instructions to the AI.
+  /// They come after the fixed rules of the platform, which win in case of conflict.
+  final String storeKind;
+  final String storeProfile;
+  final String aiInstructions;
   final AiTone tone;
   final bool emojis;
 
@@ -59,6 +68,9 @@ class AiSettings {
 
   AiSettings copyWith({
     String? shopName,
+    String? storeKind,
+    String? storeProfile,
+    String? aiInstructions,
     AiTone? tone,
     bool? emojis,
     bool? quietHoursOn,
@@ -77,6 +89,9 @@ class AiSettings {
     bool? paused,
   }) => AiSettings(
     shopName: shopName ?? this.shopName,
+    storeKind: storeKind ?? this.storeKind,
+    storeProfile: storeProfile ?? this.storeProfile,
+    aiInstructions: aiInstructions ?? this.aiInstructions,
     tone: tone ?? this.tone,
     emojis: emojis ?? this.emojis,
     quietHoursOn: quietHoursOn ?? this.quietHoursOn,

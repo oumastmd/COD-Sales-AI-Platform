@@ -11,7 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers.dart';
 
-const darija = 'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.';
+const darija = 'Iyeh, kayn garantie dyal 6 chhour f l’usage 3adi. Ila bghiti chi 7aja okhra, ana hna.';
 
 Future<void> goTo(WidgetTester tester, ProviderContainer container, String path) async {
   container.read(routerProvider).go(path);
@@ -50,21 +50,20 @@ void main() {
   group('the page', () {
     testWidgets('desktop: the sheet and its preview on the left, the banned phrases and the policy on the right', (tester) async {
       await pumpCodApp(tester);
-      await tester.tap(find.text('Qualité et règles'));
-      await settle(tester);
+      await tapVisible(tester, find.text('Informations produits et règles').first);
       expect(routeLocation(tester), '/regles');
 
-      expect(find.text(fr('Fiche « Qualité et garantie »')), findsOneWidget);
-      expect(find.text('La seule source des réponses de l’IA sur la qualité.'), findsOneWidget);
+      expect(find.text(fr('Fiche « Informations produits et garanties »')), findsOneWidget);
+      expect(find.text('La seule source des réponses de l’IA sur la matière, la qualité et la garantie.'), findsOneWidget);
       expect(tester.widget<EditableText>(qualityField).controller.text, seedRules().quality);
       expect(find.text(fr('241 / 1 000')), findsOneWidget);
-      expect(find.text(fr('APERÇU · « WACH KAYT7ELL L’OR ? »')), findsOneWidget);
+      expect(find.text(fr('APERÇU · « WACH KAYN L’GARANTIE ? »')), findsOneWidget);
       expect(find.text(darija), findsOneWidget);
 
       expect(find.text('Phrases interdites'), findsOneWidget);
       expect(find.text('Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.'), findsOneWidget);
       expect(chipLabels(tester), ['or massif', 'ne noircit jamais', 'garanti à vie', 'or 18 carats', '100 % hypoallergénique']);
-      expect(find.text('Ex. ne noircit jamais'), findsOneWidget);
+      expect(find.text('Ex. garanti à vie'), findsOneWidget);
       expect(find.text(fr('3 réponses bloquées cette semaine, dont 2 pour « or massif ».')), findsOneWidget);
 
       expect(find.text('Échanges, retours et réclamations'), findsOneWidget);
@@ -75,18 +74,18 @@ void main() {
       expect(find.text('Enregistrer'), findsOneWidget);
 
       // The two columns sit side by side.
-      expect(tester.getTopLeft(find.text('Phrases interdites')).dx, greaterThan(tester.getTopLeft(find.text(fr('Fiche « Qualité et garantie »'))).dx + 400));
+      expect(tester.getTopLeft(find.text('Phrases interdites')).dx, greaterThan(tester.getTopLeft(find.text(fr('Fiche « Informations produits et garanties »'))).dx + 400));
     });
 
     testWidgets('mobile: one column, the banned phrases right after the preview', (tester) async {
       await pumpCodApp(tester, size: mobileSize);
       await tester.tap(find.text('Plus'));
       await settle(tester);
-      await tapVisible(tester, find.text('Qualité et règles'));
+      await tapVisible(tester, find.text('Informations produits et règles'));
       expect(routeLocation(tester), '/regles');
       final label = find.text('Phrases interdites');
-      expect(tester.getTopLeft(label).dx, tester.getTopLeft(find.text(fr('Fiche « Qualité et garantie »'))).dx);
-      expect(tester.getTopLeft(label).dy, greaterThan(tester.getBottomLeft(find.textContaining('Hiya plaqué')).dy));
+      expect(tester.getTopLeft(label).dx, tester.getTopLeft(find.text(fr('Fiche « Informations produits et garanties »'))).dx);
+      expect(tester.getTopLeft(label).dy, greaterThan(tester.getBottomLeft(find.textContaining('Iyeh, kayn garantie')).dy));
     });
   });
 
@@ -145,7 +144,7 @@ void main() {
       expect(chipLabels(tester).last, 'ne se démode jamais');
       expect(find.text('Phrase interdite ajoutée. Le contrôle s’applique tout de suite.'), findsOneWidget);
       expect(tester.widget<EditableText>(newBannedField).controller.text, isEmpty);
-      expect(find.text('Ex. ne noircit jamais'), findsOneWidget);
+      expect(find.text('Ex. garanti à vie'), findsOneWidget);
       await waitForToast(tester);
     });
 

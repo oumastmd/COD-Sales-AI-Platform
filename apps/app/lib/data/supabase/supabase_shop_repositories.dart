@@ -11,6 +11,9 @@ import 'supabase_support.dart';
 
 AiSettings settingsFromRows(String shopName, Row row) => AiSettings(
   shopName: shopName,
+  storeKind: row['store_kind'] as String,
+  storeProfile: row['store_profile'] as String,
+  aiInstructions: row['ai_instructions'] as String,
   tone: parseEnum(AiTone.values, row['ai_tone'] as String),
   emojis: row['use_emojis'] as bool,
   quietHoursOn: row['quiet_hours_enabled'] as bool,
@@ -46,6 +49,9 @@ class SupabaseSettingsRepository implements SettingsRepository {
     await _scope.client.from('shops').update({'name': settings.shopName.trim()}).eq('id', _scope.shopId);
     // Written last: it is the table the stream follows, so the new name comes with it.
     await _scope.client.from('shop_settings').update({
+      'store_kind': settings.storeKind.trim(),
+      'store_profile': settings.storeProfile.trim(),
+      'ai_instructions': settings.aiInstructions.trim(),
       'ai_tone': settings.tone.name,
       'use_emojis': settings.emojis,
       'ai_paused': settings.paused,

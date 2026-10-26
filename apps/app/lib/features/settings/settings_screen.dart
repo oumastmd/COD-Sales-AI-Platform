@@ -23,8 +23,10 @@ import '../../ui/components/cod_select.dart';
 import '../../ui/components/cod_switch.dart';
 import '../../ui/components/cod_switch_row.dart';
 import '../../ui/components/cod_text_field.dart';
+import 'settings_widgets.dart';
 
-/// « Réglages de l’IA »: the global switch, the tone, quiet hours, push notifications. Every change counts at once.
+/// « Réglages de l’IA »: the global switch, the shop's name, quiet hours, budget, push notifications. (Tone, instructions and negotiation
+/// are in « Configuration de l’IA ».) Every change counts at once.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -35,7 +37,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   final _shop = TextEditingController();
   final _budget = TextEditingController();
-  final _freeDelivery = TextEditingController();
   bool _loaded = false;
 
   @override
@@ -43,7 +44,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     _flush();
     _shop.dispose();
     _budget.dispose();
-    _freeDelivery.dispose();
     super.dispose();
   }
 
@@ -81,7 +81,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     if (!_loaded) {
       _shop.text = settings.shopName;
       _budget.text = '${settings.monthlyBudget}';
-      _freeDelivery.text = settings.freeDeliveryFromDh == null ? '' : '${settings.freeDeliveryFromDh}';
       _loaded = true;
     }
     final paused = settings.paused;
@@ -89,7 +88,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final body = <Widget>[
       _PauseCard(paused: paused),
       CodSectionHeader(title: l.settingsSectionShop),
-      _Card(
+      SettingsCard(
         children: [
           CodTextField(
             label: l.settingsShopName,
@@ -97,26 +96,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             help: l.settingsShopHint,
             onChanged: (text) => _saveTyped((s) => s.copyWith(shopName: text)),
           ),
-          _Field(
-            label: l.settingsTone,
-            hint: _toneHint(l, settings.tone),
-            child: CodSegmented<AiTone>(
-              selected: settings.tone,
-              onChanged: (tone) => _save((s) => s.copyWith(tone: tone)),
-              segments: [for (final tone in AiTone.values) CodSegment(value: tone, label: _toneLabel(l, tone))],
-            ),
-          ),
         ],
       ),
       const SizedBox(height: CodSpace.space3),
       CodList(
         children: [
-          CodSwitchRow(
-            title: l.settingsEmojis,
-            subtitle: l.settingsEmojisSub,
-            value: settings.emojis,
-            onChanged: (value) => _save((s) => s.copyWith(emojis: value)),
-          ),
           CodSwitchRow(
             title: l.settingsParcel,
             subtitle: l.settingsParcelSub,
@@ -126,7 +110,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
       ),
       CodSectionHeader(title: l.settingsSectionQuiet),
-      _Card(
+      SettingsCard(
         children: [
           CodSwitchRow(
             padded: false,
@@ -159,7 +143,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               ),
             ],
           ),
-          _Field(
+          SettingsField(
             label: l.settingsFallback,
             hint: l.settingsFallbackSub,
             hintFirst: true,
@@ -175,7 +159,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
       ),
       CodSectionHeader(title: l.settingsSectionBudget),
-      _Card(
+      SettingsCard(
         children: [
           CodTextField(
             label: l.settingsBudget,
@@ -188,7 +172,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               if (budget != null && budget >= 0) _saveTyped((s) => s.copyWith(monthlyBudget: budget));
             },
           ),
-          _Field(
+          SettingsField(
             label: l.settingsBudgetAlert,
             hint: l.settingsBudgetAlertSub,
             child: CodSegmented<int>(
@@ -196,37 +180,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onChanged: (percent) => _save((s) => s.copyWith(budgetAlertPercent: percent)),
               segments: [for (final percent in const [50, 70, 80, 90]) CodSegment(value: percent, label: '$percent\u00a0%')],
             ),
-          ),
-        ],
-      ),
-      CodSectionHeader(title: l.settingsSectionNegotiation),
-      _Card(
-        children: [
-          _Field(
-            label: l.settingsNegotiationMax,
-            hint: l.settingsNegotiationMaxSub,
-            child: CodSegmented<int>(
-              selected: settings.negotiationMaxPercent,
-              onChanged: (percent) => _save((s) => s.copyWith(negotiationMaxPercent: percent)),
-              segments: [
-                for (final percent in const [0, 5, 10, 15, 20]) CodSegment(value: percent, label: percent == 0 ? l.settingsNegotiationNone : '$percent\u00a0%'),
-              ],
-            ),
-          ),
-          CodTextField(
-            label: l.settingsFreeDelivery,
-            controller: _freeDelivery,
-            help: l.settingsFreeDeliveryHint,
-            keyboardType: TextInputType.number,
-            suffix: l.unitDh,
-            onChanged: (text) {
-              final amount = int.tryParse(text.trim());
-              if (text.trim().isEmpty) {
-                _saveTyped((s) => s.copyWith(freeDeliveryFromDh: () => null));
-              } else if (amount != null && amount > 0) {
-                _saveTyped((s) => s.copyWith(freeDeliveryFromDh: () => amount));
-              }
-            },
           ),
         ],
       ),
@@ -262,7 +215,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       CodSectionHeader(title: l.settingsSectionMore),
       CodList(
         children: [
-          for (final screen in const [AppScreen.rules, AppScreen.learned, AppScreen.sandbox])
+          for (final screen in const [AppScreen.aiConfig, AppScreen.rules, AppScreen.learned, AppScreen.sandbox])
             CodListRow(
               semanticLabel: screen.label(l),
               onTap: () => context.openScreen(screen),
@@ -289,18 +242,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ],
     );
   }
-
-  static String _toneLabel(AppLocalizations l, AiTone tone) => switch (tone) {
-    AiTone.mirror => l.settingsToneMirror,
-    AiTone.warm => l.settingsToneWarm,
-    AiTone.sober => l.settingsToneSober,
-  };
-
-  static String _toneHint(AppLocalizations l, AiTone tone) => switch (tone) {
-    AiTone.mirror => l.settingsToneMirrorHint,
-    AiTone.warm => l.settingsToneWarmHint,
-    AiTone.sober => l.settingsToneSoberHint,
-  };
 }
 
 /// The global switch (`card` with the pause state): red outline and icon while the AI is paused.
@@ -343,56 +284,6 @@ class _PauseCard extends ConsumerWidget {
           CodSwitch(value: !paused, semanticLabel: l.settingsAiSwitch, onChanged: (_) => toggleAiPause(context, ref)),
         ],
       ),
-    );
-  }
-}
-
-/// A card holding fields 16 px apart (`card pad col g16`).
-class _Card extends StatelessWidget {
-  const _Card({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cod;
-    return Container(
-      padding: const EdgeInsets.all(CodSpace.space4),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(CodSpace.radiusLg),
-        border: Border.all(color: c.border),
-        boxShadow: CodShadows.level1(context.brightness),
-      ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: CodSpace.space4, children: children),
-    );
-  }
-}
-
-/// A label, a control and a line of help (`field`).
-class _Field extends StatelessWidget {
-  const _Field({required this.label, required this.hint, required this.child, this.hintFirst = false});
-
-  final String label;
-  final String hint;
-  final Widget child;
-
-  /// The help sits between the label and the control.
-  final bool hintFirst;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.cod;
-    final help = Text(hint, style: CodText.caption.copyWith(color: c.textMuted));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 6,
-      children: [
-        Text(label, style: CodText.label.copyWith(color: c.text)),
-        if (hintFirst) help,
-        child,
-        if (!hintFirst) help,
-      ],
     );
   }
 }

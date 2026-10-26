@@ -633,7 +633,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navSettings => 'Réglages de l’IA';
 
   @override
-  String get navRules => 'Qualité et règles';
+  String get navRules => 'Informations produits et règles';
 
   @override
   String get navLearned => 'Ce que l’IA a appris';
@@ -761,7 +761,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoCapOpens =>
-      'La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.';
+      'La conversation s’ouvre : l’IA sait déjà de quel produit elle parle.';
 
   @override
   String get demoCapVoice =>
@@ -1115,7 +1115,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get convSearchPlaceholder =>
-      'Rechercher une cliente, une ville, un bijou';
+      'Rechercher une cliente, une ville, un produit';
 
   @override
   String get convSearchLabel => 'Rechercher';
@@ -1924,7 +1924,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productRealPhoto => 'Photo réelle';
 
   @override
-  String get productAddVariant => 'Ajouter une variante :';
+  String get productAddVariant => 'Ajouter une variante :';
 
   @override
   String get productMissingWarning =>
@@ -1951,14 +1951,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get packsCreateOffer => 'Créer une offre';
 
   @override
-  String get packsSectionPacks => 'Parures et packs';
+  String get packsSectionPacks => 'Packs';
 
   @override
-  String get packsCreatePack => 'Créer une parure';
+  String get packsCreatePack => 'Créer un pack';
 
   @override
   String get packsFixedPrices =>
-      'Prix fixes : l’IA propose la parure, elle ne négocie pas.';
+      'Prix fixes : l’IA propose le pack, elle ne négocie pas.';
 
   @override
   String get packsSectionOffers => 'Offres';
@@ -1984,45 +1984,45 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get packSheetTitle => 'Créer une parure';
+  String get packSheetTitle => 'Créer un pack';
 
   @override
-  String get packName => 'Nom de la parure';
+  String get packName => 'Nom du pack';
 
   @override
-  String get packNamePlaceholder => 'Ex. Parure Soleil';
+  String get packNamePlaceholder => 'Ex. Pack Duo';
 
   @override
-  String get packItems => 'Bijoux inclus';
+  String get packItems => 'Produits inclus';
 
   @override
   String packItemsSummary(int count, String sum) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count bijoux',
-      one: '1 bijou',
-      zero: '0 bijou',
+      other: '$count produits',
+      one: '1 produit',
+      zero: '0 produit',
     );
     return '$_temp0 · $sum séparément';
   }
 
   @override
-  String get packItemsNone => 'Choisissez au moins deux bijoux.';
+  String get packItemsNone => 'Choisissez au moins deux produits.';
 
   @override
-  String get packPrice => 'Prix de la parure';
+  String get packPrice => 'Prix du pack';
 
   @override
-  String get packCreate => 'Créer la parure';
+  String get packCreate => 'Créer le pack';
 
   @override
   String get toastPackInvalid =>
-      'Donnez un nom, au moins deux bijoux et un prix.';
+      'Donnez un nom, au moins deux produits et un prix.';
 
   @override
   String get toastPackCreated =>
-      'Parure créée. L’IA peut la proposer dès maintenant.';
+      'Pack créé. L’IA peut le proposer dès maintenant.';
 
   @override
   String get offerSheetTitle => 'Créer une offre';
@@ -2311,21 +2311,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionMore => 'Aller plus loin';
 
   @override
-  String get rulesQualityLabel => 'Fiche « Qualité et garantie »';
+  String get rulesQualityLabel =>
+      'Fiche « Informations produits et garanties »';
 
   @override
   String get rulesQualityHelp =>
-      'La seule source des réponses de l’IA sur la qualité.';
+      'La seule source des réponses de l’IA sur la matière, la qualité et la garantie.';
 
   @override
-  String get rulesQualityField => 'Fiche qualité';
+  String get rulesQualityField => 'Fiche d’informations produits';
 
   @override
-  String get rulesPreviewTitle => 'Aperçu · « Wach kayt7ell l’or ? »';
+  String get rulesPreviewTitle => 'Aperçu · « Wach kayn l’garantie ? »';
 
   @override
   String get rulesPreviewReply =>
-      'Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.';
+      'Iyeh, kayn garantie dyal 6 chhour f l’usage 3adi. Ila bghiti chi 7aja okhra, ana hna.';
 
   @override
   String rulesPreviewFallback(String text) {
@@ -2340,7 +2341,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.';
 
   @override
-  String get rulesBannedPlaceholder => 'Ex. ne noircit jamais';
+  String get rulesBannedPlaceholder => 'Ex. garanti à vie';
 
   @override
   String get rulesBannedField => 'Nouvelle phrase interdite';
@@ -3175,13 +3176,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get introAiWho => 'IA · 8 s plus tard';
 
   @override
-  String get introAiReply => 'Parure Lune b 199 DH. Kayna f doré o argenté.';
+  String get introAiReply => 'Eau de rose b 250 DH. Kayna f 50 o 100 ml.';
 
   @override
   String get introQuestionTag => 'Question de l’IA';
 
   @override
-  String get introQuote => '« Vous pouvez graver un prénom sur la bague ? »';
+  String get introQuote => '« Vous pouvez faire un paquet cadeau ? »';
 
   @override
   String get introRememberAll => 'Retenir pour toutes';
@@ -3193,7 +3194,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get introOrderTotal => '218 DH';
 
   @override
-  String get introOrderDetail => 'Parure Lune · Doré · livraison 19 DH';
+  String get introOrderDetail => 'Eau de rose · 50 ml · livraison 19 DH';
 
   @override
   String get loginTitle => 'Bon retour';
@@ -3266,7 +3267,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get catalogNoCategoryHint =>
-      'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.';
+      'Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.';
 
   @override
   String get catalogNoCategoryAction => 'Créer une catégorie';
@@ -3284,7 +3285,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productOptions => 'Options';
 
   @override
-  String get productOptionsNone => 'Pas d’option : une seule variante.';
+  String get productOptionsNone => 'Pas d’option : une seule variante.';
 
   @override
   String get productSheetTitle => 'Ajouter un produit';
@@ -3318,7 +3319,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get productCategoryNewName => 'Nom de la nouvelle catégorie';
 
   @override
-  String get productOptionsQuestion => 'Ce produit a-t-il des déclinaisons ?';
+  String get productOptionsQuestion => 'Ce produit a-t-il des déclinaisons ?';
 
   @override
   String get productOptionsChoiceNone => 'Non, un seul modèle';
@@ -3357,7 +3358,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String productOptionValues(String name) {
-    return 'Valeurs de « $name »';
+    return 'Valeurs de « $name »';
   }
 
   @override
@@ -3443,7 +3444,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String categoryActiveLabel(String name) {
-    return '$name : active';
+    return '$name : active';
   }
 
   @override
@@ -3498,7 +3499,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String toastCategoryCreated(String name) {
-    return 'Catégorie « $name » créée.';
+    return 'Catégorie « $name » créée.';
   }
 
   @override
@@ -3506,17 +3507,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String toastCategoryDeleted(String name) {
-    return 'Catégorie « $name » supprimée.';
+    return 'Catégorie « $name » supprimée.';
   }
 
   @override
   String toastCategoryOff(String name) {
-    return '« $name » est désactivée : l’IA ne vend plus ses produits.';
+    return '« $name » est désactivée : l’IA ne vend plus ses produits.';
   }
 
   @override
   String toastCategoryOn(String name) {
-    return '« $name » est active : l’IA présente à nouveau ses produits.';
+    return '« $name » est active : l’IA présente à nouveau ses produits.';
   }
 
   @override
@@ -3539,4 +3540,89 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get productOptionsEditHint =>
       'Les options se choisissent à la création du produit.';
+
+  @override
+  String get navAiConfig => 'Configuration de l’IA';
+
+  @override
+  String get aiConfigIntro =>
+      'Dites à l’IA qui vous êtes et comment vendre. Les règles fixes de la plateforme restent au-dessus de tout ce que vous écrivez.';
+
+  @override
+  String get aiConfigSectionShop => 'La boutique';
+
+  @override
+  String get aiConfigKind => 'Votre métier';
+
+  @override
+  String get aiConfigKindPlaceholder =>
+      'Ex. Parfums, Électroménager, Vêtements';
+
+  @override
+  String get aiConfigProfile => 'Ce que vend la boutique';
+
+  @override
+  String get aiConfigProfileHint =>
+      'Qui vous êtes, ce que vous vendez, à qui, vos points forts. L’IA s’en sert pour présenter la boutique.';
+
+  @override
+  String get aiConfigSectionInstructions => 'Instructions de vente';
+
+  @override
+  String get aiConfigInstructions => 'Vos instructions à l’IA';
+
+  @override
+  String get aiConfigInstructionsHint =>
+      'Votre façon de vendre : style, arguments, ce qu’il faut proposer ou éviter. Si une instruction contredit une règle fixe, la règle fixe gagne.';
+
+  @override
+  String get aiConfigInstructionsExample =>
+      'Ex. Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.';
+
+  @override
+  String get aiConfigInstructionsDefault =>
+      'Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.';
+
+  @override
+  String get aiConfigInstructionsReset => 'Revenir au texte par défaut';
+
+  @override
+  String get aiConfigSectionTone => 'Ton et emojis';
+
+  @override
+  String get aiConfigSectionRules => 'Règles fixes de la plateforme';
+
+  @override
+  String get aiConfigRulesExplain =>
+      'Ces règles protègent vos prix et vos clientes : elles ne se modifient pas. L’IA les suit avant vos instructions.';
+
+  @override
+  String get aiConfigRulesLabel =>
+      'Règles fixes de la plateforme, lecture seule';
+
+  @override
+  String get aiConfigRulesError =>
+      'Impossible de charger les règles pour le moment.';
+
+  @override
+  String get aiConfigRulesLanguage => 'Ces règles sont écrites en français.';
+
+  @override
+  String aiConfigRulesVersion(String version) {
+    return 'Version des règles : $version';
+  }
+
+  @override
+  String get aiConfigSectionTry => 'Essayer';
+
+  @override
+  String get aiConfigTry => 'Tester dans le bac à sable';
+
+  @override
+  String get aiConfigTrySub =>
+      'Essayez la nouvelle configuration avant qu’elle serve à de vraies clientes.';
+
+  @override
+  String get aiConfigSaved =>
+      'L’IA applique la nouvelle configuration dès le prochain message.';
 }

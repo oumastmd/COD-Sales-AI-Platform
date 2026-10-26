@@ -186,8 +186,6 @@ insert('public.whatsapp_channels', ['id', 'shop_id', 'phone_number_id', 'waba_id
   { values: [uuidLit(id('channel', 'demo')), uuidLit(SHOP_ID), str('100000000000001'), str('200000000000001'), str('+212600000000')] },
 ])
 
-const STORE_PROFILE = "Boutique en ligne de bijoux fantaisie en acier inoxydable (bagues, colliers, bracelets, boucles d'oreilles, parures), pour les femmes de 18 à 40 ans. Livraison dans tout le Maroc, paiement à la livraison."
-const AI_INSTRUCTIONS = "Sois chaleureuse et brève. Pour une cliente qui hésite, propose une parure plutôt qu'une pièce seule. Parle toujours de l'ouverture du colis à la livraison."
 const s = data.settings
 const st = data.shop_stats
 line('-- The settings row was created with the shop (trigger); fill it in.')
@@ -196,9 +194,9 @@ line(`  ai_tone = ${str(s.tone)}, use_emojis = ${bool(s.emojis)}, ai_paused = ${
 line(`  quiet_hours_enabled = ${bool(s.quiet_hours_on)}, quiet_start = ${hour(s.quiet_start_hour)}, quiet_end = ${hour(s.quiet_end_hour)}, fallback_minutes = ${num(s.fallback_minutes)},`)
 line(`  notify_questions = ${bool(s.notify_questions)}, notify_orders = ${bool(s.notify_orders)}, notify_budget = ${bool(s.notify_budget)}, notify_evening_recap = ${bool(s.notify_evening_recap)},`)
 line(`  monthly_budget_dh = ${num(st.monthly_budget)}, budget_alert_percent = ${num(st.budget_alert_percent)}, cost_per_order_goal_dh = ${num(st.cost_per_order_goal)},`)
-line(`  store_kind = 'Bijoux fantaisie',`)
-line(`  store_profile = ${str(STORE_PROFILE)},`)
-line(`  ai_instructions = ${str(AI_INSTRUCTIONS)},`)
+line(`  store_kind = ${str(s.store_kind)},`)
+line(`  store_profile = ${str(s.store_profile)},`)
+line(`  ai_instructions = ${str(s.ai_instructions)},`)
 line(`  quality_sheet = ${str(data.rules.quality)},`)
 line(`  return_policy = ${str(data.rules.return_policy)}`)
 line(`where shop_id = '${SHOP_ID}';`)

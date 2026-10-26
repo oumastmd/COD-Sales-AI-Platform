@@ -10,6 +10,7 @@ import { OrdersModule } from '../orders/orders.module.js';
 import { AgentDeliveryService } from './agent-delivery.service.js';
 import { AgentTurnHandler, AgentTurnTrigger } from './agent-turn.handler.js';
 import { SalesAgentService } from './sales-agent.service.js';
+import { AiRulesController } from './ai-rules.controller.js';
 import { SandboxController } from './sandbox/sandbox.controller.js';
 import { SandboxService } from './sandbox/sandbox.service.js';
 import { SalesContextService } from './context/sales-context.service.js';
@@ -17,7 +18,7 @@ import { SummarizeConversationHandler } from './summarize-conversation.handler.j
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
 
 @Module({
-  controllers: [SandboxController],
+  controllers: [SandboxController, AiRulesController],
   imports: [AiModule, CatalogModule, DeliveryModule, EscalationsModule, GraphModule, KnowledgeModule, OrdersModule, TranscriptionModule],
   providers: [SalesContextService, SummarizeConversationHandler, SalesToolsFactory, SalesAgentService, AgentDeliveryService, AgentTurnHandler, AgentTurnTrigger, SandboxService],
   exports: [SalesContextService, SummarizeConversationHandler, SalesToolsFactory, SalesAgentService],

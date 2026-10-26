@@ -92,6 +92,50 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect((await post('/sandbox/messages', tokens.owner, { shopId: randomUUID(), text: 'salam' })).statusCode).toBe(403);
   });
 
+  describe('« Configuration de l\'IA »', () => {
+    const get = (url: string, token: string | null) => app.inject({ method: 'GET', url, headers: token ? { authorization: `Bearer ${token}` } : {} });
+
+    it('gives the fixed rules to the members of the shop, and to nobody else', async () => {
+      const url = `/ai/rules?shopId=${shop.shopId}`;
+      expect((await get(url, null)).statusCode).toBe(401);
+      expect((await get(`/ai/rules?shopId=${randomUUID()}`, tokens.owner)).statusCode).toBe(403);
+      expect((await get('/ai/rules', tokens.owner)).statusCode).toBe(400);
+      for (const token of [tokens.owner, tokens.agent]) {
+        const response = await get(url, token);
+        expect(response.statusCode).toBe(200);
+        const body = response.json() as { version: string; language: string; rules: string };
+        expect(body).toMatchObject({ version: 'v2.0', language: 'fr' });
+        expect(body.rules).toContain('Tu ne calcules JAMAIS un total');
+        // The rules do not depend on the shop: nothing of the seller's own text is in them.
+        expect(body.rules).not.toContain(shop.shopId);
+      }
+    });
+
+    it('a configuration saved by the seller changes what the AI is given at the next message, and its version', async () => {
+      const reply = { text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, output: 12 } };
+      try {
+        fake.replies.push(reply);
+        const before = await ask('salam, chhal taman ?');
+        expect(before.cost.promptVersion).toBe('v2.0');
+        expect(JSON.stringify(fake.calls[0])).not.toContain('Instructions de la vendeuse');
+
+        await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId });
+        await db.updateTable('shop_settings').set({ store_kind: 'Bijoux fantaisie', store_profile: 'Des bagues pour les fêtes.', ai_instructions: 'Termine chaque réponse par « Merci de votre confiance ! ».' }).where('shop_id', '=', shop.shopId).execute();
+        fake.replies.push(reply);
+        const after = await ask('salam, chhal taman ?');
+        const prompt = JSON.stringify(fake.calls.at(-1));
+        expect(prompt).toContain('Métier : Bijoux fantaisie');
+        expect(prompt).toContain('Des bagues pour les fêtes.');
+        expect(prompt).toContain('Merci de votre confiance');
+        expect(after.cost.promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
+        // The settings row stamps the date the instructions changed (for the run journal).
+        expect((await db.selectFrom('shop_settings').select('ai_instructions_updated_at').where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow()).ai_instructions_updated_at).not.toBeNull();
+      } finally {
+        await db.updateTable('shop_settings').set({ store_kind: '', store_profile: '', ai_instructions: '' }).where('shop_id', '=', shop.shopId).execute();
+      }
+    });
+  });
+
   it('1. the price of a jewel', async () => {
     fake.replies.push({ text: 'سلام ! الخاتم ب 99 درهم.', usage: { input: 3000, cached: 2800, output: 12 } });
     const result = await ask('salam, chhal taman dyal bague soleil ?');

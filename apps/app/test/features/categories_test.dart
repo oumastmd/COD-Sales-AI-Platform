@@ -53,7 +53,7 @@ void main() {
       final categories = await categoriesOf(tester, container);
       expect(categories.length, 7);
       expect([categories.last.name, categories.last.description, categories.last.active], ['Parfums femme', 'Eaux de parfum', true]);
-      expect(find.text('Catégorie « Parfums femme » créée.'), findsOneWidget);
+      expect(find.text(fr('Catégorie « Parfums femme » créée.')), findsOneWidget);
       expect(find.text('aucun produit · Eaux de parfum'), findsOneWidget);
     });
 
@@ -74,11 +74,11 @@ void main() {
       final semantics = tester.ensureSemantics();
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/categories');
-      await tester.tap(find.bySemanticsLabel('Joncs : active'));
+      await tester.tap(find.bySemanticsLabel(fr('Joncs : active')));
       await settle(tester);
       expect((await categoriesOf(tester, container)).firstWhere((c) => c.id == 'bangle').active, isFalse);
       expect(find.text('Inactive'), findsOneWidget);
-      expect(find.text('« Joncs » est désactivée : l’IA ne vend plus ses produits.'), findsOneWidget);
+      expect(find.text(fr('« Joncs » est désactivée : l’IA ne vend plus ses produits.')), findsOneWidget);
       await goTo(tester, container, '/produits');
       // The strip lists the active categories only.
       expect(find.widgetWithText(CodChip, 'Joncs'), findsNothing);
@@ -107,7 +107,7 @@ void main() {
       await tester.tap(find.text('Supprimer la catégorie'));
       await settle(tester);
       expect((await categoriesOf(tester, container)).length, 6);
-      expect(find.text('Catégorie « Vide » supprimée.'), findsOneWidget);
+      expect(find.text(fr('Catégorie « Vide » supprimée.')), findsOneWidget);
     });
 
     testWidgets('touching a category opens the products filtered on it', (tester) async {

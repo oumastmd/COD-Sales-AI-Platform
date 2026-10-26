@@ -152,7 +152,7 @@ void main() {
   parity('settings, rules, learned answers', () async {
     final settings = await firstOf(SupabaseSettingsRepository(scope).watchSettings());
     final mockSettings = await firstOf(MockSettingsRepository(store).watchSettings());
-    List<Object?> setting(dynamic s) => [s.shopName, s.tone, s.emojis, s.quietHoursOn, s.quietStartHour, s.quietEndHour, s.fallbackMinutes, s.parcelOpeningAllowed, s.notifyQuestions, s.notifyOrders, s.notifyBudget, s.notifyEveningRecap, s.paused];
+    List<Object?> setting(dynamic s) => [s.shopName, s.storeKind, s.storeProfile, s.aiInstructions, s.tone, s.emojis, s.quietHoursOn, s.quietStartHour, s.quietEndHour, s.fallbackMinutes, s.parcelOpeningAllowed, s.notifyQuestions, s.notifyOrders, s.notifyBudget, s.notifyEveningRecap, s.paused];
     expect(setting(settings), setting(mockSettings));
 
     final knowledge = SupabaseKnowledgeRepository(scope, now);
@@ -412,9 +412,9 @@ void main() {
       final settingsRepository = SupabaseSettingsRepository(scope);
       final settings = await firstOf(settingsRepository.watchSettings());
       try {
-        await settingsRepository.saveSettings(settings.copyWith(shopName: 'Boutique Test', tone: AiTone.warm, emojis: !settings.emojis, quietStartHour: 22, fallbackMinutes: 30, paused: true));
+        await settingsRepository.saveSettings(settings.copyWith(shopName: 'Boutique Test', storeKind: 'Parfums', storeProfile: 'Des parfums.', aiInstructions: 'Sois brève.', tone: AiTone.warm, emojis: !settings.emojis, quietStartHour: 22, fallbackMinutes: 30, paused: true));
         final saved = await firstOf(settingsRepository.watchSettings());
-        expect([saved.shopName, saved.tone, saved.emojis, saved.quietStartHour, saved.fallbackMinutes, saved.paused], ['Boutique Test', AiTone.warm, !settings.emojis, 22, 30, true]);
+        expect([saved.shopName, saved.storeKind, saved.storeProfile, saved.aiInstructions, saved.tone, saved.emojis, saved.quietStartHour, saved.fallbackMinutes, saved.paused], ['Boutique Test', 'Parfums', 'Des parfums.', 'Sois brève.', AiTone.warm, !settings.emojis, 22, 30, true]);
       } finally {
         await settingsRepository.saveSettings(settings);
       }

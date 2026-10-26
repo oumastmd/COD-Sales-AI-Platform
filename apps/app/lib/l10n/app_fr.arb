@@ -440,7 +440,7 @@
   "navCities": "Villes et livraison",
   "navCouriers": "Livreurs et export",
   "navSettings": "Réglages de l’IA",
-  "navRules": "Qualité et règles",
+  "navRules": "Informations produits et règles",
   "navLearned": "Ce que l’IA a appris",
   "navSandbox": "Bac à sable",
   "navCosts": "Coûts",
@@ -497,7 +497,7 @@
   "demoPushOrderTitle": "Commande à valider",
   "demoPushOrderBody": "#1049 · Rania E. · 148 DH",
   "demoCapArrives": "Il est 21:42. Une cliente clique sur une publicité Instagram « Bague Soleil ».",
-  "demoCapOpens": "La conversation s’ouvre : l’IA sait déjà de quel bijou elle parle.",
+  "demoCapOpens": "La conversation s’ouvre : l’IA sait déjà de quel produit elle parle.",
   "demoCapVoice": "Elle envoie un vocal en darija. L’IA le transcrit.",
   "demoCapAiAnswers": "L’IA répond seule, à partir de votre catalogue, et envoie la vraie photo.",
   "demoCapUnknown": "La cliente pose une question que l’IA ne connaît pas.",
@@ -735,7 +735,7 @@
       }
     }
   },
-  "convSearchPlaceholder": "Rechercher une cliente, une ville, un bijou",
+  "convSearchPlaceholder": "Rechercher une cliente, une ville, un produit",
   "convSearchLabel": "Rechercher",
   "convFilterAll": "Toutes",
   "convFilterUnread": "Non lues",
@@ -1318,7 +1318,7 @@
   "productStockMore": "Ajouter une pièce",
   "productAddPhoto": "Ajouter la photo",
   "productRealPhoto": "Photo réelle",
-  "productAddVariant": "Ajouter une variante :",
+  "productAddVariant": "Ajouter une variante :",
   "productMissingWarning": "Photo manquante pour une variante. L’IA ne peut pas l’envoyer.",
   "toastProductSaved": "Produit enregistré. L’IA utilise déjà ces informations.",
   "toastProductCreated": "Produit créé. Ajoutez la photo réelle de chaque variante.",
@@ -1332,9 +1332,9 @@
     }
   },
   "packsCreateOffer": "Créer une offre",
-  "packsSectionPacks": "Parures et packs",
-  "packsCreatePack": "Créer une parure",
-  "packsFixedPrices": "Prix fixes : l’IA propose la parure, elle ne négocie pas.",
+  "packsSectionPacks": "Packs",
+  "packsCreatePack": "Créer un pack",
+  "packsFixedPrices": "Prix fixes : l’IA propose le pack, elle ne négocie pas.",
   "packsSectionOffers": "Offres",
   "packsOffersHint": "Proposées par l’IA pendant leurs dates",
   "offerStateEnded": "Terminée",
@@ -1349,11 +1349,11 @@
       }
     }
   },
-  "packSheetTitle": "Créer une parure",
-  "packName": "Nom de la parure",
-  "packNamePlaceholder": "Ex. Parure Soleil",
-  "packItems": "Bijoux inclus",
-  "packItemsSummary": "{count, plural, =0{0 bijou} =1{1 bijou} other{{count} bijoux}} · {sum} séparément",
+  "packSheetTitle": "Créer un pack",
+  "packName": "Nom du pack",
+  "packNamePlaceholder": "Ex. Pack Duo",
+  "packItems": "Produits inclus",
+  "packItemsSummary": "{count, plural, =0{0 produit} =1{1 produit} other{{count} produits}} · {sum} séparément",
   "@packItemsSummary": {
     "placeholders": {
       "count": {
@@ -1364,11 +1364,11 @@
       }
     }
   },
-  "packItemsNone": "Choisissez au moins deux bijoux.",
-  "packPrice": "Prix de la parure",
-  "packCreate": "Créer la parure",
-  "toastPackInvalid": "Donnez un nom, au moins deux bijoux et un prix.",
-  "toastPackCreated": "Parure créée. L’IA peut la proposer dès maintenant.",
+  "packItemsNone": "Choisissez au moins deux produits.",
+  "packPrice": "Prix du pack",
+  "packCreate": "Créer le pack",
+  "toastPackInvalid": "Donnez un nom, au moins deux produits et un prix.",
+  "toastPackCreated": "Pack créé. L’IA peut le proposer dès maintenant.",
   "offerSheetTitle": "Créer une offre",
   "offerType": "Type d’offre",
   "offerTypeShip": "Livraison offerte",
@@ -1515,11 +1515,11 @@
   "settingsNotifRecap": "Récapitulatif du soir",
   "settingsNotifRecapSub": "Chaque jour à 22:00",
   "settingsSectionMore": "Aller plus loin",
-  "rulesQualityLabel": "Fiche « Qualité et garantie »",
-  "rulesQualityHelp": "La seule source des réponses de l’IA sur la qualité.",
-  "rulesQualityField": "Fiche qualité",
-  "rulesPreviewTitle": "Aperçu · « Wach kayt7ell l’or ? »",
-  "rulesPreviewReply": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. B3ediha 3la lma o l’parfum.",
+  "rulesQualityLabel": "Fiche « Informations produits et garanties »",
+  "rulesQualityHelp": "La seule source des réponses de l’IA sur la matière, la qualité et la garantie.",
+  "rulesQualityField": "Fiche d’informations produits",
+  "rulesPreviewTitle": "Aperçu · « Wach kayn l’garantie ? »",
+  "rulesPreviewReply": "Iyeh, kayn garantie dyal 6 chhour f l’usage 3adi. Ila bghiti chi 7aja okhra, ana hna.",
   "rulesPreviewFallback": "L’IA répondra uniquement avec ce que dit votre fiche : « {text}… »",
   "@rulesPreviewFallback": {
     "placeholders": {
@@ -1530,7 +1530,7 @@
   },
   "rulesBannedLabel": "Phrases interdites",
   "rulesBannedHelp": "Vérifiées par le serveur avant chaque envoi. Une réponse qui les contient est bloquée.",
-  "rulesBannedPlaceholder": "Ex. ne noircit jamais",
+  "rulesBannedPlaceholder": "Ex. garanti à vie",
   "rulesBannedField": "Nouvelle phrase interdite",
   "rulesBannedAdd": "Ajouter",
   "rulesBannedRemove": "Retirer {phrase}",
@@ -2172,13 +2172,13 @@
   "introWhatsapp": "WhatsApp",
   "introCustomerMessage": "Salam, bch7al hadi ?",
   "introAiWho": "IA · 8 s plus tard",
-  "introAiReply": "Parure Lune b 199 DH. Kayna f doré o argenté.",
+  "introAiReply": "Eau de rose b 250 DH. Kayna f 50 o 100 ml.",
   "introQuestionTag": "Question de l’IA",
-  "introQuote": "« Vous pouvez graver un prénom sur la bague ? »",
+  "introQuote": "« Vous pouvez faire un paquet cadeau ? »",
   "introRememberAll": "Retenir pour toutes",
   "introOrderWho": "Khadija E. · Agadir",
   "introOrderTotal": "218 DH",
-  "introOrderDetail": "Parure Lune · Doré · livraison 19 DH",
+  "introOrderDetail": "Eau de rose · 50 ml · livraison 19 DH",
   "loginTitle": "Bon retour",
   "loginSubtitle": "Votre boutique répond toute seule, vous gardez la main.",
   "loginEmail": "Adresse e-mail",
@@ -2206,13 +2206,13 @@
     }
   },
   "catalogNoCategoryTitle": "Commencez par créer une catégorie",
-  "catalogNoCategoryHint": "Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.",
+  "catalogNoCategoryHint": "Rangez vos produits par catégorie (ex. Parfums, Électroménager) : l’IA présente d’abord les catégories.",
   "catalogNoCategoryAction": "Créer une catégorie",
   "catalogSearch": "Rechercher un produit",
   "catalogNoResult": "Aucun produit ne correspond.",
   "productCategory": "Catégorie",
   "productOptions": "Options",
-  "productOptionsNone": "Pas d’option : une seule variante.",
+  "productOptionsNone": "Pas d’option : une seule variante.",
   "productSheetTitle": "Ajouter un produit",
   "productSheetStep": "Étape {step} sur {total}",
   "@productSheetStep": {
@@ -2232,7 +2232,7 @@
   "productSheetOptionsInvalid": "Donnez un nom et au moins une valeur à chaque option.",
   "productCategoryNew": "Nouvelle catégorie…",
   "productCategoryNewName": "Nom de la nouvelle catégorie",
-  "productOptionsQuestion": "Ce produit a-t-il des déclinaisons ?",
+  "productOptionsQuestion": "Ce produit a-t-il des déclinaisons ?",
   "productOptionsChoiceNone": "Non, un seul modèle",
   "productOptionsChoiceOne": "Oui, 1 option",
   "productOptionsChoiceTwo": "Oui, 2 options",
@@ -2251,7 +2251,7 @@
   "optionSuggestCapacity": "Capacité",
   "optionSuggestFinish": "Finition",
   "optionSuggestModel": "Modèle",
-  "productOptionValues": "Valeurs de « {name} »",
+  "productOptionValues": "Valeurs de « {name} »",
   "@productOptionValues": {
     "placeholders": {
       "name": {
@@ -2312,7 +2312,7 @@
     }
   },
   "categoryInactiveTag": "Inactive",
-  "categoryActiveLabel": "{name} : active",
+  "categoryActiveLabel": "{name} : active",
   "@categoryActiveLabel": {
     "placeholders": {
       "name": {
@@ -2362,7 +2362,7 @@
   "categoryDelete": "Supprimer la catégorie",
   "categoryInvalid": "Donnez un nom à la catégorie.",
   "categoryNotEmpty": "Déplacez ou désactivez d’abord ses produits.",
-  "toastCategoryCreated": "Catégorie « {name} » créée.",
+  "toastCategoryCreated": "Catégorie « {name} » créée.",
   "@toastCategoryCreated": {
     "placeholders": {
       "name": {
@@ -2371,7 +2371,7 @@
     }
   },
   "toastCategorySaved": "Catégorie enregistrée.",
-  "toastCategoryDeleted": "Catégorie « {name} » supprimée.",
+  "toastCategoryDeleted": "Catégorie « {name} » supprimée.",
   "@toastCategoryDeleted": {
     "placeholders": {
       "name": {
@@ -2379,7 +2379,7 @@
       }
     }
   },
-  "toastCategoryOff": "« {name} » est désactivée : l’IA ne vend plus ses produits.",
+  "toastCategoryOff": "« {name} » est désactivée : l’IA ne vend plus ses produits.",
   "@toastCategoryOff": {
     "placeholders": {
       "name": {
@@ -2387,7 +2387,7 @@
       }
     }
   },
-  "toastCategoryOn": "« {name} » est active : l’IA présente à nouveau ses produits.",
+  "toastCategoryOn": "« {name} » est active : l’IA présente à nouveau ses produits.",
   "@toastCategoryOn": {
     "placeholders": {
       "name": {
@@ -2411,5 +2411,36 @@
       }
     }
   },
-  "productOptionsEditHint": "Les options se choisissent à la création du produit."
+  "productOptionsEditHint": "Les options se choisissent à la création du produit.",
+  "navAiConfig": "Configuration de l’IA",
+  "aiConfigIntro": "Dites à l’IA qui vous êtes et comment vendre. Les règles fixes de la plateforme restent au-dessus de tout ce que vous écrivez.",
+  "aiConfigSectionShop": "La boutique",
+  "aiConfigKind": "Votre métier",
+  "aiConfigKindPlaceholder": "Ex. Parfums, Électroménager, Vêtements",
+  "aiConfigProfile": "Ce que vend la boutique",
+  "aiConfigProfileHint": "Qui vous êtes, ce que vous vendez, à qui, vos points forts. L’IA s’en sert pour présenter la boutique.",
+  "aiConfigSectionInstructions": "Instructions de vente",
+  "aiConfigInstructions": "Vos instructions à l’IA",
+  "aiConfigInstructionsHint": "Votre façon de vendre : style, arguments, ce qu’il faut proposer ou éviter. Si une instruction contredit une règle fixe, la règle fixe gagne.",
+  "aiConfigInstructionsExample": "Ex. Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.",
+  "aiConfigInstructionsDefault": "Sois chaleureuse et brève. Propose un produit complémentaire quand c’est naturel. Ne force jamais la vente.",
+  "aiConfigInstructionsReset": "Revenir au texte par défaut",
+  "aiConfigSectionTone": "Ton et emojis",
+  "aiConfigSectionRules": "Règles fixes de la plateforme",
+  "aiConfigRulesExplain": "Ces règles protègent vos prix et vos clientes : elles ne se modifient pas. L’IA les suit avant vos instructions.",
+  "aiConfigRulesLabel": "Règles fixes de la plateforme, lecture seule",
+  "aiConfigRulesError": "Impossible de charger les règles pour le moment.",
+  "aiConfigRulesLanguage": "Ces règles sont écrites en français.",
+  "aiConfigRulesVersion": "Version des règles : {version}",
+  "@aiConfigRulesVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConfigSectionTry": "Essayer",
+  "aiConfigTry": "Tester dans le bac à sable",
+  "aiConfigTrySub": "Essayez la nouvelle configuration avant qu’elle serve à de vraies clientes.",
+  "aiConfigSaved": "L’IA applique la nouvelle configuration dès le prochain message."
 }

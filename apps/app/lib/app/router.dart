@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'config.dart';
 import 'intro_seen.dart';
 import '../data/providers.dart';
+import '../features/ai_config/ai_config_screen.dart';
 import '../features/categories/categories_screen.dart';
 import '../features/cities/cities_screen.dart';
 import '../features/conversations/conversations_screen.dart';
@@ -96,6 +97,7 @@ Widget _screen(AppScreen screen, GoRouterState state) => switch (screen) {
   AppScreen.packs => const PacksScreen(),
   AppScreen.cities => const CitiesScreen(),
   AppScreen.couriers => const CouriersScreen(),
+  AppScreen.aiConfig => const AiConfigScreen(),
   AppScreen.settings => const SettingsScreen(),
   AppScreen.rules => const RulesScreen(),
   AppScreen.learned => const LearnedScreen(),
