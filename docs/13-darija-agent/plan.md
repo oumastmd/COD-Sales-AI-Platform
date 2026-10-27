@@ -175,4 +175,7 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 |---|---|
 | R-02 | Confirmée par le propriétaire le 27/10/2026 : toujours commencer au pluriel poli (« مرحبا بيكم ») ; ni « سيدي » ni « لالة » ; singulier dès que le prénom donne le genre ; jamais « نتا / نتي » |
 
-_(les autres décisions : à remplir à l'étape R0)_
+| R-02 (genre inconnu) | Confirmée le 27/10/2026 : version du README. Sans prénom clair, l'agent reste au **pluriel poli** ; « سيدي » et « لالة » sont refusés par le contrôle avant envoi (le message de lancement de R0 les citait, le propriétaire a retenu le README) |
+| R-01 | Confirmée le 27/10/2026 : une cliente qui écrit en arabe standard reçoit aussi la darija en lettres arabes |
+| R-08 | Confirmée le 27/10/2026 : consignes internes du modèle (prompt, champs `next`) gardées en français |
+| R-03, R-04, R-05, R-06, R-07, R-09 | Retenues telles que proposées dans le README (aucune objection) |
