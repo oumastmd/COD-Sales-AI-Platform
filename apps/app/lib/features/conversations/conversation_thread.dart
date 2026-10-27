@@ -143,14 +143,13 @@ class _MessageView extends ConsumerWidget {
           ? null
           : WhyTrail(reasons: reasons, open: ui.reasonsOpen.contains(m.id), onToggle: () => notifier.update((s) => s.toggleReasons(m.id))),
       child: switch (m) {
-        TextMessage() => _TextBody(text: m.text, translation: m.translation),
+        TextMessage() => _TextBody(text: m.text),
         VoiceMessage() => CodVoicePlayer(
           durationLabel: mmss(m.duration),
           seed: int.tryParse(m.id.replaceAll(RegExp(r'\D'), '')) ?? 3,
           playing: ui.playing == m.id,
           onTogglePlay: () => notifier.update((s) => s.togglePlaying(m.id)),
           transcript: m.transcript,
-          translation: m.translation,
           transcriptOpen: ui.transcriptsOpen.contains(m.id),
           onToggleTranscript: () => notifier.update((s) => s.toggleTranscript(m.id)),
         ),
@@ -177,10 +176,9 @@ class _MessageView extends ConsumerWidget {
 }
 
 class _TextBody extends StatelessWidget {
-  const _TextBody({required this.text, required this.translation});
+  const _TextBody({required this.text});
 
   final String text;
-  final String? translation;
 
   @override
   Widget build(BuildContext context) {
@@ -190,13 +188,6 @@ class _TextBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         CodAutoText(text, expand: false, style: CodText.bodyLg.copyWith(color: c.text)),
-        if (translation != null) ...[
-          const SizedBox(height: 6),
-          Text(
-            translation!,
-            style: CodText.bodySm.copyWith(color: c.textMuted, height: 18 / 13),
-          ),
-        ],
       ],
     );
   }

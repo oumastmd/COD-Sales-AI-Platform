@@ -48,7 +48,7 @@ void main() {
       expect(inCard(0, find.text('Sanaa Tazi')), findsOneWidget);
       expect(inCard(0, find.text('Rabat · +212 667 15 63 28')), findsOneWidget);
       expect(inCard(0, find.text('Bracelet reçu cassé. Sanaa attend une solution.')), findsOneWidget);
-      expect(inCard(0, find.text(fr('L’IA a répondu : « Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak. »'))), findsOneWidget);
+      expect(inCard(0, find.text(fr('L’IA a répondu : « سمحو ليا بزاف على هادشي. واحد من الفريق غادي يتواصل معكم. »'))), findsOneWidget);
       expect(inCard(1, find.text('Échange')), findsOneWidget);
       expect(inCard(1, find.text(fr('il y a 3 h'))), findsOneWidget);
       expect(inCard(2, find.text('Retour')), findsOneWidget);

@@ -25,7 +25,6 @@ Message messageFromRow(Row row) {
         sender: sender,
         at: at,
         text: body ?? '',
-        translation: row['translation_fr'] as String?,
         why: why,
         status: _delivery(row['status']),
         relayed: row['relayed'] as bool,
@@ -39,7 +38,6 @@ Message messageFromRow(Row row) {
         at: at,
         duration: Duration(seconds: (row['duration_seconds'] as int?) ?? 0),
         transcript: (row['transcript'] as String?) ?? '',
-        translation: row['translation_fr'] as String?,
       );
     case 'image' when row['product_id'] != null && sender == MessageSender.ai:
       return ImageMessage(
@@ -80,7 +78,7 @@ Message messageFromRow(Row row) {
     default:
       // A photo from the customer, a video, a location or a message WhatsApp could not carry: shown as a line of text
       // until the media screens (M5c step 5) draw them.
-      return TextMessage(id: id, sender: sender, at: at, text: body ?? '', translation: row['translation_fr'] as String?, why: why, status: _delivery(row['status']));
+      return TextMessage(id: id, sender: sender, at: at, text: body ?? '', why: why, status: _delivery(row['status']));
   }
 }
 

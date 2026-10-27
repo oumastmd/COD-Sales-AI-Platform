@@ -48,7 +48,7 @@ void main() {
   group('what the AI answers', () {
     test('a question about solid gold is blocked, logged and raised to the seller', () {
       final turn = ask('Wach hada or massif ?');
-      expect(turn.reply, 'Ghadi nt2akkd lik o nrje3 lik daba.');
+      expect(turn.reply, 'لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.');
       expect(turn.log.map((e) => e.tool), ['get_quality_sheet()', 'draft_reply()', 'check_reply()', 'escalate(reason="blocked")']);
       expect(turn.log.map((e) => e.ok), [true, true, false, true]);
       expect(turn.log[2].result, l.sandboxLogBlockedPhrase);
@@ -66,7 +66,7 @@ void main() {
       for (final text in ['Bghit nbeddel l’bague', 'Je veux un échange', 'rj3 lbague', 'un retour', 'remboursement']) {
         final turn = ask(text);
         expect(turn.note, SandboxNote.routedToHuman, reason: text);
-        expect(turn.reply, 'Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak.');
+        expect(turn.reply, 'فهمتكم. واحد من الفريق غادي يتواصل معكم.');
         expect(turn.log.map((e) => e.tool), ['detect_intent()', 'route_to_human(reason="exchange")', 'check_reply()']);
         expect(turn.escalation, isNull);
       }
@@ -74,29 +74,29 @@ void main() {
 
     test('a city of the table is quoted with its fee and delay, nothing else', () {
       final turn = ask('Wach kat siftou l Agadir ?');
-      expect(turn.reply, 'Tawsil l Agadir b 19 DH, f 24 h. Bghiti tcommandi ?');
+      expect(turn.reply, 'التوصيل ل Agadir ب 19 DH، ف 24 ساعة. بغيتو تكملو الطلب؟');
       expect(turn.log.first.tool, 'get_city_fee("agadir")');
       expect(turn.log.first.result, fr('19 DH · 24 h'));
-      expect(ask('gadir').reply, startsWith('Tawsil l Agadir b 19 DH'), reason: 'a spelling the seller listed');
-      expect(ask('الدار البيضاء').reply, startsWith('Tawsil l Casablanca'));
+      expect(ask('gadir').reply, startsWith('التوصيل ل Agadir ب 19 DH'), reason: 'a spelling the seller listed');
+      expect(ask('الدار البيضاء').reply, startsWith('التوصيل ل Casablanca'));
     });
 
     test('a city that is not in the table gets no invented fee; once added it is quoted', () {
       final turn = ask('Kat siftou l Tiznit ?');
       expect(turn.note, SandboxNote.unknownCity);
-      expect(turn.reply, 'Ghadi nt2akkd lik mn tawsil l Tiznit o nrje3 lik daba.');
+      expect(turn.reply, 'لحظة من فضلكم، غادي نتأكد من التوصيل ل Tiznit ونرجع ليكم فأقرب وقت.');
       expect(turn.log.map((e) => e.ok), [false, true]);
       expect(turn.escalation, isNull, reason: 'like the prototype, only a blocked reply creates a question');
 
       final withTiznit = [...seedCities(), const City(name: 'Tiznit', altNames: ['tiznit'], fee: 25, deliveryHours: 48)];
       final known = ask('Kat siftou l Tiznit ?', cities: withTiznit);
-      expect(known.reply, 'Tawsil l Tiznit b 25 DH, f 48 h.');
+      expect(known.reply, 'التوصيل ل Tiznit ب 25 DH، ف 48 ساعة.');
       expect(known.note, isNull);
     });
 
     test('the price of the ring comes from the catalog', () {
       final turn = ask('Bch7al l’bague soleil ?');
-      expect(turn.reply, startsWith('Bague Soleil b 129 DH, kayna f doré, argenté o or rose.'));
+      expect(turn.reply, startsWith('Bague Soleil ب 129 DH، كاينة ف الذهبي، الفضي والذهب الوردي.'));
       expect(turn.log.first.tool, 'get_product("bague soleil")');
       expect(turn.log.first.result, startsWith(fr('129 DH · doré, argenté, or rose · ')));
     });
@@ -106,7 +106,7 @@ void main() {
       expect(known.reply, 'Oui à Agadir, le dimanche aussi. Dans les autres villes, du lundi au samedi.');
       expect(known.log.first.result, l.sandboxLogFound('Vous livrez le dimanche ?'));
       final unknown = ask('Quelle est votre couleur préférée');
-      expect(unknown.reply, 'Je vérifie et je reviens vers vous très vite.');
+      expect(unknown.reply, 'لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.');
       expect(unknown.note, SandboxNote.unknownQuestion);
       expect(unknown.log.first.result, 'Aucun résultat');
     });
@@ -157,12 +157,12 @@ void main() {
       expect(find.text('Wach kat siftou l Agadir ?'), findsOneWidget, reason: 'the bubble, trimmed (the suggestion has its no-break space)');
       expect(container.read(sandboxProvider).typing, isTrue);
       expect(tester.widget<EditableText>(find.byType(EditableText).last).controller.text, isEmpty);
-      expect(find.text('Tawsil l Agadir b 19 DH, f 24 h. Bghiti tcommandi ?'), findsNothing);
+      expect(find.text('التوصيل ل Agadir ب 19 DH، ف 24 ساعة. بغيتو تكملو الطلب؟'), findsNothing);
 
       await tester.pump(SandboxController.thinking);
       await settle(tester);
       expect(container.read(sandboxProvider).typing, isFalse);
-      expect(find.text('Tawsil l Agadir b 19 DH, f 24 h. Bghiti tcommandi ?'), findsOneWidget);
+      expect(find.text('التوصيل ل Agadir ب 19 DH، ف 24 ساعة. بغيتو تكملو الطلب؟'), findsOneWidget);
       expect(find.text('IA'), findsOneWidget);
       expect(find.text('check_reply()'), findsOneWidget);
       expect(find.text('Réussi · tarif conforme au tableau'), findsOneWidget);
@@ -228,7 +228,7 @@ void main() {
 
       await say(tester, 'Wach hada or massif ?');
       // The reply is the AI's holding line; the note, the journal and the push say what happened.
-      expect(find.text('Ghadi nt2akkd lik o nrje3 lik daba.'), findsOneWidget);
+      expect(find.text('لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.'), findsOneWidget);
       expect(find.text(fr('Réponse bloquée par le contrôle · question envoyée à la vendeuse')), findsOneWidget);
       expect(find.text('Bloqué'), findsOneWidget);
       expect(find.text(fr('Bloqué : phrase interdite « or massif ». Rien n’est envoyé.')), findsOneWidget);

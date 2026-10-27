@@ -28,6 +28,9 @@ List<String> shown(List<String> codes) => [for (final code in codes) norm(whyTex
 /// The prototype's lines, with its old name of the product information sheet.
 List<Object?> protoWhy(Object? lines) => [for (final line in (lines as List?) ?? const []) norm((line as String).replaceAll('Qualité et garantie', 'Informations produits et garanties'))];
 
+/// Is the text written in Arabic letters (names of products and amounts in Latin letters allowed)?
+bool inArabicLetters(String s) => RegExp('[\u0600-\u06FF]').allMatches(s).length >= RegExp('[A-Za-zÀ-ÿ]').allMatches(s).length;
+
 String norm(String? s) => (s ?? '').replaceAll(RegExp('[\u00A0\u202F]'), ' ');
 
 const statusKeys = {
@@ -232,15 +235,15 @@ void main() {
         switch (x) {
           case TextMessage():
             expect(m['type'], 'text', reason: where);
-            expect(
-              [x.text, x.translation, shown(x.why), deliveryKey(x.status)],
-              [m['text'], m['tr'], protoWhy(m['why']), '${m['status']}'],
-              reason: where,
-            );
+            // Since the darija-only agent, what the AI and the seller write to a customer is darija in Arabic letters: the prototype's
+            // French and Latin-letter sentences are no longer the reference. What customers write is unchanged.
+            if (x.sender == MessageSender.customer) expect(x.text, m['text'], reason: where);
+            if (x.sender != MessageSender.customer) expect(inArabicLetters(x.text), isTrue, reason: '$where ${x.text}');
+            expect([shown(x.why), deliveryKey(x.status)], [protoWhy(m['why']), '${m['status']}'], reason: where);
           case VoiceMessage():
             expect(
-              [m['type'], duration(x.duration), x.transcript, x.translation],
-              ['voice', m['dur'], m['transcript'], m['tr']],
+              [m['type'], duration(x.duration), x.transcript],
+              ['voice', m['dur'], m['transcript']],
               reason: where,
             );
           case ImageMessage():
@@ -251,21 +254,30 @@ void main() {
             );
           case RecapMessage():
             final r = m['r'] as Map<String, dynamic>;
+            // The labels the server writes (delivery, offer, gift) and the closing question are darija now; the amounts, the total and
+            // the address are the prototype's.
             expect(
               [
                 m['type'],
                 [
-                  for (final line in x.lines) [line.label, line.amount],
+                  for (final line in x.lines) line.amount,
                 ],
                 x.total,
                 x.address,
-                x.question,
                 shown(x.why),
                 x.status.name,
               ],
-              ['recap', r['lines'], r['total'], r['addr'], r['ask'], protoWhy(m['why']), m['status']],
+              [
+                'recap',
+                [for (final line in r['lines'] as List) (line as List)[1]],
+                r['total'],
+                r['addr'],
+                protoWhy(m['why']),
+                m['status'],
+              ],
               reason: where,
             );
+            expect(inArabicLetters(x.question), isTrue, reason: where);
           case SystemMessage():
             expect(
               [m['type'], norm(systemMessageText(l, x, ads)), systemIcons[x.event]],
@@ -291,7 +303,6 @@ void main() {
           timeAgo(l, q.at, now),
           q.city,
           q.question,
-          q.translation,
           q.questionFr,
           q.summary,
           q.scope.name,
@@ -302,33 +313,29 @@ void main() {
           norm(e['t'] as String),
           e['city'],
           e['q'],
-          e['tr'],
           e['qFr'],
           e['summary'],
           e['scope'],
         ].map((v) => v is String ? norm(v) : v),
         reason: q.id,
       );
-      expect(d == null ? null : [d.before, d.word, d.after], e['draft'], reason: q.id);
+      // The blocked reply and the AI's wording of each suggestion are darija in Arabic letters now.
+      expect(d == null, e['draft'] == null, reason: q.id);
       expect(d?.word, e['word'], reason: q.id);
-      expect(
-        [
-          for (final s in q.suggestions) [s.text, s.adapted],
-        ],
-        [
-          for (final s in e['sugg'] as List) [s['fr'], s['out']],
-        ],
-        reason: q.id,
-      );
+      if (d != null) expect(inArabicLetters('${d.before}${d.after}'), isTrue, reason: q.id);
+      expect([for (final s in q.suggestions) s.text], [for (final s in e['sugg'] as List) s['fr']], reason: q.id);
+      for (final s in q.suggestions) {
+        expect(inArabicLetters(s.adapted), isTrue, reason: '${q.id} ${s.adapted}');
+      }
     }
     expect(
       [
         for (final h in db.humanRequests.value)
-          '${h.id}|${h.conversationId}|${h.kind.label(l)}|${h.orderId}|${norm(timeAgo(l, h.since, now))}|${h.summary}|${h.aiSaid}|${h.done}',
+          '${h.id}|${h.conversationId}|${h.kind.label(l)}|${h.orderId}|${norm(timeAgo(l, h.since, now))}|${h.summary}|${h.done}',
       ],
       [
         for (final h in list('human'))
-          '${h['id']}|${h['convId']}|${{'complaint': 'Réclamation', 'exchange': 'Échange', 'return': 'Retour'}[h['kind']]}|${h['orderId']}|${norm(h['since'] as String)}|${h['summary']}|${h['aiSaid']}|${h['done']}',
+          '${h['id']}|${h['convId']}|${{'complaint': 'Réclamation', 'exchange': 'Échange', 'return': 'Retour'}[h['kind']]}|${h['orderId']}|${norm(h['since'] as String)}|${h['summary']}|${h['done']}',
       ],
     );
   });

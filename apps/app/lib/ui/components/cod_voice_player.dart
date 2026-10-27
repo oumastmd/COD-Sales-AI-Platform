@@ -9,7 +9,7 @@ import 'cod_auto_text.dart';
 import 'cod_icon.dart';
 import 'cod_pressable.dart';
 
-/// Voice note of a customer (`VoicePlayer`): play button, waveform, duration, and the transcription with its translation.
+/// Voice note of a customer (`VoicePlayer`): play button, waveform, duration, and its transcription.
 /// Playback is simulated: the first 15 of 26 bars light up while it « plays ».
 class CodVoicePlayer extends StatelessWidget {
   const CodVoicePlayer({
@@ -19,7 +19,6 @@ class CodVoicePlayer extends StatelessWidget {
     required this.playing,
     required this.onTogglePlay,
     required this.transcript,
-    required this.translation,
     required this.transcriptOpen,
     required this.onToggleTranscript,
   });
@@ -32,7 +31,6 @@ class CodVoicePlayer extends StatelessWidget {
   final bool playing;
   final VoidCallback onTogglePlay;
   final String transcript;
-  final String? translation;
   final bool transcriptOpen;
   final VoidCallback onToggleTranscript;
 
@@ -124,13 +122,6 @@ class CodVoicePlayer extends StatelessWidget {
                     transcript,
                     style: CodText.body.copyWith(color: c.text, height: 22 / 15),
                   ),
-                  if (translation != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      translation!,
-                      style: CodText.bodySm.copyWith(color: c.textMuted, height: 18 / 13),
-                    ),
-                  ],
                 ],
               ),
             ),

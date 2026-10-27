@@ -166,7 +166,7 @@ class _CustomerRow extends StatelessWidget {
   }
 }
 
-/// What the customer wrote, in her words, with the translation.
+/// What the customer wrote, in her words, and what it means in the language of the app (the question the AI wrote for the seller).
 class _Quote extends StatelessWidget {
   const _Quote({required this.question});
 
@@ -176,9 +176,8 @@ class _Quote extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.cod;
     final l = AppLocalizations.of(context);
-    // Under her words, what they mean in the seller's language: the Arabic text of the question when the app is in Arabic.
-    final arabic = formatLanguage == 'ar' ? question.questionAr : null;
-    final meaning = arabic ?? question.translation;
+    // Under her words, what they mean in the seller's language: the question as the AI wrote it, in French or in Arabic.
+    final meaning = question.questionIn(formatLanguage);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: CodSpace.space3),
       decoration: BoxDecoration(color: c.surfaceSunken, borderRadius: BorderRadius.circular(12)),
@@ -191,7 +190,7 @@ class _Quote extends StatelessWidget {
             '«$nbsp${question.question}$nbsp»',
             style: CodText.bodyLg.copyWith(color: c.text, fontSize: 17, height: 26 / 17),
           ),
-          if (meaning != null && meaning != question.question) ...[
+          if (meaning != question.question) ...[
             const SizedBox(height: 6),
             Text(
               meaning,

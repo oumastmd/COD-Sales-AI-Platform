@@ -45,7 +45,6 @@ class MockDemoServer {
           sender: MessageSender.customer,
           at: _db.now,
           text: 'Salam, bghit nchouf had l’bague',
-          translation: 'Bonjour, je voudrais voir cette bague',
         ),
       ],
       lastActivityAt: _db.now,
@@ -54,15 +53,15 @@ class MockDemoServer {
   }
 
   /// A message of the customer; it counts as unread unless the seller is looking at the conversation.
-  void customerWrites(String text, {String? translation, bool viewing = false}) => _add(
-    TextMessage(id: _db.messageIds.next(), sender: MessageSender.customer, at: _db.now, text: text, translation: translation),
+  void customerWrites(String text, {bool viewing = false}) => _add(
+    TextMessage(id: _db.messageIds.next(), sender: MessageSender.customer, at: _db.now, text: text),
     unread: !viewing,
   );
 
   /// A voice note of the customer; returns its id so the transcription can be opened.
-  String customerSendsVoice({required Duration duration, required String transcript, required String translation, bool viewing = false}) {
+  String customerSendsVoice({required Duration duration, required String transcript, bool viewing = false}) {
     final id = _db.messageIds.next();
-    _add(VoiceMessage(id: id, at: _db.now, duration: duration, transcript: transcript, translation: translation), unread: !viewing);
+    _add(VoiceMessage(id: id, at: _db.now, duration: duration, transcript: transcript), unread: !viewing);
     return id;
   }
 
@@ -98,12 +97,11 @@ class MockDemoServer {
       reason: EscalationReason.unknown,
       at: _db.now,
       question: question,
-      translation: 'Pouvez-vous écrire le prénom de ma sœur sur une carte ? C’est un cadeau.',
       questionFr: 'Vous pouvez ajouter une carte avec un prénom ?',
       summary: 'Rania veut offrir la Bague Soleil or rose à sa sœur. Elle demande une carte avec le prénom.',
       questionAr: 'هل يمكنكم إضافة بطاقة عليها اسم؟',
       summaryAr: 'رانية تريد إهداء Bague Soleil بلون الذهب الوردي لأختها. تطلب بطاقة عليها الاسم.',
-      suggestions: const [Suggestion(text: suggestedAnswer, adapted: 'Ah, nzidou lik carte sghira fiha smiya, b blash.')],
+      suggestions: const [Suggestion(text: suggestedAnswer, adapted: 'إيه، كنزيدو ليكم بطاقة صغيرة فيها السمية، بلا ثمن.')],
       scope: AnswerScope.general,
     );
     _db.escalations.update((list) => List.unmodifiable([escalation, ...list]));

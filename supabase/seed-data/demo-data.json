@@ -2639,7 +2639,6 @@
           "at": "2026-10-21T21:34:00.000Z",
           "status": null,
           "text": "Salam, bghit l boucles perle doré, f Marrakech",
-          "translation": "Bonjour, je veux les boucles perle dorées, à Marrakech",
           "why": [],
           "relayed": false,
           "original": null,
@@ -2667,8 +2666,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:34:00.000Z",
           "status": "read",
-          "text": "Salam ! Boucles Perle doré b 119 DH, tawsil l Marrakech 30 DH. 3tini smitek o l3onwan 3afak.",
-          "translation": null,
+          "text": "سلام ! Boucles Perle ذهبي ب 119 درهم، التوصيل لمراكش 30 درهم. عطيونا الاسم والعنوان ديالكم من فضلكم.",
           "why": [
             "catalog_item|Boucles Perle",
             "city_row_fee|Marrakech|30",
@@ -2701,7 +2699,6 @@
           "at": "2026-10-21T21:36:00.000Z",
           "status": null,
           "text": "Fatima-Zahra Lahlou, Gueliz, rue de Yougoslavie 22",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -2730,7 +2727,6 @@
           "at": "2026-10-21T21:36:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -2773,7 +2769,6 @@
           "at": "2026-10-21T21:30:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -2802,7 +2797,6 @@
           "at": "2026-10-21T21:31:00.000Z",
           "status": null,
           "text": "Bonsoir, la bague Soleil existe en argenté ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -2830,8 +2824,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:31:00.000Z",
           "status": "read",
-          "text": "Bonsoir ! Oui, la Bague Soleil existe en argenté, à 129 DH. Tailles 52 à 58.",
-          "translation": null,
+          "text": "مساء الخير ! إيه، Bague Soleil كاينة ف الفضي ب 129 درهم. المقاسات من 52 حتى 58.",
           "why": [
             "ad_recognized|Bague Soleil",
             "catalog_stock|argenté|12",
@@ -2864,7 +2857,6 @@
           "at": "2026-10-21T21:31:00.000Z",
           "status": "read",
           "text": null,
-          "translation": null,
           "why": [],
           "relayed": null,
           "original": null,
@@ -2893,7 +2885,6 @@
           "at": "2026-10-21T21:33:00.000Z",
           "status": null,
           "text": "Super. Vous pouvez graver un prénom sur la bague ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -2921,8 +2912,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:33:00.000Z",
           "status": "read",
-          "text": "Je vérifie et je reviens vers vous très vite.",
-          "translation": null,
+          "text": "لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.",
           "why": [
             "no_known_answer|gravure",
             "question_sent"
@@ -2954,7 +2944,6 @@
           "at": "2026-10-21T21:33:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -2997,7 +2986,6 @@
           "at": "2026-10-21T21:18:00.000Z",
           "status": null,
           "text": null,
-          "translation": "Je veux acheter 3 bagues pour le mariage de ma sœur, il y a une remise ?",
           "why": null,
           "relayed": null,
           "original": null,
@@ -3025,8 +3013,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:19:00.000Z",
           "status": "read",
-          "text": "Ma kaynch tkhfid f l’unité, walakin kayn l’offre : 2 pièces = tawsil b blash.",
-          "translation": null,
+          "text": "ما كاينش تخفيض فالقطعة، ولكن كاين عرض : قطعتين = التوصيل مجاني.",
           "why": [
             "no_negotiation",
             "offer_active|2 pièces = livraison gratuite"
@@ -3058,7 +3045,6 @@
           "at": "2026-10-21T21:20:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3086,8 +3072,7 @@
           "sender": "seller",
           "at": "2026-10-21T21:22:00.000Z",
           "status": "read",
-          "text": "Salam Zineb, pour 3 bagues je vous offre la livraison et une pochette cadeau pour chacune.",
-          "translation": null,
+          "text": "سلام زينب، فـ 3 خواتم كنعطيكم التوصيل مجاني وكيس هدية لكل وحدة.",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3116,7 +3101,6 @@
           "at": "2026-10-21T21:26:00.000Z",
           "status": null,
           "text": "Waaa mzyan, chokran bzzaf ! Ghadi nsifet lik les tailles.",
-          "translation": "Super, merci beaucoup ! Je vous envoie les tailles.",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3159,7 +3143,6 @@
           "at": "2026-10-21T21:22:00.000Z",
           "status": null,
           "text": "Bonsoir, je prends le jonc doré pour Rabat.",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -3187,8 +3170,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:22:00.000Z",
           "status": "read",
-          "text": "Avec plaisir ! Jonc Torsadé doré, 139 DH, livraison Rabat 35 DH. Il me manque votre adresse et votre téléphone.",
-          "translation": null,
+          "text": "بكل سرور ! Jonc Torsadé ذهبي، 139 درهم، التوصيل للرباط 35 درهم. خاصني العنوان ورقم التيليفون ديالكم.",
           "why": [
             "catalog_count|Jonc Torsadé doré|4",
             "city_row_fee|Rabat|35",
@@ -3221,7 +3203,6 @@
           "at": "2026-10-21T21:24:00.000Z",
           "status": null,
           "text": "Je vous les envoie demain matin.",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -3250,7 +3231,6 @@
           "at": "2026-10-21T21:24:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3293,7 +3273,6 @@
           "at": "2026-10-21T21:12:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3322,7 +3301,6 @@
           "at": "2026-10-21T21:12:00.000Z",
           "status": null,
           "text": "Salam, bch7al hadi ?",
-          "translation": "Bonjour, c’est combien ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3350,8 +3328,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:12:00.000Z",
           "status": "read",
-          "text": "Wa alaykoum salam, merhba bik. Parure Lune (collier + boucles) b 199 DH. Kayna f doré o argenté. Bghiti nsiftlik tsawer ?",
-          "translation": null,
+          "text": "وعليكم السلام، مرحبا بيكم. Parure Lune (قلادة + حلقان) ب 199 درهم. كاينة ف الذهبي والفضي. بغيتو نصيفطو ليكم الصور؟",
           "why": [
             "ad_recognized|Parure Lune",
             "catalog_amount_options|199|doré, argenté",
@@ -3384,7 +3361,6 @@
           "at": "2026-10-21T21:14:00.000Z",
           "status": null,
           "text": null,
-          "translation": "Est-ce que la dorure part ? La couleur ne change pas ?",
           "why": null,
           "relayed": null,
           "original": null,
@@ -3412,8 +3388,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:14:00.000Z",
           "status": "read",
-          "text": "Hiya plaqué or 3la acier inoxydable, lloun mdemen 6 chhour f l’usage 3adi. Bach t3ich ktar, b3ediha 3la lma o l’parfum.",
-          "translation": null,
+          "text": "هي مطلية بالذهب على الفولاذ المقاوم للصدأ، واللون كيدوم 6 شهور ف الاستعمال العادي. باش تعيش بزاف، بعدوها على الما والعطر.",
           "why": [
             "voice_confident",
             "source_sheet",
@@ -3446,7 +3421,6 @@
           "at": "2026-10-21T21:14:00.000Z",
           "status": "read",
           "text": null,
-          "translation": null,
           "why": [
             "variant_photo|doré"
           ],
@@ -3477,7 +3451,6 @@
           "at": "2026-10-21T21:16:00.000Z",
           "status": null,
           "text": "Mzyan, bghit wa7da doré f Agadir.",
-          "translation": "Très bien, j’en veux une dorée à Agadir.",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3505,8 +3478,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:16:00.000Z",
           "status": "read",
-          "text": "Mzyan ! 3tini smitek kamla, l3onwan o nmra dyal tilifoun 3afak.",
-          "translation": null,
+          "text": "مزيان ! عطيونا الاسم الكامل، العنوان ورقم التيليفون من فضلكم.",
           "why": [
             "city_known|Agadir|19"
           ],
@@ -3537,7 +3509,6 @@
           "at": "2026-10-21T21:18:00.000Z",
           "status": null,
           "text": "Khadija Elalami, Hay Salam bloc C n° 14, 0662 48 19 73",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -3566,7 +3537,6 @@
           "at": "2026-10-21T21:18:00.000Z",
           "status": "read",
           "text": null,
-          "translation": null,
           "why": [
             "phone_valid",
             "amounts_verified"
@@ -3585,13 +3555,13 @@
               "amount": "199 DH"
             },
             {
-              "label": "Livraison Agadir · 24 h",
+              "label": "التوصيل Agadir · 24 س",
               "amount": "19 DH"
             }
           ],
           "total": "218 DH",
           "address": "Khadija Elalami · Hay Salam, bloc C, n° 14 · Agadir · +212 662 48 19 73",
-          "question": "Wach nconfirmi lik ?",
+          "question": "واش نأكدو الطلب؟",
           "event": null,
           "ad_id": null,
           "reason": null,
@@ -3607,7 +3577,6 @@
           "at": "2026-10-21T21:19:00.000Z",
           "status": null,
           "text": "Ah confirmi",
-          "translation": "Oui, confirmez",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3636,7 +3605,6 @@
           "at": "2026-10-21T21:19:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3679,7 +3647,6 @@
           "at": "2026-10-21T21:02:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3708,7 +3675,6 @@
           "at": "2026-10-21T21:03:00.000Z",
           "status": null,
           "text": "Salam, chhal taman dyal had sansla ?",
-          "translation": "Bonjour, combien coûte ce collier ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3736,8 +3702,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:03:00.000Z",
           "status": "read",
-          "text": "Salam ! Collier Étoile b 159 DH, f doré o argenté. Kayn 40, 45 o 50 cm.",
-          "translation": null,
+          "text": "سلام ! Collier Étoile ب 159 درهم، ف الذهبي والفضي. كاين 40، 45 و 50 سم.",
           "why": [
             "ad_recognized|Collier Étoile",
             "catalog_amount|159",
@@ -3770,7 +3735,6 @@
           "at": "2026-10-21T21:05:00.000Z",
           "status": null,
           "text": "Wach l collier Étoile dhab bldi ?",
-          "translation": "Le collier Étoile, c’est de l’or véritable ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -3799,7 +3763,6 @@
           "at": "2026-10-21T21:05:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3827,8 +3790,7 @@
           "sender": "ai",
           "at": "2026-10-21T21:05:00.000Z",
           "status": "read",
-          "text": "Ghadi nt2akkd lik o nrje3 lik daba.",
-          "translation": null,
+          "text": "لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.",
           "why": [
             "draft_blocked",
             "question_sent"
@@ -3874,7 +3836,6 @@
           "at": "2026-10-21T20:56:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -3903,7 +3864,6 @@
           "at": "2026-10-21T20:57:00.000Z",
           "status": null,
           "text": "Bonjour, le collier Étoile existe en 45 cm ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -3931,8 +3891,7 @@
           "sender": "ai",
           "at": "2026-10-21T20:57:00.000Z",
           "status": "read",
-          "text": "Bonjour ! Oui, le Collier Étoile existe en 45 cm, en doré et en argenté, à 159 DH.",
-          "translation": null,
+          "text": "مرحبا بيكم ! إيه، Collier Étoile كاين ب 45 سم، ف الذهبي والفضي، ب 159 درهم.",
           "why": [
             "catalog_stock|45 cm doré|8",
             "check_passed_banned"
@@ -3964,7 +3923,6 @@
           "at": "2026-10-21T20:59:00.000Z",
           "status": null,
           "text": "Parfait, en doré. Ghita Bennis, 27 rue Ibnou Mounir, Maarif, Casablanca. 0675 21 90 44",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -3993,7 +3951,6 @@
           "at": "2026-10-21T20:59:00.000Z",
           "status": "read",
           "text": null,
-          "translation": null,
           "why": [
             "amounts_ok",
             "check_passed_banned"
@@ -4012,13 +3969,13 @@
               "amount": "159 DH"
             },
             {
-              "label": "Livraison Casablanca · 48 h",
+              "label": "التوصيل Casablanca · 48 س",
               "amount": "35 DH"
             }
           ],
           "total": "194 DH",
           "address": "Ghita Bennis · 27 rue Ibnou Mounir, Maarif · Casablanca · +212 675 21 90 44",
-          "question": "Je confirme la commande ?",
+          "question": "واش نأكدو الطلب؟",
           "event": null,
           "ad_id": null,
           "reason": null,
@@ -4034,7 +3991,6 @@
           "at": "2026-10-21T21:01:00.000Z",
           "status": null,
           "text": "Oui je confirme",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4063,7 +4019,6 @@
           "at": "2026-10-21T21:01:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -4106,7 +4061,6 @@
           "at": "2026-10-21T20:55:00.000Z",
           "status": null,
           "text": null,
-          "translation": "La bague existe en argenté ? Combien coûte la livraison à Fès ?",
           "why": null,
           "relayed": null,
           "original": null,
@@ -4134,8 +4088,7 @@
           "sender": "ai",
           "at": "2026-10-21T20:55:00.000Z",
           "status": "read",
-          "text": "مرحبا بيك. خاتم الشمس كاين ف الفضي ب 129 درهم. التوصيل لفاس 35 درهم ف 72 ساعة.",
-          "translation": null,
+          "text": "مرحبا بيكم. خاتم الشمس كاين ف الفضي ب 129 درهم. التوصيل لفاس 35 درهم ف 72 ساعة.",
           "why": [
             "voice_language|darija_arabic",
             "catalog_item|Bague Soleil argenté",
@@ -4169,7 +4122,6 @@
           "at": "2026-10-21T20:55:00.000Z",
           "status": "read",
           "text": null,
-          "translation": null,
           "why": [],
           "relayed": null,
           "original": null,
@@ -4198,7 +4150,6 @@
           "at": "2026-10-21T20:58:00.000Z",
           "status": null,
           "text": "شكرا، غادي نفكر ونرجع ليك",
-          "translation": "Merci, je vais réfléchir et je reviens vers vous.",
           "why": [],
           "relayed": false,
           "original": null,
@@ -4226,8 +4177,7 @@
           "sender": "ai",
           "at": "2026-10-21T20:58:00.000Z",
           "status": "read",
-          "text": "مرحبا، أنا هنا إلى احتجتي شي حاجة.",
-          "translation": null,
+          "text": "مرحبا، أنا هنا إلى احتجتو شي حاجة.",
           "why": [
             "check_passed_banned"
           ],
@@ -4272,7 +4222,6 @@
           "at": "2026-10-21T20:49:00.000Z",
           "status": null,
           "text": "Salam, 3endkom l jonc li f story ?",
-          "translation": "Bonjour, vous avez le jonc de la story ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -4300,8 +4249,7 @@
           "sender": "ai",
           "at": "2026-10-21T20:49:00.000Z",
           "status": "read",
-          "text": "Salam ! Ah, Jonc Torsadé b 139 DH, f doré o or rose.",
-          "translation": null,
+          "text": "سلام ! إيه، Jonc Torsadé ب 139 درهم، ف الذهبي والذهب الوردي.",
           "why": [
             "catalog_item|Jonc Torsadé",
             "check_passed_banned"
@@ -4333,7 +4281,6 @@
           "at": "2026-10-21T20:51:00.000Z",
           "status": null,
           "text": "Wach kat siftou l Tiznit ?",
-          "translation": "Vous livrez à Tiznit ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -4361,8 +4308,7 @@
           "sender": "ai",
           "at": "2026-10-21T20:51:00.000Z",
           "status": "read",
-          "text": "Ghadi nt2akkd lik mn tawsil l Tiznit o nrje3 lik daba.",
-          "translation": null,
+          "text": "لحظة من فضلكم، غادي نتأكد من التوصيل لتيزنيت ونرجع ليكم فأقرب وقت.",
           "why": [
             "city_missing|Tiznit",
             "no_fee_invented",
@@ -4395,7 +4341,6 @@
           "at": "2026-10-21T20:51:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -4438,7 +4383,6 @@
           "at": "2026-10-21T19:40:00.000Z",
           "status": null,
           "text": "Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.",
-          "translation": "Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.",
           "why": [],
           "relayed": false,
           "original": null,
@@ -4466,8 +4410,7 @@
           "sender": "ai",
           "at": "2026-10-21T19:41:00.000Z",
           "status": "read",
-          "text": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak bach n7llo lmochkil.",
-          "translation": null,
+          "text": "سمحو ليا بزاف على هادشي. واحد من الفريق غادي يتواصل معكم باش نحلو المشكل.",
           "why": [
             "complaint_detected",
             "no_promise",
@@ -4500,7 +4443,6 @@
           "at": "2026-10-21T19:41:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -4543,7 +4485,6 @@
           "at": "2026-10-21T18:58:00.000Z",
           "status": null,
           "text": "Bghit l bague soleil or rose 54 o bracelet doré",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4571,8 +4512,7 @@
           "sender": "ai",
           "at": "2026-10-21T18:58:00.000Z",
           "status": "read",
-          "text": "Mzyan ! B jouj d les pièces, tawsil b blash. Total 228 DH.",
-          "translation": null,
+          "text": "مزيان ! بقطعتين، التوصيل مجاني. المجموع 228 درهم.",
           "why": [
             "offer_named|2 pièces = livraison gratuite",
             "check_passed_banned"
@@ -4604,7 +4544,6 @@
           "at": "2026-10-21T19:02:00.000Z",
           "status": null,
           "text": "Ah confirmi",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4633,7 +4572,6 @@
           "at": "2026-10-21T19:02:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -4676,7 +4614,6 @@
           "at": "2026-10-21T18:40:00.000Z",
           "status": null,
           "text": "Bch7al l bague fine duo ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4704,8 +4641,7 @@
           "sender": "ai",
           "at": "2026-10-21T18:40:00.000Z",
           "status": "read",
-          "text": "Bague Fine Duo b 79 DH, jouj d les bagues. Kayna f doré o argenté.",
-          "translation": null,
+          "text": "Bague Fine Duo ب 79 درهم، جوج خواتم. كاينة ف الذهبي والفضي.",
           "why": [
             "check_passed"
           ],
@@ -4750,7 +4686,6 @@
           "at": "2026-10-21T18:35:00.000Z",
           "status": null,
           "text": "Salam, l bague jatni sghira, wach n9dr nbeddelha b 56 ?",
-          "translation": "La bague est trop petite, puis-je l’échanger contre une 56 ?",
           "why": [],
           "relayed": false,
           "original": null,
@@ -4778,8 +4713,7 @@
           "sender": "ai",
           "at": "2026-10-21T18:37:00.000Z",
           "status": "read",
-          "text": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
-          "translation": null,
+          "text": "فهمتكم. واحد من الفريق غادي يتواصل معكم باش نشوفو البديل.",
           "why": [
             "exchange_detected",
             "no_promise"
@@ -4811,7 +4745,6 @@
           "at": "2026-10-21T18:37:00.000Z",
           "status": null,
           "text": null,
-          "translation": null,
           "why": null,
           "relayed": null,
           "original": null,
@@ -4854,7 +4787,6 @@
           "at": "2026-10-21T17:55:00.000Z",
           "status": null,
           "text": "Bghit nrj3 l boucles, ma 3jbonich.",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4882,8 +4814,7 @@
           "sender": "ai",
           "at": "2026-10-21T17:55:00.000Z",
           "status": "read",
-          "text": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
-          "translation": null,
+          "text": "مفهوم. واحد من الفريق غادي يتواصل معكم.",
           "why": [
             "check_passed"
           ],
@@ -4928,7 +4859,6 @@
           "at": "2026-10-21T17:20:00.000Z",
           "status": null,
           "text": "Wach wsel l colis dyali ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -4956,8 +4886,7 @@
           "sender": "ai",
           "at": "2026-10-21T17:20:00.000Z",
           "status": "read",
-          "text": "Commande #1041 confirmée. Ghadi tweslek f 72 sa3a.",
-          "translation": null,
+          "text": "الطلب #1041 تأكد. غادي يوصلكم ف 72 ساعة.",
           "why": [
             "check_passed"
           ],
@@ -5002,7 +4931,6 @@
           "at": "2026-10-21T16:05:00.000Z",
           "status": null,
           "text": "Merci, j’ai bien reçu la confirmation.",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5030,8 +4958,7 @@
           "sender": "ai",
           "at": "2026-10-21T16:05:00.000Z",
           "status": "read",
-          "text": "Avec plaisir ! Le livreur vous appellera avant de passer.",
-          "translation": null,
+          "text": "بكل سرور ! الموزع غادي يتصل بيكم قبل ما يدوز.",
           "why": [
             "check_passed"
           ],
@@ -5076,7 +5003,6 @@
           "at": "2026-10-21T14:12:00.000Z",
           "status": null,
           "text": "Imta ghadi ywsel ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5104,8 +5030,7 @@
           "sender": "ai",
           "at": "2026-10-21T14:12:00.000Z",
           "status": "read",
-          "text": "Ghadi ywslek ghda f Agadir, l livreur ghadi y3iyet lik 9bel.",
-          "translation": null,
+          "text": "غادي يوصلكم غدا فأكادير، الموزع غادي يتصل بيكم قبل.",
           "why": [
             "check_passed"
           ],
@@ -5150,7 +5075,6 @@
           "at": "2026-10-21T12:30:00.000Z",
           "status": null,
           "text": "Salam, l bracelet ba9i ma wsel ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5178,8 +5102,7 @@
           "sender": "ai",
           "at": "2026-10-21T12:30:00.000Z",
           "status": "read",
-          "text": "Rah m3a l livreur Colis Atlas, ghadi ywslek f 24 sa3a.",
-          "translation": null,
+          "text": "راه مع الموزع Colis Atlas، غادي يوصلكم ف 24 ساعة.",
           "why": [
             "check_passed"
           ],
@@ -5224,7 +5147,6 @@
           "at": "2026-10-20T20:42:00.000Z",
           "status": null,
           "text": "Chokran, l parure zwina bzzaf !",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5252,8 +5174,7 @@
           "sender": "ai",
           "at": "2026-10-20T20:42:00.000Z",
           "status": "read",
-          "text": "Bsaha a Btissam ! Ila bghiti chi 7aja khra ana hna.",
-          "translation": null,
+          "text": "بصحتكم يا بتيسام ! إلى بغيتو شي حاجة أخرى أنا هنا.",
           "why": [
             "check_passed"
           ],
@@ -5298,7 +5219,6 @@
           "at": "2026-10-20T17:22:00.000Z",
           "status": null,
           "text": "Le livreur passe à quelle heure ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5326,8 +5246,7 @@
           "sender": "ai",
           "at": "2026-10-20T17:22:00.000Z",
           "status": "read",
-          "text": "Le livreur Colis Atlas vous appellera avant de passer, en général l’après-midi.",
-          "translation": null,
+          "text": "الموزع Colis Atlas غادي يتصل بيكم قبل ما يدوز، غالبا ف العشية.",
           "why": [
             "check_passed"
           ],
@@ -5372,7 +5291,6 @@
           "at": "2026-10-20T15:42:00.000Z",
           "status": null,
           "text": "Salam",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5400,8 +5318,7 @@
           "sender": "ai",
           "at": "2026-10-20T15:42:00.000Z",
           "status": "read",
-          "text": "Salam Loubna ! L livreur 7awel y3iyet lik, wach n9dro n3awdo ghda ?",
-          "translation": null,
+          "text": "سلام لبنى ! الموزع حاول يتصل بيكم، واش نقدرو نعاودو غدا؟",
           "why": [
             "check_passed"
           ],
@@ -5446,7 +5363,6 @@
           "at": "2026-10-19T20:32:00.000Z",
           "status": null,
           "text": "Wach kayn 50 cm ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5474,8 +5390,7 @@
           "sender": "ai",
           "at": "2026-10-19T20:32:00.000Z",
           "status": "read",
-          "text": "Ah, Collier Étoile 50 cm kayn f doré, 159 DH.",
-          "translation": null,
+          "text": "إيه، Collier Étoile 50 سم كاين ف الذهبي، 159 درهم.",
           "why": [
             "check_passed"
           ],
@@ -5520,7 +5435,6 @@
           "at": "2026-10-19T18:52:00.000Z",
           "status": null,
           "text": "…",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5548,8 +5462,7 @@
           "sender": "ai",
           "at": "2026-10-19T18:52:00.000Z",
           "status": "read",
-          "text": "Salam Najat, l livreur ma l9akch. Imta n9dro n3awdo ?",
-          "translation": null,
+          "text": "سلام نجاة، الموزع ما لقاكمش. إمتى نقدرو نعاودو؟",
           "why": [
             "check_passed"
           ],
@@ -5594,7 +5507,6 @@
           "at": "2026-10-18T23:42:00.000Z",
           "status": null,
           "text": "Bonjour, ma commande arrive quand ?",
-          "translation": null,
           "why": [],
           "relayed": false,
           "original": null,
@@ -5622,8 +5534,7 @@
           "sender": "ai",
           "at": "2026-10-18T23:42:00.000Z",
           "status": "read",
-          "text": "Votre colis est en route avec Colis Atlas.",
-          "translation": null,
+          "text": "الكولي ديالكم ف الطريق مع Colis Atlas.",
           "why": [
             "check_passed"
           ],
@@ -5657,7 +5568,6 @@
       "reason": "complaint",
       "at": "2026-10-21T19:42:00.000Z",
       "question": "Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.",
-      "translation": "Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.",
       "question_fr": "Bracelet reçu cassé",
       "summary": "Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.",
       "question_ar": "وصل السوار مكسورًا",
@@ -5668,7 +5578,7 @@
       "suggestions": [
         {
           "text": "Je suis désolée. Envoyez-moi une photo du bracelet, je regarde et je reviens vers vous.",
-          "adapted": "Sm7ili bzzaf a Sanaa. Siftili tswira dyal l bracelet, nchoufha o nrje3 lik."
+          "adapted": "سمحو ليا بزاف. صيفطو ليا تصويرة ديال السوار، نشوفها ونرجع ليكم."
         }
       ]
     },
@@ -5678,7 +5588,6 @@
       "reason": "city",
       "at": "2026-10-21T20:51:00.000Z",
       "question": "Wach kat siftou l Tiznit ?",
-      "translation": "Vous livrez à Tiznit ?",
       "question_fr": "Vous livrez à Tiznit ?",
       "summary": "Imane veut le Jonc Torsadé doré. Tiznit n’est pas dans votre tableau des villes : l’IA n’a donné aucun tarif.",
       "question_ar": "هل توصلون إلى تزنيت؟",
@@ -5689,7 +5598,7 @@
       "suggestions": [
         {
           "text": "Oui, nous livrons à Tiznit en 48 h, pour 25 DH.",
-          "adapted": "Ah, kansiftou l Tiznit f 48 sa3a, tawsil b 25 DH."
+          "adapted": "إيه، كنصيفطو لتيزنيت ف 48 ساعة، التوصيل ب 25 درهم."
         }
       ]
     },
@@ -5699,7 +5608,6 @@
       "reason": "blocked",
       "at": "2026-10-21T21:05:00.000Z",
       "question": "Wach l collier Étoile dhab bldi ?",
-      "translation": "Le collier Étoile, c’est de l’or véritable ?",
       "question_fr": "Le collier Étoile est en or véritable ?",
       "summary": "Hajar hésite sur le Collier Étoile doré. Elle veut savoir si c’est de l’or.",
       "question_ar": "هل Collier Étoile من الذهب الحقيقي؟",
@@ -5707,14 +5615,14 @@
       "scope": "general",
       "city": null,
       "blocked_draft": {
-        "before": "Ah, l collier Étoile ",
+        "before": "إيه، Collier Étoile ",
         "word": "or massif",
-        "after": ", ma kaytbeddelch lloun."
+        "after": "، ما كيتبدلش اللون."
       },
       "suggestions": [
         {
           "text": "Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.",
-          "adapted": "La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour."
+          "adapted": "لا، هادا فولاذ مقاوم للصدأ مطلي بالذهب، ماشي ذهب. اللون مضمون 6 شهور."
         }
       ]
     },
@@ -5724,7 +5632,6 @@
       "reason": "unknown",
       "at": "2026-10-21T21:33:00.000Z",
       "question": "Vous pouvez graver un prénom sur la bague ?",
-      "translation": null,
       "question_fr": "Vous pouvez graver un prénom sur la bague ?",
       "summary": "Nora veut offrir la Bague Soleil argentée. Elle demande une gravure.",
       "question_ar": "هل يمكنكم نقش اسم على الخاتم؟",
@@ -5735,11 +5642,11 @@
       "suggestions": [
         {
           "text": "Nous ne faisons pas de gravure pour le moment, désolée.",
-          "adapted": "Nous ne faisons pas de gravure pour le moment, désolée. La Bague Soleil reste un très joli cadeau."
+          "adapted": "ما كنديروش النقش دابا، سمحو ليا. Bague Soleil تبقى هدية زوينة بزاف."
         },
         {
           "text": "Pas de gravure, mais nous pouvons ajouter une petite carte avec le prénom.",
-          "adapted": "Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte."
+          "adapted": "ما كاينش النقش دابا، ولكن نقدرو نزيدو بطاقة صغيرة فيها السمية، مجانا."
         }
       ]
     }
@@ -5753,7 +5660,7 @@
       "since": "2026-10-21T19:42:00.000Z",
       "summary": "Bracelet reçu cassé. Sanaa attend une solution.",
       "summary_ar": "وصل السوار مكسورًا. سناء تنتظر حلًا.",
-      "ai_said": "Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak.",
+      "ai_said": "سمحو ليا بزاف على هادشي. واحد من الفريق غادي يتواصل معكم.",
       "done": false
     },
     {
@@ -5764,7 +5671,7 @@
       "since": "2026-10-21T18:42:00.000Z",
       "summary": "Bague Fine Duo trop petite (52). Elle voudrait une 56.",
       "summary_ar": "Bague Fine Duo صغير جدًا (52). تريد مقاس 56.",
-      "ai_said": "Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.",
+      "ai_said": "فهمتكم. واحد من الفريق غادي يتواصل معكم باش نشوفو البديل.",
       "done": false
     },
     {
@@ -5775,7 +5682,7 @@
       "since": "2026-10-21T17:42:00.000Z",
       "summary": "Boucles Perle argentées : elles ne lui plaisent pas, elle veut les renvoyer.",
       "summary_ar": "Boucles Perle الفضية: لم تعجبها، تريد إرجاعها.",
-      "ai_said": "Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.",
+      "ai_said": "مفهوم. واحد من الفريق غادي يتواصل معكم.",
       "done": false
     }
   ],

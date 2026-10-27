@@ -21,8 +21,8 @@
 //   * Packs and cities have no id in the app: their name identifies them. Customers' `city` and couriers' `cities` are names that
 //     may not be in `cities` (Tiznit, Inezgane). `learned_answers[].source_customer` is a short name (`Hind B.`), not an id.
 //   * A message has the same keys whatever its `kind` (text, voice, image, recap, system); a key its kind does not have is null:
-//       text   status, text, translation, why, relayed, original, template
-//       voice  translation, duration_seconds, transcript
+//       text   status, text, why, relayed, original, template
+//       voice  duration_seconds, transcript
 //       image  status, why, product_id, variant_label, caption
 //       recap  status, why, lines [{label, amount}], total, address, question
 //       system event, ad_id, reason, order_id, order_status, word, request_kind
@@ -301,13 +301,12 @@ _Json _message(Message m) => switch (m) {
     'text',
     status: m.status,
     text: m.text,
-    translation: m.translation,
     why: m.why,
     relayed: m.relayed,
     original: m.original,
     template: m.template,
   ),
-  VoiceMessage() => _messageRow(m, 'voice', translation: m.translation, durationSeconds: _seconds(m.duration), transcript: m.transcript),
+  VoiceMessage() => _messageRow(m, 'voice', durationSeconds: _seconds(m.duration), transcript: m.transcript),
   ImageMessage() => _messageRow(m, 'image', status: m.status, why: m.why, productId: m.productId, variantLabel: m.variantLabel, caption: m.caption),
   RecapMessage() => _messageRow(
     m,
@@ -338,7 +337,6 @@ _Json _messageRow(
   String kind, {
   DeliveryStatus? status,
   String? text,
-  String? translation,
   List<String>? why,
   bool? relayed,
   String? original,
@@ -366,7 +364,6 @@ _Json _messageRow(
   'at': _time(m.at),
   'status': status?.name,
   'text': text,
-  'translation': translation,
   'why': why,
   'relayed': relayed,
   'original': original,
@@ -397,7 +394,6 @@ _Json _escalation(Escalation e) => {
   'reason': e.reason.name,
   'at': _time(e.at),
   'question': e.question,
-  'translation': e.translation,
   'question_fr': e.questionFr,
   'summary': e.summary,
   'question_ar': e.questionAr,

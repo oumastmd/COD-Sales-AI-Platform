@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { Test } from '@nestjs/testing';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
+import { sql } from 'kysely';
 import { describe, it } from 'vitest';
 import { AppModule } from '../../src/app.module.js';
 import { DatabaseService } from '../../src/database/database.service.js';
@@ -26,6 +27,7 @@ describe.skipIf(!process.env.E2E_SERVER)('end-to-end server', () => {
     Object.assign(process.env, { WHATSAPP_ACCESS_TOKEN: 't', WHATSAPP_GRAPH_BASE_URL: graph.baseUrl, SUPABASE_URL: supabase.url, SUPABASE_SECRET_KEY: supabase.secretKey, USD_TO_DH: '10', CORS_ORIGINS: '' });
     const fake = new FakeAiProvider();
     fake.autoTone = true; // the background tone check must not take the replies scripted for the agent
+    fake.autoTranslate = true; // nor the Arabic texts of a question, nor the darija versions of a learned question
     // Embeddings of the learned answers: a bag of words, so a question that shares words with the learned one is close to it.
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).overrideProvider(AiProvider).useValue(fake).compile();
     const app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter(), { rawBody: true });
@@ -47,15 +49,14 @@ describe.skipIf(!process.env.E2E_SERVER)('end-to-end server', () => {
     // What reached the fake Meta, and what the model was last asked.
     const database = app.get(DatabaseService);
     http.get('/__e2e/state', async () => ({
-      // Learned answers a job has not yet turned into a vector.
+      // Learned answers a job has not yet turned into their two vectors.
       unembedded: Number(
         (
           await database.db
             .selectFrom('knowledge_entries as e')
-            .leftJoin('knowledge_embeddings as m', (join) => join.onRef('m.entry_id', '=', 'e.id').onRef('m.shop_id', '=', 'e.shop_id'))
             .select((eb) => eb.fn.countAll().as('n'))
             .where('e.active', '=', true)
-            .where('m.entry_id', 'is', null)
+            .where(sql<boolean>`(select count(*) from public.knowledge_embeddings m where m.entry_id = e.id and m.shop_id = e.shop_id) < 2`)
             .executeTakeFirstOrThrow()
         ).n,
       ),

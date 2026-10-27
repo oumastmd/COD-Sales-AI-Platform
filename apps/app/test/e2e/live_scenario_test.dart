@@ -138,12 +138,12 @@ void main() {
       final stockAtStart = await stock();
 
       // -- 1. The customer asks a price: it appears live, and the AI answers ------------------------------------------
-      await script([say('La Bague Soleil coûte 129 DH.')]);
+      await script([say('الخاتم Bague Soleil كيتكلف 129 DH.')]);
       await customerWrites('Bonjour, quel est le prix de la Bague Soleil ?');
       await until('the customer\'s message in the conversation, live', () => theirs() != null);
       final conversationId = theirs()!.id;
-      await until('the AI\'s answer in the conversation', () => aiSaid(conversationId, 'La Bague Soleil coûte 129 DH.'));
-      await until('the answer to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['text']?['body'] == 'La Bague Soleil coûte 129 DH.'));
+      await until('the AI\'s answer in the conversation', () => aiSaid(conversationId, 'الخاتم Bague Soleil كيتكلف 129 DH.'));
+      await until('the answer to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['text']?['body'] == 'الخاتم Bague Soleil كيتكلف 129 DH.'));
       expect(conversationList.first.id, conversationId, reason: 'the newest conversation is on top of the list');
 
       // -- 2. She orders: an order « À valider » arrives --------------------------------------------------------------
@@ -157,14 +157,14 @@ void main() {
           'city_text': 'Agadir',
           'address': 'Hay Salam, n° 14',
         }),
-        call('request_confirmation', {'question': 'Confirmez-vous la commande ?'}),
-        say('Voici votre récapitulatif.'),
+        call('request_confirmation', {'question': 'واش نأكدو الطلب؟'}),
+        say('هاك الملخص ديال الطلب، شوفو من فضلكم.'),
       ]);
       await customerWrites('Je prends la Bague Soleil dorée en 54. Salima Test, 0662481973, Hay Salam n° 14, Agadir.');
       await until('the order summary in the conversation', () => thread(conversationId).any((m) => m is RecapMessage));
       await script([
         call('confirm_order', {}),
-        say('Merci beaucoup ! Votre commande est enregistrée, la boutique vous contactera pour confirmer la livraison.'),
+        say('شكرا بزاف! الطلب ديالكم تسجل، والبوتيك غادي تتصل بيكم باش تأكد التوصيل.'),
       ]);
       await customerWrites('Oui, je confirme.');
       await until('the order « À valider »', () => orderList.any((o) => o.status == OrderStatus.toValidate && o.total == 148), detail: () => 'orders seen: ${orderList.length}, newest: ${orderList.take(3).map((o) => '#${o.id} ${o.status.name} ${o.total}').join(', ')}');
@@ -176,19 +176,19 @@ void main() {
       await orders.validate(order.id);
       await until('the order « Confirmée » everywhere', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.confirmed);
       expect(await stock(), stockAtStart - 1, reason: 'the stock goes down when the order is validated');
-      await until('the confirmation in the conversation (a plain text: her 24-hour window is open)', () => thread(conversationId).any((m) => m is TextMessage && !m.template && m.text.contains('confirmée')));
+      await until('the confirmation in the conversation (a plain text: her 24-hour window is open)', () => thread(conversationId).any((m) => m is TextMessage && !m.template && m.text.contains('تأكد')));
       await orders.undoValidation(order.id);
       await until('the order back to « À valider »', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.toValidate);
       expect(await stock(), stockAtStart, reason: 'taking the validation back gives the stock back');
       await orders.validate(order.id);
       await until('the order « Confirmée » again', () => orderList.firstWhere((o) => o.id == order.id).status == OrderStatus.confirmed);
-      await until('the confirmation (plain text, inside her 24-hour window) to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['type'] == 'text' && ('${b['text']?['body']}').contains('confirmée')));
+      await until('the confirmation (plain text, inside her 24-hour window) to reach the fake Meta', () async => (await sentToMeta()).any((b) => (b as Map)['type'] == 'text' && ('${b['text']?['body']}').contains('تأكد')));
       await expectLater(orders.validate(99999), throwsA(isA<ApiException>()), reason: 'an unknown order is refused before it reaches the API');
 
       // -- 4. The AI does not know: the seller answers, and the answer is kept for everyone ---------------------------
       await script([
         call('escalate', {'reason': 'unknown', 'customer_words': 'Vous livrez le dimanche ?', 'question_fr': 'Livrez-vous le dimanche ?'}),
-        say('Un instant, je vérifie et je reviens vers vous.'),
+        say('لحظة من فضلكم، غادي نتأكد ونرجع ليكم.'),
       ]);
       await customerWrites('Vous livrez le dimanche ?');
       await until('the question for the seller', () => questionList.any((q) => q.questionFr == 'Livrez-vous le dimanche ?'));
@@ -203,7 +203,7 @@ void main() {
 
       // -- 5. The next turn uses what was learned ----------------------------------------------------------------------
       await until('the answer to be turned into a vector by a job', () async => (await control('GET', '/state'))['unembedded'] == 0);
-      await script([say(answer)]);
+      await script([say('إيه، كنوصلو نهار الأحد فأكادير.')]);
       await customerWrites('Livrez-vous le dimanche à Agadir ?');
       await until('the model to be asked again', () async => (await control('GET', '/state'))['repliesLeft'] == 0);
       final prompts = ((await control('GET', '/state'))['agentPrompts'] as List).cast<String>();
@@ -211,9 +211,9 @@ void main() {
 
       // -- 6. The seller changes a delivery fee: the AI quotes the new one --------------------------------------------
       await cities.setFee('Agadir', 25);
-      await script([call('get_delivery_fee', {'city_text': 'Agadir'}), say('La livraison à Agadir coûte 25 DH, en 24 h.')]);
+      await script([call('get_delivery_fee', {'city_text': 'Agadir'}), say('التوصيل لأكادير ب 25 DH، ف 24 ساعة.')]);
       await customerWrites('Quel est le tarif de livraison à Agadir ?');
-      await until('the AI\'s answer with the new fee', () => aiSaid(conversationId, 'La livraison à Agadir coûte 25 DH, en 24 h.'));
+      await until('the AI\'s answer with the new fee', () => aiSaid(conversationId, 'التوصيل لأكادير ب 25 DH، ف 24 ساعة.'));
       final feePrompts = ((await control('GET', '/state'))['agentPrompts'] as List).cast<String>();
       expect(feePrompts.any((p) => RegExp(r'feeDh\\*"?:25').hasMatch(p)), isTrue, reason: 'the new fee reaches the model through the tool');
 

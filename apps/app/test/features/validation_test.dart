@@ -82,7 +82,7 @@ void main() {
       final conversation = (await latest(tester, container, conversationsProvider)).firstWhere((c) => c.id == 'c11');
       final confirmation = conversation.messages.last as TextMessage;
       expect(confirmation.template, isTrue);
-      expect(confirmation.text, contains('Commande #1043 confirmée.'));
+      expect(confirmation.text, contains('#1043 تأكد'));
 
       await tester.tap(find.text('Annuler'));
       await settle(tester);

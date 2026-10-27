@@ -1443,7 +1443,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get questionPreviewWillAdapt =>
-      'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.';
+      'L’IA reformulera votre texte en darija avant l’envoi.';
 
   @override
   String get questionRememberTitle => 'L’IA doit-elle retenir cette réponse ?';
@@ -2416,7 +2416,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get learnedIntro =>
-      'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.';
+      'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, reformulée en darija pour la cliente.';
 
   @override
   String get learnedEmptyTitle => 'Rien pour l’instant.';
@@ -3160,7 +3160,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get introBody1 =>
-      'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.';
+      'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, en darija, quelle que soit leur langue. Uniquement avec vos prix, vos photos et vos règles.';
 
   @override
   String get introBody2 =>
@@ -3739,8 +3739,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get whySellerRelayed =>
-      'Réponse de la vendeuse, reformulée dans la langue de la cliente';
+  String get whySellerRelayed => 'Réponse de la vendeuse, reformulée en darija';
 
   @override
   String get whyNoFeeInvented => 'Aucun tarif inventé';
@@ -3873,8 +3872,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get whyAdaptedToLanguage =>
-      'Adaptée par l’IA à la langue de la cliente';
+  String get whyAdaptedToLanguage => 'Reformulée en darija par l’IA';
 
   @override
   String get whyRememberedForAll => 'Retenue pour toutes les clientes';
@@ -3897,7 +3895,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get whyNoticeShipped => 'Prévenue que sa commande est expédiée';
 
   @override
-  String get whyNoticeLanguage => 'Dans sa langue et son écriture';
+  String get whyNoticeLanguage => 'En darija, en lettres arabes';
 
   @override
   String whyTemplateNamed(String name) {

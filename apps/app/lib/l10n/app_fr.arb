@@ -965,7 +965,7 @@
   "questionReplyPlaceholder": "Écrivez en français, l’IA l’adapte à la cliente.",
   "questionPreviewTitle": "Ce que la cliente recevra",
   "questionPreviewAdapted": "Adapté par l’IA à la langue et au ton de la cliente.",
-  "questionPreviewWillAdapt": "L’IA adaptera votre texte à la langue de la cliente avant l’envoi.",
+  "questionPreviewWillAdapt": "L’IA reformulera votre texte en darija avant l’envoi.",
   "questionRememberTitle": "L’IA doit-elle retenir cette réponse ?",
   "questionRememberAll": "Retenir pour toutes les clientes",
   "questionParticular": "Cas particulier",
@@ -1568,7 +1568,7 @@
   },
   "learnedSearchLabel": "Chercher",
   "learnedSearchPlaceholder": "Chercher une question ou une réponse",
-  "learnedIntro": "Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.",
+  "learnedIntro": "Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, reformulée en darija pour la cliente.",
   "learnedEmptyTitle": "Rien pour l’instant.",
   "learnedEmptyHint": "Quand vous répondez à une question de l’IA, choisissez « Retenir pour toutes les clientes ».",
   "learnedLoadError": "Impossible de charger les connaissances.",
@@ -2167,7 +2167,7 @@
   "introTitle1": "Votre boutique répond toute seule.",
   "introTitle2": "Vous gardez la main.",
   "introTitle3": "Vous validez en un geste.",
-  "introBody1": "L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.",
+  "introBody1": "L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, en darija, quelle que soit leur langue. Uniquement avec vos prix, vos photos et vos règles.",
   "introBody2": "Quand l’IA ne sait pas, elle vous pose la question. Vous répondez en quelques secondes, et vous choisissez si elle doit s’en souvenir.",
   "introBody3": "La cliente confirme, vous validez, le livreur part. Chaque étape et chaque dirham sont visibles.",
   "introWhatsapp": "WhatsApp",
@@ -2561,7 +2561,7 @@
       }
     }
   },
-  "whySellerRelayed": "Réponse de la vendeuse, reformulée dans la langue de la cliente",
+  "whySellerRelayed": "Réponse de la vendeuse, reformulée en darija",
   "whyNoFeeInvented": "Aucun tarif inventé",
   "whyNoPromise": "Aucune promesse faite",
   "whyNoKnownAnswer": "Aucune réponse connue pour « {topic} »",
@@ -2727,14 +2727,14 @@
       }
     }
   },
-  "whyAdaptedToLanguage": "Adaptée par l’IA à la langue de la cliente",
+  "whyAdaptedToLanguage": "Reformulée en darija par l’IA",
   "whyRememberedForAll": "Retenue pour toutes les clientes",
   "whyParticularNotRemembered": "Cas particulier : non retenue",
   "whyTemplateApproved": "Modèle WhatsApp « confirmation » approuvé par Meta",
   "whySentAfterValidation": "Envoyé juste après votre validation",
   "whyNoticeConfirmed": "Confirmation envoyée juste après votre validation",
   "whyNoticeShipped": "Prévenue que sa commande est expédiée",
-  "whyNoticeLanguage": "Dans sa langue et son écriture",
+  "whyNoticeLanguage": "En darija, en lettres arabes",
   "whyTemplateNamed": "Fenêtre de 24 h fermée : modèle WhatsApp « {name} » approuvé par Meta",
   "@whyTemplateNamed": {
     "placeholders": {

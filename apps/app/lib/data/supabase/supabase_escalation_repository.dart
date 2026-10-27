@@ -18,7 +18,6 @@ Escalation escalationFromRow(Row row) => Escalation(
   reason: parseEnum(EscalationReason.values, row['reason'] as String),
   at: asTime(row['created_at']),
   question: row['question'] as String,
-  translation: row['question_translation_fr'] as String?,
   questionFr: (row['question_fr'] as String?) ?? row['question'] as String,
   summary: (row['summary'] as String?) ?? '',
   questionAr: row['question_ar'] as String?,

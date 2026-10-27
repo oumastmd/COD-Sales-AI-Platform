@@ -46,7 +46,7 @@ void main() {
     // Like in the prototype, the confirmation does not move the conversation up.
     expect((await conversations()).indexWhere((c) => c.id == 'c1'), c1Position);
     final confirmation = (await conversation('c1')).messages.last as TextMessage;
-    expect(confirmation.text, 'Commande #1045 confirmée. Total : 218\u00A0DH. Le livreur vous appellera avant de passer. Merci !');
+    expect(confirmation.text, 'الطلب ديالكم #1045 تأكد. المجموع: 218 درهم. الموزع غادي يتصل بيكم قبل ما يدوز. شكرا !');
     expect(confirmation.template, isTrue);
     final activity = await container.read(activityRepositoryProvider).watchActivity().first;
     expect(activity.first.kind, ActivityKind.sellerValidated);
@@ -72,7 +72,7 @@ void main() {
     final reply = c3.messages.last as TextMessage;
     expect(reply.relayed, isTrue);
     expect(reply.original, text);
-    expect(reply.text, 'Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte.');
+    expect(reply.text, 'ما كاينش النقش دابا، ولكن نقدرو نزيدو بطاقة صغيرة فيها السمية، مجانا.');
     expect((await repo.watchEscalations().first).map((e) => e.id), ['e4', 'e2', 'e3']);
 
     final learned = await container.read(knowledgeRepositoryProvider).watchLearned().first;

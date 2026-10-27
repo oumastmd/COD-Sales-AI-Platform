@@ -48,7 +48,7 @@ export class FakeAiProvider extends AiProvider {
   /** What the fake speech-to-text hears, one entry per voice note. */
   transcripts: { text: string; durationInSeconds?: number }[] = [];
   transcribeCalls = 0;
-  /** Answer translation requests on its own, without using the scripted replies (for tests that run the real queue). */
+  /** Answer the background jobs that write in another language on their own, without using the scripted replies (for tests that run the real queue). */
   autoTranslate = false;
   /** Answer the supervisor's one-word tone check on its own (« calme »), without using the scripted replies. */
   autoTone = false;
@@ -63,8 +63,14 @@ export class FakeAiProvider extends AiProvider {
   override languageModel(): LanguageModel {
     this.model ??= new MockLanguageModelV4({
       doGenerate: async (options) => {
-        if (this.autoTranslate && JSON.stringify(options.prompt).includes('Tu traduis en français')) {
-          return { content: [{ type: 'text', text: '[traduction]' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 5 }), warnings: [] };
+        // The background jobs that write in another language (Arabic text of a question, darija versions of a learned question, a
+        // Latin-letter darija customer in Arabic letters) take no scripted reply.
+        const asked = this.autoTranslate ? JSON.stringify(options.prompt) : '';
+        if (asked.includes('Tu traduis en arabe') || asked.includes('est écrit en darija avec des lettres latines')) {
+          return { content: [{ type: 'text', text: '[ترجمة]' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 5 }), warnings: [] };
+        }
+        if (asked.includes('Tu aides à retrouver une réponse')) {
+          return { content: [{ type: 'text', text: 'AR: [ترجمة]\nLATIN: [tarjama]' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 5 }), warnings: [] };
         }
         if (this.autoTone && JSON.stringify(options.prompt).includes('Réponds par UN seul mot')) {
           return { content: [{ type: 'text', text: 'calme' }], finishReason: { unified: 'stop', raw: 'stop' }, usage: usageOf({ input: 50, output: 2 }), warnings: [] };

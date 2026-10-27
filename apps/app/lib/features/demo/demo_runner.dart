@@ -146,7 +146,6 @@ class DemoRunner {
       final id = _server.customerSendsVoice(
         duration: const Duration(seconds: 7),
         transcript: 'Salam, wach had l’bague kayna f l’or rose ? O bch7al ?',
-        translation: 'Bonjour, cette bague existe en or rose ? Et combien ?',
         viewing: _viewing,
       );
       _ref.read(messageUiProvider.notifier).update((ui) => ui.openTranscript(id));
@@ -155,7 +154,7 @@ class DemoRunner {
     _Step(0, 2400, caption: (l) => l.demoCapAiAnswers, (l) {
       _write(
         () => _server.aiWrites(
-          'Wa alaykoum salam, merhba bik. Bague Soleil b 129 DH. Kayna f doré, argenté o or rose. Hahiya f or rose :',
+          'وعليكم السلام، مرحبا بيكم. Bague Soleil ب 129 درهم. كاينة ف الذهبي، الفضي والذهب الوردي. هاهي ف الذهب الوردي :',
           why: const ['ad_recognized|Bague Soleil', 'catalog_amount_options|129|3 couleurs', 'check_passed_banned'],
         ),
       );
@@ -172,17 +171,13 @@ class DemoRunner {
     // 2. Une question pour vous
     _Step(1, 3600, caption: (l) => l.demoCapUnknown, (l) {
       _tick();
-      _server.customerWrites(
-        MockDemoServer.question,
-        translation: 'Pouvez-vous écrire le prénom de ma sœur sur une carte ? C’est un cadeau.',
-        viewing: _viewing,
-      );
+      _server.customerWrites(MockDemoServer.question, viewing: _viewing);
     }),
     _Step(1, 1800, (l) => _typingOn()),
     _Step(1, 3000, caption: (l) => l.demoCapEscalates, (l) {
       _write(
         () => _server.aiWrites(
-          'Ghadi nt2akkd lik mn hadchi o nrje3 lik daba.',
+          'لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.',
           why: const ['no_learned_answer', 'question_sent'],
         ),
       );
@@ -217,12 +212,12 @@ class DemoRunner {
         () => _server.aiSendsRecap(
           lines: const [
             RecapLine('Bague Soleil · Or rose · 54', '129 DH'),
-            RecapLine('Carte avec prénom', 'offerte'),
-            RecapLine('Livraison Agadir · 24 h', '19 DH'),
+            RecapLine('بطاقة بالاسم', 'مجانية'),
+            RecapLine('التوصيل Agadir · 24 س', '19 DH'),
           ],
           total: '148 DH',
           address: 'Rania El Idrissi · Hay Dakhla, rue 12, n° 8 · Agadir · +212 661 23 45 67',
-          question: 'Wach nconfirmi lik ?',
+          question: 'واش نأكدو الطلب؟',
           why: const ['catalog_stock|Or rose 54|3', 'city_row|Agadir|19|24', 'amounts_checked'],
         ),
       );

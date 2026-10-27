@@ -44,6 +44,13 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('under her words, the question as the AI wrote it for the seller: no translation of what the customer wrote', (tester) async {
+    final container = await pumpCodApp(tester);
+    await goTo(tester, container, '/questions?id=e2');
+    expect(find.text('«\u00A0Wach kat siftou l Tiznit ?\u00A0»'), findsOneWidget);
+    expect(find.text('Vous livrez à Tiznit ?'), findsOneWidget);
+  });
+
   testWidgets('an address with an id opens that question; a conversation opens its own', (tester) async {
     final container = await pumpCodApp(tester);
     await goTo(tester, container, '/questions?id=e3');
@@ -82,7 +89,7 @@ void main() {
       await tapVisible(tester, find.text('Pas de gravure, mais nous pouvons ajouter une petite carte avec le prénom.'));
       expect(find.text('CE QUE LA CLIENTE RECEVRA'), findsOneWidget);
       expect(
-        find.text('Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte.'),
+        find.text('ما كاينش النقش دابا، ولكن نقدرو نزيدو بطاقة صغيرة فيها السمية، مجانا.'),
         findsOneWidget,
       );
       expect(find.text('Adapté par l’IA à la langue et au ton de la cliente.'), findsOneWidget);
@@ -99,7 +106,7 @@ void main() {
       final conversation = (await latest(tester, container, conversationsProvider)).firstWhere((c) => c.id == 'c3');
       final reply = conversation.messages.last as TextMessage;
       expect(reply.relayed, isTrue);
-      expect(reply.text, 'Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte.');
+      expect(reply.text, 'ما كاينش النقش دابا، ولكن نقدرو نزيدو بطاقة صغيرة فيها السمية، مجانا.');
       // …and in « Ce que l’IA a appris », first.
       final learned = (await latest(tester, container, learnedProvider));
       expect(learned.first.question, 'Vous pouvez graver un prénom sur la bague ?');

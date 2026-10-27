@@ -11,7 +11,6 @@ List<Escalation> seedEscalations() => [
     reason: EscalationReason.complaint,
     at: ago(120),
     question: 'Salam, jani l bracelet m9tou3 lyoum. Ana mamfr7ach.',
-    translation: 'Bonjour, j’ai reçu le bracelet cassé aujourd’hui. Je ne suis pas contente.',
     questionFr: 'Bracelet reçu cassé',
     summary: 'Commande #1027 livrée hier à Rabat · Bracelet Chaîne Fine doré · première réclamation de Sanaa.',
     questionAr: 'وصل السوار مكسورًا',
@@ -19,7 +18,7 @@ List<Escalation> seedEscalations() => [
     suggestions: [
       Suggestion(
         text: 'Je suis désolée. Envoyez-moi une photo du bracelet, je regarde et je reviens vers vous.',
-        adapted: 'Sm7ili bzzaf a Sanaa. Siftili tswira dyal l bracelet, nchoufha o nrje3 lik.',
+        adapted: 'سمحو ليا بزاف. صيفطو ليا تصويرة ديال السوار، نشوفها ونرجع ليكم.',
       ),
     ],
     scope: AnswerScope.particular,
@@ -31,13 +30,12 @@ List<Escalation> seedEscalations() => [
     at: ago(51),
     city: 'Tiznit',
     question: 'Wach kat siftou l Tiznit ?',
-    translation: 'Vous livrez à Tiznit ?',
     questionFr: 'Vous livrez à Tiznit ?',
     summary: 'Imane veut le Jonc Torsadé doré. Tiznit n’est pas dans votre tableau des villes : l’IA n’a donné aucun tarif.',
     questionAr: 'هل توصلون إلى تزنيت؟',
     summaryAr: 'إيمان تريد Jonc Torsadé الذهبي. تزنيت ليست في جدول المدن: لم يعطِ المساعد أي سعر.',
     suggestions: [
-      Suggestion(text: 'Oui, nous livrons à Tiznit en 48 h, pour 25 DH.', adapted: 'Ah, kansiftou l Tiznit f 48 sa3a, tawsil b 25 DH.'),
+      Suggestion(text: 'Oui, nous livrons à Tiznit en 48 h, pour 25 DH.', adapted: 'إيه، كنصيفطو لتيزنيت ف 48 ساعة، التوصيل ب 25 درهم.'),
     ],
     scope: AnswerScope.general,
   ),
@@ -47,16 +45,15 @@ List<Escalation> seedEscalations() => [
     reason: EscalationReason.blocked,
     at: ago(37),
     question: 'Wach l collier Étoile dhab bldi ?',
-    translation: 'Le collier Étoile, c’est de l’or véritable ?',
     questionFr: 'Le collier Étoile est en or véritable ?',
     summary: 'Hajar hésite sur le Collier Étoile doré. Elle veut savoir si c’est de l’or.',
     questionAr: 'هل Collier Étoile من الذهب الحقيقي؟',
     summaryAr: 'هاجر مترددة في Collier Étoile الذهبي. تريد أن تعرف هل هو ذهب.',
-    blockedDraft: BlockedDraft('Ah, l collier Étoile ', 'or massif', ', ma kaytbeddelch lloun.'),
+    blockedDraft: BlockedDraft('إيه، Collier Étoile ', 'or massif', '، ما كيتبدلش اللون.'),
     suggestions: [
       Suggestion(
         text: 'Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.',
-        adapted: 'La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour.',
+        adapted: 'لا، هادا فولاذ مقاوم للصدأ مطلي بالذهب، ماشي ذهب. اللون مضمون 6 شهور.',
       ),
     ],
     scope: AnswerScope.general,
@@ -74,11 +71,11 @@ List<Escalation> seedEscalations() => [
     suggestions: [
       Suggestion(
         text: 'Nous ne faisons pas de gravure pour le moment, désolée.',
-        adapted: 'Nous ne faisons pas de gravure pour le moment, désolée. La Bague Soleil reste un très joli cadeau.',
+        adapted: 'ما كنديروش النقش دابا، سمحو ليا. Bague Soleil تبقى هدية زوينة بزاف.',
       ),
       Suggestion(
         text: 'Pas de gravure, mais nous pouvons ajouter une petite carte avec le prénom.',
-        adapted: 'Pas de gravure pour le moment, mais nous pouvons ajouter une petite carte avec le prénom, offerte.',
+        adapted: 'ما كاينش النقش دابا، ولكن نقدرو نزيدو بطاقة صغيرة فيها السمية، مجانا.',
       ),
     ],
     scope: AnswerScope.general,
@@ -95,7 +92,7 @@ List<HumanRequest> seedHumanRequests() => [
     since: ago(120),
     summary: 'Bracelet reçu cassé. Sanaa attend une solution.',
     summaryAr: 'وصل السوار مكسورًا. سناء تنتظر حلًا.',
-    aiSaid: 'Sm7ili bzzaf 3la hadchi. Wa7ed men l’équipe ghadi ytwasel m3ak.',
+    aiSaid: 'سمحو ليا بزاف على هادشي. واحد من الفريق غادي يتواصل معكم.',
   ),
   HumanRequest(
     id: 'h2',
@@ -105,7 +102,7 @@ List<HumanRequest> seedHumanRequests() => [
     since: ago(180),
     summary: 'Bague Fine Duo trop petite (52). Elle voudrait une 56.',
     summaryAr: 'Bague Fine Duo صغير جدًا (52). تريد مقاس 56.',
-    aiSaid: 'Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak bach nchoufo lbeddel.',
+    aiSaid: 'فهمتكم. واحد من الفريق غادي يتواصل معكم باش نشوفو البديل.',
   ),
   HumanRequest(
     id: 'h3',
@@ -115,6 +112,6 @@ List<HumanRequest> seedHumanRequests() => [
     since: ago(240),
     summary: 'Boucles Perle argentées : elles ne lui plaisent pas, elle veut les renvoyer.',
     summaryAr: 'Boucles Perle الفضية: لم تعجبها، تريد إرجاعها.',
-    aiSaid: 'Mfhoum. Wa7ed men l’équipe ghadi ytwasel m3ak.',
+    aiSaid: 'مفهوم. واحد من الفريق غادي يتواصل معكم.',
   ),
 ];

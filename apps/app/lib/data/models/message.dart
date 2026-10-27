@@ -24,7 +24,6 @@ class TextMessage extends Message {
     required super.sender,
     required super.at,
     required this.text,
-    this.translation,
     this.why = const [],
     this.status,
     this.relayed = false,
@@ -37,9 +36,6 @@ class TextMessage extends Message {
 
   /// Why WhatsApp refused the message (stored by the server when it is `failed`).
   final String? sendError;
-
-  /// French translation of a darija or Arabic message.
-  final String? translation;
 
   /// « Pourquoi cette réponse » lines of an AI message.
   final List<String> why;
@@ -56,12 +52,11 @@ class TextMessage extends Message {
 }
 
 class VoiceMessage extends Message {
-  const VoiceMessage({required super.id, required super.at, required this.duration, required this.transcript, this.translation})
+  const VoiceMessage({required super.id, required super.at, required this.duration, required this.transcript})
     : super(sender: MessageSender.customer);
 
   final Duration duration;
   final String transcript;
-  final String? translation;
 }
 
 /// A real photo of a variant, sent by the AI.

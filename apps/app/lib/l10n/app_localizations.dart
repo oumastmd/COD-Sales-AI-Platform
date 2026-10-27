@@ -2561,7 +2561,7 @@ abstract class AppLocalizations {
   /// No description provided for @questionPreviewWillAdapt.
   ///
   /// In fr, this message translates to:
-  /// **'L’IA adaptera votre texte à la langue de la cliente avant l’envoi.'**
+  /// **'L’IA reformulera votre texte en darija avant l’envoi.'**
   String get questionPreviewWillAdapt;
 
   /// No description provided for @questionRememberTitle.
@@ -4079,7 +4079,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnedIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.'**
+  /// **'Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, reformulée en darija pour la cliente.'**
   String get learnedIntro;
 
   /// No description provided for @learnedEmptyTitle.
@@ -5273,7 +5273,7 @@ abstract class AppLocalizations {
   /// No description provided for @introBody1.
   ///
   /// In fr, this message translates to:
-  /// **'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, dans leur langue : darija, français, anglais. Uniquement avec vos prix, vos photos et vos règles.'**
+  /// **'L’IA répond à vos clientes sur WhatsApp, 24 h sur 24, en darija, quelle que soit leur langue. Uniquement avec vos prix, vos photos et vos règles.'**
   String get introBody1;
 
   /// No description provided for @introBody2.
@@ -6203,7 +6203,7 @@ abstract class AppLocalizations {
   /// No description provided for @whySellerRelayed.
   ///
   /// In fr, this message translates to:
-  /// **'Réponse de la vendeuse, reformulée dans la langue de la cliente'**
+  /// **'Réponse de la vendeuse, reformulée en darija'**
   String get whySellerRelayed;
 
   /// No description provided for @whyNoFeeInvented.
@@ -6401,7 +6401,7 @@ abstract class AppLocalizations {
   /// No description provided for @whyAdaptedToLanguage.
   ///
   /// In fr, this message translates to:
-  /// **'Adaptée par l’IA à la langue de la cliente'**
+  /// **'Reformulée en darija par l’IA'**
   String get whyAdaptedToLanguage;
 
   /// No description provided for @whyRememberedForAll.
@@ -6443,7 +6443,7 @@ abstract class AppLocalizations {
   /// No description provided for @whyNoticeLanguage.
   ///
   /// In fr, this message translates to:
-  /// **'Dans sa langue et son écriture'**
+  /// **'En darija, en lettres arabes'**
   String get whyNoticeLanguage;
 
   /// No description provided for @whyTemplateNamed.

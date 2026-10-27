@@ -66,7 +66,7 @@ SandboxTurn answerInSandbox(
 
   if (has('massif') || has('dhab') || has('or véritable') || has('vrai or')) {
     return SandboxTurn(
-      reply: 'Ghadi nt2akkd lik o nrje3 lik daba.',
+      reply: 'لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.',
       log: [
         SandboxLogLine('get_quality_sheet()', l.sandboxLogQualityRead),
         SandboxLogLine('draft_reply()', l.sandboxLogDraft),
@@ -84,11 +84,11 @@ SandboxTurn answerInSandbox(
         summary: 'Question posée dans le bac à sable. La réponse préparée contenait une phrase interdite.',
         questionAr: 'هل المنتج من الذهب الحقيقي؟',
         summaryAr: 'سؤال طُرح في فضاء الاختبار. الجواب المُعدّ كان يحتوي على عبارة ممنوعة.',
-        blockedDraft: const BlockedDraft('Ah, hada ', 'or massif', ', ma kaytbeddelch lloun.'),
+        blockedDraft: const BlockedDraft('إيه، هادا ', 'or massif', '، ما كيتبدلش اللون.'),
         suggestions: const [
           Suggestion(
             text: 'Non, c’est de l’acier inoxydable plaqué or. La couleur est garantie 6 mois.',
-            adapted: 'La, hada acier inoxydable plaqué or, machi dhab. Lloun mdemen 6 chhour.',
+            adapted: 'لا، هادا فولاذ مقاوم للصدأ مطلي بالذهب، ماشي ذهب. اللون مضمون 6 شهور.',
           ),
         ],
         scope: AnswerScope.general,
@@ -98,7 +98,7 @@ SandboxTurn answerInSandbox(
 
   if (has('beddel') || has('échang') || has('rj3') || has('retour') || has('rembours')) {
     return SandboxTurn(
-      reply: 'Fhmtek. Wa7ed men l’équipe ghadi ytwasel m3ak.',
+      reply: 'فهمتكم. واحد من الفريق غادي يتواصل معكم.',
       log: [
         SandboxLogLine('detect_intent()', l.sandboxLogIntentExchange),
         SandboxLogLine('route_to_human(reason="exchange")', l.sandboxLogAddedToHuman),
@@ -113,7 +113,7 @@ SandboxTurn answerInSandbox(
     final known = cities.where((c) => c.name == name).firstOrNull;
     if (known != null) return _cityFee(l, known);
     return SandboxTurn(
-      reply: 'Ghadi nt2akkd lik mn tawsil l $name o nrje3 lik daba.',
+      reply: 'لحظة من فضلكم، غادي نتأكد من التوصيل ل $name ونرجع ليكم فأقرب وقت.',
       log: [
         SandboxLogLine('get_city_fee("${name.toLowerCase()}")', l.sandboxLogCityMissing, ok: false),
         SandboxLogLine('escalate(reason="city")', l.sandboxLogNoFeeInvented),
@@ -129,7 +129,7 @@ SandboxTurn answerInSandbox(
     final ring = products.where((p) => p.id == 'p1').firstOrNull;
     if (ring != null) {
       return SandboxTurn(
-        reply: 'Bague Soleil b ${ring.price} DH, kayna f doré, argenté o or rose. Bghiti nsiftlik tswira ?',
+        reply: 'Bague Soleil ب ${ring.price} DH، كاينة ف الذهبي، الفضي والذهب الوردي. بغيتو نصيفطو ليكم تصويرة؟',
         log: [
           SandboxLogLine('get_product("bague soleil")', l.sandboxLogProduct(dh(ring.price), ring.totalStock)),
           SandboxLogLine('check_reply()', l.sandboxLogPricePassed),
@@ -150,7 +150,7 @@ SandboxTurn answerInSandbox(
     );
   }
   return SandboxTurn(
-    reply: 'Je vérifie et je reviens vers vous très vite.',
+    reply: 'لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.',
     log: [
       SandboxLogLine('search_knowledge("$query")', l.sandboxLogNothing, ok: false),
       SandboxLogLine('escalate(reason="unknown")', l.sandboxLogQuestionCreated),
@@ -163,7 +163,7 @@ SandboxTurn answerInSandbox(
 SandboxTurn _cityFee(AppLocalizations l, City city, {bool offerToOrder = false}) {
   return SandboxTurn(
     // The AI's words are written as the AI writes them, with plain spaces; the journal is the app's, with its typography.
-    reply: 'Tawsil l ${city.name} b ${city.fee} DH, f ${city.deliveryHours} h.${offerToOrder ? ' Bghiti tcommandi ?' : ''}',
+    reply: 'التوصيل ل ${city.name} ب ${city.fee} DH، ف ${city.deliveryHours} ساعة.${offerToOrder ? ' بغيتو تكملو الطلب؟' : ''}',
     log: [
       SandboxLogLine('get_city_fee("${city.name.toLowerCase()}")', l.sandboxLogCityFee(dh(city.fee), deliveryLabel(city.deliveryHours))),
       SandboxLogLine('check_reply()', l.sandboxLogCityPassed),

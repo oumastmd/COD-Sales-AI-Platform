@@ -33,7 +33,6 @@ class Escalation {
     required this.reason,
     required this.at,
     required this.question,
-    this.translation,
     required this.questionFr,
     required this.summary,
     this.questionAr,
@@ -53,7 +52,6 @@ class Escalation {
 
   /// The customer's words.
   final String question;
-  final String? translation;
 
   /// The question in plain French, reused by notifications and « Ce que l’IA a appris ».
   final String questionFr;

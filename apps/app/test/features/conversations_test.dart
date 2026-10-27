@@ -29,7 +29,7 @@ void main() {
       expect(find.textContaining('Fatima-Zahra L.'), findsOneWidget);
       expect(find.text('#1048 · Nouvelle'), findsOneWidget);
       expect(find.text('Question en attente'), findsWidgets);
-      expect(find.text(fr('IA : Je vérifie et je reviens vers vous très vite.')), findsOneWidget);
+      expect(find.text(fr('IA : لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.')), findsWidgets);
     });
 
     testWidgets('filters with their counts, and searches name, city, ad and last message', (tester) async {
@@ -198,17 +198,17 @@ void main() {
   });
 
   group('messages', () {
-    testWidgets('voice note: transcription and translation unfold, playback toggles', (tester) async {
+    testWidgets('voice note: the transcription unfolds, playback toggles', (tester) async {
       final semantics = tester.ensureSemantics();
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/conversations/c9');
       expect(find.text('0:12'), findsOneWidget);
-      expect(find.textContaining('Je veux acheter 3 bagues'), findsNothing);
 
       await tapVisible(tester, find.text('Lire la transcription'));
       expect(find.text('Masquer la transcription'), findsOneWidget);
       expect(find.textContaining('bghit nchri 3 dyal l bagues'), findsOneWidget);
-      expect(find.text('Je veux acheter 3 bagues pour le mariage de ma sœur, il y a une remise ?'), findsOneWidget);
+      // No translation under it: the seller reads darija.
+      expect(find.textContaining('Je veux acheter'), findsNothing);
 
       expect(find.bySemanticsLabel('Écouter le vocal'), findsOneWidget);
       await tapVisible(tester, find.bySemanticsLabel('Écouter le vocal'));
@@ -223,6 +223,14 @@ void main() {
       await tapVisible(tester, find.text(fr('Pourquoi cette réponse ?')).first);
       expect(find.text('Pub reconnue · Parure Lune'), findsOneWidget);
       expect(find.text(fr('Catalogue · 199 DH · doré, argenté')), findsOneWidget);
+    });
+
+    testWidgets('a customer\'s darija is shown as she wrote it, with no French translation under it', (tester) async {
+      final container = await pumpCodApp(tester);
+      await goTo(tester, container, '/conversations/c1');
+      expect(find.text('Salam, bch7al hadi ?'), findsOneWidget);
+      expect(find.text('Bonjour, c’est combien ?'), findsNothing);
+      expect(find.textContaining('وعليكم السلام، مرحبا بيكم'), findsOneWidget);
     });
 
     testWidgets('free messages, the order tag and the ad the customer came from', (tester) async {
@@ -249,7 +257,7 @@ void main() {
       expect(find.text('IA · confirmation automatique'), findsOneWidget);
       expect(find.text('Modèle WhatsApp'), findsOneWidget);
       expect(
-        find.text('Commande #1045 confirmée. Total : 218\u00A0DH. Le livreur vous appellera avant de passer. Merci !'),
+        find.text('الطلب ديالكم #1045 تأكد. المجموع: 218 درهم. الموزع غادي يتصل بيكم قبل ما يدوز. شكرا !'),
         findsOneWidget,
       );
     });

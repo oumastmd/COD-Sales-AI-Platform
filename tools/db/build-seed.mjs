@@ -384,10 +384,10 @@ for (const c of data.conversations) {
     let body = null, translation = null, transcript = null, duration = null, productId = null, variantId = null, why = [], relayed = false, original = null, template = false, systemEvent = null, payload = {}, status = m.status
     switch (m.kind) {
       case 'text':
-        body = m.text; translation = m.translation; why = m.why ?? []; relayed = m.relayed ?? false; original = m.original; template = m.template ?? false
+        body = m.text; why = m.why ?? []; relayed = m.relayed ?? false; original = m.original; template = m.template ?? false
         break
       case 'voice':
-        transcript = m.transcript; translation = m.translation; duration = m.duration_seconds
+        transcript = m.transcript; duration = m.duration_seconds
         break
       case 'image':
         body = m.caption; productId = id('product', must(products, m.product_id, `message ${m.id}`).id); variantId = m.variant_label ? variantOf(m.product_id, m.variant_label, `message ${m.id}`) : null; why = m.why ?? []
@@ -439,7 +439,7 @@ insert(
   data.escalations.map((e) => ({
     values: [
       uuidLit(id('escalation', e.id)), uuidLit(SHOP_ID), uuidLit(id('conversation', must(conversations, e.conversation_id, `escalation ${e.id}`).id)), str(e.reason), ts(e.at),
-      str(e.question), str(e.translation), str(e.question_fr), str(e.summary), str(e.question_ar), str(e.summary_ar), str(e.city),
+      str(e.question), str(null), str(e.question_fr), str(e.summary), str(e.question_ar), str(e.summary_ar), str(e.city),
       str(e.blocked_draft ? `${e.blocked_draft.before}${e.blocked_draft.word}${e.blocked_draft.after}` : null), str(e.blocked_draft?.word), json(e.suggestions), str(e.scope),
     ],
     note: e.id,

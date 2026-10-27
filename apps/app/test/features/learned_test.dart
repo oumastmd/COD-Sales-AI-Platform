@@ -59,7 +59,7 @@ void main() {
       expect(find.text('7 réponses'), findsOneWidget);
       expect(find.text('Chercher une question ou une réponse'), findsOneWidget);
       expect(
-        find.text(fr('Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, adaptée à la langue de la cliente.')),
+        find.text(fr('Chaque réponse que vous avez choisi de « retenir pour toutes les clientes ». L’IA l’utilise telle quelle, reformulée en darija pour la cliente.')),
         findsOneWidget,
       );
       expect(cards, findsNWidgets(7));

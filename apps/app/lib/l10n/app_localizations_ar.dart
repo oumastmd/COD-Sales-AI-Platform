@@ -1429,7 +1429,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get questionPreviewWillAdapt =>
-      'سيكيّف المساعد نصك مع لغة الزبونة قبل الإرسال.';
+      'سيعيد المساعد صياغة نصك بالدارجة قبل الإرسال.';
 
   @override
   String get questionRememberTitle => 'هل يجب أن يحتفظ المساعد بهذا الجواب؟';
@@ -2421,7 +2421,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get learnedIntro =>
-      'كل جواب اخترتِ «الاحتفاظ به لكل الزبونات». يستعمله المساعد كما هو، مكيّفًا مع لغة الزبونة.';
+      'كل جواب اخترتِ «الاحتفاظ به لكل الزبونات». يستعمله المساعد كما هو، مُعاد صياغته بالدارجة للزبونة.';
 
   @override
   String get learnedEmptyTitle => 'لا شيء حتى الآن.';
@@ -3185,7 +3185,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introBody1 =>
-      'يجيب المساعد زبوناتك على واتساب، 24 ساعة على 24، بلغتهن: الدارجة والفرنسية والإنجليزية. وبأثمنتك وصورك وقواعدك فقط.';
+      'يجيب المساعد زبوناتك على واتساب، 24 ساعة على 24، بالدارجة مهما كانت لغتهن. وبأثمنتك وصورك وقواعدك فقط.';
 
   @override
   String get introBody2 =>
@@ -3766,7 +3766,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get whySellerRelayed => 'جواب البائعة، مُعاد صياغته بلغة الزبونة';
+  String get whySellerRelayed => 'جواب البائعة، مُعاد صياغته بالدارجة';
 
   @override
   String get whyNoFeeInvented => 'لم يُخترع أي ثمن';
@@ -3897,7 +3897,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get whyAdaptedToLanguage => 'كيّفها المساعد مع لغة الزبونة';
+  String get whyAdaptedToLanguage => 'أعاد المساعد صياغتها بالدارجة';
 
   @override
   String get whyRememberedForAll => 'احتُفظ بها لكل الزبونات';
@@ -3918,7 +3918,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whyNoticeShipped => 'أُخبرت الزبونة بأن طلبها في الطريق';
 
   @override
-  String get whyNoticeLanguage => 'بلغتها وبطريقة كتابتها';
+  String get whyNoticeLanguage => 'بالدارجة، بالحروف العربية';
 
   @override
   String whyTemplateNamed(String name) {

@@ -241,8 +241,8 @@ void main() {
     final mockProducts = {for (final p in store.products.value) p.id: p.name};
 
     Object? message(Message m, Map<String, String> ads, Map<String, String> products) => switch (m) {
-      TextMessage() => ['text', m.id, m.sender, m.at, m.text, m.translation, m.why, m.status, m.relayed, m.original, m.template],
-      VoiceMessage() => ['voice', m.id, m.at, m.duration, m.transcript, m.translation],
+      TextMessage() => ['text', m.id, m.sender, m.at, m.text, m.why, m.status, m.relayed, m.original, m.template],
+      VoiceMessage() => ['voice', m.id, m.at, m.duration, m.transcript],
       ImageMessage() => ['image', m.id, m.at, products[m.productId], m.variantLabel, m.caption, m.why, m.status],
       RecapMessage() => ['recap', m.id, m.at, [for (final l in m.lines) [l.label, l.amount]], m.total, m.address, m.question, m.why, m.status],
       SystemMessage() => ['system', m.id, m.at, m.event, ads[m.adId], m.reason, m.orderId, m.orderStatus, m.word, m.requestKind],
@@ -261,7 +261,7 @@ void main() {
     final liveEscalations = SupabaseEscalationRepository(scope, noApi);
     final mockEscalations = MockEscalationRepository(store);
     List<Object?> question(Escalation e, Map<String, String?> owner) => [
-      owner[e.conversationId], e.reason, e.at, e.question, e.translation, e.questionFr, e.summary, e.questionAr, e.summaryAr,
+      owner[e.conversationId], e.reason, e.at, e.question, e.questionFr, e.summary, e.questionAr, e.summaryAr,
       [for (final s in e.suggestions) [s.text, s.adapted]],
       e.scope, e.city, e.blockedDraft == null ? null : [e.blockedDraft!.before, e.blockedDraft!.word, e.blockedDraft!.after],
     ];
