@@ -29,6 +29,27 @@ Le propriétaire veut :
 | R-08 | Les **consignes internes** du modèle (prompt, champs `next` des outils) restent écrites en français : la cliente ne les voit jamais, et le contrôle avant envoi garantit la langue de sortie | Réécrire tout le prompt en arabe est risqué et ne change rien pour la cliente |
 | R-09 | `conversations.language` reste (langue **détectée** de la cliente, pour les statistiques), mais ne choisit plus la langue de la réponse | Pas de migration destructive |
 
+## Résultat (27/10/2026)
+
+Étapes R0 à R8 faites sur `feat/darija-only-agent`, rien n'est fusionné.
+
+| Suite (base remise à zéro avant chacune) | Résultat |
+|---|---|
+| `npx supabase test db` | 185 tests (180 + 5 nouveaux : `16_knowledge_forms`) |
+| `npm test` (`apps/api`) | 429 tests (+1 ignoré) |
+| `npm run test:live` (vrai modèle `gpt-4o-mini`) | 31/31 (nouveau `darija.live.ts` : 6 scénarios, réussis deux fois de suite) ; un test sur 31 échoue de temps en temps tout seul (réponse du modèle) |
+| `flutter analyze` / `flutter test` | aucune erreur / 412 tests (+1 ignoré) |
+| Scénario de bout en bout (`--dart-define=E2E=true`) | réussi |
+
+**Restent à faire par le propriétaire** : (1) créer chez Meta les modèles `order_confirmation_ar` et `order_shipped_ar` (voir `plan.md` R2) ; sans eux, la confirmation et l'expédition ne partent hors de la fenêtre de 24 h qu'avec une erreur ; (2) la validation sur de vrais téléphones (R8 point 2), avec [phone-scenario.md](../10-validation/phone-scenario.md) ; (3) fusionner quand tout est validé.
+
+**Ce qui a été décidé en route** (non prévu par le plan) :
+
+- Les réponses apprises ne sont plus retrouvées par la traduction française : chaque réponse a deux vecteurs (sa question, et sa question avec ses versions en darija arabe et latine) et la darija en lettres latines d'une cliente est aussi comparée en lettres arabes (voir `plan.md` R5 et le CHANGELOG pour les mesures).
+- Le récapitulatif de commande que la cliente lit (« ملخص الطلب ديالكم »، « المجموع »، « التوصيل ل »…) est aussi en darija.
+- Si le modèle est indisponible, la réponse de la vendeuse part telle qu'elle l'a écrite (une réponse vaut mieux que rien).
+- Dans le bac à sable de démonstration, une réponse apprise est donnée telle que la vendeuse l'a écrite (elle n'est pas reformulée) ; en mode réel, le serveur la reformule.
+
 ## Ce qu'il y a dans ce dossier
 
 | Fichier | Contenu |

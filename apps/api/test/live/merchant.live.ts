@@ -37,7 +37,7 @@ describe('real OpenAI: the agent as a merchant', () => {
   it('1. presents the packs when she asks for the offers', async () => {
     const result = await sandbox.send(DEMO_SHOP, 'salam khouya bghit n3ref les offres kamlin li 3ndkom');
     show('offers', result);
-    expect(text(result)).toMatch(/parure|duo|pack|عرض|باك|طقم|مجموعة/i);
+    expect(text(result)).toMatch(/parure|duo|pack|عرض|عروض|باك|باقة|باقات|طقم|مجموعة/i);
     expect(text(result)).not.toMatch(/ma 3ndnach chi offres|pas d'offres/i);
   });
 

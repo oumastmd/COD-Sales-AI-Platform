@@ -1,6 +1,6 @@
 # Plan : l'agent parle seulement la darija en lettres arabes
 
-> Objectif et décisions : [README.md](README.md). Branche : `feat/darija-only-agent`.
+> Objectif et décisions : [README.md](README.md). Branche : `feat/darija-only-agent`. **Étapes R0 à R8 faites le 27/10/2026** : résultats dans le [README](README.md#résultat-27102026).
 > Chaque étape se termine par tous les tests au vert (chaque suite sur une base fraîche) et un commit poussé. L'ordre compte : d'abord ce que le serveur garantit, ensuite le prompt, puis le reste.
 
 ## Vue d'ensemble
