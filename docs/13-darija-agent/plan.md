@@ -23,7 +23,7 @@
 
 Montrer au propriétaire le tableau du [README](README.md) et écrire ses réponses dans « Décisions confirmées » (en bas de ce fichier). À trancher en priorité :
 
-- **R-02** : quand le genre est inconnu, pluriel poli sans titre (proposé), ou toujours « لالة » par défaut ?
+- **R-02** : déjà tranchée par le propriétaire (27/10/2026) : pluriel poli au début, ni « سيدي » ni « لالة », singulier dès que le prénom donne le genre. L'écrire dans « Décisions confirmées ».
 - **R-01** : une cliente qui écrit en **arabe standard (fos7a)** reçoit aussi une réponse en darija (proposé) ?
 - **R-08** : consignes internes du modèle gardées en français (proposé) ?
 
@@ -36,13 +36,13 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 | Fichier (`apps/api/src`) | Changement |
 |---|---|
 | `text/language.ts` | `replyLanguageFor()` renvoie **toujours** « en darija marocaine écrite en lettres arabes ». `sameLanguage()` devient `isDarijaArabic(reply)` : la réponse est refusée si elle est majoritairement en lettres latines (règle `script`) ; les noms de produits, de villes, les montants et « DH » en lettres latines sont tolérés tant que l'arabe domine (comme aujourd'hui avec `scriptOf`). `conversationLanguageOf()` reste (langue détectée, R-09) |
-| `text/address.ts` (nouveau) | `forbiddenAddress(text)` : trouve « نتا، نتي، انتا، انتي، إنتا، إنتي، نتايا، نتيا » comme **mots entiers** (pas dans « نتيجة », « انتظار »…) ; renvoie le mot trouvé |
-| `modules/sales-agent/checks/pre-send-check.ts` | Nouvelle règle `address` (« tutoiement : utiliser سيدي، لالة ou le pluriel poli ») ; la règle `language` disparaît (il n'y a plus qu'une langue) ; `script` reste. Une réponse refusée est refaite une fois, puis message d'attente (même mécanisme qu'aujourd'hui) |
-| `modules/sales-agent/sales-agent.service.ts` | Le motif de refus `address` est expliqué au modèle pour la 2e tentative (« n'utilise pas نتا/نتي : dis سيدي ou لالة si tu connais son genre, sinon le pluriel poli ») |
+| `text/address.ts` (nouveau) | `forbiddenAddress(text)` : trouve « نتا، نتي، انتا، انتي، إنتا، إنتي، نتايا، نتيا » et les titres « سيدي، لالة، لالا » comme **mots entiers** (pas dans « نتيجة », « انتظار »…) ; renvoie le mot trouvé |
+| `modules/sales-agent/checks/pre-send-check.ts` | Nouvelle règle `address` (« forme d'adresse : pas de نتا/نتي ni de سيدي/لالة ; pluriel poli tant que le prénom ne donne pas le genre, puis singulier ») ; la règle `language` disparaît (il n'y a plus qu'une langue) ; `script` reste. Une réponse refusée est refaite une fois, puis message d'attente (même mécanisme qu'aujourd'hui) |
+| `modules/sales-agent/sales-agent.service.ts` | Le motif de refus `address` est expliqué au modèle pour la 2e tentative (« n'utilise ni نتا/نتي ni سيدي/لالة : parle au pluriel poli, ou au singulier si son prénom donne son genre ») |
 
 ### Tests
 
-- `src/text/language.test.ts`, `src/modules/sales-agent/checks/pre-send-check.test.ts` : une réponse en français, en anglais ou en darija latine à n'importe quelle cliente → `script` ; une réponse en lettres arabes avec « Bague Soleil », « 129 DH », « Agadir » → acceptée ; « نتي بغيتي؟ » → `address` ; « نتيجة », « انتظار » → acceptés.
+- `src/text/language.test.ts`, `src/modules/sales-agent/checks/pre-send-check.test.ts` : une réponse en français, en anglais ou en darija latine à n'importe quelle cliente → `script` ; une réponse en lettres arabes avec « Bague Soleil », « 129 DH », « Agadir » → acceptée ; « نتي بغيتي؟ » → `address` ; « مرحبا لالة » et « مرحبا سيدي » → `address` ; « نتيجة », « انتظار » → acceptés.
 - Les tests qui s'attendaient à une réponse française (cliente qui écrit en français) attendent maintenant une réponse en darija : `test/agent-turn.test.ts`, `test/sandbox.test.ts`, `test/agent-merchant.test.ts`, `test/agent-conversation.test.ts`, `test/transcription.test.ts`, `test/knowledge.test.ts`.
 
 **Terminé quand :** `npm test` au vert ; `grep -rn "'french'\|'english'" apps/api/src/text` ne sert plus qu'à la détection.
@@ -74,15 +74,15 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
   - « Tu comprends toutes les langues (darija en lettres arabes ou latines, arabe standard, français, anglais), mais tu réponds **TOUJOURS en darija marocaine, en lettres arabes**. Jamais en français, jamais en anglais, jamais en lettres latines. Les noms de produits et de villes restent écrits comme dans le catalogue. »
   - Exemples : cliente « Bonjour, c'est combien la bague ? » → « مرحبا بيكم، البيگ سوليل ب 129 درهم. » ; cliente « salam, bghit parfum » → « سلام، مرحبا بيكم… ».
 - Nouvelle section **« Forme d'adresse »** :
-  - « Ne dis jamais « نتا » ni « نتي » (ni « انتا، انتي، نتايا، نتيا »). Tant que tu ne connais pas son genre, parle au pluriel poli : « مرحبا بيكم »، « شنو بغيتو؟ »، « عندكم ». Quand son genre est clair (prénom, « khouya », « khti », accord dans ses messages), dis « سيدي » à un homme et « لالة » à une femme (« مرحبا لالة »). »
-  - La règle actuelle « Ne devine pas son genre » est gardée et reliée à celle-ci.
+  - « Commence TOUJOURS au pluriel poli : « مرحبا بيكم »، « شنو بغيتو؟ »، « عندكم ». Ne dis jamais « سيدي » ni « لالة », et jamais les pronoms « نتا » ou « نتي » (ni « انتا، انتي، نتايا، نتيا »). Quand son PRÉNOM te donne son genre (« smiti Khadija », « ana Karim », la signature d'un message), parle-lui au singulier de ce genre (« مرحبا بيك »، « بغيتي » au féminin, « بغيتي » / « بغيت » selon l'accord au masculin). Sans prénom clair, reste au pluriel. »
+  - La règle actuelle « Ne devine pas son genre » est gardée : c'est le prénom (ou ce qu'elle dit d'elle-même) qui décide, jamais une supposition.
 - Supprimer les phrases qui parlent de répondre en français (« français → français ; anglais → anglais », « si elle passe du français à la darija… »).
 - `context/variable-part.ts` : la ligne « Écris ta réponse … » dit toujours la darija en lettres arabes ; elle ajoute le genre s'il est connu (voir ci-dessous).
-- (Optionnel, si simple) `customers.gender` (`'female' | 'male' | null`) rempli par l'outil `upsert_order_draft` quand le prénom ou ses mots le disent clairement, et donné au contexte (« Cliente : lalla Khadija ») ; sinon le modèle décide seul à chaque tour.
+- (Optionnel, si simple) `customers.gender` (`'female' | 'male' | null`) rempli quand son **prénom** le dit clairement (outil `upsert_order_draft` ou nom du profil WhatsApp), et donné au contexte (« Genre d'après le prénom : féminin → parle-lui au singulier féminin ») ; sinon le modèle décide seul à chaque tour.
 
 **Tests :**
 - `test/sales-context.test.ts` : la nouvelle section est dans le prompt, `v2.1` dans `ai_runs.prompt_version`.
-- `test/live/` (vrai modèle) : nouveau `darija.live.ts` : cliente en **français** → réponse en darija en lettres arabes ; cliente en **anglais** → darija ; cliente en **darija latine** → darija en lettres arabes ; cliente « smiti Khadija » → « لالة » et pas « نتي » ; cliente « ana Karim » → « سيدي » ; genre inconnu → aucun « نتا/نتي ». Adapter `sandbox.live.ts`, `merchant.live.ts`, `generic.live.ts`, `knowledge.live.ts`, `voice.live.ts` (les attentes en français deviennent darija).
+- `test/live/` (vrai modèle) : nouveau `darija.live.ts` : cliente en **français** → réponse en darija en lettres arabes ; cliente en **anglais** → darija ; cliente en **darija latine** → darija en lettres arabes ; premier message de toute cliente → pluriel poli (« مرحبا بيكم ») ; après « smiti Khadija » → singulier féminin, sans « لالة » ni « نتي » ; après « ana Karim » → singulier masculin, sans « سيدي » ni « نتا » ; sans prénom → toujours le pluriel. Adapter `sandbox.live.ts`, `merchant.live.ts`, `generic.live.ts`, `knowledge.live.ts`, `voice.live.ts` (les attentes en français deviennent darija).
 
 **Terminé quand :** `npm test` au vert, `npm run test:live` au vert (résultat dans le commit).
 
@@ -143,7 +143,7 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 | Fichier | Changement |
 |---|---|
 | `supabase/seed-data/demo-data.json`, `supabase/seed.sql` (via `tools/db/build-seed.mjs`) | Réponses de l'IA en darija en lettres arabes, sans « نتا/نتي » ; plus de traductions |
-| `docs/10-validation/phone-scenario.md`, `phone-scenario-generic.md` | Toutes les réponses attendues : darija en lettres arabes ; ajouter 3 lignes : cliente en français → darija ; cliente « smiti Salima » → « لالة » ; « ana Karim » → « سيدي » |
+| `docs/10-validation/phone-scenario.md`, `phone-scenario-generic.md` | Toutes les réponses attendues : darija en lettres arabes ; ajouter 3 lignes : cliente en français → darija ; premier message → pluriel poli « مرحبا بيكم » ; après « smiti Salima » → singulier féminin (ni « لالة » ni « نتي ») |
 | `tools/validation/catalog-test*.sql` | Inchangés (le catalogue ne dépend pas de la langue) |
 
 ---
@@ -151,7 +151,7 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 ## R8. Validation complète
 
 1. Base fraîche à chaque suite : `npx supabase test db`, `npm test`, `npm run test:live`, `flutter analyze`, `flutter test`, e2e.
-2. Vrais téléphones (numéro de test Meta) : une cliente écrit en français, une autre en darija latine, une en darija arabe, une envoie un vocal : toutes reçoivent la darija en lettres arabes, sans « نتا/نتي » ; la conversation dans l'application ne montre aucune traduction.
+2. Vrais téléphones (numéro de test Meta) : une cliente écrit en français, une autre en darija latine, une en darija arabe, une envoie un vocal : toutes reçoivent la darija en lettres arabes, au pluriel poli puis au singulier après le prénom, sans « نتا/نتي » ni « سيدي/لالة » ; la conversation dans l'application ne montre aucune traduction.
 3. `grep` de contrôle : aucune réponse française écrite d'avance dans `apps/api/src` côté cliente (`waiting-message.ts`, `order-notices.ts`).
 4. Documentation : [tasks.md](../00-project/tasks.md), [CHANGELOG.md](../../CHANGELOG.md), ce dossier (décisions confirmées, résultat), [docs/README.md](../README.md).
 5. **Pas de fusion** : le propriétaire la demandera.
@@ -164,10 +164,15 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 |---|---|
 | Les réponses apprises ne sont plus retrouvées sans la traduction française | R5 : recherche sur la question en arabe + test dédié avant de continuer |
 | Le modèle glisse vers le français quand la cliente écrit en français | Contrôle avant envoi (`script`) : refait la réponse, puis message d'attente en darija ; scénarios `darija.live.ts` |
-| Le contrôle « نتا/نتي » bloque des mots normaux | Mots entiers seulement + liste de mots permis testée (« نتيجة »، « انتظار »، « منتوج »…) |
+| Le contrôle « نتا/نتي » ou « سيدي/لالة » bloque des mots normaux | Mots entiers seulement + liste de mots permis testée (« نتيجة »، « انتظار »، « منتوج »…) ; « لالة » dans un nom de produit ou de ville du catalogue n'est pas refusé |
+| Le modèle passe au singulier sans prénom, ou reste au pluriel après | Scénarios `darija.live.ts` dédiés ; le contexte peut donner le genre d'après le prénom (R3, optionnel) |
 | Une cliente qui ne lit pas l'arabe (rare) | Accepté par le propriétaire : la plateforme sert des clientes marocaines |
 | Les modèles Meta en arabe ne sont pas encore approuvés | Dans la fenêtre de 24 h, le texte libre en darija part déjà ; hors fenêtre, garder les modèles français tant que les arabes ne sont pas approuvés (bascule par `NOTICE_TEMPLATES`) |
 
 ## Décisions confirmées
 
-_(à remplir à l'étape R0)_
+| # | Réponse |
+|---|---|
+| R-02 | Confirmée par le propriétaire le 27/10/2026 : toujours commencer au pluriel poli (« مرحبا بيكم ») ; ni « سيدي » ni « لالة » ; singulier dès que le prénom donne le genre ; jamais « نتا / نتي » |
+
+_(les autres décisions : à remplir à l'étape R0)_
