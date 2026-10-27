@@ -13,7 +13,6 @@ export interface EscalationInput {
   /** The question in plain French for the seller. */
   questionFr: string;
   /** French translation of the customer's words when they are not French. */
-  questionTranslationFr?: string;
   cityName?: string;
   summary?: string;
   /** reason `blocked`: the reply that was refused, and why (a banned phrase, a wrong amount...). */
@@ -63,7 +62,6 @@ export class EscalationsService {
           from_sandbox: conversation.is_sandbox,
           reason: input.reason,
           question: input.question,
-          question_translation_fr: input.questionTranslationFr ?? null,
           question_fr: input.questionFr,
           summary: input.summary ?? '',
           city_name: input.reason === 'city' ? (input.cityName ?? input.question.slice(0, 80)) : null,

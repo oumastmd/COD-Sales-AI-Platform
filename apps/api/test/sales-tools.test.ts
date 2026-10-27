@@ -299,9 +299,9 @@ describe('the tools of the sales agent (local database)', () => {
     it('marks a question asked in the sandbox', async () => {
       await db().updateTable('conversations').set({ is_sandbox: true }).where('id', '=', conversationId).execute();
       const { call } = await turn();
-      await call('escalate', { reason: 'unknown', customer_words: 'عندكم ضمان؟', question_fr: 'Quelle est la garantie ?', translation_fr: 'Avez-vous une garantie ?' });
+      await call('escalate', { reason: 'unknown', customer_words: 'عندكم ضمان؟', question_fr: 'Quelle est la garantie ?' });
       const row = await db().selectFrom('escalations').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
-      expect(row).toMatchObject({ from_sandbox: true, question_translation_fr: 'Avez-vous une garantie ?' });
+      expect(row).toMatchObject({ from_sandbox: true, question_translation_fr: null });
     });
     it('hands an exchange to a human, with the order, and promises nothing', async () => {
       const { call, state } = await turn();

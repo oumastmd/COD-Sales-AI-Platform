@@ -366,6 +366,10 @@ export interface KnowledgeEmbeddings {
   created_at: Generated<Timestamp>;
   embedding: string;
   entry_id: string;
+  /**
+   * fr = the question as written; ar = in darija, Arabic letters; latin = in darija, Latin letters.
+   */
+  form: Generated<string>;
   model: string;
   shop_id: string;
 }

@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AiService } from '../../src/modules/ai/ai.service.js';
 import { assessTranscript } from '../../src/modules/transcription/transcript-quality.js';
-import { TranslationService, needsFrenchTranslation } from '../../src/modules/transcription/translation.service.js';
 import { scriptOf } from '../../src/text/language.js';
 import { startBackend } from '../support/app.js';
 
@@ -13,7 +12,7 @@ describe('real OpenAI: a voice note in darija', () => {
   });
   afterAll(async () => backend.stop());
 
-  it('is transcribed, trusted, and translated for the seller', async () => {
+  it('is transcribed and trusted', async () => {
     // The voice note of the demo (« سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟ »), spoken once by gpt-4o-mini-tts and kept as a
     // fixture: the text-to-speech endpoint sometimes takes minutes, which made this test fail for the wrong reason.
     const audio = await readFile(new URL('./fixtures/voice-darija.mp3', import.meta.url));
@@ -23,10 +22,6 @@ describe('real OpenAI: a voice note in darija', () => {
     console.log('transcript:', heard.value.text, '| seconds:', heard.value.durationSeconds);
     expect(scriptOf(heard.value.text)).toBe('arabic');
     expect(assessTranscript(heard.value.text, heard.value.durationSeconds).uncertain).toBe(false);
-    expect(needsFrenchTranslation(heard.value.text)).toBe(true);
-    const french = await backend.get(TranslationService).toFrench(ctx, heard.value.text);
-    console.log('translation:', french);
-    expect(french?.toLowerCase()).toMatch(/bague|or|prix/);
   });
 
   it('is doubtful about silence', async () => {

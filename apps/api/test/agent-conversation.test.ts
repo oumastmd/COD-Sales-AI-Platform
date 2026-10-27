@@ -150,6 +150,10 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     const runs = await db.selectFrom('ai_runs').select(['purpose', 'check_result', 'message_id', 'prompt_version', 'cost_dh', 'tools']).where('shop_id', '=', shop.shopId).where('purpose', '=', 'agent').execute();
     expect(runs).toHaveLength(4);
     expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v2.1' && Number(r.cost_dh) > 0)).toBe(true);
+    // Nothing translates what the customer writes into French: no task, no call, no cost line.
+    expect((await sql<{ n: string }>`select count(*)::text as n from pgboss.job where name = 'translate-message'`.execute(db)).rows[0]?.n).toBe('0');
+    expect(await db.selectFrom('ai_runs').select('id').where('shop_id', '=', shop.shopId).where('purpose', '=', 'translation').execute()).toEqual([]);
+    expect(await db.selectFrom('messages').select('id').where('shop_id', '=', shop.shopId).where('translation_fr', 'is not', null).execute()).toEqual([]);
     const conversation = await db.selectFrom('conversations').select(['language', 'cost_dh', 'active_order_id']).where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(conversation).toMatchObject({ language: 'darija_latin', active_order_id: order.id });
     expect(Number(conversation.cost_dh)).toBeGreaterThan(0);

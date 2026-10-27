@@ -178,7 +178,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect(result).toMatchObject({ status: 'replied', check: { result: 'passed' } });
     expect(result.messages[0].body).toBe('مرحبا ! خاتم الشمس ب 99 درهم.');
     const voice = await db.selectFrom('messages').select(['transcript', 'translation_fr', 'media_path']).where('shop_id', '=', shop.shopId).where('kind', '=', 'voice').executeTakeFirstOrThrow();
-    expect(voice).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', translation_fr: '[traduction]' });
+    expect(voice).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', translation_fr: null });
     expect(files.has(voice.media_path!)).toBe(true);
     expect((await post('/sandbox/voice', tokens.owner, { shopId: shop.shopId, mimeType: 'application/zip', audioBase64: 'AAAA' })).statusCode).toBe(400);
   });

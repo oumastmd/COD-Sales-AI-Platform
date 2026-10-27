@@ -11,7 +11,6 @@ export const escalate = (deps: ToolDeps, state: TurnState) =>
       reason: z.enum(['unknown', 'city']),
       customer_words: z.string().min(1).max(1000).describe('Ce que la cliente a écrit, tel quel'),
       question_fr: z.string().min(1).max(1000).describe('La question posée à la vendeuse, en français clair'),
-      translation_fr: z.string().max(1000).optional().describe('Traduction française des mots de la cliente, si elle n\'écrit pas en français'),
       city: z.string().max(80).optional().describe('reason city : la ville demandée'),
     }),
     async (input) => {
@@ -30,7 +29,6 @@ export const escalate = (deps: ToolDeps, state: TurnState) =>
         reason: input.reason,
         question: input.customer_words,
         questionFr: input.question_fr,
-        questionTranslationFr: input.translation_fr,
         cityName: input.city,
       });
       state.escalation = { id: result.id, reason: input.reason };

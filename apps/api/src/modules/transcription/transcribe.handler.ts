@@ -8,9 +8,9 @@ import { QueueService } from '../../queue/queue.service.js';
 import { BudgetExceededError } from '../ai/ai-pricing.js';
 import { AiService } from '../ai/ai.service.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
-import { TRANSCRIBE_FAILED_QUEUE, TRANSCRIBE_QUEUE, TRANSLATE_MESSAGE_QUEUE, TRANSLATE_QUESTION_QUEUE, TRANSLATE_HUMAN_QUEUE } from './queues.js';
+import { TRANSCRIBE_FAILED_QUEUE, TRANSCRIBE_QUEUE, TRANSLATE_QUESTION_QUEUE, TRANSLATE_HUMAN_QUEUE } from './queues.js';
 import { assessTranscript, sameTranscript } from './transcript-quality.js';
-import { needsFrenchTranslation, TranslationService } from './translation.service.js';
+import { TranslationService } from './translation.service.js';
 
 interface MessageJob {
   messageId: string;
@@ -28,8 +28,7 @@ async function mark(database: DatabaseService, messageId: string, patch: Record<
 }
 
 /**
- * Turns a customer's voice note into text, in her language, once the file is stored; adds the French translation for the
- * seller; and says when the transcript cannot be trusted (`payload.transcript_uncertain`) so the agent asks her to repeat
+ * Turns a customer's voice note into text, in her language, once the file is stored (no translation: the seller reads darija); and says when the transcript cannot be trusted (`payload.transcript_uncertain`) so the agent asks her to repeat
  * instead of guessing. Replayed, it does nothing once the transcript is there.
  */
 @Injectable()
@@ -41,7 +40,6 @@ export class TranscribeHandler implements JobHandler<MessageJob>, OnModuleInit {
   constructor(
     private readonly database: DatabaseService,
     private readonly ai: AiService,
-    private readonly translation: TranslationService,
     private readonly storage: MediaStorageService,
     private readonly jobs: QueueService,
   ) {}
@@ -72,13 +70,11 @@ export class TranscribeHandler implements JobHandler<MessageJob>, OnModuleInit {
         const hinted = (await this.ai.transcribe(context, audio, { hint: HINT })).value.text.trim().slice(0, 4096);
         if (hinted && sameTranscript(text, hinted)) text = hinted;
       }
-      const translation = !assessment.uncertain && needsFrenchTranslation(text) ? await this.translation.toFrench(context, text) : null;
       const seconds = heard.value.durationSeconds ? Math.round(heard.value.durationSeconds) : null;
       await this.database.db
         .updateTable('messages')
         .set({
           transcript: text,
-          translation_fr: translation,
           ...(seconds && seconds > 0 ? { duration_seconds: seconds } : {}),
           payload: sql`payload || ${JSON.stringify(assessment.uncertain ? { transcript_uncertain: assessment.reason } : {})}::jsonb`,
         })
@@ -112,61 +108,6 @@ export class TranscribeFailedHandler implements JobHandler<MessageJob>, OnModule
   async handle({ messageId }: MessageJob): Promise<void> {
     this.logger.error(`message ${messageId}: transcription failed after all retries`);
     await mark(this.database, messageId, { transcript_failed: 'failed after several attempts' });
-  }
-}
-
-/** The French translation of a customer's text message, for the seller. */
-@Injectable()
-export class TranslateMessageHandler implements JobHandler<MessageJob>, OnModuleInit {
-  readonly queue = TRANSLATE_MESSAGE_QUEUE;
-
-  constructor(
-    private readonly database: DatabaseService,
-    private readonly translation: TranslationService,
-    private readonly jobs: QueueService,
-  ) {}
-
-  onModuleInit(): void {
-    this.jobs.register(this);
-  }
-
-  async handle({ messageId }: MessageJob): Promise<void> {
-    const message = await this.database.db
-      .selectFrom('messages')
-      .innerJoin('conversations', (join) => join.onRef('conversations.id', '=', 'messages.conversation_id').onRef('conversations.shop_id', '=', 'messages.shop_id'))
-      .select(['messages.shop_id', 'messages.conversation_id', 'messages.kind', 'messages.body', 'messages.translation_fr', 'conversations.is_sandbox'])
-      .where('messages.id', '=', messageId)
-      .executeTakeFirst();
-    if (!message || message.kind !== 'text' || message.translation_fr !== null || !message.body || !needsFrenchTranslation(message.body)) return;
-    let translated: string | null;
-    try {
-      translated = await this.translation.toFrench({ shopId: message.shop_id, conversationId: message.conversation_id, sandbox: message.is_sandbox }, message.body);
-    } catch (error) {
-      if (error instanceof BudgetExceededError) return; // the seller reads the original
-      throw error;
-    }
-    if (translated) await this.database.db.updateTable('messages').set({ translation_fr: translated }).where('id', '=', messageId).where('translation_fr', 'is', null).execute();
-  }
-}
-
-/** A text message of a customer arrived: queue its translation. */
-@Injectable()
-export class TranslateTrigger implements EventSubscriber, OnModuleInit {
-  readonly name = 'translation';
-  readonly types = ['MessageReceived'] as const;
-
-  constructor(
-    private readonly jobs: QueueService,
-    private readonly events: EventsService,
-  ) {}
-
-  onModuleInit(): void {
-    this.events.subscribe(this);
-  }
-
-  async handle(event: DeliveredEvent): Promise<void> {
-    const messageId = event.payload.messageId;
-    if (event.payload.kind === 'text' && typeof messageId === 'string') await this.jobs.enqueue(TRANSLATE_MESSAGE_QUEUE, { messageId });
   }
 }
 

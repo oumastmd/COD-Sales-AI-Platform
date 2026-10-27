@@ -22,24 +22,29 @@ describe('real OpenAI: finding a learned answer from a question asked another wa
     await backend.stop();
   });
 
-  /** Her words, then (as the translation job gives them) their French translation. */
+  /** Her words only: the platform no longer translates what customers write. */
   const ask = async (...texts: string[]) => (await knowledge.search(shopId(), texts)).map((f) => `${f.similarity.toFixed(2)} ${f.question}`);
 
-  it('finds the answer in French, darija and Arabic, and keeps quiet for an unrelated question', async () => {
+  it('finds the answer to a question asked in darija (Latin or Arabic letters), French, English or standard Arabic, and keeps quiet for an unrelated question', async () => {
     const results = {
       french: await ask('ça noircit si je me douche avec ?'),
-      darija: await ask('wach kayt7ayd lon dyal bague ila dkhlt m3ah l lma ?', 'Est-ce que la couleur de la bague disparaît si elle est en contact avec l\'eau ?'),
-      arabic: await ask('واش اللون كيمشي ملي كندخل الماء؟'),
-      weekend: await ask('wach kat7ato f sebt w lhad ?'),
-      weekendWithTranslation: await ask('wach kat7ato f sebt w lhad ?', 'Livrez-vous le samedi et le dimanche ?'),
-      unrelated: await ask('chhal taman dyal bague f casablanca ?', 'Quel est le prix de la bague à Casablanca ?'),
+      english: await ask('does the color fade if it gets wet?'),
+      darijaLatin: await ask('wach kayt7ayd lon dyal bague ila dkhlt m3ah l lma ?'),
+      darijaArabic: await ask('واش اللون كيمشي ملي كندخل الماء؟'),
+      standardArabic: await ask('هل يزول اللون عند ملامسة الماء؟'),
+      weekendLatin: await ask('wach katwaslo nhar sebt w l7ed ?'),
+      weekendArabic: await ask('واش كتوصلو نهار السبت والأحد؟'),
+      cardLatin: await ask('wach nqder nkhles b carte bancaire ?'),
+      cardArabic: await ask('واش نقدر نخلص بالبطاقة البنكية؟'),
+      unrelatedLatin: await ask('chhal taman dyal bague f casablanca ?'),
+      unrelatedArabic: await ask('شحال ثمن الخاتم فالدار البيضاء؟'),
     };
     console.log(JSON.stringify(results, null, 1));
-    expect(results.french[0]).toContain('couleur');
-    expect(results.darija[0]).toContain('couleur');
-    expect(results.arabic[0]).toContain('couleur');
-    expect(results.weekendWithTranslation[0]).toContain('week-end');
-    // Nothing close enough: no answer is offered (an offered one is only a hint, but a weak hint is noise).
-    expect(results.unrelated).toEqual([]);
+    for (const asked of [results.french, results.english, results.darijaLatin, results.darijaArabic, results.standardArabic]) expect(asked[0]).toContain('couleur');
+    for (const asked of [results.weekendLatin, results.weekendArabic]) expect(asked[0]).toContain('week-end');
+    for (const asked of [results.cardLatin, results.cardArabic]) expect(asked[0]).toContain('carte bancaire');
+    // Nothing close: no answer, or a weak hint at most (the agent is told to use an answer only if it matches; the darija words of the
+    // Latin versions bring a little noise, so a score under 0.45 is tolerated).
+    for (const asked of [results.unrelatedLatin, results.unrelatedArabic]) for (const line of asked) expect(Number(line.split(' ')[0])).toBeLessThan(0.45);
   });
 });

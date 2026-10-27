@@ -7,7 +7,7 @@ import { AiService } from '../src/modules/ai/ai.service.js';
 import { BudgetService } from '../src/modules/ai/budget.service.js';
 import { SalesAgentService } from '../src/modules/sales-agent/sales-agent.service.js';
 import { SalesContextService } from '../src/modules/sales-agent/context/sales-context.service.js';
-import { TranscribeFailedHandler, TranscribeHandler, TranslateHumanRequestHandler, TranslateMessageHandler, TranslateQuestionHandler, TranslateQuestionTrigger } from '../src/modules/transcription/transcribe.handler.js';
+import { TranscribeFailedHandler, TranscribeHandler, TranslateHumanRequestHandler, TranslateQuestionHandler, TranslateQuestionTrigger } from '../src/modules/transcription/transcribe.handler.js';
 import { TranslationService } from '../src/modules/transcription/translation.service.js';
 import { MediaStorageService } from '../src/modules/whatsapp/media-storage.service.js';
 import { QueueService } from '../src/queue/queue.service.js';
@@ -22,7 +22,6 @@ describe('voice notes and translations (fake models, local database)', () => {
   const fake = new FakeAiProvider();
   let backend: Awaited<ReturnType<typeof startBackend>>;
   let transcribe: TranscribeHandler;
-  let translate: TranslateMessageHandler;
   let translateQuestion: TranslateQuestionHandler;
   let translateRequest: TranslateHumanRequestHandler;
   let failed: TranscribeFailedHandler;
@@ -39,8 +38,7 @@ describe('voice notes and translations (fake models, local database)', () => {
     const ai = new AiService(env, fake, backend.get(BudgetService), backend.database, backend.get(AiRunsService));
     const translation = new TranslationService(ai, backend.get(AiRunsService));
     const storage = { configured: false, download: async () => Buffer.alloc(8000, 1) } as unknown as MediaStorageService;
-    transcribe = new TranscribeHandler(backend.database, ai, translation, storage, backend.get(QueueService));
-    translate = new TranslateMessageHandler(backend.database, translation, backend.get(QueueService));
+    transcribe = new TranscribeHandler(backend.database, ai, storage, backend.get(QueueService));
     translateQuestion = new TranslateQuestionHandler(backend.database, translation, backend.get(QueueService));
     translateRequest = new TranslateHumanRequestHandler(backend.database, translation, backend.get(QueueService));
     failed = new TranscribeFailedHandler(backend.database, backend.get(QueueService));
@@ -88,26 +86,18 @@ describe('voice notes and translations (fake models, local database)', () => {
   const runs = () => db().selectFrom('ai_runs').select(['purpose', 'model', 'cost_dh', 'input_tokens']).where('shop_id', '=', shopId()).orderBy('created_at').execute();
 
   describe('transcription', () => {
-    it('writes what she said, translates it for the seller and prices both', async () => {
+    it('writes what she said, prices it, and does not translate it (the seller reads darija)', async () => {
       const id = await voiceNote();
       fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 }, { text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', durationInSeconds: 6.4 });
-      fake.replies.push({ text: 'Salam, je souhaite une bague en or, quel est le prix ?', usage: { input: 80, output: 15 } });
       await transcribe.handle({ messageId: id });
       const message = await load(id);
-      expect(message).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', translation_fr: 'Salam, je souhaite une bague en or, quel est le prix ?', duration_seconds: 6 });
+      expect(message).toMatchObject({ transcript: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن؟', translation_fr: null, duration_seconds: 6 });
       expect(message.payload).not.toHaveProperty('transcript_uncertain');
+      expect(fake.calls).toHaveLength(0);
       const journal = await runs();
-      expect(journal.map((r) => r.purpose)).toEqual(['transcription', 'transcription', 'translation']);
+      expect(journal.map((r) => r.purpose)).toEqual(['transcription', 'transcription']);
       // 6.4 s at USD 0.003 per minute, 10 DH per USD
       expect(Number(journal[0]?.cost_dh)).toBeCloseTo((6.4 / 60) * 0.003 * 10, 4);
-    });
-
-    it('does not translate French', async () => {
-      const id = await voiceNote();
-      fake.transcripts.push({ text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 }, { text: 'Bonjour, je voudrais connaître le prix de la parure Lune', durationInSeconds: 5 });
-      await transcribe.handle({ messageId: id });
-      expect((await load(id)).translation_fr).toBeNull();
-      expect((await runs()).map((r) => r.purpose)).toEqual(['transcription', 'transcription']);
     });
 
     it('marks an inaudible voice note as doubtful instead of guessing', async () => {
@@ -141,7 +131,6 @@ describe('voice notes and translations (fake models, local database)', () => {
     it('keeps the hinted pass when it only fixes words', async () => {
       const id = await voiceNote();
       fake.transcripts.push({ text: 'سلام، بغيت خاتم ديال التهب، شحال الثمن دياله؟', durationInSeconds: 4 }, { text: 'سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟', durationInSeconds: 4 });
-      fake.replies.push({ text: 'Salam, je voudrais une bague en or, quel est son prix ?', usage: { input: 80, output: 15 } });
       await transcribe.handle({ messageId: id });
       expect((await load(id)).transcript).toBe('سلام، بغيت خاتم ديال الذهب، شحال الثمن ديالو؟');
     });
@@ -149,7 +138,6 @@ describe('voice notes and translations (fake models, local database)', () => {
     it('keeps the plain pass when the hinted one says something else', async () => {
       const id = await voiceNote();
       fake.transcripts.push({ text: 'Salam, wakha', durationInSeconds: 2 }, { text: "Salut, j'ai vu tes bijoux, peux-tu me dire les prix et comment se passe la livraison ?", durationInSeconds: 2 });
-      fake.replies.push({ text: "Salam, d'accord", usage: { input: 40, output: 5 } });
       await transcribe.handle({ messageId: id });
       expect((await load(id)).transcript).toBe('Salam, wakha');
     });
@@ -172,23 +160,6 @@ describe('voice notes and translations (fake models, local database)', () => {
       const id = await voiceNote();
       await failed.handle({ messageId: id });
       expect((await load(id)).payload).toMatchObject({ transcript_failed: expect.any(String) });
-    });
-  });
-
-  describe('translation of a text message', () => {
-    const text = async (body: string) =>
-      (await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'text', sender: 'customer', body, created_at: new Date((clock += 1000)) }).returning('id').executeTakeFirstOrThrow()).id;
-
-    it('translates darija for the seller, but not clear French', async () => {
-      const darija = await text('salam, bghit bague dyal dahab, chhal taman ?');
-      const arabic = await text('سلام بغيت خاتم');
-      const french = await text('Bonjour, je voudrais connaître le prix de la bague svp');
-      fake.replies.push({ text: 'Bonjour, je veux une bague en or, combien ?', usage: { input: 50, output: 10 } }, { text: 'Bonjour, je voudrais une bague', usage: { input: 50, output: 10 } });
-      for (const id of [darija, arabic, french]) await translate.handle({ messageId: id });
-      expect((await load(darija)).translation_fr).toBe('Bonjour, je veux une bague en or, combien ?');
-      expect((await load(arabic)).translation_fr).toBe('Bonjour, je voudrais une bague');
-      expect((await load(french)).translation_fr).toBeNull();
-      expect((await runs()).map((r) => r.purpose)).toEqual(['translation', 'translation']);
     });
   });
 
@@ -249,7 +220,6 @@ describe('voice notes and translations (fake models, local database)', () => {
       expect(fake.calls).toHaveLength(0);
       // Two passes: plain, then with the hint.
       fake.transcripts.push({ text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 }, { text: 'salam, bghit bague dyal dahab, chhal taman dyalha ?', durationInSeconds: 5 });
-      fake.replies.push({ text: 'Bonjour, une bague en or, quel prix ?', usage: { input: 50, output: 10 } });
       await transcribe.handle({ messageId: id });
       fake.replies.push({ text: 'سلام ! بغيتي الخاتم ب 99 درهم ؟', usage: { input: 3000, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, new Date());

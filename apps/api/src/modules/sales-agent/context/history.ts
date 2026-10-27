@@ -8,8 +8,6 @@ export interface HistoryMessage {
   sender: MessageSender;
   body: string | null;
   transcript: string | null;
-  /** French translation of her words (darija, Arabic), when it is ready. */
-  translationFr?: string | null;
   productName: string | null;
   /** For a photo sent by the AI: the label of the variant (`Doré · 54`). */
   variantLabel: string | null;

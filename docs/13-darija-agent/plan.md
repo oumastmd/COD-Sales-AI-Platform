@@ -109,7 +109,7 @@ Montrer au propriétaire le tableau du [README](README.md) et écrire ses répon
 | `modules/sales-agent/tools/escalate.ts` | Paramètre `translation_fr` supprimé ; `question_fr` reste (texte d'interface) |
 | `modules/escalations/escalations.service.ts` | `questionTranslationFr` supprimé (colonne gardée, laissée vide) |
 | `modules/sales-agent/context/history.ts`, `sales-context.service.ts` | `translationFr` supprimé de l'historique |
-| `modules/knowledge/knowledge.service.ts` | La recherche des réponses apprises se faisait aussi sur la traduction française. Désormais : sur les mots de la cliente **et** sur la question en arabe des entrées (`question_ar` de l'escalade d'origine, à copier dans `knowledge_entries` à la création, ou un 2e vecteur). Les embeddings `text-embedding-3-small` sont multilingues : mesurer avant / après |
+| `modules/knowledge/knowledge.service.ts` | La recherche des réponses apprises se faisait aussi sur la traduction française. **Fait (mesuré avant / après avec le vrai modèle)** : 2 vecteurs par réponse (la question telle quelle ; la question avec ses versions en darija, lettres arabes et latines) et, pour une darija en lettres latines, comparaison aussi de ses mots réécrits en lettres arabes. Migration `20261027100000_knowledge_forms` |
 
 **Base :** aucune colonne supprimée (`messages.translation_fr`, `escalations.question_translation_fr` restent, vides pour les nouveaux messages). Si une colonne `knowledge_entries.question_ar` est ajoutée : nouvelle migration + test pgTAP.
 

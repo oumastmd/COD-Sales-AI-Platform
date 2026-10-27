@@ -39,6 +39,7 @@ describe('learned answers (fake embeddings, local database)', () => {
     (await db().insertInto('knowledge_entries').values({ shop_id: shop, question, answer, active }).returning('id').executeTakeFirstOrThrow()).id;
   const embedded = (shop = shopId()) => db().selectFrom('knowledge_embeddings').select('entry_id').where('shop_id', '=', shop).execute();
   const COLOR = "la couleur part avec l'eau ?";
+  const FORMS_REPLY = { text: 'AR: واش اللون كيمشي ملي كيدخل الماء\nLATIN: wach lon kaymchi mli kaydkhol lma', usage: { input: 60, output: 30 } };
 
   describe('vectors', () => {
     it('embeds the new answers once, not the switched-off ones', async () => {
@@ -52,13 +53,37 @@ describe('learned answers (fake embeddings, local database)', () => {
       expect(run).toEqual({ purpose: 'embedding', model: 'text-embedding-3-small' });
     });
 
+    const formsOf = async () => (await db().selectFrom('knowledge_embeddings').select('form').where('shop_id', '=', shopId()).orderBy('form').execute()).map((e) => e.form);
+
+    it('embeds two vectors of the question: as written, and with its darija versions', async () => {
+      const a = await learn(shopId(), COLOR, 'Évitez l\'eau.');
+      fake.replies.push(FORMS_REPLY);
+      expect(await knowledge.embedPending(shopId())).toBe(1);
+      expect(await formsOf()).toEqual(['fr', 'mix']);
+      expect(fake.embedCalls).toBe(1);
+      expect((await db().selectFrom('ai_runs').select('purpose').where('shop_id', '=', shopId()).orderBy('created_at').execute()).map((r) => r.purpose)).toEqual(['translation', 'embedding']);
+      expect(await knowledge.embedPending(shopId())).toBe(0);
+      expect((await embedded()).map((e) => e.entry_id)).toEqual([a, a]);
+    });
+
+    it('embeds the written form when the rewriting fails, and the other one next time', async () => {
+      await learn(shopId(), COLOR, 'Évitez l\'eau.');
+      expect(await knowledge.embedPending(shopId())).toBe(1);
+      expect(await formsOf()).toEqual(['fr']);
+      fake.replies.push(FORMS_REPLY);
+      expect(await knowledge.embedPending(shopId())).toBe(1);
+      expect(await formsOf()).toEqual(['fr', 'mix']);
+    });
+
     it('computes the vector again when the question is edited, and when an answer is switched back on', async () => {
       const a = await learn(shopId(), COLOR, 'Évitez l\'eau.');
+      fake.replies.push(FORMS_REPLY);
       await knowledge.embedPending(shopId());
       await db().updateTable('knowledge_entries').set({ question: 'peut-on se doucher avec la bague ?' }).where('id', '=', a).execute();
       expect(await embedded()).toHaveLength(0);
+      fake.replies.push(FORMS_REPLY);
       expect(await knowledge.embedPending(shopId())).toBe(1);
-      expect(await embedded()).toHaveLength(1);
+      expect(await embedded()).toHaveLength(2);
     });
 
     it('stops quietly when the monthly budget is used up', async () => {
@@ -78,6 +103,28 @@ describe('learned answers (fake embeddings, local database)', () => {
       expect(found.map((f) => f.id)).toEqual([a]);
       expect(found[0]?.similarity).toBeGreaterThan(0.5);
       expect(found[0]?.answer).toBe("Évitez l'eau, le parfum et la crème.");
+    });
+
+    it('finds the answer to a question asked in darija, with Latin or Arabic letters: nothing translates it into French', async () => {
+      const a = await learn(shopId(), COLOR, "Évitez l'eau, le parfum et la crème.");
+      fake.replies.push({ text: 'AR: واش اللون كيمشي ملي كيدخل الماء\nLATIN: wach lon kaymchi mli kaydkhol lma', usage: { input: 60, output: 30 } });
+      await knowledge.embedPending(shopId());
+      expect((await knowledge.search(shopId(), ['wach lon kaymchi mli kaydkhol lma ?'])).map((f) => f.id)).toEqual([a]);
+      expect((await knowledge.search(shopId(), ['واش اللون كيمشي ملي كيدخل الماء'])).map((f) => f.id)).toEqual([a]);
+    });
+
+    it('compares Latin-letter darija in Arabic letters too (one cheap call), and leaves clear French and English alone', async () => {
+      const a = await learn(shopId(), COLOR, "Évitez l'eau.");
+      fake.replies.push(FORMS_REPLY);
+      await knowledge.embedPending(shopId());
+      fake.calls = [];
+      fake.replies.push({ text: 'واش اللون كيمشي ملي كيدخل الماء', usage: { input: 40, output: 10 } });
+      expect((await knowledge.search(shopId(), ['wach lon kaymchi mli kaydkhol lma ?'])).map((f) => f.id)).toEqual([a]);
+      expect(fake.calls).toHaveLength(1);
+      expect(JSON.stringify(fake.calls[0])).toContain('lettres arabes');
+      await knowledge.search(shopId(), ["est-ce que la couleur part avec l'eau quand je me douche ?"]);
+      await knowledge.search(shopId(), ['does the color come off with water please']);
+      expect(fake.calls).toHaveLength(1);
     });
 
     it('finds nothing for an unrelated question', async () => {

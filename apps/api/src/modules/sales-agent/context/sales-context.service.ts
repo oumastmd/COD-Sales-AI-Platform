@@ -112,7 +112,7 @@ export class SalesContextService {
       .selectFrom('messages')
       .leftJoin('products', (join) => join.onRef('products.id', '=', 'messages.product_id').onRef('products.shop_id', '=', 'messages.shop_id'))
       .leftJoin('variants', (join) => join.onRef('variants.id', '=', 'messages.variant_id').onRef('variants.shop_id', '=', 'messages.shop_id'))
-      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'messages.translation_fr', 'variants.option1', 'variants.option2', 'messages.payload', 'products.name as product_name'])
+      .select(['messages.seq', 'messages.kind', 'messages.sender', 'messages.body', 'messages.transcript', 'variants.option1', 'variants.option2', 'messages.payload', 'products.name as product_name'])
       .where('messages.conversation_id', '=', conversationId)
       .where('messages.shop_id', '=', shopId)
       .orderBy('messages.created_at', 'desc')
@@ -121,7 +121,7 @@ export class SalesContextService {
       .execute();
     const history: HistoryMessage[] = rows
       .reverse()
-      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, translationFr: r.translation_fr, productName: r.product_name, variantLabel: variantLabel(r.option1, r.option2), payload: r.payload as Record<string, unknown> }));
+      .map((r) => ({ seq: String(r.seq), kind: r.kind, sender: r.sender, body: r.body, transcript: r.transcript, productName: r.product_name, variantLabel: variantLabel(r.option1, r.option2), payload: r.payload as Record<string, unknown> }));
 
     const banned = await db.selectFrom('banned_phrases').select('phrase').where('shop_id', '=', shopId).orderBy('phrase').execute();
     const customerTexts = history
@@ -143,7 +143,7 @@ export class SalesContextService {
     const searchTexts = history
       .filter((m) => m.sender === 'customer' && !m.payload.transcript_uncertain)
       .slice(-5)
-      .flatMap((m) => [m.kind === 'voice' ? m.transcript : m.kind === 'text' ? m.body : null, m.translationFr ?? null])
+      .map((m) => (m.kind === 'voice' ? m.transcript : m.kind === 'text' ? m.body : null))
       .filter((t): t is string => !!t);
     const learnedAnswers = options.findLearnedAnswers && searchTexts.length > 0 ? await options.findLearnedAnswers(searchTexts) : [];
 
