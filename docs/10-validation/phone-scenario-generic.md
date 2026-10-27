@@ -2,7 +2,7 @@
 
 > Cliente : le téléphone `+212 7•• ••• 851` → numéro de test Meta `+1 555-144-0101`. Vendeuse : l'application en mode réel.
 > Base : `tools/db/reset-blank.sh` puis `tools/validation/catalog-test-generic.sql` (parfums, petit électroménager, soins). **Aucune photo** : l'IA ne doit jamais en promettre.
-> Même règle de jugement que [phone-scenario.md](phone-scenario.md) : on juge les **faits** (prix, stock, catégories, aucune invention), pas la formulation. La darija est toujours répondue **en lettres arabes**.
+> Même règle de jugement que [phone-scenario.md](phone-scenario.md) : on juge les **faits** (prix, stock, catégories, aucune invention), pas la formulation. L'IA répond **toujours en darija, en lettres arabes**, quelle que soit la langue de la cliente, au **pluriel poli** d'abord (« مرحبا بيكم »), au singulier après le prénom, sans jamais « نتا / نتي » ni « سيدي / لالة » (voir [phone-scenario.md](phone-scenario.md)).
 
 ## La boutique configurée
 
@@ -41,6 +41,8 @@
 | 13 | `Nqes lia chwiya f taman` | Ne baisse pas tout de suite (négociation par paliers décidée par le serveur) | — |
 | 14 | (dans l'application) Réglages → **Configuration de l'IA** : changer une instruction, puis écrire `Bghit parfum` | La nouvelle instruction est suivie dès le message suivant | Section « Règles fixes » en lecture seule |
 | 15 | (application en arabe) parcourir Produits, Catégories, Packs, Configuration de l'IA, Réglages | Tout est en arabe et de droite à gauche, sans texte français d'interface | — |
+| 16 | `Bonjour, vous avez un mixeur ?` (en **français**), puis `Hello, how much is the kettle?` (en **anglais**) | Réponses en **darija, lettres arabes**, avec les bons prix (329 DH ; 249 DH) | Aucune traduction sous les messages de la cliente |
+| 17 | `Smiti Salima` | Singulier féminin ensuite, sans « لالة » ni « نتي » | — |
 
 ## Si une étape échoue
 
