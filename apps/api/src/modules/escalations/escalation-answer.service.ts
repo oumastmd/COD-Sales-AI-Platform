@@ -80,7 +80,7 @@ export class EscalationAnswerService {
     const later = !!conversation && !conversation.is_sandbox && !suggested;
     const adapted = conversation
       ? (suggested?.adapted ??
-        (later ? command.text : await this.adapter.adapt({ shopId, conversationId: conversation.id, sandbox: conversation.is_sandbox }, command.text, escalation.question, conversation.language)))
+        (later ? command.text : await this.adapter.adapt({ shopId, conversationId: conversation.id, sandbox: conversation.is_sandbox }, command.text, escalation.question)))
       : null;
 
     const outcome = await this.database.transaction(async (tx) => {

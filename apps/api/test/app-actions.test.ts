@@ -137,6 +137,33 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       expect(fake.calls).toHaveLength(2);
     });
 
+    it('gives darija in Arabic letters to a customer who wrote in French, and says in the prompt to speak in the polite plural', async () => {
+      fake.calls = [];
+      const c = await conversation({ mode: 'waiting', language: 'french' });
+      const q = await question(c.id);
+      const { messageId } = (await call(`/escalations/${q.id}/answer`, tokens.owner, { text: 'Oui, nous livrons le dimanche.', scope: 'particular' })).json() as { messageId: string };
+      fake.replies.push({ text: 'إيه، كنوصلو نهار الأحد.', usage: { input: 80, output: 10 } });
+      await app.get(RelayAnswerHandler).handle({ messageId });
+      expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('إيه، كنوصلو نهار الأحد.');
+      expect(fake.calls).toHaveLength(1);
+      const prompt = JSON.stringify(fake.calls[0]);
+      expect(prompt).toContain('lettres ARABES');
+      expect(prompt).toContain('pluriel poli');
+      expect(prompt).not.toContain('en français. Réécris');
+    });
+
+    it('asks again, once, when the rewording uses نتي or لالة', async () => {
+      fake.calls = [];
+      const c = await conversation({ mode: 'waiting', language: 'darija_arabic' });
+      const q = await question(c.id);
+      const { messageId } = (await call(`/escalations/${q.id}/answer`, tokens.owner, { text: 'Oui, nous livrons le dimanche.', scope: 'particular' })).json() as { messageId: string };
+      fake.replies.push({ text: 'لالة، نتي غادي توصلك السلعة نهار الأحد.', usage: { input: 80, output: 10 } }, { text: 'غادي توصلكم السلعة نهار الأحد.', usage: { input: 80, output: 10 } });
+      await app.get(RelayAnswerHandler).handle({ messageId });
+      expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('غادي توصلكم السلعة نهار الأحد.');
+      expect(fake.calls).toHaveLength(2);
+      expect(JSON.stringify(fake.calls[1])).toContain('forme d\'adresse');
+    });
+
     it('uses the AI\'s own wording when the seller picks one of its suggestions (no model call)', async () => {
       const c = await conversation({ mode: 'waiting', language: 'darija_latin' });
       const q = await question(c.id, { suggestions: JSON.stringify([{ text: 'Oui, c\'est possible.', adapted: 'Iyeh, momkin.' }]) });
