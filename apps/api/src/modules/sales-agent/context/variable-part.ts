@@ -20,7 +20,7 @@ export interface VariablePartInput {
   customer: { name: string; city: string | null };
   language: ConversationLanguage;
   /** How to write the reply, from her written messages (null when they do not tell). */
-  replyLanguage: string | null;
+  replyLanguage: string;
   /** The ad the customer came from. */
   ad: { name: string; productName: string | null; variantLabel: string } | null;
   order: OrderInContext | null;
@@ -44,7 +44,7 @@ export function buildVariablePart(input: VariablePartInput): string {
   );
   lines.push(`Cliente : ${input.customer.name}${input.customer.city ? ` · ville indiquée : ${input.customer.city}` : ''} · langue détectée : ${input.language}.`);
   if (input.replyLanguage) {
-    lines.push(`Écris ta réponse ${input.replyLanguage}, d'après ses messages ÉCRITS. La darija est toujours écrite en lettres arabes, même quand elle l'écrit en lettres latines.`);
+    lines.push(`Écris ta réponse ${input.replyLanguage}, quelle que soit la langue de ses messages.`);
   }
   if (input.ad) lines.push(`Elle vient de la pub « ${input.ad.name} »${input.ad.productName ? ` (produit : ${input.ad.productName}${input.ad.variantLabel ? ` · ${input.ad.variantLabel}` : ''})` : ''} : sans autre précision, elle parle de ce produit.`);
   if (input.order) {

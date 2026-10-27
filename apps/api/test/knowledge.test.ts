@@ -118,7 +118,7 @@ describe('learned answers (fake embeddings, local database)', () => {
       await knowledge.embedPending(shopId());
       const conversation = await db().insertInto('conversations').values({ shop_id: shopId(), customer_id: backend.shop.customerId }).returning('id').executeTakeFirstOrThrow();
       await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversation.id, kind: 'text', sender: 'customer', body: "est ce que la couleur part si je me douche avec l'eau ?" }).execute();
-      fake.replies.push({ text: "Non, mais évitez l'eau, le parfum et la crème, et rangez le bijou dans sa pochette.", usage: { input: 3000, output: 30 } });
+      fake.replies.push({ text: 'لا، ولكن بعدو على الما والعطر والكريم، وحطو الجوهرة فالكيس ديالها.', usage: { input: 3000, output: 30 } });
       const outcome = await backend.get(SalesAgentService).runTurn(shopId(), conversation.id, NOON);
       expect(outcome.status).toBe('replied');
       expect(JSON.stringify(fake.calls.at(-1))).toContain("R : Évitez l'eau, le parfum et la crème");

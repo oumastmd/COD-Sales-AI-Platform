@@ -52,53 +52,27 @@ export interface LanguageVerdict {
   detail?: string;
 }
 
-/**
- * Does the reply speak the customer's language, in her script? Arabic letters answered in Latin letters (or the reverse) is
- * always a failure; between Latin languages only when both sides are clear.
- */
-export function sameLanguage(customerTexts: string[], reply: string): LanguageVerdict {
-  // Her last message decides: she may switch language or script in the middle of the conversation (validation 24/10/2026: a
-  // question in Arabic letters, after four in Latin letters, was answered in Latin letters and the check let it through).
-  const last = customerTexts.at(-1) ?? '';
-  const all = customerTexts.join('\n');
-  const customerScript = scriptOf(last) === 'none' ? scriptOf(all) : scriptOf(last);
-  const replyScript = scriptOf(reply);
-  if (customerScript === 'none' || replyScript === 'none') return { ok: true };
-  // Darija is always answered in Arabic letters, whatever the script she writes it in (owner's decision 25/10/2026: darija in Latin
-  // letters gives unclear sentences). So a darija written in Latin letters wants an Arabic-letter reply.
-  const wanted = customerScript === 'latin' ? (latinLanguageOf(last) ?? latinLanguageOf(all)) : null;
-  if (wanted === 'darija_latin') {
-    if (replyScript === 'arabic') return { ok: true };
-    const got = latinLanguageOf(reply);
-    if (got === 'darija_latin') return { ok: false, detail: 'la darija doit être écrite en lettres arabes, la réponse est en lettres latines' };
-    if (got) return { ok: false, detail: `la cliente écrit en darija, la réponse est en ${got}` };
-    return { ok: true };
-  }
-  // Latin letters that tell no language (« bghit bague soleil »): an Arabic-letter reply is the darija policy, not an error.
-  if (customerScript === 'latin' && wanted === null && replyScript === 'arabic') return { ok: true };
-  if (customerScript !== replyScript) return { ok: false, detail: `la cliente écrit en lettres ${customerScript === 'arabic' ? 'arabes' : 'latines'}, la réponse est en lettres ${replyScript === 'arabic' ? 'arabes' : 'latines'}` };
-  if (customerScript === 'latin' && wanted) {
-    const got = latinLanguageOf(reply);
-    if (got && wanted !== got) return { ok: false, detail: `la cliente écrit en ${wanted.replace('_', ' ')}, la réponse est en ${got.replace('_', ' ')}` };
-  }
-  return { ok: true };
+/** The one language every reply is written in (owner, 27/10/2026): darija, in Arabic letters, whatever the customer writes. */
+export const REPLY_LANGUAGE = 'en darija marocaine écrite en lettres ARABES (jamais en français, en anglais ni en lettres latines)';
+
+export function replyLanguageFor(): string {
+  return REPLY_LANGUAGE;
 }
 
-const LANGUAGE_NAMES: Record<'darija_arabic' | LatinLanguage, string> = {
-  darija_latin: 'en darija marocaine écrite en lettres ARABES (même si elle écrit en lettres latines)',
-  darija_arabic: 'en darija écrite en lettres arabes',
-  french: 'en français',
-  english: 'en anglais',
-};
-
 /**
- * The language the reply must be in, said plainly for the model (« en darija marocaine écrite en lettres latines »): her last
- * message first, since she may switch; null when her words do not tell.
+ * Is the reply written in Arabic letters? A reply mostly in Latin letters is refused, whatever the customer wrote. The names the
+ * shop gave in Latin letters (`names`: products, cities), « DH » and the like do not count: « سلام ! الخاتم Bague Soleil ب 99 DH »
+ * is darija; the Arabic must dominate what is left (`scriptOf`).
  */
-export function replyLanguageFor(customerTexts: string[]): string | null {
-  const last = customerTexts.at(-1);
-  const language = (last ? conversationLanguageOf([last]) : null) ?? conversationLanguageOf(customerTexts);
-  return language ? LANGUAGE_NAMES[language] : null;
+export function isDarijaArabic(reply: string, names: string[] = []): LanguageVerdict {
+  let padded = ` ${normalizeText(reply)} `;
+  for (const name of [...names].sort((a, b) => b.length - a.length)) {
+    const normalized = normalizeText(name);
+    if (normalized) padded = padded.split(` ${normalized} `).join(' ');
+  }
+  padded = padded.replace(/ (dh|dhs|mad|dirhams?) /g, ' ');
+  if (scriptOf(padded) !== 'latin') return { ok: true };
+  return { ok: false, detail: 'la réponse doit être en darija marocaine écrite en lettres arabes, elle est en lettres latines (ni français, ni anglais)' };
 }
 
 /** The language to remember for the conversation (`conversations.language`), or null when the customer's words do not tell. */

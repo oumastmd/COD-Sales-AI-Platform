@@ -153,7 +153,7 @@ export class SalesContextService {
       quiet: { active: quiet, start: quietStart, end: quietEnd },
       customer: { name: conversation.customer_name, city: conversation.customer_city },
       language: conversation.language,
-      replyLanguage: replyLanguageFor(languageTexts),
+      replyLanguage: replyLanguageFor(),
       ad: ad ? { name: ad.name, productName: ad.product_name, variantLabel: variantLabel(ad.option1, ad.option2) } : null,
       order,
       orders: customerOrders,

@@ -259,7 +259,7 @@ describe('voice notes and translations (fake models, local database)', () => {
 
     it('does not wait forever: after 90 seconds it answers and asks her to write', async () => {
       await voiceNote({ ageSeconds: 120 });
-      fake.replies.push({ text: 'Salam ! Ma sma3tch mezyan, 3afak kteb liya.', usage: { input: 3000, output: 12 } });
+      fake.replies.push({ text: 'سلام ! ما سمعتش مزيان، عافاكم كتبو ليا.', usage: { input: 3000, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, new Date());
       expect(outcome.status).toBe('replied');
       expect(JSON.stringify(fake.calls.at(-1))).toContain('Vocal que tu n');
@@ -268,7 +268,7 @@ describe('voice notes and translations (fake models, local database)', () => {
     it('does not wait for a voice note that could not be downloaded', async () => {
       const id = await voiceNote({ withFile: false });
       await db().updateTable('messages').set({ payload: JSON.stringify({ media_error: 'the media is too large' }) }).where('id', '=', id).execute();
-      fake.replies.push({ text: 'Salam ! Kteb liya 3afak.', usage: { input: 3000, output: 12 } });
+      fake.replies.push({ text: 'سلام ! كتبو ليا عافاكم.', usage: { input: 3000, output: 12 } });
       expect((await agent.runTurn(shopId(), conversationId, new Date())).status).toBe('replied');
     });
 
@@ -277,7 +277,7 @@ describe('voice notes and translations (fake models, local database)', () => {
       fake.transcripts.push({ text: 'Thank you for watching!', durationInSeconds: 12 });
       await transcribe.handle({ messageId: id });
       await say('salam');
-      fake.replies.push({ text: 'Salam ! Ma fhemtch lvocal, 3afak 3awd.', usage: { input: 3000, output: 12 } });
+      fake.replies.push({ text: 'سلام ! ما فهمتش الفوكال، عافاكم عاودو.', usage: { input: 3000, output: 12 } });
       const context = await backend.get(SalesContextService).build(db(), shopId(), conversationId, { now: NOON });
       const turns = JSON.stringify(context.messages);
       expect(turns).toContain('Vocal peu clair');

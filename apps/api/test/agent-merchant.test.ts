@@ -260,8 +260,8 @@ describe('the agent as a merchant (fake model, local database)', () => {
     it.each([
       ['واش كاين التوصيل نهار الأحد؟', 'كنشيك وكنرجع ليك'],
       ['واش كاين التوصيل نهار الأحد؟', 'غادي نتحقق ونرد عليك'],
-      ['livraison nhar l ahad ?', 'kanchik w nrje3 lik'],
-      ['livraison nhar l ahad ?', 'Ghadi nt2ekked w nrje3 lik'],
+      ['livraison nhar l ahad ?', 'كنشيك ونرجع ليكم'],
+      ['livraison nhar l ahad ?', 'غادي نتأكد ونرجع ليكم'],
     ])('asks the seller itself when she is promised a check: %s → %s', async (question, promise) => {
       await say('customer', question);
       fake.replies.push({ text: promise, usage: { input: 3000, cached: 0, output: 12 } });

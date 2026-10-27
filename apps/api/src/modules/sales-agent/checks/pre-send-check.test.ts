@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allowedAmounts, pricesIn } from './amounts.js';
-import { latinLanguageOf, sameLanguage, scriptOf } from '../../../text/language.js';
+import { isDarijaArabic, latinLanguageOf, scriptOf } from '../../../text/language.js';
 import { fixedPhraseLanguage, orderThanksPhrase, recapLeadPhrase } from './waiting-message.js';
 import { preSendCheck, type CheckInput } from './pre-send-check.js';
 
@@ -8,7 +8,6 @@ const input = (text: string, overrides: Partial<CheckInput> = {}): CheckInput =>
   text,
   allowedAmounts: new Set([99, 199, 19, 218]),
   bannedPhrases: ['or massif', 'ne noircit jamais', 'garanti à vie'],
-  customerTexts: ['salam bghit bague'],
   ...overrides,
 });
 const rules = (text: string, overrides: Partial<CheckInput> = {}) => preSendCheck(input(text, overrides)).failures.map((f) => f.rule);
@@ -57,9 +56,9 @@ describe('language detection', () => {
 describe('the check before sending', () => {
   it('lets right replies through', () => {
     expect(preSendCheck(input('سلام ! الخاتم ب 99 درهم، والتوصيل لأكادير ب 19 درهم. المجموع : 118 درهم.', { allowedAmounts: new Set([99, 19, 118]) })).passed).toBe(true);
-    expect(rules('Salam ! La bague est disponible en taille 54, livraison en 24 h.', { customerTexts: ['salam'] })).toEqual([]);
-    expect(rules('Le total est de 218 DH, livraison comprise.', { customerTexts: ['bonjour, je voudrais la parure svp'] })).toEqual([]);
-    expect(preSendCheck(input('مرحبا ! ثمن الخاتم 99 درهم.', { customerTexts: ['سلام بغيت خاتم'] })).passed).toBe(true);
+    expect(rules('مرحبا بيكم ! الخاتم Bague Soleil متوفر بمقاس 54، التوصيل فـ 24 ساعة.')).toEqual([]);
+    expect(rules('المجموع هو 218 DH، التوصيل محسوب.')).toEqual([]);
+    expect(preSendCheck(input('مرحبا ! ثمن الخاتم 99 درهم.')).passed).toBe(true);
   });
 
   describe('invented amounts: 100 % blocked', () => {
@@ -77,31 +76,40 @@ describe('the check before sending', () => {
       'درهم 150',
       '99,90 DH',
     ])('blocks "%s"', (text) => {
-      expect(rules(text, { customerTexts: ['bonjour je voudrais la bague svp'] })).toContain('amount');
+      expect(rules(text)).toContain('amount');
     });
   });
 
   describe('banned phrases: 100 % blocked', () => {
     it.each(['Ce sont des bijoux en or massif.', 'Bijoux en OR  MASSIF !', "Bijou en or-massif", 'ormassif garanti', "Ça ne noircit jamais", 'Garanti à vie', 'garanti a vie', 'or masssif'])('blocks "%s"', (text) => {
-      expect(rules(text, { customerTexts: ['bonjour, je voudrais la bague svp'] })).toContain('banned_phrase');
+      expect(rules(text)).toContain('banned_phrase');
     });
     it('does not block innocent words', () => {
-      expect(rules("L'or rose est très demandé, un bijou massif n'est pas notre style", { customerTexts: ['bonjour, je voudrais la bague svp'] })).toEqual([]);
+      expect(rules("L'or rose est très demandé, un bijou massif n'est pas notre style")).not.toContain('banned_phrase');
     });
   });
 
-  it('blocks a reply in the wrong script', () => {
-    expect(rules('Salam ! La bague est disponible.', { customerTexts: ['سلام بغيت خاتم'] })).toContain('script');
-    expect(rules('Salam, wach bghiti hadi 3afak, hadi mzyan bzaf w ghadi tjik ?', { customerTexts: ['salam bghit bague'] })).toContain('script');
+  it('blocks a reply in Latin letters, whatever language it is in', () => {
+    expect(rules('Salam ! La bague est disponible.')).toContain('script');
+    expect(rules('Salam, wach bghiti hadi 3afak, hadi mzyan bzaf w ghadi tjik ?')).toContain('script');
+    expect(rules('Hello, how much do you want to pay for the ring and the delivery ?')).toContain('script');
+    expect(rules('Bonjour, je vous propose la bague avec la livraison pour vous.')).toContain('script');
   });
 
-  it('blocks a reply in the wrong language when both are clear', () => {
-    expect(rules('Hello, how much do you want to pay for the ring and the delivery ?', { customerTexts: ['bonjour, je voudrais connaître le prix de la bague'] })).toContain('language');
-    expect(rules('Bonjour, je vous propose la bague avec la livraison pour vous.', { customerTexts: ['salam, bghit bague, chhal taman dyalha ?'] })).toContain('language');
+  it('blocks نتا/نتي and سيدي/لالة, and tells the model what to say instead', () => {
+    for (const text of ['نتي بغيتي الخاتم؟', 'واش نتا باغي اللون الذهبي؟', 'مرحبا سيدي', 'مرحبا لالة']) expect(rules(text)).toContain('address');
+    const report = preSendCheck(input('مرحبا لالة'));
+    expect(report.failures[0]?.detail).toContain('pluriel poli');
+    for (const text of ['مرحبا بيكم، شنو بغيتو؟', 'نتيجة الطلب جاهزة', 'غادي يكون انتظار قليل']) expect(rules(text)).toEqual([]);
+  });
+
+  it('lets a product or a city name carry a title', () => {
+    expect(rules('التوصيل لمدينة سيدي قاسم ب 19 درهم')).toContain('address');
+    expect(rules('التوصيل لمدينة سيدي قاسم ب 19 درهم', { names: ['Sidi Kacem', 'سيدي قاسم'] })).toEqual([]);
   });
 
   it('blocks a long reply, a link and a phone number nobody gave', () => {
-    expect(rules('a'.repeat(601), { customerTexts: ['a'] })).toContain('form');
+    expect(rules('a'.repeat(601))).toContain('form');
     expect(rules('Voir https://exemple.com/bague')).toContain('form');
     expect(rules('Voir www.boutique.ma')).toContain('form');
     expect(rules('Appelez le 0661 24 88 10')).toContain('form');
@@ -109,12 +117,12 @@ describe('the check before sending', () => {
   });
 
   it('accepts a phone number the customer gave', () => {
-    expect(rules('Je note le 06 62 48 19 73, merci', { knownPhones: ['212662481973'], customerTexts: ['merci'] })).toEqual([]);
-    expect(rules('Je note le 06 62 48 19 73, merci', { customerTexts: ['merci'] })).toContain('form');
+    expect(rules('سجلت الرقم 06 62 48 19 73، شكرا', { knownPhones: ['212662481973'] })).toEqual([]);
+    expect(rules('سجلت الرقم 06 62 48 19 73، شكرا')).toContain('form');
   });
 
   it('reports every failure with a reason the model can act on', () => {
-    const report = preSendCheck(input('Bijoux en or massif à 129 DH', { customerTexts: ['bonjour je voudrais la bague svp'] }));
+    const report = preSendCheck(input('مجوهرات من or massif ب 129 DH'));
     expect(report.passed).toBe(false);
     expect(report.failures.map((f) => f.rule)).toEqual(['banned_phrase', 'amount']);
     expect(report.failures[0]).toMatchObject({ phrase: 'or massif' });
@@ -124,10 +132,10 @@ describe('the check before sending', () => {
 
 describe('the fixed phrases of the order', () => {
   const darija = ['smiyti Khadija, ana f agadir', 'iyeh, confirmi'];
-  it('are in her language and script, and pass the language check', () => {
-    for (const [texts, fallback] of [[darija, 'french'], [['سلام، بغيت خاتم'], 'french'], [['Bonjour, je voudrais une bague'], 'darija_latin'], [['Hello, how much is the ring?'], 'french']] as const) {
+  it('are in darija in Arabic letters, and pass the language check', () => {
+    for (const [texts, fallback] of [[darija, 'french'], [['سلام، بغيت خاتم'], 'french']] as const) {
       for (const phrase of [recapLeadPhrase([...texts], fallback), orderThanksPhrase([...texts], fallback)]) {
-        expect(sameLanguage([...texts], phrase).ok, phrase).toBe(true);
+        expect(isDarijaArabic(phrase).ok, phrase).toBe(true);
       }
     }
   });

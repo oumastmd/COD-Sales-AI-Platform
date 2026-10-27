@@ -1,8 +1,9 @@
 import { normalizeText } from '../../../text/normalize.js';
 import { isAllowed, pricesIn } from './amounts.js';
-import { sameLanguage } from '../../../text/language.js';
+import { isDarijaArabic } from '../../../text/language.js';
+import { forbiddenAddress } from '../../../text/address.js';
 
-export type CheckRule = 'banned_phrase' | 'amount' | 'script' | 'language' | 'form';
+export type CheckRule = 'banned_phrase' | 'amount' | 'script' | 'address' | 'form';
 
 export interface CheckFailure {
   rule: CheckRule;
@@ -17,8 +18,8 @@ export interface CheckInput {
   /** Amounts the reply may quote (see `allowedAmounts`). */
   allowedAmounts: Set<number>;
   bannedPhrases: string[];
-  /** What the customer wrote last (her messages and voice transcripts), oldest first. */
-  customerTexts: string[];
+  /** Names of the shop (products, cities): they may be in Latin letters, or carry « سيدي » or « لالة » as part of the name. */
+  names?: string[];
   /** Phone numbers already known in this conversation (the customer's, the order's), as digits. */
   knownPhones?: string[];
   maxLength?: number;
@@ -71,8 +72,11 @@ export function preSendCheck(input: CheckInput): CheckReport {
     if (!isAllowed(amount, input.allowedAmounts)) failures.push({ rule: 'amount', phrase: String(amount), detail: `le montant ${amount} ne vient ni du catalogue ni d'un outil : utilise compute_total, get_delivery_fee ou le prix du catalogue` });
   }
 
-  const language = sameLanguage(input.customerTexts, text);
-  if (!language.ok) failures.push({ rule: language.detail?.includes('lettres') ? 'script' : 'language', detail: language.detail ?? 'langue différente de celle de la cliente' });
+  const language = isDarijaArabic(text, input.names);
+  if (!language.ok) failures.push({ rule: 'script', detail: language.detail ?? 'la réponse doit être en lettres arabes' });
+
+  const address = forbiddenAddress(text, input.names);
+  if (address) failures.push({ rule: 'address', phrase: address, detail: `la forme d'adresse « ${address} » est interdite : pas de نتا/نتي ni de سيدي/لالة. Parle au pluriel poli (بغيتو، عندكم، مرحبا بيكم), ou au singulier si son prénom donne son genre` });
 
   if (text.length > (input.maxLength ?? MAX_REPLY_LENGTH)) failures.push({ rule: 'form', detail: `la réponse est trop longue (${text.length} caractères, ${input.maxLength ?? MAX_REPLY_LENGTH} au plus) : un message court` });
   if (LINK.test(text)) failures.push({ rule: 'form', detail: 'pas de lien dans la réponse' });

@@ -74,8 +74,8 @@ const VOICE_WAIT_SECONDS = 90;
 const RULE_LABEL: Record<CheckRule, string> = {
   banned_phrase: 'phrase interdite',
   amount: 'montant incorrect',
-  script: 'écriture différente de la cliente',
-  language: 'langue différente de la cliente',
+  script: 'écriture en lettres latines',
+  address: "forme d'adresse interdite",
   form: 'forme de la réponse',
 };
 
@@ -174,7 +174,7 @@ export class SalesAgentService {
         // One more try, told why the first was refused.
         const reasons = failures.map((f) => f.detail).join(' ; ');
         // Named, not « dans sa langue »: told only that, the model kept answering in French (seen with the real model).
-        const language = replyLanguageFor(context.languageTexts) ?? 'dans sa langue et son écriture';
+        const language = replyLanguageFor();
         const second = await this.generate(shopId, conversationId, sandbox, context, state, [
           ...context.messages,
           { role: 'assistant', content: first.text || '(réponse vide)' },
@@ -274,7 +274,7 @@ export class SalesAgentService {
       text,
       allowedAmounts: allowedAmounts(new Set([...state.amounts, ...context.orders.flatMap((o) => [o.totalDh, o.deliveryFeeDh, ...o.items.map((i) => i.unitPriceDh)])]), context.catalog, context.cities),
       bannedPhrases: context.bannedPhrases,
-      customerTexts: context.languageTexts,
+      names: [...context.catalog.products.flatMap((p) => [p.name, ...p.altNames]), ...context.cities.flatMap((c) => [c.name, ...c.altNames])],
       knownPhones: context.knownPhones,
     }).failures;
   }

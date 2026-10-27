@@ -54,7 +54,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
   it('hands over to the seller itself when she asks for an exchange and the model does not', async () => {
     await say('customer', 'Bonjour, je voudrais échanger ma bague contre une autre taille');
-    fake.replies.push({ text: 'Une vendeuse va s’en occuper.', usage: { input: 3000, cached: 0, output: 12 } });
+    fake.replies.push({ text: 'واحد البائعة غادي تتكلف بيها.', usage: { input: 3000, cached: 0, output: 12 } });
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
     expect(outcome.status).toBe('replied');
     if (outcome.status !== 'replied') return;
@@ -65,7 +65,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
   it('asks the seller itself when the model says « je vérifie » without calling escalate', async () => {
     await say('customer', 'Vous livrez le dimanche ?');
-    fake.replies.push({ text: 'Je vérifie et je reviens vers vous.', usage: { input: 3000, cached: 0, output: 12 } });
+    fake.replies.push({ text: 'لحظة من فضلكم، غانتأكد وغنرجع ليكم.', usage: { input: 3000, cached: 0, output: 12 } });
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
     expect(outcome.status).toBe('replied');
     if (outcome.status !== 'replied') return;
@@ -78,7 +78,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     await say('customer', 'bghit bague soleil doré 54, smiyti Karim Alaoui, 0663000003, hay salam rue 5, agadir');
     fake.replies.push(
       { toolCalls: [{ name: 'upsert_order_draft', input: { items: [{ variant, quantity: 1 }], recipient_name: 'Karim Alaoui', recipient_phone: '0663000003', city_text: 'agadir', address: 'Hay Salam rue 5' } }], usage: { input: 3000, cached: 0, output: 40 } },
-      { text: 'Voici le récapitulatif.', usage: { input: 3100, cached: 2900, output: 10 } },
+      { text: 'هاك الملخص ديال الطلب.', usage: { input: 3100, cached: 2900, output: 10 } },
     );
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
     expect(outcome.status).toBe('replied');
@@ -125,13 +125,13 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     it('asks for one corrected reply when the first one invents an amount, and says why', async () => {
       await burst();
       fake.replies.push(
-        { text: 'Salam ! Bague Soleil b 129 DH, ghir lyouma.', usage: { input: 3000, output: 20 } },
-        { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 3100, output: 15 } },
+        { text: 'سلام ! الخاتم Bague Soleil ب 129 DH غير اليوم.', usage: { input: 3000, output: 20 } },
+        { text: 'سلام ! الخاتم Bague Soleil ب 99 DH.', usage: { input: 3100, output: 15 } },
       );
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status).toBe('replied');
       if (outcome.status !== 'replied') return;
-      expect(outcome.draft.text).toBe('Salam ! Bague Soleil b 99 DH.');
+      expect(outcome.draft.text).toBe('سلام ! الخاتم Bague Soleil ب 99 DH.');
       expect(outcome.draft.check.result).toBe('retried');
       expect(outcome.draft.usage.inputTokens).toBe(6100);
       expect(fake.calls).toHaveLength(2);
@@ -167,7 +167,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
       expect(await events('AgentReplySent')).toHaveLength(0);
     });
 
-    it('answers in Arabic letters to a customer who writes in Arabic letters, and waits in Arabic when blocked', async () => {
+    it('refuses a reply in Latin letters twice, whatever the customer writes, and waits in Arabic letters', async () => {
       await say('customer', 'سلام بغيت خاتم');
       fake.replies.push({ text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } }, { text: 'Hello, the ring is 99 DH.', usage: { input: 100, output: 5 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
@@ -177,7 +177,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
     it('does not accept an empty reply with nothing to send', async () => {
       await burst();
-      fake.replies.push({ text: '', usage: { input: 100, output: 1 } }, { text: 'Salam ! Bague Soleil b 99 DH.', usage: { input: 100, output: 5 } });
+      fake.replies.push({ text: '', usage: { input: 100, output: 1 } }, { text: 'سلام ! الخاتم Bague Soleil ب 99 DH.', usage: { input: 100, output: 5 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status === 'replied' && outcome.draft.check.result).toBe('retried');
     });
@@ -189,7 +189,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
       fake.beforeReply = undefined;
       await say('customer', 'wach kayn bague b dahab ?');
     };
-    fake.replies.push({ text: 'Salam ! Kifach n3awnek ?', usage: { input: 100, output: 5 } });
+    fake.replies.push({ text: 'سلام ! كيفاش نعاونكم ؟', usage: { input: 100, output: 5 } });
     const first = await agent.runTurn(shopId(), conversationId, NOON);
     expect(first.status === 'replied' && first.superseded).toBe(true);
     expect(await db().selectFrom('messages').select('id').where('conversation_id', '=', conversationId).where('sender', '=', 'ai').execute()).toHaveLength(0);
@@ -207,7 +207,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
   it('answers once: a replayed turn finds the customer already answered', async () => {
     await say('customer', 'salam');
-    fake.replies.push({ text: 'Salam ! Kifach n3awnek ?', usage: { input: 100, output: 5 } });
+    fake.replies.push({ text: 'سلام ! كيفاش نعاونكم ؟', usage: { input: 100, output: 5 } });
     expect((await agent.runTurn(shopId(), conversationId, NOON)).status).toBe('replied');
     expect(await agent.runTurn(shopId(), conversationId, NOON)).toEqual({ status: 'skipped', reason: 'nothing_to_answer' });
     expect(fake.calls).toHaveLength(1);
@@ -237,7 +237,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
 
   it('does not run two turns at once on the same conversation', async () => {
     await say('customer', 'salam');
-    fake.replies.push({ text: 'Salam !', usage: { input: 100, output: 5 } }, { text: 'Salam encore !', usage: { input: 100, output: 5 } });
+    fake.replies.push({ text: 'سلام !', usage: { input: 100, output: 5 } }, { text: 'سلام مرة أخرى !', usage: { input: 100, output: 5 } });
     const [a, b] = await Promise.all([agent.runTurn(shopId(), conversationId, NOON), agent.runTurn(shopId(), conversationId, NOON)]);
     expect([a.status, b.status].sort()).toEqual(['replied', 'skipped']);
     expect([a, b].find((o) => o.status === 'skipped')).toEqual({ status: 'skipped', reason: 'turn_in_progress' });
@@ -247,7 +247,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
   it('takes a claim left by a crash after 5 minutes', async () => {
     await say('customer', 'salam');
     await db().updateTable('conversations').set({ agent_turn_claimed_at: new Date(Date.now() - 6 * 60_000) }).where('id', '=', conversationId).execute();
-    fake.replies.push({ text: 'Salam !', usage: { input: 100, output: 5 } });
+    fake.replies.push({ text: 'سلام !', usage: { input: 100, output: 5 } });
     expect((await agent.runTurn(shopId(), conversationId, NOON)).status).toBe('replied');
   });
 
@@ -268,7 +268,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
   it('runs in the sandbox without counting in the costs of the shop', async () => {
     await db().updateTable('conversations').set({ is_sandbox: true }).where('id', '=', conversationId).execute();
     await say('customer', 'salam');
-    fake.replies.push({ text: 'Salam !', usage: { input: 1000, output: 5 } });
+    fake.replies.push({ text: 'سلام !', usage: { input: 1000, output: 5 } });
     const outcome = await agent.runTurn(shopId(), conversationId, NOON);
     expect(outcome.status).toBe('replied');
     const run = await db().selectFrom('ai_runs').select(['sandbox', 'cost_dh']).where('shop_id', '=', shopId()).executeTakeFirstOrThrow();

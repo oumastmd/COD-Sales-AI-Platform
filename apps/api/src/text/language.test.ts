@@ -1,36 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { replyLanguageFor, sameLanguage } from './language.js';
+import { isDarijaArabic, replyLanguageFor } from './language.js';
+import { forbiddenAddress } from './address.js';
 
 describe('replyLanguageFor', () => {
-  it('follows her last message when she switches from French to darija', () => {
-    expect(replyLanguageFor(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'])).toContain('lettres ARABES');
-  });
-  it('names Arabic letters and French', () => {
-    expect(replyLanguageFor(['سلام، بغيت خاتم ديال الذهب'])).toBe('en darija écrite en lettres arabes');
-    expect(replyLanguageFor(['Bonjour, quel est le prix de la parure ?'])).toBe('en français');
-  });
-  it('says nothing when her words do not tell', () => {
-    expect(replyLanguageFor(['ok'])).toBeNull();
+  it('is always darija in Arabic letters, whatever the customer writes', () => {
+    expect(replyLanguageFor()).toContain('darija');
+    expect(replyLanguageFor()).toContain('lettres ARABES');
   });
 });
 
-describe('sameLanguage', () => {
-  it('follows her last message when she switches script or language', () => {
-    const before = ['Bonjour, vous avez des bagues ?', 'Wakha, w chhal t7ayd l Agadir ?', 'Salam bghit bague soleil'];
-    expect(sameLanguage([...before, 'شكرا، واش كاين اللون الفضي ؟'], 'Iyeh, kayn l-loun l-fidi.').ok).toBe(false);
-    expect(sameLanguage([...before, 'شكرا، واش كاين اللون الفضي ؟'], 'نعم، كاين اللون الفضي.').ok).toBe(true);
-    expect(sameLanguage(['Bonjour, vous avez des bagues ?', 'Wakha, w chhal t7ayd l Agadir ?'], 'La bague coûte 139 DH, et la livraison est de 19 DH pour vous.').ok).toBe(false);
+describe('isDarijaArabic', () => {
+  it('refuses French, English and darija in Latin letters, to any customer', () => {
+    expect(isDarijaArabic('La bague coûte 139 DH, et la livraison est de 19 DH pour vous.').ok).toBe(false);
+    expect(isDarijaArabic('The ring costs 139 DH, delivery is 19 DH.').ok).toBe(false);
+    expect(isDarijaArabic("Bghit n'3awd lik, la bague soleil katji 139 DH. Bghiti n'khdem lik commande ?").ok).toBe(false);
   });
-
-  it('accepts a darija reply that uses French shop words (bague, commande), validation 24/10/2026', () => {
-    expect(sameLanguage(['Bch7al l bague soleil ?'], 'البيگ سوليل كاتجي 139 درهم، بغيتي نديرليك الطلب ؟').ok).toBe(true);
+  it('accepts Arabic letters with product names, amounts and DH in Latin letters', () => {
+    expect(isDarijaArabic('البيگ سوليل كاتجي 139 درهم، بغيتو نديرو ليكم الطلب ؟').ok).toBe(true);
+    expect(isDarijaArabic('مرحبا بيكم، الخاتم Bague Soleil ب 129 DH متوفر فأكادير والتوصيل مجاني.').ok).toBe(true);
+    expect(isDarijaArabic('👍').ok).toBe(true);
   });
-
-  it('answers darija written in Latin letters in Arabic letters, never in Latin letters (owner, 25/10/2026)', () => {
-    expect(sameLanguage(['Bch7al l bague soleil ?'], "Bghit n'3awd lik, la bague soleil katji 139 DH. Bghiti n'khdem lik commande ?").ok).toBe(false);
+  it('does not count the names of the shop, nor DH', () => {
+    expect(isDarijaArabic('سلام ! Bague Soleil ب 99 DH.').ok).toBe(false);
+    expect(isDarijaArabic('سلام ! Bague Soleil ب 99 DH.', ['Bague Soleil']).ok).toBe(true);
+    expect(isDarijaArabic('The ring Bague Soleil costs 99 DH.', ['Bague Soleil']).ok).toBe(false);
   });
+});
 
-  it('refuses French to a customer writing darija in Latin letters', () => {
-    expect(sameLanguage(['smiyti Khadija, ana f agadir', 'iyeh, confirmi'], 'Merci Khadija, votre commande est bien confirmée, la boutique va vous contacter.').ok).toBe(false);
+describe('forbiddenAddress', () => {
+  it.each(['نتي بغيتي؟', 'واش نتا بغيتي؟', 'انتا فين ساكن', 'إنتي مزيانة', 'نتايا', 'نتيا', 'ونتي', 'مرحبا سيدي', 'مرحبا لالة', 'شكرا لالا', 'مرحبا لَالَّة'])('finds a form of address in "%s"', (text) => {
+    expect(forbiddenAddress(text)).not.toBeNull();
+  });
+  it.each(['نتيجة مزيانة', 'انتظار قليل', 'منتوج جديد', 'مرحبا بيكم، شنو بغيتو؟', 'عندكم ثلاثة ألوان', 'المنتي'])('lets "%s" through', (text) => {
+    expect(forbiddenAddress(text)).toBeNull();
+  });
+  it('lets a product or a city name through', () => {
+    expect(forbiddenAddress('التوصيل لمدينة سيدي قاسم ب 25 درهم')).not.toBeNull();
+    expect(forbiddenAddress('التوصيل لمدينة سيدي قاسم ب 25 درهم', ['سيدي قاسم'])).toBeNull();
+    expect(forbiddenAddress('خاتم لالة مريم متوفر', ['لالة مريم'])).toBeNull();
+    expect(forbiddenAddress('مرحبا لالة، خاتم لالة مريم متوفر', ['لالة مريم'])).toBe('لاله');
   });
 });
