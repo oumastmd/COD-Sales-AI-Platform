@@ -145,7 +145,7 @@ export class OrderActionsService {
     if (!order) return null;
     const conversation = await tx
       .selectFrom('conversations')
-      .select(['id', 'language', 'last_customer_message_at'])
+      .select(['id', 'last_customer_message_at'])
       .where('shop_id', '=', shopId)
       .where('customer_id', '=', order.customer_id)
       .where('is_sandbox', '=', false)
@@ -170,8 +170,8 @@ export class OrderActionsService {
         conversation_id: conversation.id,
         kind: 'text',
         sender: 'ai',
-        // In the window the customer reads this very text; outside, the seller reads it while Meta sends the French template.
-        body: noticeText(kind, open ? conversation.language : 'french', notice),
+        // In the window the customer reads this very text; outside, the seller reads it while Meta sends the Arabic template.
+        body: noticeText(kind, notice),
         is_template: !open,
         payload: JSON.stringify({ notice: kind, order_number: order.number, ...(open ? {} : { template }) }),
         why: open

@@ -84,7 +84,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     expect(outcome.status).toBe('replied');
     if (outcome.status !== 'replied') return;
     expect(outcome.draft.state.recap).not.toBeNull();
-    expect(outcome.draft.state.recap).toMatchObject({ total: '118 DH', question: 'واش نأكد ليك الطلب؟' });
+    expect(outcome.draft.state.recap).toMatchObject({ total: '118 DH', question: 'واش نأكدو الطلب؟' });
   });
 
   it('answers a burst of three messages with one reply, using the tools', async () => {
@@ -152,7 +152,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
       expect(outcome.status).toBe('replied');
       if (outcome.status !== 'replied') return;
       expect(outcome.draft.check.result).toBe('blocked');
-      expect(outcome.draft.text).toBe('لحظة من فضلك، غانتأكد وغنرجع ليك فأقرب وقت.');
+      expect(outcome.draft.text).toBe('لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.');
       expect(outcome.draft.blockedText).toContain('or massif');
       const escalation = await db().selectFrom('escalations').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
       expect(escalation).toMatchObject({ reason: 'blocked', blocked_phrase: 'or massif', status: 'open' });

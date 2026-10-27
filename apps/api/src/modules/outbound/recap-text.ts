@@ -7,16 +7,16 @@ interface RecapLike {
 }
 
 /**
- * The order summary as WhatsApp text (WhatsApp has no « summary » message: the app shows a card, the customer reads this).
+ * The order summary as WhatsApp text, in darija and Arabic letters (the labels are fixed; the names come from the shop) (WhatsApp has no « summary » message: the app shows a card, the customer reads this).
  * Everything comes from the payload the server wrote; nothing is added by the AI except the closing question.
  */
 export function formatRecap(payload: RecapLike): string {
   const lines = (payload.lines ?? []).map((line) => `• ${line.label} : ${line.amount}`);
   return [
-    'Récapitulatif de votre commande :',
+    'ملخص الطلب ديالكم :',
     ...lines,
-    `Total : ${payload.total ?? ''}`,
-    payload.address ? `Livraison à : ${payload.address}` : '',
+    `المجموع : ${payload.total ?? ''}`,
+    payload.address ? `التوصيل ل : ${payload.address}` : '',
     payload.note ?? '',
     '',
     payload.question ?? '',

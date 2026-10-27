@@ -4,14 +4,14 @@ import { formatRecap } from './recap-text.js';
 describe('the order summary as text', () => {
   it('lists the lines, the total, the address and the question', () => {
     const text = formatRecap({
-      lines: [{ label: 'Parure Lune · Doré', amount: '199 DH' }, { label: 'Livraison Agadir · 24 h', amount: '19 DH' }],
+      lines: [{ label: 'Parure Lune · Doré', amount: '199 DH' }, { label: 'التوصيل Agadir · 24 س', amount: '19 DH' }],
       total: '218 DH',
       address: 'Khadija Elalami · Hay Salam · Agadir · +212662481973',
-      note: 'Ouverture du colis autorisée',
-      question: 'Wach nconfirmi lik ?',
+      note: 'فتح الباكي مسموح',
+      question: 'واش نأكدو الطلب؟',
     });
     expect(text).toBe(
-      ['Récapitulatif de votre commande :', '• Parure Lune · Doré : 199 DH', '• Livraison Agadir · 24 h : 19 DH', 'Total : 218 DH', 'Livraison à : Khadija Elalami · Hay Salam · Agadir · +212662481973', 'Ouverture du colis autorisée', '', 'Wach nconfirmi lik ?'].join('\n'),
+      ['ملخص الطلب ديالكم :', '• Parure Lune · Doré : 199 DH', '• التوصيل Agadir · 24 س : 19 DH', 'المجموع : 218 DH', 'التوصيل ل : Khadija Elalami · Hay Salam · Agadir · +212662481973', 'فتح الباكي مسموح', '', 'واش نأكدو الطلب؟'].join('\n'),
     );
   });
 });

@@ -23,6 +23,6 @@ export const confirmOrder = (deps: ToolDeps, state: TurnState) =>
         return { ...result, next: next['reason' in result ? result.reason : result.error] };
       }
       state.submittedOrder = { number: result.order.number };
-      return { ok: true, orderNumber: result.order.number, status: 'to_validate', next: `réponds exactement par cette phrase, sans rien changer : « ${orderThanksPhrase(state.context.languageTexts, state.context.conversation.language)} »` };
+      return { ok: true, orderNumber: result.order.number, status: 'to_validate', next: `réponds exactement par cette phrase, sans rien changer : « ${orderThanksPhrase()} »` };
     },
   );

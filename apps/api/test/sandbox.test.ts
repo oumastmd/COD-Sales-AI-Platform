@@ -212,7 +212,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     const result = await ask('wach l bague dyal dahab massif ?');
     expect(result).toMatchObject({ status: 'replied', mode: 'waiting', check: { result: 'blocked' } });
     expect(result.check.failures[0]).toMatchObject({ rule: 'banned_phrase', phrase: 'or massif' });
-    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['لحظة من فضلك، غانتأكد وغنرجع ليك فأقرب وقت.']);
+    expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['لحظة من فضلكم، غادي نتأكد ونرجع ليكم فأقرب وقت.']);
     const escalation = await db.selectFrom('escalations').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(escalation).toMatchObject({ reason: 'blocked', blocked_phrase: 'or massif', from_sandbox: true });
     expect(escalation.blocked_draft).toContain('or massif');

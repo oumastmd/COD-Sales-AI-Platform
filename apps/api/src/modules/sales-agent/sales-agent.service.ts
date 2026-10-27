@@ -15,7 +15,7 @@ import { AgentDeliveryService } from './agent-delivery.service.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { allowedAmounts } from './checks/amounts.js';
 import { preSendCheck, type CheckFailure, type CheckRule } from './checks/pre-send-check.js';
-import { CONFIRM_QUESTION, fixedPhraseLanguage, recapLeadPhrase, waitingMessage } from './checks/waiting-message.js';
+import { CONFIRM_QUESTION, recapLeadPhrase, waitingMessage } from './checks/waiting-message.js';
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
 import { OrderDraftService } from '../orders/order-draft.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
@@ -189,7 +189,7 @@ export class SalesAgentService {
       }
 
       if (result === 'blocked') {
-        const draft: TurnDraft = { text: waitingMessage(context.languageTexts, context.conversation.language), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
+        const draft: TurnDraft = { text: waitingMessage(), check: { result, failures }, blockedText: text, state, context, model: first.model, usage, costDh, durationMs, sandbox };
         await this.block(shopId, conversationId, draft);
         const delivery = await this.delivery.deliver(draft);
         return { status: 'replied', draft, ...delivery };
@@ -246,9 +246,8 @@ export class SalesAgentService {
     if (!output?.ok || output.missing === undefined || output.missing.length > 0) return null;
     const draft = await this.orders.currentDraft(this.database.db, shopId, conversationId);
     if (!draft || draft.missing.length > 0) return null;
-    const language = fixedPhraseLanguage(context.languageTexts, context.conversation.language);
-    state.recap = await this.orders.recapFor(this.database.db, draft, CONFIRM_QUESTION[language], shopId);
-    return recapLeadPhrase(context.languageTexts, context.conversation.language);
+    state.recap = await this.orders.recapFor(this.database.db, draft, CONFIRM_QUESTION, shopId);
+    return recapLeadPhrase();
   }
 
   private async generate(shopId: string, conversationId: string, sandbox: boolean, context: SalesContext, state: TurnState, messages: ModelMessage[]) {

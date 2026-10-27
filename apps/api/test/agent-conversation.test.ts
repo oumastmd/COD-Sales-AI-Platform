@@ -119,7 +119,7 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     await customerWrites('bghit bague soleil doré 54, smiyti Khadija Elalami, 0662481973, hay salam, bloc C, n° 14, agadir');
     await waitForSent(5);
     expect(graph.sent[3]?.body.text.body).toBe('شكرا خديجة، هاك الملخص.');
-    expect(graph.sent[4]?.body.text.body).toContain('Total : 118 DH');
+    expect(graph.sent[4]?.body.text.body).toContain('المجموع : 118 DH');
     expect(graph.sent[4]?.body.text.body).toContain('واش نأكد ليك الطلب؟');
 
     await customerWrites('iyeh confirmi');

@@ -209,7 +209,7 @@ describe('the tools of the sales agent (local database)', () => {
     it('refuses the summary while the order is incomplete', async () => {
       const { call, state } = await turn();
       await call('upsert_order_draft', { items: [{ variant: set, quantity: 1 }] });
-      expect(await call('request_confirmation', { question: 'Wach nconfirmi lik ?' })).toMatchObject({ ok: false, error: 'incomplete', missing: ['name', 'phone', 'city', 'address'] });
+      expect(await call('request_confirmation', { question: 'واش نأكدو الطلب؟' })).toMatchObject({ ok: false, error: 'incomplete', missing: ['name', 'phone', 'city', 'address'] });
       expect(state.recap).toBeNull();
     });
 
@@ -217,18 +217,18 @@ describe('the tools of the sales agent (local database)', () => {
       const { call, state } = await turn();
       await completeDraft(call);
       const total = await call('compute_total', { items: [{ variant: set, quantity: 1 }], city_text: 'agadir' });
-      expect(await call('request_confirmation', { question: 'Wach nconfirmi lik ?' })).toMatchObject({ ok: true, totalDh: 218 });
+      expect(await call('request_confirmation', { question: 'واش نأكدو الطلب؟' })).toMatchObject({ ok: true, totalDh: 218 });
       expect(state.recap).toMatchObject({
-        lines: [{ label: 'Parure Lune · Doré', amount: '199 DH' }, { label: 'Livraison Agadir · 24 h', amount: '19 DH' }],
+        lines: [{ label: 'Parure Lune · Doré', amount: '199 DH' }, { label: 'التوصيل Agadir · 24 س', amount: '19 DH' }],
         total: `${total.totalDh} DH`,
         address: 'Khadija Elalami · Hay Salam, bloc C, n° 14 · Agadir · +212662481973',
-        question: 'Wach nconfirmi lik ?',
-        note: 'Ouverture du colis autorisée',
+        question: 'واش نأكدو الطلب؟',
+        note: 'فتح الباكي مسموح',
       });
     });
 
     async function recapSent(call: (name: string, input: object) => Promise<any>, state: TurnState, at: Date) {
-      await call('request_confirmation', { question: 'Wach nconfirmi lik ?' });
+      await call('request_confirmation', { question: 'واش نأكدو الطلب؟' });
       await db().insertInto('messages').values({ shop_id: shopId(), conversation_id: conversationId, kind: 'recap', sender: 'ai', payload: JSON.stringify(state.recap), created_at: at }).execute();
     }
 
@@ -236,7 +236,7 @@ describe('the tools of the sales agent (local database)', () => {
       const first = await turn();
       await completeDraft(first.call);
       expect(await first.call('confirm_order', {})).toMatchObject({ ok: false, error: 'not_confirmed', reason: 'no_recap' });
-      await first.call('request_confirmation', { question: 'Wach nconfirmi lik ?' });
+      await first.call('request_confirmation', { question: 'واش نأكدو الطلب؟' });
       expect(await first.call('confirm_order', {})).toMatchObject({ ok: false, reason: 'recap_not_sent_yet' });
 
       const second = await turn();

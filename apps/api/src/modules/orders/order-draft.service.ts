@@ -196,7 +196,7 @@ export class OrderDraftService {
 
   /**
    * The summary the customer is asked to confirm, written from the order as it is now. `question` is the agent's own words
-   * (« Wach nconfirmi lik ? ») in the customer's language: it carries no figure.
+   * (« واش نأكدو الطلب؟ »), in darija: it carries no figure.
    */
   async recapFor(db: Db, draft: DraftOrder, question: string, shopId: string): Promise<RecapPayload> {
     const settings = await db.selectFrom('shop_settings').select('parcel_opening_allowed').where('shop_id', '=', shopId).executeTakeFirstOrThrow();
@@ -205,8 +205,8 @@ export class OrderDraftService {
       label: `${i.quantity > 1 ? `${i.quantity} × ` : ''}${i.name}${i.variantLabel ? ` · ${i.variantLabel}` : ''}`,
       amount: dh(i.unitPriceDh * i.quantity),
     }));
-    if (draft.discountDh > 0) lines.push({ label: draft.offerId ? 'Offre' : 'Remise', amount: `−${dh(draft.discountDh)}` });
-    lines.push({ label: `Livraison ${draft.cityName ?? ''}${city ? ` · ${city.deliveryHours} h` : ''}`, amount: draft.deliveryFeeDh === 0 ? 'Offerte' : dh(draft.deliveryFeeDh) });
+    if (draft.discountDh > 0) lines.push({ label: draft.offerId ? 'عرض' : 'تخفيض', amount: `−${dh(draft.discountDh)}` });
+    lines.push({ label: `التوصيل ${draft.cityName ?? ''}${city ? ` · ${city.deliveryHours} س` : ''}`, amount: draft.deliveryFeeDh === 0 ? 'مجاني' : dh(draft.deliveryFeeDh) });
     return {
       lines,
       total: dh(draft.totalDh),
@@ -214,7 +214,7 @@ export class OrderDraftService {
       question,
       order_id: draft.id,
       total_dh: draft.totalDh,
-      ...(settings.parcel_opening_allowed ? { note: 'Ouverture du colis autorisée' } : {}),
+      ...(settings.parcel_opening_allowed ? { note: 'فتح الباكي مسموح' } : {}),
     };
   }
 

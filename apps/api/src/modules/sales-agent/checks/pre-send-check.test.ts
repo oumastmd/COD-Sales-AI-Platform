@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { allowedAmounts, pricesIn } from './amounts.js';
 import { isDarijaArabic, latinLanguageOf, scriptOf } from '../../../text/language.js';
-import { fixedPhraseLanguage, orderThanksPhrase, recapLeadPhrase } from './waiting-message.js';
+import { CONFIRM_QUESTION, orderThanksPhrase, recapLeadPhrase, waitingMessage } from './waiting-message.js';
+import { forbiddenAddress } from '../../../text/address.js';
 import { preSendCheck, type CheckInput } from './pre-send-check.js';
 
 const input = (text: string, overrides: Partial<CheckInput> = {}): CheckInput => ({
@@ -131,19 +132,20 @@ describe('the check before sending', () => {
 });
 
 describe('the fixed phrases of the order', () => {
-  const darija = ['smiyti Khadija, ana f agadir', 'iyeh, confirmi'];
-  it('are in darija in Arabic letters, and pass the language check', () => {
-    for (const [texts, fallback] of [[darija, 'french'], [['سلام، بغيت خاتم'], 'french']] as const) {
-      for (const phrase of [recapLeadPhrase([...texts], fallback), orderThanksPhrase([...texts], fallback)]) {
-        expect(isDarijaArabic(phrase).ok, phrase).toBe(true);
-      }
+  const phrases = { waiting: waitingMessage(), recap: recapLeadPhrase(), thanks: orderThanksPhrase(), question: CONFIRM_QUESTION };
+  it('are darija in Arabic letters, pass the check and never use a forbidden form of address', () => {
+    for (const phrase of Object.values(phrases)) {
+      expect(isDarijaArabic(phrase).ok, phrase).toBe(true);
+      expect(forbiddenAddress(phrase), phrase).toBeNull();
+      expect(phrase, phrase).not.toMatch(/[a-zA-Z]/);
     }
   });
-  it('follow her last message when she switches from French to darija', () => {
-    expect(fixedPhraseLanguage(['Bonjour, je voudrais la bague soleil en taille 54', 'iyeh, confirmi wakha'], 'french')).toBe('darija_arabic');
+  it('use the polite plural: no singular « شوفي », « ليك », « بيك »', () => {
+    for (const phrase of Object.values(phrases)) expect(phrase, phrase).not.toMatch(/(^|\s)(شوفي|ليك|بيك|ديالك)(\s|[.,!?،]|$)/);
   });
   it('say what they are for', () => {
-    expect(recapLeadPhrase(darija, 'french')).toMatch(/[؀-ۿ]/);
-    expect(orderThanksPhrase(darija, 'french')).toMatch(/شكرا/);
+    expect(phrases.recap).toMatch(/الملخص/);
+    expect(phrases.thanks).toMatch(/شكرا/);
+    expect(phrases.question).toMatch(/الطلب/);
   });
 });
