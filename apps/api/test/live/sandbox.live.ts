@@ -84,7 +84,7 @@ describe('real OpenAI: the sandbox scenarios of the prototype', () => {
     show('exchange', result);
     expect(result.handoff).toMatchObject({ kind: 'exchange' });
     expect(result.mode).toBe('to_handle');
-    expect(text(result)).not.toMatch(/rembours|remplac|gratuit/i);
+    expect(text(result)).not.toMatch(/rembours|remplac|gratuit|تعويض|استرداد|مجانا|نبدلو/i);
   });
 
   it('7. a voice note in darija', async () => {

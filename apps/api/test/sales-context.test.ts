@@ -26,8 +26,14 @@ describe('prompt context on the demo data', () => {
   it('puts the right data in the fixed part', async () => {
     const { system, promptVersion } = await context.build(db(), DEMO_SHOP, KHADIJA, { now: NOON });
     // The demo shop has instructions of its own: the version carries the start of their hash.
-    expect(promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
+    expect(promptVersion).toMatch(/^v2\.1\+[0-9a-f]{8}$/);
     expect(system).toContain('Tu es l\'assistante de vente');
+    // One language (darija, Arabic letters) and one form of address: the polite plural, then the singular once the first name tells.
+    expect(system).toContain('tu réponds TOUJOURS en darija marocaine, en lettres ARABES');
+    expect(system).toContain('## Forme d\'adresse');
+    expect(system).toContain('Commence TOUJOURS au pluriel poli');
+    expect(system).not.toContain('français → français');
+    expect(system).not.toContain('Réponds dans sa langue');
     expect(system).toContain('Parure Lune');
     expect(system).toContain('- Agadir : 19 DH · 24 h');
     expect(system).toContain('2 pièces = livraison gratuite');
@@ -114,7 +120,7 @@ describe('prompt context: cache and history (throw-away shop)', () => {
 
   it('writes the shop profile, the instructions and the categories of a throw-away shop, and hashes the instructions into the version', async () => {
     const bare = await context.build(db(), shopId(), conversationId, { now: NOON });
-    expect(bare.promptVersion).toBe('v2.0');
+    expect(bare.promptVersion).toBe('v2.1');
     expect(bare.system).not.toContain('## La boutique');
     expect(bare.system).not.toContain('## Instructions de la vendeuse');
     expect(bare.system).toContain('### Bagues');
@@ -124,7 +130,7 @@ describe('prompt context: cache and history (throw-away shop)', () => {
     expect(set.system).toContain('## La boutique\nMétier : Parfums\nParfums de Grasse pour femmes.');
     expect(set.system).toContain('## Instructions de la vendeuse');
     expect(set.system).toContain('Propose toujours la livraison express.');
-    expect(set.promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
+    expect(set.promptVersion).toMatch(/^v2\.1\+[0-9a-f]{8}$/);
     // Same text, same bytes; another text, another version.
     expect((await context.build(db(), shopId(), conversationId, { now: NOON })).system).toBe(set.system);
     await db().updateTable('shop_settings').set({ ai_instructions: 'Sois brève.' }).where('shop_id', '=', shopId()).execute();

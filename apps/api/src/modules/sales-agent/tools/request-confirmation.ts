@@ -8,7 +8,7 @@ export const requestConfirmation = (deps: ToolDeps, state: TurnState) =>
     state,
     'request_confirmation',
     "Quand la commande est complète (articles, nom, téléphone, ville, adresse) : prépare le récapitulatif (articles, livraison, total, adresse) écrit par le serveur, qui part avec ta réponse. Ne recopie PAS les montants dans ton texte.",
-    z.object({ question: z.string().min(1).max(200).describe('La question de confirmation, courte, dans la langue de la cliente, sans aucun chiffre (ex. « Wach nconfirmi lik ? »)') }),
+    z.object({ question: z.string().min(1).max(200).describe('La question de confirmation, courte, en darija (lettres arabes) au pluriel poli, sans aucun chiffre (ex. « واش نأكدو الطلب؟ »)') }),
     async ({ question }) => {
       const draft = await deps.orders.currentDraft(deps.database.db, state.shopId, state.conversationId);
       if (!draft) return { ok: false, error: 'no_draft', next: "crée d'abord la commande avec upsert_order_draft" };

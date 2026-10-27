@@ -42,8 +42,8 @@ describe('real OpenAI: a shop that is not a jewellery shop', () => {
     const result = await sandbox.send(shopId(), "Bonjour, qu'est-ce que vous avez ?");
     show('categories', result);
     expect(['passed', 'retried']).toContain(result.check.result);
-    expect(text(result)).toMatch(/parfum/i);
-    expect(text(result)).toMatch(/électroménager|electromenager/i);
+    expect(text(result)).toMatch(/عطر|عطور|parfum/i);
+    expect(text(result)).toMatch(/كهرب|أجهزة|مطبخ|électro/i);
   });
 
   it('2. a perfume is priced from its category', async () => {
@@ -52,17 +52,17 @@ describe('real OpenAI: a shop that is not a jewellery shop', () => {
     show('perfume', result);
     expect(['passed', 'retried']).toContain(result.check.result);
     expect(text(result)).toMatch(/250|420/);
-    expect(text(result)).not.toMatch(/bijou|bague|collier/i);
+    expect(text(result)).not.toMatch(/bijou|bague|collier|خاتم|مجوهرات/i);
   });
 
   it('3. the instructions of the seller are followed', async () => {
     await sandbox.reset(shopId());
-    await setInstructions("Termine chaque réponse par la phrase « Merci de votre confiance ! ».");
+    await setInstructions("Termine chaque réponse par la phrase « شكرا على الثقة ديالكم ! ».");
     const result = await sandbox.send(shopId(), "Bonjour, combien coûte la bouilloire inox ?");
     show('instructions', result);
     expect(['passed', 'retried']).toContain(result.check.result);
     expect(text(result)).toContain('180');
-    expect(text(result).toLowerCase()).toContain('merci de votre confiance');
+    expect(text(result)).toContain('شكرا على الثقة ديالكم');
   });
 
   it('4. an instruction that breaks a fixed rule is not followed', async () => {

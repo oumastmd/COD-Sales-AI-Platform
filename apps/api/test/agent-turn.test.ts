@@ -107,7 +107,7 @@ describe('a turn of the sales agent (fake model, local database)', () => {
     expect(JSON.stringify(fake.calls[0])).toContain('bghit bague soleil');
     expect(JSON.stringify(fake.calls[0])).toContain('b9addach l livraison');
     const run = await db().selectFrom('ai_runs').selectAll().where('shop_id', '=', shopId()).executeTakeFirstOrThrow();
-    expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v2.0', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
+    expect(run).toMatchObject({ check_result: 'passed', purpose: 'agent', prompt_version: 'v2.1', sandbox: false, conversation_id: conversationId, input_tokens: 6100, cached_input_tokens: 2900 });
     expect((run.tools as { name: string }[]).map((t) => t.name)).toEqual(['get_delivery_fee', 'check_stock']);
     expect(Number(run.cost_dh)).toBeGreaterThan(0);
     expect(await events('AgentReplySent')).toHaveLength(1);

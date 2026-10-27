@@ -104,7 +104,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
         const response = await get(url, token);
         expect(response.statusCode).toBe(200);
         const body = response.json() as { version: string; language: string; rules: string };
-        expect(body).toMatchObject({ version: 'v2.0', language: 'fr' });
+        expect(body).toMatchObject({ version: 'v2.1', language: 'fr' });
         expect(body.rules).toContain('Tu ne calcules JAMAIS un total');
         // The rules do not depend on the shop: nothing of the seller's own text is in them.
         expect(body.rules).not.toContain(shop.shopId);
@@ -116,7 +116,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
       try {
         fake.replies.push(reply);
         const before = await ask('salam, chhal taman ?');
-        expect(before.cost.promptVersion).toBe('v2.0');
+        expect(before.cost.promptVersion).toBe('v2.1');
         expect(JSON.stringify(fake.calls[0])).not.toContain('Instructions de la vendeuse');
 
         await post('/sandbox/reset', tokens.owner, { shopId: shop.shopId });
@@ -127,7 +127,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
         expect(prompt).toContain('Métier : Bijoux fantaisie');
         expect(prompt).toContain('Des bagues pour les fêtes.');
         expect(prompt).toContain('Merci de votre confiance');
-        expect(after.cost.promptVersion).toMatch(/^v2\.0\+[0-9a-f]{8}$/);
+        expect(after.cost.promptVersion).toMatch(/^v2\.1\+[0-9a-f]{8}$/);
         // The settings row stamps the date the instructions changed (for the run journal).
         expect((await db.selectFrom('shop_settings').select('ai_instructions_updated_at').where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow()).ai_instructions_updated_at).not.toBeNull();
       } finally {
@@ -142,7 +142,7 @@ describe('the sandbox (fake model, local database and Auth)', () => {
     expect(result).toMatchObject({ status: 'replied', mode: 'ai', check: { result: 'passed' }, escalation: null, handoff: null, order: null });
     expect(result.messages.map((m: { body: string }) => m.body)).toEqual(['سلام ! الخاتم ب 99 درهم.']);
     expect(result.messages[0].why).toContain('amounts_verified');
-    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v2.0', inputTokens: 3000, cachedInputTokens: 2800 });
+    expect(result.cost).toMatchObject({ model: 'gpt-4o-mini', promptVersion: 'v2.1', inputTokens: 3000, cachedInputTokens: 2800 });
     expect(result.cost.dh).toBeGreaterThan(0);
   });
 

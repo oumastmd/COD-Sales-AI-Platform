@@ -149,7 +149,7 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     // Four turns, four journal lines, each pointing at its message, and their cost is on the conversation and the day.
     const runs = await db.selectFrom('ai_runs').select(['purpose', 'check_result', 'message_id', 'prompt_version', 'cost_dh', 'tools']).where('shop_id', '=', shop.shopId).where('purpose', '=', 'agent').execute();
     expect(runs).toHaveLength(4);
-    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v2.0' && Number(r.cost_dh) > 0)).toBe(true);
+    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v2.1' && Number(r.cost_dh) > 0)).toBe(true);
     const conversation = await db.selectFrom('conversations').select(['language', 'cost_dh', 'active_order_id']).where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
     expect(conversation).toMatchObject({ language: 'darija_latin', active_order_id: order.id });
     expect(Number(conversation.cost_dh)).toBeGreaterThan(0);

@@ -6,7 +6,7 @@ export const escalate = (deps: ToolDeps, state: TurnState) =>
   defineTool(
     state,
     'escalate',
-    "Pose une question à la vendeuse quand tu ne sais pas (reason unknown) ou quand la ville n'est pas dans le tableau ou pas desservie (reason city). Ensuite, écris à la cliente un court message d'attente dans sa langue (« je vérifie et je reviens vers vous »), sans rien promettre.",
+    "Pose une question à la vendeuse quand tu ne sais pas (reason unknown) ou quand la ville n'est pas dans le tableau ou pas desservie (reason city). Ensuite, écris à la cliente un court message d'attente en darija, en lettres arabes (« لحظة من فضلكم، غادي نتأكد ونرجع ليكم »), sans rien promettre.",
     z.object({
       reason: z.enum(['unknown', 'city']),
       customer_words: z.string().min(1).max(1000).describe('Ce que la cliente a écrit, tel quel'),

@@ -45,17 +45,17 @@ describe('real OpenAI: the agent as a merchant', () => {
     await sandbox.send(DEMO_SHOP, 'salam, 3tini les bijoux li 3ndkom');
     const first = await sandbox.send(DEMO_SHOP, 'bghit lowlani fihom');
     show('lowlani', first);
-    expect(text(first)).not.toMatch(/photo/i);
+    expect(text(first)).not.toMatch(/photo|صورة|صور/i);
     const second = await sandbox.send(DEMO_SHOP, 'rah glt lik lowlani f la list li 3titini');
     show('lowlani again', second);
     expect(text(second)).not.toBe(text(first));
-    expect(text(second)).not.toMatch(/photo/i);
+    expect(text(second)).not.toMatch(/photo|صورة|صور/i);
   });
 
   it('3. never quotes a delivery city she did not give', async () => {
     const result = await sandbox.send(DEMO_SHOP, 'bghit 3 bagues soleil dahabi taille 54, chhal l total ?');
     show('no city', result);
-    expect(text(result)).not.toMatch(/casablanca|agadir|marrakech/i);
+    expect(text(result)).not.toMatch(/casablanca|agadir|marrakech|الدار البيضاء|أكادير|مراكش/i);
     expect(result.tools.some((t) => t.name === 'get_delivery_fee' && (t.output as { status?: string }).status === 'found')).toBe(false);
   });
 

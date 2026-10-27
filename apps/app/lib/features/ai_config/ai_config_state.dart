@@ -16,7 +16,7 @@ class AiRules {
 
 /// A short copy for the guided demo, which has no server to ask. The real text comes from `GET /ai/rules`.
 const demoAiRules = AiRules(
-  version: 'v2.0',
+  version: 'v2.1',
   language: 'fr',
   text: '''## Chiffres : jamais de calcul de ta part
 - Tu ne calcules JAMAIS un total, une remise ni un tarif de livraison : des outils le font, avec les prix du catalogue.
