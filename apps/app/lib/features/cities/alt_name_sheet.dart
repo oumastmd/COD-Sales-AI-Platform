@@ -38,7 +38,11 @@ class _AltNameFormState extends ConsumerState<_AltNameForm> {
     final toast = ref.read(codToastProvider.notifier);
     final alt = _alt.text.trim();
     if (alt.isEmpty) return;
-    await ref.read(cityRepositoryProvider).addAltName(widget.cityName, alt);
+    try {
+      await ref.read(cityRepositoryProvider).addAltName(widget.cityName, alt);
+    } on Object {
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastCityAltAdded(alt, widget.cityName)));
   }

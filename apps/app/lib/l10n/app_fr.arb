@@ -2741,5 +2741,7 @@
       "name": {"type": "String"}
     }
   },
-  "whySentAfterAction": "Envoyé juste après votre action"
+  "whySentAfterAction": "Envoyé juste après votre action",
+  "cityNameTaken": "Cette ville existe déjà.",
+  "courierPhoneInvalid": "Numéro invalide. Exemple : 06 61 99 88 77."
 }

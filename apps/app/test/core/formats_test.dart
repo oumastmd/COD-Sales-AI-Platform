@@ -41,4 +41,15 @@ void main() {
     expect(dayOrDate(l, now, now), 'Aujourd’hui');
     expect(dayOrDate(l, DateTime.utc(2026, 10, 2), now), '02/10');
   });
+
+  test('a Moroccan mobile number typed in any usual way is the same number; anything else is refused', () {
+    for (final typed in ['0661998877', '06 61 99 88 77', '661998877', '+212 661 99 88 77', '00212661998877', '212661998877', '06-61-99-88-77']) {
+      expect(moroccanMobile(typed), '+212661998877', reason: typed);
+    }
+    expect(moroccanMobile('0761998877'), '+212761998877');
+    expect(moroccanMobile('0561998877'), '+212561998877');
+    for (final typed in ['', '12345', '0861998877', '06619988', '066199887766', 'abc']) {
+      expect(moroccanMobile(typed), isNull, reason: typed);
+    }
+  });
 }

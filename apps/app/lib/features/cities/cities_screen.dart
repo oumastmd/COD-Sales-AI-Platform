@@ -219,7 +219,9 @@ class _CityRowState extends ConsumerState<_CityRow> {
                   height: 44,
                   keyboardType: TextInputType.number,
                   onChanged: (text) {
-                    final fee = int.tryParse(text.trim()) ?? 0;
+                    // A cleared field is the seller about to type another fee: writing 0 would give free delivery to the whole city.
+                    final fee = int.tryParse(text.trim());
+                    if (fee == null || fee < 0) return;
                     final repository = ref.read(cityRepositoryProvider);
                     _fee.run(() => repository.setFee(city.name, fee));
                   },

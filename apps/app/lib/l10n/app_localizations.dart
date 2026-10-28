@@ -6457,6 +6457,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyé juste après votre action'**
   String get whySentAfterAction;
+
+  /// No description provided for @cityNameTaken.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette ville existe déjà.'**
+  String get cityNameTaken;
+
+  /// No description provided for @courierPhoneInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro invalide. Exemple : 06 61 99 88 77.'**
+  String get courierPhoneInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -3904,4 +3904,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whySentAfterAction => 'Envoyé juste après votre action';
+
+  @override
+  String get cityNameTaken => 'Cette ville existe déjà.';
+
+  @override
+  String get courierPhoneInvalid =>
+      'Numéro invalide. Exemple : 06 61 99 88 77.';
 }

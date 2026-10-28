@@ -1,5 +1,10 @@
 import '../models/city.dart';
 
+/// Two cities of a shop cannot have the same name, whatever the capitals.
+class CityNameTakenException implements Exception {
+  const CityNameTakenException();
+}
+
 /// « Villes et livraison »: the only source of delivery fees for the AI.
 abstract interface class CityRepository {
   Stream<List<City>> watchCities();
