@@ -29,7 +29,15 @@ Correction à étudier :
 | L'arabe | La même action, application en arabe : textes, sens droite-gauche |
 | Le cas d'erreur | Champ vide, valeur trop longue, doublon, réseau coupé : message clair, rien de cassé |
 
-Lancement : `npx supabase db reset` puis `tools/db/reset-blank.sh` (identifiants dans `apps/api/.env.seller`), `tools/validation/catalog-test.sql`, `tools/validation/add-photos.sh`, `apps/api/scripts/real.sh` (ou `FAKE_GRAPH=1` pour ne rien envoyer à WhatsApp), application : `flutter run -d web-server --web-port 8765 --dart-define=DATA_SOURCE=live`. Les clientes peuvent être simulées : `tools/validation/sim.sh`.
+**Tests de l'audit** (`apps/app/test/live/`) : la vraie application sur la vraie pile locale (écran + base + 2e appareil ; l'API de `test/e2e/e2e-server.test.ts` avec modèle scripté et faux Meta). Hors du lancement par défaut :
+
+```
+npx supabase db reset && flutter test --dart-define=LIVE=true --concurrency=1 test/live
+```
+
+Remettre la base à zéro ensuite (ces tests modifient la boutique de démonstration).
+
+Lancement à la main : `npx supabase db reset` puis `tools/db/reset-blank.sh` (identifiants dans `apps/api/.env.seller`), `tools/validation/catalog-test.sql`, `tools/validation/add-photos.sh`, `apps/api/scripts/real.sh` (ou `FAKE_GRAPH=1` pour ne rien envoyer à WhatsApp), application : `flutter run -d web-server --web-port 8765 --dart-define=DATA_SOURCE=live`. Les clientes peuvent être simulées : `tools/validation/sim.sh`.
 
 ## La liste à couvrir
 

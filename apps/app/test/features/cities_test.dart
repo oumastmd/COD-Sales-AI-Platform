@@ -50,7 +50,7 @@ void main() {
       expect(find.text(fr('24 h')), findsOneWidget);
     });
 
-    testWidgets('a fee is edited in place; an empty fee is 0', (tester) async {
+    testWidgets('a fee is edited in place; an empty fee is not saved, a typed 0 is free delivery', (tester) async {
       final container = await pumpCodApp(tester);
       await goTo(tester, container, '/villes');
       await tester.enterText(find.byType(TextField).first, '25');
@@ -59,6 +59,11 @@ void main() {
       var cities = await latest(tester, container, citiesProvider);
       expect(cities.first.fee, 25);
       await tester.enterText(find.byType(TextField).first, '');
+      await tester.pump(const Duration(seconds: 1));
+      await settle(tester);
+      cities = await latest(tester, container, citiesProvider);
+      expect(cities.first.fee, 25, reason: 'a cleared field is the seller about to type another fee, not free delivery');
+      await tester.enterText(find.byType(TextField).first, '0');
       await tester.pump(const Duration(seconds: 1));
       await settle(tester);
       cities = await latest(tester, container, citiesProvider);

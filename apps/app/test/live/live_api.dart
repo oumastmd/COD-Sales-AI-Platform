@@ -39,9 +39,19 @@ class LiveApi {
     return LiveApi._(process, 'http://127.0.0.1:$port', output);
   }
 
+  /// Stops the API and everything vitest started for it (the worker survives the launcher and would keep taking the jobs of the
+  /// next test's customers).
   Future<void> stop() async {
-    _process.kill();
+    await _killTree(_process.pid);
     await _process.exitCode.timeout(const Duration(seconds: 10), onTimeout: () => -1);
+  }
+
+  static Future<void> _killTree(int pid) async {
+    final children = (await Process.run('pgrep', ['-P', '$pid'])).stdout.toString().split('\n').map(int.tryParse).whereType<int>();
+    for (final child in children) {
+      await _killTree(child);
+    }
+    Process.killPid(pid);
   }
 
   String get log => _output.toString();

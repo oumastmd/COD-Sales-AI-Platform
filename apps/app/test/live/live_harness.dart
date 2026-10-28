@@ -2,8 +2,12 @@
 // simulated but the sign-in screen (the session is opened by the test) and the photo picker. Used by the functional audit
 // (docs/14-app-audit): each test does what the seller does, then looks at the screen, the database and a second client.
 //
-// Needs `npx supabase start` and `npx supabase db reset`; skipped when the local stack is not running. The tests change the
-// demo shop: reset the database afterwards.
+// Not part of the default run (they change the demo shop, which the parity tests expect untouched, and start the API):
+//
+//   npx supabase db reset && flutter test --dart-define=LIVE=true --concurrency=1 test/live
+//
+// Needs `npx supabase start` (and `npm install` in apps/api); skipped when the local stack is not running. Reset the database
+// afterwards.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -189,6 +193,8 @@ Future<void> leave(WidgetTester tester) async {
 }
 
 /// A test on the real stack, with the seller's session and a second device. Skipped when the local stack is not running.
+const _enabled = bool.fromEnvironment('LIVE');
+
 class LiveSuite {
   /// [withApi]: the API of the end-to-end scenario is started for the tests of this file (the seller's actions that go through it).
   LiveSuite({this.withApi = false});
@@ -201,6 +207,7 @@ class LiveSuite {
   /// Call once at the top of `main`.
   void register() {
     setUpAll(() async {
+      if (!_enabled) return;
       shop = await LiveShop.connect();
       if (shop != null) other = await shop!.secondDevice();
       if (shop != null && withApi) api = await LiveApi.start();
@@ -215,7 +222,7 @@ class LiveSuite {
   void test(String name, Future<void> Function(WidgetTester tester, LiveShop shop, SupabaseClient other) body) => testWidgets(name, (tester) async {
     final shop = this.shop;
     if (shop == null) {
-      markTestSkipped('local Supabase is not running');
+      markTestSkipped(_enabled ? 'local Supabase is not running' : 'live audit: run with --dart-define=LIVE=true');
       return;
     }
     await body(tester, shop, other!);
