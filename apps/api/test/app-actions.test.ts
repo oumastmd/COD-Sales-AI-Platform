@@ -142,13 +142,13 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       const c = await conversation({ mode: 'waiting', language: 'french' });
       const q = await question(c.id);
       const { messageId } = (await call(`/escalations/${q.id}/answer`, tokens.owner, { text: 'Oui, nous livrons le dimanche.', scope: 'particular' })).json() as { messageId: string };
-      fake.replies.push({ text: 'إيه، كنوصلو نهار الأحد.', usage: { input: 80, output: 10 } });
+      fake.replies.push({ text: 'نعم، نوصل يوم الأحد.', usage: { input: 80, output: 10 } });
       await app.get(RelayAnswerHandler).handle({ messageId });
-      expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('إيه، كنوصلو نهار الأحد.');
+      expect((await db.selectFrom('messages').select('body').where('id', '=', messageId).executeTakeFirstOrThrow()).body).toBe('نعم، نوصل يوم الأحد.');
       expect(fake.calls).toHaveLength(1);
       const prompt = JSON.stringify(fake.calls[0]);
-      expect(prompt).toContain('lettres ARABES');
-      expect(prompt).toContain('pluriel poli');
+      expect(prompt).toContain('arabe standard');
+      expect(prompt).toContain('singulier');
       expect(prompt).not.toContain('en français. Réécris');
     });
 
@@ -238,7 +238,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       expect(await stock()).toBe(before - 2);
       const message = await db.selectFrom('messages').selectAll().where('id', '=', body.confirmationMessageId!).executeTakeFirstOrThrow();
       expect(message).toMatchObject({ conversation_id: c!.id, is_template: true, sender: 'ai' });
-      expect(message.body).toContain('تأكد');
+      expect(message.body).toContain('تأكيد');
       expect((await db.selectFrom('order_events').select('kind').where('order_id', '=', id).execute()).map((e) => e.kind)).toEqual(['validated']);
       expect((await call(`/orders/${id}/validate`, tokens.owner)).statusCode).toBe(200);
       expect(await stock()).toBe(before - 2);
@@ -271,13 +271,13 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
     });
 
-    it('writes the confirmation as a plain text, in darija and Arabic letters, whatever language she was detected in, while the 24-hour window is open', async () => {
+    it('writes the confirmation as a plain text, in simple standard Arabic, whatever language she was detected in, while the 24-hour window is open', async () => {
       const id = await toValidateOrder(1);
       const c = await db.insertInto('conversations').values({ shop_id: shop.shopId, customer_id: shop.customerId, language: 'darija_latin', last_customer_message_at: new Date() }).returning('id').executeTakeFirst();
       const { confirmationMessageId } = (await call(`/orders/${id}/validate`, tokens.owner)).json() as { confirmationMessageId: string };
       const message = await db.selectFrom('messages').select(['body', 'is_template', 'payload']).where('id', '=', confirmationMessageId).executeTakeFirstOrThrow();
       expect(message.is_template).toBe(false);
-      expect(message.body).toMatch(/^الطلب ديالكم #\d+ تأكد/);
+      expect(message.body).toMatch(/^تم تأكيد طلبك رقم \d+/);
       expect(message.payload).toMatchObject({ notice: 'confirmed' });
       expect(message.payload).not.toHaveProperty('template');
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
@@ -289,7 +289,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       const { confirmationMessageId } = (await call(`/orders/${id}/validate`, tokens.owner)).json() as { confirmationMessageId: string };
       const message = await db.selectFrom('messages').select(['body', 'is_template', 'payload']).where('id', '=', confirmationMessageId).executeTakeFirstOrThrow();
       expect(message.is_template).toBe(true);
-      expect(message.body).toContain('تأكد');
+      expect(message.body).toContain('تأكيد');
       expect(message.payload).toMatchObject({ notice: 'confirmed', template: { name: 'order_confirmation_ar', language: 'ar', params: [expect.any(String), expect.any(String)] } });
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
     });
@@ -303,7 +303,7 @@ describe('the actions of the app (fake model, local database and Auth)', () => {
       const notices = await db.selectFrom('messages').select(['body', 'sender']).where('conversation_id', '=', c!.id).where(sql<boolean>`payload ->> 'notice' = 'shipped'`).execute();
       expect(notices).toHaveLength(1);
       expect(notices[0]).toMatchObject({ sender: 'ai' });
-      expect(notices[0]?.body).toMatch(/^الطلب ديالكم #\d+ تصيفط/);
+      expect(notices[0]?.body).toMatch(/^تم شحن طلبك رقم \d+/);
       await db.deleteFrom('conversations').where('id', '=', c!.id).execute();
     });
 

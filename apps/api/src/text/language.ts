@@ -52,8 +52,8 @@ export interface LanguageVerdict {
   detail?: string;
 }
 
-/** The one language every reply is written in (owner, 27/10/2026): darija, in Arabic letters, whatever the customer writes. */
-export const REPLY_LANGUAGE = 'en darija marocaine écrite en lettres ARABES (jamais en français, en anglais ni en lettres latines)';
+/** The one language every reply is written in (owner, 28/10/2026): simple, polite standard Arabic, whatever the customer writes. */
+export const REPLY_LANGUAGE = 'en arabe standard (fus\'ha) simple et poli, en lettres arabes (jamais en darija, en français, en anglais ni en lettres latines)';
 
 export function replyLanguageFor(): string {
   return REPLY_LANGUAGE;
@@ -72,7 +72,22 @@ export function isDarijaArabic(reply: string, names: string[] = []): LanguageVer
   }
   padded = padded.replace(/ (dh|dhs|mad|dirhams?) /g, ' ');
   if (scriptOf(padded) !== 'latin') return { ok: true };
-  return { ok: false, detail: 'la réponse doit être en darija marocaine écrite en lettres arabes, elle est en lettres latines (ni français, ni anglais)' };
+  return { ok: false, detail: 'la réponse doit être en arabe standard simple, en lettres arabes ; elle est en lettres latines (ni français, ni anglais)' };
+}
+
+/** Darija words that standard Arabic does not use: two of them in a reply mean it is darija, not fus'ha (owner, 28/10/2026). */
+const DARIJA_WORDS = new Set(
+  'ديال ديالك ديالكم ديالي ديالها ديالو ديالنا واش شنو شحال بشحال كاين كاينة كاينين غادي غادية بزاف دابا بغيت بغيتي بغيتو باغي باش هاد هادي هادا فين كيفاش مزيان مزيانة صافي واخا ماشي حيت علاش كنعرفو كنتمناو عندنا_دابا راه نديرو ندير تقدري تقدر نعاونك نعاونكم شوف شوفي شوفو بيكم ليكم ليك بيك'
+    .split(' ')
+    .filter((w) => !w.includes('_'))
+    .map(normalizeText),
+);
+
+/** Is the reply standard Arabic, not darija? Arabic letters are checked by `isDarijaArabic`; this counts darija words. */
+export function isFusha(reply: string): LanguageVerdict {
+  const found = normalizeText(reply).split(' ').filter((t) => DARIJA_WORDS.has(t));
+  if (new Set(found).size < 2) return { ok: true };
+  return { ok: false, detail: `la réponse est en darija (« ${[...new Set(found)].slice(0, 3).join(' », « ')} ») : écris en arabe standard simple` };
 }
 
 /** The language to remember for the conversation (`conversations.language`), or null when the customer's words do not tell. */

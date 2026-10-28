@@ -4,15 +4,15 @@ import { NOTICE_TEMPLATES, noticeTemplateParams, noticeText } from './order-noti
 const order = { number: 1001, totalDh: 422, courierName: 'Colis Atlas' };
 
 describe('the notices the shop sends when an order moves', () => {
-  it('says the confirmation in darija, Arabic letters, polite plural', () => {
+  it('says the confirmation in simple standard Arabic', () => {
     const text = noticeText('confirmed', order);
-    expect(text).toBe('الطلب ديالكم #1001 تأكد. المجموع: 422 درهم. الموزع غادي يتصل بيكم قبل ما يدوز. شكرا !');
+    expect(text).toBe('تم تأكيد طلبك رقم 1001. المجموع: 422 درهم. سيتصل بك عامل التوصيل قبل وصوله. شكرا لك!');
     expect(text).not.toMatch(/[a-zA-Z]/);
   });
 
   it('names the courier when shipped, and works without one', () => {
-    expect(noticeText('shipped', order)).toContain('مع Colis Atlas');
-    expect(noticeText('shipped', { ...order, courierName: null })).toBe('الطلب ديالكم #1001 تصيفط. الموزع غادي يتصل بيكم قبل ما يدوز.');
+    expect(noticeText('shipped', order)).toContain('Colis Atlas');
+    expect(noticeText('shipped', { ...order, courierName: null })).toBe('تم شحن طلبك رقم 1001. سيتصل بك عامل التوصيل قبل وصوله.');
   });
 
   it('uses the Arabic Meta templates', () => {

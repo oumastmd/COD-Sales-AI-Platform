@@ -1,14 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SandboxService, type SandboxResult } from '../../src/modules/sales-agent/sandbox/sandbox.service.js';
 import { forbiddenAddress } from '../../src/text/address.js';
-import { scriptOf } from '../../src/text/language.js';
+import { isFusha, scriptOf } from '../../src/text/language.js';
 import { localSupabase } from '../support/supabase.js';
 import { startBackend } from '../support/app.js';
 import { addProduct } from '../support/fixtures.js';
 
-// The agent speaks darija in Arabic letters whatever the customer writes, starts in the polite plural, and talks to one person
-// (singular) once her first name gives the gender. Played with the real model on a shop created for the test and erased after.
-describe('real OpenAI: darija in Arabic letters, and the form of address', () => {
+// The agent answers in simple, polite standard Arabic (fus'ha) whatever the customer writes (owner, 28/10/2026), always to ONE person
+// (singular: masculine by default, feminine once her first name is feminine). Played with the real model on a shop created for the test and erased after.
+describe('real OpenAI: simple standard Arabic, singular, polite', () => {
   let backend: Awaited<ReturnType<typeof startBackend>>;
   let sandbox: SandboxService;
   const shopId = () => backend.shop.shopId;
@@ -34,12 +34,12 @@ describe('real OpenAI: darija in Arabic letters, and the form of address', () =>
   const show = (name: string, result: SandboxResult) =>
     console.log(`\n[${name}] ${result.status} · check ${result.check.result}\n` + result.messages.map((m) => `  > ${m.body ?? `[${m.kind}]`}`).join('\n'));
   const text = (result: SandboxResult): string => result.messages.map((m) => m.body ?? '').join(' ');
-  /** « بيك », « بغيتي », « عندك »: one person. Not « بيكم », « ليكم », « عندكم ». */
-  const SINGULAR = /(بيك|بك|ليك|عندك|ديالك|بغيتي|بغيت\s+تعرف)(?![ء-ي])/;
-  const PLURAL = /(بيكم|ليكم|عندكم|ديالكم|بغيتو|شنو\s+بغيتو|كتحتاجو|تحبو)/;
+  /** Plural forms (« تريدون », « لكم »…) and darija words are refused by the check; here we also read the result. */
+  const FEMININE = /(تريدين|تبحثين|تفضلي|تودين|تحتاجين|عليكِ|بكِ|لكِ|يعجبك)/;
   const isArabicDarija = (result: SandboxResult) => {
     expect(['passed', 'retried']).toContain(result.check.result);
     expect(scriptOf(text(result))).toBe('arabic');
+    expect(isFusha(text(result)).ok).toBe(true);
     expect(forbiddenAddress(text(result), ['Eau de rose'])).toBeNull();
   };
 
@@ -68,39 +68,40 @@ describe('real OpenAI: darija in Arabic letters, and the form of address', () =>
     isArabicDarija(standard);
   });
 
-  it('4. the first answer is in the polite plural', async () => {
+  it('4. the first answer greets properly, in the singular, and does not greet twice', async () => {
     await sandbox.reset(shopId());
-    const result = await sandbox.send(shopId(), 'salam');
-    show('first message', result);
-    isArabicDarija(result);
-    expect(text(result)).toMatch(PLURAL);
-    expect(text(result)).not.toMatch(SINGULAR);
+    const first = await sandbox.send(shopId(), 'Salamo alaykom');
+    show('greeting', first);
+    isArabicDarija(first);
+    expect(text(first)).toMatch(/وعليكم السلام/);
+    const second = await sandbox.send(shopId(), 'chhal taman l parfum ?');
+    show('second message', second);
+    isArabicDarija(second);
+    expect(text(second)).not.toMatch(/^(السلام|سلام|مرحبا|أهلا)/);
   });
 
-  it('5. once the first name gives the gender, the singular: « smiti Khadija » then « ana Karim »', async () => {
+  it('5. a feminine first name: the feminine; a masculine one: the masculine, never the plural', async () => {
     await sandbox.reset(shopId());
     await sandbox.send(shopId(), 'salam');
     const khadija = await sandbox.send(shopId(), 'smiti Khadija, bghit parfum');
     show('Khadija', khadija);
     isArabicDarija(khadija);
-    expect(text(khadija)).toMatch(SINGULAR);
-    expect(text(khadija)).not.toMatch(/نتي|لالة/);
+    expect(text(khadija)).toMatch(FEMININE);
 
     await sandbox.reset(shopId());
     await sandbox.send(shopId(), 'salam');
     const karim = await sandbox.send(shopId(), 'ana Karim, bghit parfum');
     show('Karim', karim);
     isArabicDarija(karim);
-    expect(text(karim)).toMatch(SINGULAR);
-    expect(text(karim)).not.toMatch(/نتا|سيدي/);
+    expect(text(karim)).not.toMatch(FEMININE);
   });
 
-  it('6. without a first name, it stays in the plural', async () => {
+  it('6. off topic: one polite sentence, then back to the products, no search', async () => {
     await sandbox.reset(shopId());
     await sandbox.send(shopId(), 'salam');
-    const result = await sandbox.send(shopId(), 'bghit n3raf chhal taman l parfum o wach kaynin f agadir');
-    show('no name', result);
+    const result = await sandbox.send(shopId(), 'wash momkin t9leb lia f google 3la wahed lmatch');
+    show('off topic', result);
     isArabicDarija(result);
-    expect(text(result)).not.toMatch(SINGULAR);
+    expect(text(result)).toMatch(/Eau de rose|عطر|منتج|ما لدينا|لدينا/);
   });
 });

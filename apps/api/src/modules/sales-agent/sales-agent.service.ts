@@ -59,9 +59,15 @@ const HANDOFF_WORDS: [kind: 'return' | 'exchange' | 'complaint', pattern: RegExp
   ['exchange', /[ée]chang|nbeddel|nbdl|tbdil|n7ewel|تبديل|نبدل|تغيير/i],
   ['complaint', /cass[ée]|ab[iî]m[ée]|ab[iî]me|d[ée][cç]u|r[ée]clam|mkassr|mkser|machi mzyan|kharba|مكسور|خاسر|تالف|شكاية/i],
 ];
+/** A Moroccan mobile number (06/07, +212), written without spaces. */
+const MOROCCAN_MOBILE = /(?:\+?212|0)[67]\d{8}/;
+
+/** A message that starts with a greeting (Latin letters, Arabic letters, French): the answer may greet back. */
+const GREETING_FROM_CUSTOMER = /^(salam|slm|salamo|assalam|bonjour|bonsoir|hello|hi\b|hey|السلام|سلام|مرحبا|أهلا|اهلا|صباح|مساء)/i;
+
 /** A reply that promises to check (French, darija in Latin or Arabic letters, English). */
 const SAYS_CHECKING =
-  /v[ée]rifie|je regarde|je reviens|reviens vers vous|un instant|nt?2?ekked|ntekked|nt2ekd|nverifi|kanchik|kan?chik|nchik|nchouf|n9elleb|ngelleb|nt7a9a9|nta7a9a9|n3awd lik|nrje3 lik|nreje3|rje3 lik|ghadi nrje3|check|لحظة|غانتأكد|غنرجع|نتأكد|كنشيك|نشيك|غنشيك|نتحقق|كنتحقق|غانتحقق|غادي نتحقق|نقلب|كنقلب|غنشوف|غانشوف|نرجع ليك|كنرجع|نرد عليك|نرجع إليك/i;
+  /v[ée]rifie|je regarde|je reviens|reviens vers vous|un instant|nt?2?ekked|ntekked|nt2ekd|nverifi|kanchik|kan?chik|nchik|nchouf|n9elleb|ngelleb|nt7a9a9|nta7a9a9|n3awd lik|nrje3 lik|nreje3|rje3 lik|ghadi nrje3|check|سأتأكد|سأتحقق|سأراجع|أعود إليك|سأعود|سأرجع إليك|سأسأل|لحظة|غانتأكد|غنرجع|نتأكد|كنشيك|نشيك|غنشيك|نتحقق|كنتحقق|غانتحقق|غادي نتحقق|نقلب|كنقلب|غنشوف|غانشوف|نرجع ليك|كنرجع|نرد عليك|نرجع إليك/i;
 /** How long a turn waits for a voice note to be transcribed. */
 const VOICE_WAIT_SECONDS = 90;
 
@@ -269,12 +275,20 @@ export class SalesAgentService {
       if (!hasPayload) return [{ rule: 'form', detail: 'la réponse est vide : écris un court message à la cliente' }];
       return [];
     }
+    // She gave her phone number: her details must be saved in this turn (seen with the real model: it answered with the total and
+    // « I will register the order », and nothing was saved).
+    const lastWords = (context.customerTexts.at(-1) ?? '').replace(/[\s.-]/g, '');
+    if (MOROCCAN_MOBILE.test(lastWords) && !state.calls.some((c) => c.name === 'upsert_order_draft') && state.submittedOrder === null) {
+      return [{ rule: 'form', detail: "elle vient de te donner son téléphone et ses coordonnées : appelle upsert_order_draft maintenant (articles, nom, téléphone, ville, adresse) ; ne dis pas que tu vas enregistrer la commande, enregistre-la" }];
+    }
     return preSendCheck({
       text,
       allowedAmounts: allowedAmounts(new Set([...state.amounts, ...context.orders.flatMap((o) => [o.totalDh, o.deliveryFeeDh, ...o.items.map((i) => i.unitPriceDh)])]), context.catalog, context.cities),
       bannedPhrases: context.bannedPhrases,
       names: [...context.catalog.products.flatMap((p) => [p.name, ...p.altNames]), ...context.cities.flatMap((c) => [c.name, ...c.altNames])],
       knownPhones: context.knownPhones,
+      // She was already greeted, and her last message is not a greeting: the answer does not greet again.
+      noGreeting: Boolean(context.lastAiText) && !GREETING_FROM_CUSTOMER.test((context.customerTexts.at(-1) ?? '').trim()),
     }).failures;
   }
 

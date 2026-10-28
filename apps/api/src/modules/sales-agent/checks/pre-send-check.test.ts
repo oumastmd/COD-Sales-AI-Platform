@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allowedAmounts, pricesIn } from './amounts.js';
-import { isDarijaArabic, latinLanguageOf, scriptOf } from '../../../text/language.js';
+import { isDarijaArabic, isFusha, latinLanguageOf, scriptOf } from '../../../text/language.js';
 import { CONFIRM_QUESTION, orderThanksPhrase, recapLeadPhrase, waitingMessage } from './waiting-message.js';
 import { forbiddenAddress } from '../../../text/address.js';
 import { preSendCheck, type CheckInput } from './pre-send-check.js';
@@ -100,8 +100,10 @@ describe('the check before sending', () => {
   it('blocks نتا/نتي and سيدي/لالة, and tells the model what to say instead', () => {
     for (const text of ['نتي بغيتي الخاتم؟', 'واش نتا باغي اللون الذهبي؟', 'مرحبا سيدي', 'مرحبا لالة']) expect(rules(text)).toContain('address');
     const report = preSendCheck(input('مرحبا لالة'));
-    expect(report.failures[0]?.detail).toContain('pluriel poli');
-    for (const text of ['مرحبا بيكم، شنو بغيتو؟', 'نتيجة الطلب جاهزة', 'غادي يكون انتظار قليل']) expect(rules(text)).toEqual([]);
+    expect(report.failures[0]?.detail).toContain('singulier');
+    for (const text of ['أهلا وسهلا بك، ماذا تريد؟', 'نتيجة الطلب جاهزة', 'سيكون هناك انتظار قليل']) expect(rules(text)).toEqual([]);
+    for (const text of ['ماذا تريدون؟', 'تفضلوا بزيارتنا', 'يسعدنا خدمتكم، هذا الخاتم لكم']) expect(rules(text)).toContain('address');
+    expect(rules('وعليكم السلام ورحمة الله وبركاته')).toEqual([]);
   });
 
   it('lets a product or a city name carry a title', () => {
@@ -133,19 +135,38 @@ describe('the check before sending', () => {
 
 describe('the fixed phrases of the order', () => {
   const phrases = { waiting: waitingMessage(), recap: recapLeadPhrase(), thanks: orderThanksPhrase(), question: CONFIRM_QUESTION };
-  it('are darija in Arabic letters, pass the check and never use a forbidden form of address', () => {
+  it('are Arabic in Arabic letters, pass the check and never use a forbidden form of address', () => {
     for (const phrase of Object.values(phrases)) {
       expect(isDarijaArabic(phrase).ok, phrase).toBe(true);
       expect(forbiddenAddress(phrase), phrase).toBeNull();
       expect(phrase, phrase).not.toMatch(/[a-zA-Z]/);
     }
   });
-  it('use the polite plural: no singular « شوفي », « ليك », « بيك »', () => {
-    for (const phrase of Object.values(phrases)) expect(phrase, phrase).not.toMatch(/(^|\s)(شوفي|ليك|بيك|ديالك)(\s|[.,!?،]|$)/);
+  it('are standard Arabic, singular, neutral between a man and a woman: no darija words', () => {
+    for (const phrase of Object.values(phrases)) {
+      expect(isFusha(phrase).ok, phrase).toBe(true);
+      expect(phrase, phrase).not.toMatch(/(^|\s)(شوفي|شوفو|ليكم|بيكم|ديالكم)(\s|[.,!?،]|$)/);
+    }
+  });
+  it('refuses darija: two darija words in a reply', () => {
+    expect(rules('واش بغيتي الخاتم ديالنا؟')).toContain('script');
+    expect(rules('هل تريد الخاتم؟')).toEqual([]);
+  });
+  it('does not greet twice: no greeting in the answer once she was greeted and did not greet again', () => {
+    expect(rules('أهلا بك، سعر الخاتم 99 درهم.', { noGreeting: true })).toContain('form');
+    expect(rules('وعليكم السلام، تفضل.', { noGreeting: true })).toContain('form');
+    expect(rules('سعر الخاتم 99 درهم.', { noGreeting: true })).toEqual(['amount'].filter(() => false));
+    expect(rules('أهلا بك، كيف أساعدك؟', { noGreeting: false })).toEqual([]);
+  });
+  it('refuses a list, bold text and a name glued to an Arabic letter', () => {
+    expect(rules('لدينا:\n- خاتم\n- قلادة')).toContain('form');
+    expect(rules('خاتم **Soleil** جميل')).toContain('form');
+    expect(rules('بBague Soleil')).toContain('form');
+    expect(rules('خاتم Bague Soleil جميل جدا، وبسعر مناسب')).toEqual([]);
   });
   it('say what they are for', () => {
-    expect(phrases.recap).toMatch(/الملخص/);
+    expect(phrases.recap).toMatch(/ملخص/);
     expect(phrases.thanks).toMatch(/شكرا/);
-    expect(phrases.question).toMatch(/الطلب/);
+    expect(phrases.question).toMatch(/طلبك/);
   });
 });

@@ -94,23 +94,23 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     fake.replies.push(
       // 1. price + photo
       { toolCalls: [{ name: 'send_media', input: { variant, kind: 'photo' } }], usage: { input: 3000, cached: 0, output: 30 } },
-      { text: 'سلام ! الخاتم ب 99 درهم. هادي الصورة ديالو.', usage: { input: 3100, cached: 2900, output: 25 } },
+      { text: 'أهلا بك! سعر الخاتم 99 درهم. هذه صورته.', usage: { input: 3100, cached: 2900, output: 25 } },
       // 2. delivery + total
       { toolCalls: [{ name: 'get_delivery_fee', input: { city_text: 'agadir' } }, { name: 'compute_total', input: { items: [{ variant, quantity: 1 }], city_text: 'agadir' } }], usage: { input: 3300, cached: 2900, output: 40 } },
       { text: 'التوصيل لأكادير ب 19 درهم، المجموع 118 درهم.', usage: { input: 3500, cached: 2900, output: 20 } },
       // 3. the customer gives her details: draft + summary
       { toolCalls: [{ name: 'upsert_order_draft', input: { items: [{ variant, quantity: 1 }], recipient_name: 'Khadija Elalami', recipient_phone: '0662481973', city_text: 'agadir', address: 'Hay Salam, bloc C, n° 14' } }], usage: { input: 3600, cached: 2900, output: 60 } },
       { toolCalls: [{ name: 'request_confirmation', input: { question: 'واش نأكد ليك الطلب؟' } }], usage: { input: 3900, cached: 3000, output: 15 } },
-      { text: 'شكرا خديجة، هاك الملخص.', usage: { input: 4000, cached: 3000, output: 15 } },
+      { text: 'شكرا خديجة، إليك الملخص.', usage: { input: 4000, cached: 3000, output: 15 } },
       // 4. her « oui »
       { toolCalls: [{ name: 'confirm_order', input: {} }], usage: { input: 4100, cached: 3000, output: 5 } },
-      { text: 'شكرا ! الطلب وصل، غادي نتصلو بيك باش نأكدو التوصيل.', usage: { input: 4200, cached: 3000, output: 25 } },
+      { text: 'شكرا! وصل طلبك، وسنتصل بك لتأكيد التوصيل.', usage: { input: 4200, cached: 3000, output: 25 } },
     );
 
     await customerWrites('salam, chhal taman dyal bague soleil ?');
     await waitForSent(2);
     expect(graph.sent[0]?.body).toMatchObject({ type: 'image', image: { link: expect.stringContaining('/chat-media/') } });
-    expect(graph.sent[1]?.body).toMatchObject({ type: 'text', text: { body: 'سلام ! الخاتم ب 99 درهم. هادي الصورة ديالو.' } });
+    expect(graph.sent[1]?.body).toMatchObject({ type: 'text', text: { body: 'أهلا بك! سعر الخاتم 99 درهم. هذه صورته.' } });
 
     await customerWrites('ana f agadir, b9addach l livraison ?');
     await waitForSent(3);
@@ -118,13 +118,13 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
 
     await customerWrites('bghit bague soleil doré 54, smiyti Khadija Elalami, 0662481973, hay salam, bloc C, n° 14, agadir');
     await waitForSent(5);
-    expect(graph.sent[3]?.body.text.body).toBe('شكرا خديجة، هاك الملخص.');
+    expect(graph.sent[3]?.body.text.body).toBe('شكرا خديجة، إليك الملخص.');
     expect(graph.sent[4]?.body.text.body).toContain('المجموع : 118 DH');
     expect(graph.sent[4]?.body.text.body).toContain('واش نأكد ليك الطلب؟');
 
     await customerWrites('iyeh confirmi');
     await waitForSent(6);
-    expect(graph.sent[5]?.body.text.body).toContain('الطلب وصل');
+    expect(graph.sent[5]?.body.text.body).toContain('وصل طلبك');
 
     // The order is with the seller, and its history says who did it.
     const order = await db.selectFrom('orders').selectAll().where('shop_id', '=', shop.shopId).executeTakeFirstOrThrow();
@@ -149,7 +149,7 @@ describe('a whole conversation, from the webhook to the fake Meta (queue, fake m
     // Four turns, four journal lines, each pointing at its message, and their cost is on the conversation and the day.
     const runs = await db.selectFrom('ai_runs').select(['purpose', 'check_result', 'message_id', 'prompt_version', 'cost_dh', 'tools']).where('shop_id', '=', shop.shopId).where('purpose', '=', 'agent').execute();
     expect(runs).toHaveLength(4);
-    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v2.1' && Number(r.cost_dh) > 0)).toBe(true);
+    expect(runs.every((r) => r.check_result === 'passed' && r.message_id !== null && r.prompt_version === 'v3.0' && Number(r.cost_dh) > 0)).toBe(true);
     // Nothing translates what the customer writes into French: no task, no call, no cost line.
     expect((await sql<{ n: string }>`select count(*)::text as n from pgboss.job where name = 'translate-message'`.execute(db)).rows[0]?.n).toBe('0');
     expect(await db.selectFrom('ai_runs').select('id').where('shop_id', '=', shop.shopId).where('purpose', '=', 'translation').execute()).toEqual([]);

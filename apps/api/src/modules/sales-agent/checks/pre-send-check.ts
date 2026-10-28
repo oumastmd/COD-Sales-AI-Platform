@@ -1,6 +1,6 @@
 import { normalizeText } from '../../../text/normalize.js';
 import { isAllowed, pricesIn } from './amounts.js';
-import { isDarijaArabic } from '../../../text/language.js';
+import { isDarijaArabic, isFusha } from '../../../text/language.js';
 import { forbiddenAddress } from '../../../text/address.js';
 
 export type CheckRule = 'banned_phrase' | 'amount' | 'script' | 'address' | 'form';
@@ -23,6 +23,8 @@ export interface CheckInput {
   /** Phone numbers already known in this conversation (the customer's, the order's), as digits. */
   knownPhones?: string[];
   maxLength?: number;
+  /** The customer was already greeted and did not greet again: a reply that starts with a greeting is refused. */
+  noGreeting?: boolean;
 }
 
 export interface CheckReport {
@@ -46,6 +48,8 @@ function bannedPhraseIn(text: string, phrases: string[]): string | null {
   return null;
 }
 
+const LIST = /(^|\n)\s*([-•*]|\d+[.)])\s+\S|\*\*/;
+const GREETING_START = /^(وعليكم السلام|السلام|سلام|مرحبا|مرحباً|أهلا|اهلا|أهلاً)/;
 const LINK = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|ma|net|org|me|co|io|shop|store)\b)/i;
 
 function unknownPhones(text: string, known: string[]): string[] {
@@ -74,12 +78,19 @@ export function preSendCheck(input: CheckInput): CheckReport {
 
   const language = isDarijaArabic(text, input.names);
   if (!language.ok) failures.push({ rule: 'script', detail: language.detail ?? 'la réponse doit être en lettres arabes' });
+  const fusha = language.ok ? isFusha(text) : { ok: true };
+  if (!fusha.ok) failures.push({ rule: 'script', detail: fusha.detail ?? 'écris en arabe standard simple, pas en darija' });
 
   const address = forbiddenAddress(text, input.names);
-  if (address) failures.push({ rule: 'address', phrase: address, detail: `la forme d'adresse « ${address} » est interdite : pas de نتا/نتي ni de سيدي/لالة. Parle au pluriel poli (بغيتو، عندكم، مرحبا بيكم), ou au singulier si son prénom donne son genre` });
+  if (address) failures.push({ rule: 'address', phrase: address, detail: `la forme d'adresse « ${address} » est interdite : parle à une seule personne, au singulier (« هل تريد »، « يسعدني مساعدتك »، féminin si son prénom est féminin), jamais au pluriel ni avec نتا/نتي/سيدي/لالة` });
 
   if (text.length > (input.maxLength ?? MAX_REPLY_LENGTH)) failures.push({ rule: 'form', detail: `la réponse est trop longue (${text.length} caractères, ${input.maxLength ?? MAX_REPLY_LENGTH} au plus) : un message court` });
   if (LINK.test(text)) failures.push({ rule: 'form', detail: 'pas de lien dans la réponse' });
+  if (input.noGreeting && GREETING_START.test(text.trim())) failures.push({ rule: 'form', detail: 'tu as déjà salué la personne : ne commence pas par « السلام » ni « مرحبا » ni « أهلا » ; réponds directement à sa question' });
+  // An Arabic letter glued to a Latin name (« بBague ») is a broken word (seen 28/10/2026).
+  if (/[\u0621-\u064A][A-Za-zÀ-ÿ]|[A-Za-zÀ-ÿ][\u0621-\u064A]/.test(text)) failures.push({ rule: 'form', detail: 'un nom de produit est collé à un mot arabe : écris « خاتم Bague Soleil » avec un espace, le nom exactement comme dans le catalogue' });
+  // A list or bold text reads like a robot on WhatsApp (seen 28/10/2026: the variants and their stock pasted as a list).
+  if (LIST.test(text)) failures.push({ rule: 'form', detail: 'pas de liste ni de mise en forme (tirets, numéros, astérisques) : une à trois phrases, au plus 3 choix nommés dans la phrase' });
   const phones = unknownPhones(text, input.knownPhones ?? []);
   if (phones.length > 0) failures.push({ rule: 'form', phrase: phones[0], detail: "pas de numéro de téléphone que la cliente n'a pas donné" });
 

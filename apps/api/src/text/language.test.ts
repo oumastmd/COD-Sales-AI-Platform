@@ -3,9 +3,9 @@ import { isDarijaArabic, replyLanguageFor } from './language.js';
 import { forbiddenAddress } from './address.js';
 
 describe('replyLanguageFor', () => {
-  it('is always darija in Arabic letters, whatever the customer writes', () => {
-    expect(replyLanguageFor()).toContain('darija');
-    expect(replyLanguageFor()).toContain('lettres ARABES');
+  it('is always simple standard Arabic in Arabic letters, whatever the customer writes', () => {
+    expect(replyLanguageFor()).toContain('arabe standard');
+    expect(replyLanguageFor()).toContain('lettres arabes');
   });
 });
 

@@ -44,7 +44,7 @@ export function buildVariablePart(input: VariablePartInput): string {
   );
   lines.push(`Cliente : ${input.customer.name}${input.customer.city ? ` · ville indiquée : ${input.customer.city}` : ''} · langue détectée : ${input.language}.`);
   if (input.replyLanguage) {
-    lines.push(`Écris ta réponse ${input.replyLanguage}, quelle que soit la langue de ses messages. Pluriel poli tant que son prénom ne donne pas son genre ; ni نتا/نتي ni سيدي/لالة.`);
+    lines.push(`Écris ta réponse ${input.replyLanguage}, quelle que soit la langue de ses messages. Au singulier (masculin par défaut, féminin si son prénom est féminin), jamais au pluriel ; ne salue qu'au début de la conversation.`);
   }
   if (input.ad) lines.push(`Elle vient de la pub « ${input.ad.name} »${input.ad.productName ? ` (produit : ${input.ad.productName}${input.ad.variantLabel ? ` · ${input.ad.variantLabel}` : ''})` : ''} : sans autre précision, elle parle de ce produit.`);
   if (input.order) {

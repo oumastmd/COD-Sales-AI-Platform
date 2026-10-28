@@ -19,12 +19,12 @@ export function noticeTemplateParams(kind: NoticeKind, order: NoticeOrder): stri
 }
 
 /**
- * The notice in darija, Arabic letters, polite plural (written in advance: no AI call, nothing unchecked reaches her). Inside the
+ * The notice in simple standard Arabic, worded for a man or a woman (written in advance: no AI call, nothing unchecked reaches her). Inside the
  * 24-hour window this is the message itself; outside, it is what the seller reads while Meta sends the template.
  */
 export function noticeText(kind: NoticeKind, order: NoticeOrder): string {
   const n = order.number;
-  if (kind === 'confirmed') return `الطلب ديالكم #${n} تأكد. المجموع: ${order.totalDh} درهم. الموزع غادي يتصل بيكم قبل ما يدوز. شكرا !`;
+  if (kind === 'confirmed') return `تم تأكيد طلبك رقم ${n}. المجموع: ${order.totalDh} درهم. سيتصل بك عامل التوصيل قبل وصوله. شكرا لك!`;
   const courier = order.courierName ? ` مع ${order.courierName}` : '';
-  return `الطلب ديالكم #${n} تصيفط${courier}. الموزع غادي يتصل بيكم قبل ما يدوز.`;
+  return `تم شحن طلبك رقم ${n}${courier}. سيتصل بك عامل التوصيل قبل وصوله.`;
 }

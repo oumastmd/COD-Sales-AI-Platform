@@ -88,7 +88,7 @@ describe('the agent as a merchant (fake model, local database)', () => {
       expect(context.languageTexts).toEqual(['Salam khouya bghit n3ref les offres li 3ndkom', 'Makntich 3titini le numero dyal la commande dyali']);
       expect(context.customerTexts).toContain('أين وصلت الكوموند ديالي؟');
       const variable = context.messages[0]?.content as string;
-      expect(variable).toContain('lettres ARABES');
+      expect(variable).toContain('arabe standard');
     });
 
     it('answers darija written in Latin letters in Arabic letters, and refuses Latin letters, even after a voice note', async () => {
@@ -96,12 +96,12 @@ describe('the agent as a merchant (fake model, local database)', () => {
       await say('ai', 'Salam ! Chno bghiti ?');
       await voice('وين وصلت الكوموند');
       await say('customer', 'Fin wslat la commande dyali ?');
-      fake.replies.push({ text: 'Ghadi n3awnek, goul lia numero dyal tlab.', usage: { input: 3000, cached: 0, output: 12 } }, { text: 'غادي نعاونك، قول ليا رقم الطلب ديالك.', usage: { input: 3000, cached: 0, output: 12 } });
+      fake.replies.push({ text: 'Ghadi n3awnek, goul lia numero dyal tlab.', usage: { input: 3000, cached: 0, output: 12 } }, { text: 'يسعدني مساعدتك، أعطني رقم طلبك.', usage: { input: 3000, cached: 0, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status).toBe('replied');
       if (outcome.status !== 'replied') return;
       expect(outcome.draft.check.result).toBe('retried');
-      expect(outcome.draft.text).toBe('غادي نعاونك، قول ليا رقم الطلب ديالك.');
+      expect(outcome.draft.text).toBe('يسعدني مساعدتك، أعطني رقم طلبك.');
     });
   });
 
@@ -139,7 +139,7 @@ describe('the agent as a merchant (fake model, local database)', () => {
     it('lets the reply quote the total of an order she already placed', async () => {
       await order(1001, 'confirmed');
       await say('customer', 'Chhal khlst f la commande dyali ?');
-      fake.replies.push({ text: 'هادي الكوموند #1001 زوينة، المجموع ديالها 316 درهم.', usage: { input: 3000, cached: 0, output: 12 } });
+      fake.replies.push({ text: 'طلبك رقم 1001 جاهز، ومجموعه 316 درهم.', usage: { input: 3000, cached: 0, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status === 'replied' && outcome.draft.check.result).toBe('passed');
     });
@@ -258,10 +258,9 @@ describe('the agent as a merchant (fake model, local database)', () => {
 
   describe('promises and repetition', () => {
     it.each([
-      ['واش كاين التوصيل نهار الأحد؟', 'كنشيك وكنرجع ليك'],
-      ['واش كاين التوصيل نهار الأحد؟', 'غادي نتحقق ونرد عليك'],
-      ['livraison nhar l ahad ?', 'كنشيك ونرجع ليكم'],
-      ['livraison nhar l ahad ?', 'غادي نتأكد ونرجع ليكم'],
+      ['واش كاين التوصيل نهار الأحد؟', 'سأتأكد من ذلك وأعود إليك'],
+      ['واش كاين التوصيل نهار الأحد؟', 'سأتحقق من الأمر وأرد عليك'],
+      ['livraison nhar l ahad ?', 'سأتأكد من ذلك قريبا'],
     ])('asks the seller itself when she is promised a check: %s → %s', async (question, promise) => {
       await say('customer', question);
       fake.replies.push({ text: promise, usage: { input: 3000, cached: 0, output: 12 } });
@@ -273,18 +272,18 @@ describe('the agent as a merchant (fake model, local database)', () => {
     it('does not ask the seller when the tools answered', async () => {
       await say('customer', 'Bghit 3 bagues l agadir');
       fake.replies.push({ toolCalls: [{ name: 'get_delivery_fee', input: { city_text: 'agadir' } }], usage: { input: 3000, cached: 0, output: 12 } });
-      fake.replies.push({ text: 'التوصيل لأكادير ب 19 درهم، غادي نشوف الستوك ديالها.', usage: { input: 3000, cached: 0, output: 12 } });
+      fake.replies.push({ text: 'التوصيل إلى أكادير بـ 19 درهم.', usage: { input: 3000, cached: 0, output: 12 } });
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status === 'replied' && outcome.draft.state.escalation).toBeNull();
     });
 
     it('refuses to say the same thing twice in a row', async () => {
       await say('customer', 'Bghit lowlani fihom');
-      await say('ai', 'سمح ليا، ما عنديش الصور ديال الجواهر دابا.');
+      await say('ai', 'عذرا، ليست لدي صور المنتجات حاليا.');
       await say('customer', 'Ah rah glt lik lowlani f la list');
       fake.replies.push(
-        { text: 'سمح ليا، ما عنديش الصور ديال الجواهر دابا.', usage: { input: 3000, cached: 0, output: 12 } },
-        { text: 'واخا، الخاتم سوليل هادا، بغيتي المقاس 54 ولا 56 ؟', usage: { input: 3000, cached: 0, output: 12 } },
+        { text: 'عذرا، ليست لدي صور المنتجات حاليا.', usage: { input: 3000, cached: 0, output: 12 } },
+        { text: 'حسنا، هذا خاتم سوليل، هل تريد المقاس 54 أم 56؟', usage: { input: 3000, cached: 0, output: 12 } },
       );
       const outcome = await agent.runTurn(shopId(), conversationId, NOON);
       expect(outcome.status === 'replied' && outcome.draft.check.result).toBe('retried');

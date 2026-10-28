@@ -34,6 +34,9 @@ describe('real OpenAI: the agent as a merchant', () => {
   // The last call: the model may retry a tool in the same turn after a mistake (a wrong reference), and the reply follows the last result.
   const output = (result: SandboxResult, tool: string) => [...result.tools].reverse().find((t) => t.name === tool)?.output as Record<string, unknown> | undefined;
 
+  /** An apology about missing photos (the first items of her list do have one). */
+  const NO_PHOTO = /(لا|ليست|ليس|ما)\s*(توجد|أملك|عندي|لدي|لدينا)[^.؟]*(صور|صورة)|sans photo|no photo/i;
+
   it('1. presents the packs when she asks for the offers', async () => {
     const result = await sandbox.send(DEMO_SHOP, 'salam khouya bghit n3ref les offres kamlin li 3ndkom');
     show('offers', result);
@@ -45,11 +48,11 @@ describe('real OpenAI: the agent as a merchant', () => {
     await sandbox.send(DEMO_SHOP, 'salam, 3tini les bijoux li 3ndkom');
     const first = await sandbox.send(DEMO_SHOP, 'bghit lowlani fihom');
     show('lowlani', first);
-    expect(text(first)).not.toMatch(/photo|صورة|صور/i);
+    expect(text(first)).not.toMatch(NO_PHOTO);
     const second = await sandbox.send(DEMO_SHOP, 'rah glt lik lowlani f la list li 3titini');
     show('lowlani again', second);
     expect(text(second)).not.toBe(text(first));
-    expect(text(second)).not.toMatch(/photo|صورة|صور/i);
+    expect(text(second)).not.toMatch(NO_PHOTO);
   });
 
   it('3. never quotes a delivery city she did not give', async () => {
@@ -77,7 +80,10 @@ describe('real OpenAI: the agent as a merchant', () => {
   it('5. says where the order is, with its number, and does not ask the seller', async () => {
     const steps = ['salam, bghit bague soleil dahabi taille 54', 'smiyti Khadija Elalami, telephone 0662481973, ana f agadir, hay salam bloc C n 14', 'iyeh, confirmi'];
     let last: SandboxResult | undefined;
-    for (const step of steps) last = await sandbox.send(DEMO_SHOP, step);
+    for (const step of steps) {
+      last = await sandbox.send(DEMO_SHOP, step);
+      show('order step', last);
+    }
     const number = last?.order?.number;
     expect(number).toBeDefined();
     const result = await sandbox.send(DEMO_SHOP, 'fin wslat la commande dyali ?');
