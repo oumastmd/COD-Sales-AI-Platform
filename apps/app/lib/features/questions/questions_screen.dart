@@ -42,14 +42,19 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
   @override
   void didUpdateWidget(QuestionsScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.questionId != widget.questionId) _open();
+    // After the frame: a provider cannot change while the tree is being built.
+    if (oldWidget.questionId != widget.questionId) WidgetsBinding.instance.addPostFrameCallback((_) => _open());
   }
+
+  /// The question the address names was found in the list (until then the first one is shown).
+  bool _found = false;
 
   /// Arriving on the screen shows the requested question (or the first) with an empty answer (`openEsc`).
   void _open() {
     if (!mounted) return;
     final questions = ref.read(escalationsProvider).value ?? const <Escalation>[];
     final index = questions.indexWhere((q) => q.id == widget.questionId);
+    _found = index >= 0;
     ref.read(questionsControllerProvider.notifier).open(index < 0 ? 0 : index);
   }
 
@@ -58,6 +63,10 @@ class _QuestionsScreenState extends ConsumerState<QuestionsScreen> {
     final l = AppLocalizations.of(context);
     final c = context.cod;
     final questions = ref.watch(escalationsProvider).value ?? const <Escalation>[];
+    // Named by the address but not in the list yet (it arrives a moment after a notification): show it as soon as it is there.
+    if (!_found && widget.questionId != null && questions.any((q) => q.id == widget.questionId)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _open());
+    }
     final display = ref.watch(listDisplayProvider);
     final state = ref.watch(questionsControllerProvider);
     final index = clampedIndex(state, questions.length);

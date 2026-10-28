@@ -243,3 +243,10 @@ Future<String> adminSql(String sql) async {
   if (result.exitCode != 0) fail('SQL failed: ${result.stderr}');
   return result.stdout.toString().trim();
 }
+
+/// Waits until a text on the screen contains [part] (the typography of the app puts no-break spaces where a test types plain ones).
+Future<void> waitForTextContaining(WidgetTester tester, String part) =>
+    waitFor(tester, () => visibleTexts().any((t) => t.replaceAll(RegExp(r'[\u00a0\u202f]'), ' ').contains(part)), what: 'a text containing « $part »');
+
+Future<void> waitForNoTextContaining(WidgetTester tester, String part) =>
+    waitFor(tester, () => !visibleTexts().any((t) => t.replaceAll(RegExp(r'[\u00a0\u202f]'), ' ').contains(part)), what: 'no text containing « $part » any more');
