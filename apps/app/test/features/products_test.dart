@@ -353,9 +353,10 @@ void main() {
       await tester.enterText(find.byType(EditableText).at(1), '145');
       await settle(tester);
       expect((await productOf(tester, container, 'p1')).price, 145);
+      // A cleared price is not saved (it would sell the product for nothing); the product keeps its last good price.
       await tester.enterText(find.byType(EditableText).at(1), '');
       await settle(tester);
-      expect((await productOf(tester, container, 'p1')).price, 0);
+      expect((await productOf(tester, container, 'p1')).price, 145);
 
       await tester.enterText(find.byType(EditableText).at(2), 'Anneau fin.');
       await settle(tester);

@@ -9,6 +9,7 @@ import '../../app/shell/ai_pause.dart';
 import '../../core/formats.dart';
 import '../../data/models/settings.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -23,6 +24,7 @@ import '../../ui/components/cod_select.dart';
 import '../../ui/components/cod_switch.dart';
 import '../../ui/components/cod_switch_row.dart';
 import '../../ui/components/cod_text_field.dart';
+import '../../ui/components/cod_toast.dart';
 import 'settings_widgets.dart';
 
 /// « Réglages de l’IA »: the global switch, the shop's name, quiet hours, budget, push notifications. (Tone, instructions and negotiation
@@ -47,9 +49,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     super.dispose();
   }
 
-  void _save(AiSettings Function(AiSettings settings) change) {
-    final settings = ref.read(settingsProvider).value;
-    if (settings != null) ref.read(settingsRepositoryProvider).saveSettings(change(settings));
+  /// The change is applied by the repository to the settings as the database holds them, so a change made right after another
+  /// does not undo it.
+  void _save(AiSettings Function(AiSettings settings) change) => _update(ref.read(settingsRepositoryProvider), change);
+
+  void _update(SettingsRepository repository, AiSettings Function(AiSettings settings) change) {
+    final toast = ref.read(codToastProvider.notifier);
+    final failed = AppLocalizations.of(context).saveFailed;
+    repository.updateSettings(change).catchError((Object _) => toast.show(CodToastData(failed)));
   }
 
   Timer? _typing;
@@ -57,11 +64,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   /// Text typed in a field is written once the seller pauses: a write per key could land out of order (« 90 » after « 900 »).
   void _saveTyped(AiSettings Function(AiSettings settings) change) {
-    final settings = ref.read(settingsProvider).value;
-    if (settings == null) return;
     final repository = ref.read(settingsRepositoryProvider);
     _typing?.cancel();
-    _pendingWrite = () => repository.saveSettings(change(settings));
+    _pendingWrite = () => repository.updateSettings(change);
     _typing = Timer(const Duration(milliseconds: 600), _flush);
   }
 

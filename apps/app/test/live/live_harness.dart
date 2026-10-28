@@ -110,6 +110,13 @@ class LiveShop {
 
   Future<void> dispose() => client.dispose();
 
+  /// Another screen, the way the seller goes there.
+  Future<void> leaveTo(WidgetTester tester, String path) async {
+    final container = ProviderScope.containerOf(tester.element(find.byType(AppShell)));
+    container.read(routerProvider).go(path);
+    await live(tester);
+  }
+
   /// The app, started on the real stack. Returns its provider container.
   Future<ProviderContainer> pump(WidgetTester tester, {Size size = desktopSize, String? at, PickedPhoto? photo}) async {
     tester.view.physicalSize = size;

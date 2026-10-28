@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/navigation.dart';
 import '../../app/screens.dart';
+import '../../core/debouncer.dart';
 import '../../data/models/knowledge.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
@@ -35,8 +36,15 @@ class _RulesScreenState extends ConsumerState<RulesScreen> {
   final _newBanned = TextEditingController();
   bool _loaded = false;
 
+  /// Typed text is written once the seller pauses (a write per key would be a request per letter); what is waiting is written as
+  /// the screen closes.
+  final _qualityTyping = Debouncer();
+  final _policyTyping = Debouncer();
+
   @override
   void dispose() {
+    _qualityTyping.dispose();
+    _policyTyping.dispose();
     _quality.dispose();
     _policy.dispose();
     _newBanned.dispose();
@@ -60,14 +68,14 @@ class _RulesScreenState extends ConsumerState<RulesScreen> {
     final desktop = context.isDesktop;
 
     final left = <Widget>[
-      _QualityField(controller: _quality, onChanged: (text) => editRules(ref, (r) => r.copyWith(quality: text))),
+      _QualityField(controller: _quality, onChanged: (text) => _qualityTyping.run(rulesEdit(context, ref, (r) => r.copyWith(quality: text)))),
       const SizedBox(height: CodSpace.space3),
       _Preview(quality: rules.quality),
     ];
     final right = <Widget>[
       _BannedPhrases(rules: rules, controller: _newBanned, onAdd: _addBanned),
       const SizedBox(height: CodSpace.space3),
-      _PolicyCard(controller: _policy, onChanged: (text) => editRules(ref, (r) => r.copyWith(returnPolicy: text))),
+      _PolicyCard(controller: _policy, onChanged: (text) => _policyTyping.run(rulesEdit(context, ref, (r) => r.copyWith(returnPolicy: text)))),
     ];
 
     return Column(

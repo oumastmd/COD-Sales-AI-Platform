@@ -98,6 +98,9 @@ class MockKnowledgeRepository implements KnowledgeRepository {
 
   @override
   Future<void> saveRules(ShopRules rules) async => _db.rules.value = rules;
+
+  @override
+  Future<void> updateRules(ShopRules Function(ShopRules rules) change) async => _db.rules.value = change(_db.rules.value);
 }
 
 class MockSettingsRepository implements SettingsRepository {
@@ -114,6 +117,9 @@ class MockSettingsRepository implements SettingsRepository {
     // The cost screens read the budget from the figures of the shop.
     _db.shopStats.value = _db.shopStats.value.withBudget(settings.monthlyBudget, settings.budgetAlertPercent);
   }
+
+  @override
+  Future<void> updateSettings(AiSettings Function(AiSettings settings) change) => saveSettings(change(_db.settings.value));
 }
 
 class MockStatsRepository implements StatsRepository {
