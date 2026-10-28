@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../helpers.dart';
+import 'live_api.dart';
 
 const _config = AppConfig(dataSource: DataSource.live, supabaseUrl: 'http://127.0.0.1:54321', supabasePublishableKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH', apiUrl: 'http://127.0.0.1:3000');
 
@@ -118,21 +119,22 @@ class LiveShop {
   }
 
   /// The app, started on the real stack. Returns its provider container.
-  Future<ProviderContainer> pump(WidgetTester tester, {Size size = desktopSize, String? at, PickedPhoto? photo}) async {
+  Future<ProviderContainer> pump(WidgetTester tester, {Size size = desktopSize, String? at, PickedPhoto? photo, LiveApi? api}) async {
+    final config = AppConfig(dataSource: DataSource.live, supabaseUrl: _config.supabaseUrl, supabasePublishableKey: _config.supabasePublishableKey, apiUrl: api?.base ?? _config.apiUrl);
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appConfigProvider.overrideWithValue(_config),
+          appConfigProvider.overrideWithValue(config),
           photoPickerProvider.overrideWithValue(_Picker(photo)),
           authRepositoryProvider.overrideWithValue(_Auth(membership)),
           shopScopeProvider.overrideWithValue(ShopScope(client: client, shopId: shopId)),
           apiClientProvider.overrideWith((ref) {
-            final api = ApiClient(baseUrl: _config.apiUrl, accessToken: () => client.auth.currentSession?.accessToken);
-            ref.onDispose(api.close);
-            return api;
+            final apiClient = ApiClient(baseUrl: config.apiUrl, accessToken: () => client.auth.currentSession?.accessToken);
+            ref.onDispose(apiClient.close);
+            return apiClient;
           }),
         ],
         child: const CodApp(),
@@ -187,16 +189,23 @@ Future<void> leave(WidgetTester tester) async {
 
 /// A test on the real stack, with the seller's session and a second device. Skipped when the local stack is not running.
 class LiveSuite {
+  /// [withApi]: the API of the end-to-end scenario is started for the tests of this file (the seller's actions that go through it).
+  LiveSuite({this.withApi = false});
+
+  final bool withApi;
   LiveShop? shop;
   SupabaseClient? other;
+  LiveApi? api;
 
   /// Call once at the top of `main`.
   void register() {
     setUpAll(() async {
       shop = await LiveShop.connect();
       if (shop != null) other = await shop!.secondDevice();
+      if (shop != null && withApi) api = await LiveApi.start();
     });
     tearDownAll(() async {
+      await api?.stop();
       await shop?.dispose();
       await other?.dispose();
     });
