@@ -5,7 +5,6 @@ import 'package:cod_sales_app/ui/components/cod_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers.dart';
 import 'live_harness.dart';
 
 Finder sheetField(String label) => find.descendant(of: find.byType(CodSheet), matching: find.descendant(of: find.byWidgetPredicate((w) => w is CodTextField && w.label == label), matching: find.byType(EditableText)));

@@ -26,6 +26,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../helpers.dart';
+export '../helpers.dart' show settle, routeLocation, fr;
 import 'live_api.dart';
 
 const _config = AppConfig(dataSource: DataSource.live, supabaseUrl: 'http://127.0.0.1:54321', supabasePublishableKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH', apiUrl: 'http://127.0.0.1:3000');

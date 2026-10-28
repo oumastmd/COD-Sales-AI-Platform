@@ -44,6 +44,7 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
   String? _pickedCity;
   String? _pickedProductId;
   String? _pickedVariantId;
+  bool _saving = false;
 
   List<City> get _servedCities => [for (final city in ref.read(citiesProvider).value ?? const <City>[]) if (city.served) city];
   Product? get _product {
@@ -83,9 +84,16 @@ class _NewOrderFormState extends ConsumerState<NewOrderForm> {
     }
     final variant = _variant;
     if (variant == null || _city.isEmpty) return;
-    final order = await ref
-        .read(orderRepositoryProvider)
-        .createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, variantId: variant.id));
+    // One request at a time: a second tap would make a second order and close the screen behind the sheet.
+    if (_saving) return;
+    _saving = true;
+    final Order order;
+    try {
+      order = await ref.read(orderRepositoryProvider).createManualOrder(ManualOrder(customerName: name, phone: phone, city: _city, variantId: variant.id));
+    } on Object {
+      _saving = false;
+      rethrow;
+    }
     ref.read(orderTabProvider.notifier).set(const OrderTab.of(OrderStatus.confirmed));
     ref.read(highlightedOrderProvider.notifier).set(order.id);
     if (mounted) Navigator.of(context).pop();

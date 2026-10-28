@@ -5,7 +5,6 @@ import 'package:cod_sales_app/ui/components/cod_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers.dart';
 import 'live_harness.dart';
 
 /// The text input of the field with this label, in the open sheet or on the screen.

@@ -7,7 +7,6 @@ import 'package:cod_sales_app/ui/components/cod_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../helpers.dart';
 import 'live_harness.dart';
 
 Finder sheetFields() => find.descendant(of: find.byType(CodSheet), matching: find.byType(EditableText));
