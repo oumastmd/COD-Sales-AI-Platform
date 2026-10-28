@@ -18,6 +18,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [11-generic-platform](11-generic-platform/) | Plateforme générale | Tous produits (catégories libres, écran Produits), configuration de l'IA par la boutique, arabe complet : terminé et fusionné |
 | [12-production](12-production/) | Mise en production | Analyse : ce qui manque avant les vraies clientes (Meta, notifications, sécurité, hébergement) |
 | [13-darija-agent](13-darija-agent/) | L'agent parle seulement la darija | Réponses toujours en darija en lettres arabes, pluriel poli puis singulier selon le prénom, jamais « نتا / نتي » ni « سيدي / لالة », plus de traduction en français dans les conversations : développé et validé par les tests (R0 à R8), reste la validation sur de vrais téléphones |
+| [15-sales-agent-fusha](15-sales-agent-fusha/) | Agent de vente en arabe standard | Vendeur courtois, arabe standard simple, singulier, hors sujet ramené vers la vente : fait, à fusionner |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 
