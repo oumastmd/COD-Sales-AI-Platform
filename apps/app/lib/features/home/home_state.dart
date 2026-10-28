@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/config.dart';
 import '../../core/clock.dart';
 import '../../data/models/activity.dart';
 import '../../data/models/conversation.dart';
@@ -84,8 +85,11 @@ final homeStateProvider = Provider<HomeState?>((ref) {
   final customers = ref.watch(customersByIdProvider);
   final byId = ref.watch(conversationsByIdProvider);
   final first = questions.isEmpty ? null : questions.first;
-  // Orders created after the app started (guided demo, manual orders) add to the day's figures.
-  final fresh = orders.where((o) => !o.createdAt.isBefore(referenceNow)).toList();
+  // Demo: orders created after the app started (guided demo, manual orders) add to the day's figures. Live: the figures of the day
+  // are the server's (recomputed every minute from the shop's own orders); adding the orders seen here would count them twice, and
+  // every order made since the reference date of the demo would count as today's.
+  final live = ref.watch(appConfigProvider).isLive;
+  final fresh = live ? const <Order>[] : orders.where((o) => !o.createdAt.isBefore(referenceNow)).toList();
   return HomeState(
     settings: settings,
     aiConversations: conversations.where((c) => c.mode == ConversationMode.ai).length,

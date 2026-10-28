@@ -1,6 +1,5 @@
 // Audit (docs/14-app-audit): « À traiter par un humain » on the real stack, with the API (scripted model, fake Meta).
 import 'package:cod_sales_app/app/router.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'live_api.dart';
