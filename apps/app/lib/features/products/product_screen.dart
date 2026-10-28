@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -56,11 +57,38 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
 
   Product? _find(List<Product> products) => products.where((p) => p.id == widget.productId).firstOrNull ?? products.firstOrNull;
 
-  /// Applies [edit] to the product as it is now and saves it.
+  /// What the seller typed and the list does not hold yet: the database answers a moment after each write, and the next edit
+  /// builds on this, so a name then a price typed one after the other do not undo each other.
+  Product? _typed;
+
+  /// The writes go one after the other, in the order of the edits.
+  Future<void> _writing = Future.value();
+
+  /// Applies [edit] to the product as the seller left it and saves it. A blank name or a price that is not a positive number is
+  /// not saved (the field keeps what is typed, the product keeps its last good value).
   void _edit(Product Function(Product product) edit) {
     // Only this product: while it is not in the list yet (just created), the screen shows another one and must not write to it.
-    final product = (ref.read(productsProvider).value ?? const <Product>[]).where((p) => p.id == widget.productId).firstOrNull;
-    if (product != null) ref.read(catalogRepositoryProvider).saveProduct(edit(product));
+    final listed = (ref.read(productsProvider).value ?? const <Product>[]).where((p) => p.id == widget.productId).firstOrNull;
+    final base = _typed ?? listed;
+    if (base == null) return;
+    final next = edit(base);
+    if (next.name.trim().isEmpty || next.price <= 0) return;
+    _typed = next;
+    final repository = ref.read(catalogRepositoryProvider);
+    final toast = ref.read(codToastProvider.notifier);
+    final failed = AppLocalizations.of(context).saveFailed;
+    _writing = _writing.then((_) => repository.saveProduct(next)).catchError((Object _) {
+      _typed = null;
+      toast.show(CodToastData(failed));
+    });
+  }
+
+  /// The list has what was typed: the next edit starts from the list again.
+  void _forgetTypedWhenSaved(Product listed) {
+    final typed = _typed;
+    if (typed == null) return;
+    final same = typed.name == listed.name && typed.categoryId == listed.categoryId && typed.price == listed.price && typed.description == listed.description && listEquals(typed.altNames, listed.altNames);
+    if (same) _typed = null;
   }
 
   void _addAltName() {
@@ -76,6 +104,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     final c = context.cod;
     final product = _find(ref.watch(productsProvider).value ?? const <Product>[]);
     if (product == null) return const SizedBox.shrink();
+    _forgetTypedWhenSaved(product);
     if (_loadedId != product.id) {
       _name.text = product.name;
       _price.text = '${product.price}';
@@ -202,7 +231,7 @@ class _ProductScreenState extends ConsumerState<ProductScreen> {
     final l = AppLocalizations.of(context);
     final options = [for (var i = 0; i < product.optionNames.length; i++) _newValues[i].text.trim()];
     if (options.any((o) => o.isEmpty)) return ref.read(codToastProvider.notifier).show(CodToastData(l.productAddVariantInvalid));
-    await addVariantOf(context, ref, widget.productId, options);
+    if (!await addVariantOf(context, ref, widget.productId, options)) return;
     for (final controller in _newValues) {
       controller.clear();
     }

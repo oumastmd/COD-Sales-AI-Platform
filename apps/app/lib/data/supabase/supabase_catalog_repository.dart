@@ -186,13 +186,14 @@ class SupabaseCatalogRepository implements CatalogRepository {
   }
 
   @override
-  Future<void> addPhoto(String productId, String variantId) async {
+  Future<bool> addPhoto(String productId, String variantId) async {
     final photo = await _picker.pick();
-    if (photo == null) return;
+    if (photo == null) return false;
     // `<shop>/<jewel>/<variant>.<ext>`: the first folder is the shop, which the storage rules check.
     final path = '${_scope.shopId}/$productId/$variantId.${photo.extension}';
     await _scope.client.storage.from('product-media').uploadBinary(path, photo.bytes, fileOptions: FileOptions(contentType: photo.mimeType, upsert: true));
     await _scope.client.from('variants').update({'photo_path': path}).eq('id', variantId);
+    return true;
   }
 
   @override

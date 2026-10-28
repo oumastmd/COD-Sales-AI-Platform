@@ -5,15 +5,19 @@
 // Needs `npx supabase start` and `npx supabase db reset`; skipped when the local stack is not running. The tests change the
 // demo shop: reset the database afterwards.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:cod_sales_app/app/app.dart';
+import 'package:cod_sales_app/app/app_state.dart';
 import 'package:cod_sales_app/app/config.dart';
 import 'package:cod_sales_app/app/router.dart';
 import 'package:cod_sales_app/app/shell/app_shell.dart';
 import 'package:cod_sales_app/core/clock.dart';
 import 'package:cod_sales_app/data/api/api_client.dart';
 import 'package:cod_sales_app/data/auth/auth_repository.dart';
+import 'package:cod_sales_app/data/media/photo_picker.dart';
 import 'package:cod_sales_app/data/providers.dart';
 import 'package:cod_sales_app/data/supabase/supabase_support.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +28,27 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../helpers.dart';
 
 const _config = AppConfig(dataSource: DataSource.live, supabaseUrl: 'http://127.0.0.1:54321', supabasePublishableKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH', apiUrl: 'http://127.0.0.1:3000');
+
+/// The seller's choice in the photo dialog, which no test can open.
+class _Picker implements PhotoPicker {
+  _Picker(this.photo);
+
+  final PickedPhoto? photo;
+
+  @override
+  Future<PickedPhoto?> pick() async => photo;
+}
+
+/// A 1 × 1 pixel PNG.
+final tinyPng = PickedPhoto(
+  bytes: Uint8List.fromList(const [
+    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
+    0x89, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0, 0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF, 0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45,
+    0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+  ]),
+  extension: 'png',
+  mimeType: 'image/png',
+);
 
 class _Auth implements AuthRepository {
   _Auth(this.membership);
@@ -45,7 +70,6 @@ class _Auth implements AuthRepository {
 /// The socket opens here, outside the test's fake clock (its heartbeat timers must not count as the test's own), and one channel
 /// stays on it: a socket left without any channel is closed after a delay, which a later test would then have to reopen.
 void _keepSocketOpen(SupabaseClient client) {
-  client.realtime.connect();
   client.channel('keep-open').subscribe();
 }
 
@@ -87,7 +111,7 @@ class LiveShop {
   Future<void> dispose() => client.dispose();
 
   /// The app, started on the real stack. Returns its provider container.
-  Future<ProviderContainer> pump(WidgetTester tester, {Size size = desktopSize, String? at, Locale? locale}) async {
+  Future<ProviderContainer> pump(WidgetTester tester, {Size size = desktopSize, String? at, PickedPhoto? photo}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -95,6 +119,7 @@ class LiveShop {
       ProviderScope(
         overrides: [
           appConfigProvider.overrideWithValue(_config),
+          photoPickerProvider.overrideWithValue(_Picker(photo)),
           authRepositoryProvider.overrideWithValue(_Auth(membership)),
           shopScopeProvider.overrideWithValue(ShopScope(client: client, shopId: shopId)),
           apiClientProvider.overrideWith((ref) {
@@ -108,6 +133,8 @@ class LiveShop {
     );
     await waitFor(tester, () => find.byType(AppShell).evaluate().isNotEmpty, what: 'the app shell');
     final container = ProviderScope.containerOf(tester.element(find.byType(AppShell)));
+    // Every collection has answered once: what the seller sees on opening.
+    await waitFor(tester, () => !container.read(dataStateProvider).loading, what: 'the data to load');
     if (at != null) {
       container.read(routerProvider).go(at);
       await live(tester);
@@ -139,7 +166,7 @@ Future<void> waitForText(WidgetTester tester, String text) => waitFor(tester, ()
 Future<void> waitForGone(WidgetTester tester, String text) => waitFor(tester, () => find.text(text).evaluate().isEmpty, what: 'the text « $text » to leave the screen');
 
 /// A database read made like the test of a human would: through the seller's own session, outside the fake clock.
-Future<T> db<T>(WidgetTester tester, Future<T> Function() query) async => (await tester.runAsync(query))!;
+Future<T> db<T>(WidgetTester tester, Future<T> Function() query) async => (await tester.runAsync(query)) as T;
 
 /// Every text on the screen, for the failure messages.
 List<String> visibleTexts() => [for (final w in find.byType(Text).evaluate().map((e) => e.widget).whereType<Text>()) w.data ?? w.textSpan?.toPlainText() ?? ''];
@@ -177,4 +204,16 @@ class LiveSuite {
     await body(tester, shop, other!);
     await leave(tester);
   });
+}
+
+/// Waits until [read] (a database query) gives [expected]; fails with what it last gave.
+Future<void> waitForDb<T>(WidgetTester tester, Future<T> Function() read, T expected, {required String what}) async {
+  final end = DateTime.now().add(const Duration(seconds: 10));
+  T? last;
+  while (DateTime.now().isBefore(end)) {
+    last = await db(tester, read);
+    if (jsonEncode(last) == jsonEncode(expected)) return;
+    await live(tester, const Duration(milliseconds: 150));
+  }
+  expect(last, expected, reason: what);
 }
