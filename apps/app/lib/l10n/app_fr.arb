@@ -2743,5 +2743,6 @@
   },
   "whySentAfterAction": "Envoyé juste après votre action",
   "cityNameTaken": "Cette ville existe déjà.",
-  "courierPhoneInvalid": "Numéro invalide. Exemple : 06 61 99 88 77."
+  "courierPhoneInvalid": "Numéro invalide. Exemple : 06 61 99 88 77.",
+  "offerIncomplete": "Cette offre a besoin d’un produit et d’un prix avant d’être activée."
 }

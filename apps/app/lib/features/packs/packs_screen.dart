@@ -6,6 +6,7 @@ import '../../core/clock.dart';
 import '../../core/formats.dart';
 import '../../data/models/offer.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/catalog_repository.dart';
 import '../../data/streams.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
@@ -20,6 +21,7 @@ import '../../ui/components/cod_list.dart';
 import '../../ui/components/cod_photo.dart';
 import '../../ui/components/cod_section_header.dart';
 import '../../ui/components/cod_switch.dart';
+import '../../ui/components/cod_toast.dart';
 import '../../ui/labels/event_labels.dart';
 import 'offer_sheet.dart';
 import 'pack_sheet.dart';
@@ -149,6 +151,19 @@ class _OfferRow extends ConsumerWidget {
   final Offer offer;
   final DateTime now;
 
+  /// Switches the offer; says why when it cannot be switched on (nothing is changed then).
+  Future<void> _toggle(BuildContext context, WidgetRef ref, bool active) async {
+    final l = AppLocalizations.of(context);
+    final toast = ref.read(codToastProvider.notifier);
+    try {
+      await ref.read(catalogRepositoryProvider).setOfferActive(offer.id, active);
+    } on OfferIncompleteException {
+      toast.show(CodToastData(l.offerIncomplete));
+    } on Object {
+      toast.show(CodToastData(l.saveFailed));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -180,7 +195,7 @@ class _OfferRow extends ConsumerWidget {
           CodSwitch(
             value: offer.active,
             semanticLabel: l.offerToggle(offer.name),
-            onChanged: (active) => ref.read(catalogRepositoryProvider).setOfferActive(offer.id, active),
+            onChanged: (active) => _toggle(context, ref, active),
           ),
         ],
       ),

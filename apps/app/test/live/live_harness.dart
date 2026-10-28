@@ -224,3 +224,12 @@ Future<void> waitForDb<T>(WidgetTester tester, Future<T> Function() read, T expe
   }
   expect(last, expected, reason: what);
 }
+
+/// SQL run as the database owner, to prepare or clean what the seller's own session cannot write (the learned answers are made
+/// by the server). Needs the Docker container of the local database.
+Future<String> adminSql(String sql) async {
+  final container = (await Process.run('docker', ['ps', '--filter', 'name=supabase_db_', '--format', '{{.Names}}'])).stdout.toString().trim().split('\n').first;
+  final result = await Process.run('docker', ['exec', container, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', '-tA', '-c', sql]);
+  if (result.exitCode != 0) fail('SQL failed: ${result.stderr}');
+  return result.stdout.toString().trim();
+}

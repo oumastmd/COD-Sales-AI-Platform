@@ -6469,6 +6469,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Numéro invalide. Exemple : 06 61 99 88 77.'**
   String get courierPhoneInvalid;
+
+  /// No description provided for @offerIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette offre a besoin d’un produit et d’un prix avant d’être activée.'**
+  String get offerIncomplete;
 }
 
 class _AppLocalizationsDelegate

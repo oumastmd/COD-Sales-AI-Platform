@@ -256,7 +256,13 @@ class SupabaseCatalogRepository implements CatalogRepository {
 
   @override
   Future<void> setOfferActive(String offerId, bool active) async {
-    await _scope.client.from('offers').update({'active': active}).eq('id', offerId);
+    try {
+      await _scope.client.from('offers').update({'active': active}).eq('id', offerId);
+    } on PostgrestException catch (error) {
+      // `offers_complete_when_active`: what the offer needs is not there yet.
+      if (error.code == '23514') throw const OfferIncompleteException();
+      rethrow;
+    }
   }
 
   /// An offer is only active when it carries what the server needs to compute with it: the quantity, the discount of the

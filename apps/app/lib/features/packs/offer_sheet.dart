@@ -46,6 +46,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
   final _from = TextEditingController(text: '01/11');
   final _to = TextEditingController(text: '30/11');
   var _kind = OfferKind.freeShipping;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -66,7 +67,15 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
     }
     // An end before the start means the next year (« 15/12 » to « 15/01 »).
     if (to.isBefore(from)) to = DateTime.utc(year + 1, to.month, to.day);
-    await ref.read(catalogRepositoryProvider).createOffer(kind: _kind, name: offerKindLabel(l, _kind), from: from, to: to);
+    // One request at a time: a second tap would make a second offer.
+    if (_saving) return;
+    _saving = true;
+    try {
+      await ref.read(catalogRepositoryProvider).createOffer(kind: _kind, name: offerKindLabel(l, _kind), from: from, to: to);
+    } on Object {
+      _saving = false;
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastOfferCreated));
   }

@@ -3911,4 +3911,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get courierPhoneInvalid =>
       'Numéro invalide. Exemple : 06 61 99 88 77.';
+
+  @override
+  String get offerIncomplete =>
+      'Cette offre a besoin d’un produit et d’un prix avant d’être activée.';
 }

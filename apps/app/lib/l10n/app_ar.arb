@@ -1061,5 +1061,6 @@
   "whyTemplateNamed": "نافذة 24 ساعة مغلقة: قالب واتساب «{name}» معتمد من Meta",
   "whySentAfterAction": "أُرسل مباشرة بعد إجرائك",
   "cityNameTaken": "هاد المدينة موجودة من قبل.",
-  "courierPhoneInvalid": "رقم غير صحيح. مثال: 06 61 99 88 77."
+  "courierPhoneInvalid": "رقم غير صحيح. مثال: 06 61 99 88 77.",
+  "offerIncomplete": "هاد العرض خاصو منتوج وثمن قبل ما يتفعل."
 }

@@ -7,6 +7,12 @@ class CategoryNotEmptyException implements Exception {
   const CategoryNotEmptyException();
 }
 
+/// An offer cannot be switched on before it holds what the server needs to compute with it (a special price needs its jewel and
+/// its price).
+class OfferIncompleteException implements Exception {
+  const OfferIncompleteException();
+}
+
 /// Two categories of a shop cannot have the same name.
 class CategoryNameTakenException implements Exception {
   const CategoryNameTakenException();

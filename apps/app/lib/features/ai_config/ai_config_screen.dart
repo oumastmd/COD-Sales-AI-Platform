@@ -71,10 +71,11 @@ class _AiConfigScreenState extends ConsumerState<AiConfigScreen> {
   }
 
   void _write() {
-    final settings = _current;
+    final changes = [..._pending];
     _pending.clear();
-    if (settings == null) return;
-    _repository?.saveSettings(settings);
+    if (changes.isEmpty) return;
+    // Applied by the repository to the settings as the database holds them: what another screen or device changed meanwhile stays.
+    _repository?.updateSettings((fresh) => changes.fold<AiSettings>(fresh, (settings, apply) => apply(settings)));
     if (!_closing && mounted && _l != null) ref.read(codToastProvider.notifier).show(CodToastData(_l!.aiConfigSaved));
   }
 
