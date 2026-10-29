@@ -126,6 +126,7 @@ class _Line extends StatelessWidget {
       VoiceMessage() => l.validationVoiceText(mmss(m.duration), m.transcript),
       ImageMessage() => l.validationPhotoText(m.caption),
       RecapMessage() => l.validationRecapText(m.total, m.address),
+      ChoicesMessage() => m.text,
       SystemMessage() => systemMessageText(l, m, ads),
     };
     if (m is SystemMessage) return CodSystemEvent(text: text, icon: const SizedBox.shrink());

@@ -49,6 +49,7 @@ String whyText(AppLocalizations l, String line) {
     'order_updated' => l.whyOrderUpdated(whole(0), a(1).isEmpty ? l.whyOrderComplete : l.whyOrderMissing(fields(a(1)))),
     'phone_refused' => l.whyPhoneRefused,
     'recap_server' => l.whyRecapServer,
+    'menu_server' => l.whyMenuServer,
     'order_submitted' => l.whyOrderSubmitted(whole(0)),
     'question_asked' => l.whyQuestionAsked,
     'handed_to_seller' => l.whyHandedToSeller,

@@ -11,6 +11,7 @@ import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { why as whyCode, whyLines } from './explain.js';
 import type { TurnDraft } from './sales-agent.service.js';
 import { SummarizeConversationHandler } from './summarize-conversation.handler.js';
+import { confirmChoices } from './menus/menus.js';
 
 const EXTENSION: Record<string, string> = { jpg: 'jpg', jpeg: 'jpg', png: 'png', webp: 'webp', mp4: 'mp4' };
 const extensionOf = (path: string, fallback: string): string => EXTENSION[path.split('.').pop()?.toLowerCase() ?? ''] ?? fallback;
@@ -105,7 +106,11 @@ export class AgentDeliveryService {
       for (const file of files) await insert({ id: file.id, kind: file.kind === 'photo' ? 'image' : 'video', product_id: file.productId, variant_id: file.variantId, media_path: this.storage.configured ? file.path : file.from, why: [] });
       const textId = draft.text ? await insert({ kind: 'text', body: draft.text, why }) : null;
       if (!blocked && draft.state.recap) {
-        await insert({ kind: 'recap', payload: JSON.stringify(draft.state.recap), why: [whyCode('recap_server'), whyCode('amounts_verified')] });
+        const recap = draft.context.quickReplies ? { ...draft.state.recap, choices: confirmChoices() } : draft.state.recap;
+        await insert({ kind: 'recap', payload: JSON.stringify(recap), why: [whyCode('recap_server'), whyCode('amounts_verified')] });
+      }
+      if (!blocked && draft.state.menu && draft.context.quickReplies) {
+        await insert({ kind: 'choices', body: draft.state.menu.body, payload: JSON.stringify({ choices: draft.state.menu.choices }), why: [whyCode('menu_server')] });
       }
 
       const language = conversationLanguageOf(draft.context.languageTexts);

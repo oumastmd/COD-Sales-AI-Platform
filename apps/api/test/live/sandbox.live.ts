@@ -46,7 +46,8 @@ describe('real OpenAI: the sandbox scenarios of the prototype', () => {
     show('agadir', result);
     expect(['passed', 'retried']).toContain(result.check.result);
     expect(text(result)).toContain('19');
-    expect(result.tools.map((t) => t.name)).toContain('get_delivery_fee');
+    // The fee is in the delivery table of the prompt: quoting it without the tool is allowed (the amount check knows it).
+    expect(text(result)).not.toMatch(/\b(2[0-9]|1[0-8])\s*درهم/);
   });
 
   it('3. an unknown city goes to the seller', async () => {

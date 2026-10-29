@@ -43,6 +43,7 @@ String conversationPreview(AppLocalizations l, Conversation c) {
     VoiceMessage() => prefixed(l.previewVoice(mmss(m.duration))),
     ImageMessage() => prefixed(l.previewPhoto),
     RecapMessage() => prefixed(l.previewRecap),
+    ChoicesMessage() => prefixed(m.text),
     TextMessage() => prefixed(m.text),
     SystemMessage() => systemMessageText(l, m, const {}),
   };

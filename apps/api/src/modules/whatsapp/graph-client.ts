@@ -105,6 +105,19 @@ export class GraphClient {
     return this.send(phoneNumberId, { to, type: 'text', text: { body, preview_url: false } });
   }
 
+  /** Reply buttons (3 at most) or a list (10 rows at most): what the customer taps comes back as an `interactive` message. */
+  sendInteractive(phoneNumberId: string, to: string, body: string, choices: { type: 'buttons' | 'list'; button?: string; items: { id: string; title: string; description?: string }[] }): Promise<string> {
+    const interactive =
+      choices.type === 'buttons'
+        ? { type: 'button', body: { text: body.slice(0, 1024) }, action: { buttons: choices.items.slice(0, 3).map((i) => ({ type: 'reply', reply: { id: i.id, title: i.title.slice(0, 20) } })) } }
+        : {
+            type: 'list',
+            body: { text: body.slice(0, 1024) },
+            action: { button: (choices.button ?? 'اختر').slice(0, 20), sections: [{ title: (choices.button ?? 'اختر').slice(0, 24), rows: choices.items.slice(0, 10).map((i) => ({ id: i.id, title: i.title.slice(0, 24), ...(i.description ? { description: i.description.slice(0, 72) } : {}) })) }] },
+          };
+    return this.send(phoneNumberId, { to, type: 'interactive', interactive });
+  }
+
   sendImage(phoneNumberId: string, to: string, media: MediaReference, caption?: string): Promise<string> {
     return this.send(phoneNumberId, { to, type: 'image', image: { ...media, ...(caption ? { caption } : {}) } });
   }

@@ -5,6 +5,8 @@ import type { DB, OrderStatus } from '../../src/database/types.js';
 /** A throw-away shop with a customer, a courier and orders; `cleanup` removes everything it created. */
 export async function createShop(db: Kysely<DB>) {
   const shop = await db.insertInto('shops').values({ name: `Test ${randomUUID().slice(0, 8)}` }).returning('id').executeTakeFirstOrThrow();
+  // Clickable menus off: the tests of the agent count the messages it sends; the menus have their own tests (menus.test.ts).
+  await db.updateTable('shop_settings').set({ quick_replies_enabled: false }).where('shop_id', '=', shop.id).execute();
   const customer = await db
     .insertInto('customers')
     .values({ shop_id: shop.id, name: 'Cliente test', wa_id: `2126${Math.floor(10000000 + Math.random() * 89999999)}` })

@@ -56,7 +56,7 @@ describe('a catalog too big for the prompt (120 generated products)', () => {
     expect(context.catalog.products).toHaveLength(120);
     expect(context.catalog.products.length).toBeGreaterThan(LARGE_CATALOG_PRODUCTS);
     // The fixed rules alone are about 10,000 characters; the 120 products add little (listing them all would add ~25,000).
-    expect(context.system.length).toBeLessThan(18_000);
+    expect(context.system.length).toBeLessThan(19_000);
     expect(context.system).toContain('Le catalogue compte 120 produits');
     expect(context.system).toContain('search_products');
     for (const category of CATEGORIES) expect(context.system).toContain(`### ${category} (30 produits)`);

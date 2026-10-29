@@ -27,7 +27,13 @@ SandboxTurn turnFromReply(AppLocalizations l, SandboxReply reply) {
     ?_checkLine(l, reply),
     if (reply.model != null) SandboxLogLine('cost', l.sandboxLogCost(dh(reply.costDh), reply.model!, reply.tokens)),
   ];
+  // A menu (or the order summary with its buttons) keeps its choices, so the seller can tap them as the customer would.
+  final offset = reply.status == 'skipped' ? 1 : 0;
+  final choices = <int, SandboxChoices>{
+    for (final (i, message) in reply.messages.indexed) i + offset: ?_choicesOf(message),
+  };
   return SandboxTurn.live(
+    choices: choices,
     replies: replies,
     log: log,
     note: reply.handoffKind != null
@@ -41,6 +47,18 @@ SandboxTurn turnFromReply(AppLocalizations l, SandboxReply reply) {
     raisedQuestionId: reply.escalationId,
     blocked: reply.escalationReason == 'blocked',
   );
+}
+
+SandboxChoices? _choicesOf(SandboxMessageOut message) {
+  final payload = message.payload;
+  if (payload is! Map) return null;
+  final choices = payload['choices'];
+  if (choices is! Map) return null;
+  final items = [
+    for (final item in (choices['items'] as List? ?? const []).cast<Map>()) (id: item['id'] as String, title: item['title'] as String, description: item['description'] as String?),
+  ];
+  if (items.isEmpty) return null;
+  return SandboxChoices(items: items, listButton: choices['type'] == 'list' ? choices['button'] as String? : null);
 }
 
 String _textOf(SandboxMessageOut message) {

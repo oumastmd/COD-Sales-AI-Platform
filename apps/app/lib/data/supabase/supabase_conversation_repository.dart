@@ -31,6 +31,7 @@ Message messageFromRow(Row row) {
         original: row['original_body'] as String?,
         template: row['is_template'] as bool,
         sendError: payload['send_error'] as String?,
+        tapped: (payload['reply'] as Map?)?['id'] as String?,
       );
     case 'voice':
       return VoiceMessage(
@@ -58,6 +59,20 @@ Message messageFromRow(Row row) {
         total: payload['total'] as String,
         address: payload['address'] as String,
         question: payload['question'] as String,
+        why: why,
+        status: _delivery(row['status']) ?? DeliveryStatus.read,
+        choices: _choices(payload['choices']),
+      );
+    case 'choices':
+      final choices = payload['choices'] as Map? ?? const {};
+      return ChoicesMessage(
+        id: id,
+        at: at,
+        sender: sender,
+        text: body ?? '',
+        choices: _choices(choices),
+        list: choices['type'] == 'list',
+        listButton: choices['button'] as String?,
         why: why,
         status: _delivery(row['status']) ?? DeliveryStatus.read,
       );
@@ -164,3 +179,8 @@ class SupabaseConversationRepository implements ConversationRepository {
     await _api.post('/conversations/$conversationId/handback');
   }
 }
+
+List<Choice> _choices(Object? choices) => [
+  for (final item in ((choices as Map?)?['items'] as List? ?? const []).cast<Map>())
+    Choice(id: item['id'] as String, title: item['title'] as String, description: item['description'] as String?),
+];

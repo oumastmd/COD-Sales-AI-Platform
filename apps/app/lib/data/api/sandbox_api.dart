@@ -87,7 +87,9 @@ class SandboxApi {
   final ApiClient _api;
   final String _shopId;
 
-  Future<SandboxReply> send(String text) async => SandboxReply.fromJson((await _api.post('/sandbox/messages', body: {'shopId': _shopId, 'text': text}))! as Map<String, dynamic>);
+  /// [replyId]: the customer taps a button or a row of a menu the AI sent ([text] is its title).
+  Future<SandboxReply> send(String text, {String? replyId}) async =>
+      SandboxReply.fromJson((await _api.post('/sandbox/messages', body: {'shopId': _shopId, 'text': text, 'replyId': ?replyId}))! as Map<String, dynamic>);
 
   /// A voice note of the seller playing the customer: transcribed by the server like a real one, then answered.
   Future<SandboxReply> sendVoice(Uint8List audio, String mimeType) async =>

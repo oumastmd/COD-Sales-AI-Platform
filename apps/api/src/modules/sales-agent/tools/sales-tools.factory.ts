@@ -19,6 +19,11 @@ export class SalesToolsFactory {
     private readonly escalations: EscalationsService,
   ) {}
 
+  /** What the server needs to answer a tap by itself (a menu, its photos). */
+  get menuDeps() {
+    return { database: this.database, catalogs: this.catalogs };
+  }
+
   forTurn(state: TurnState): ToolSet {
     return buildTools({ database: this.database, catalogs: this.catalogs, delivery: this.delivery, orders: this.orders, escalations: this.escalations }, state);
   }

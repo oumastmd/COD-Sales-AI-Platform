@@ -7,6 +7,7 @@ import { GraphClient, PermanentSendError } from '../whatsapp/graph-client.js';
 import { MediaStorageService } from '../whatsapp/media-storage.service.js';
 import { formatRecap } from './recap-text.js';
 import { SEND_MESSAGE_FAILED_QUEUE, SEND_MESSAGE_QUEUE } from './outbound-message.service.js';
+import type { Choices } from '../sales-agent/menus/menus.js';
 
 /** One message, or several to send in this order (the photo, the text, the summary of one reply of the AI). */
 interface SendJob {
@@ -81,7 +82,12 @@ export class SendMessageHandler implements JobHandler<SendJob>, OnModuleInit {
         const media = { link: await this.media.signedUrl(message.media_path) };
         wamid = message.kind === 'image' ? await this.graph.sendImage(phoneNumberId, message.wa_id, media, message.body ?? undefined) : await this.graph.sendVideo(phoneNumberId, message.wa_id, media, message.body ?? undefined);
       } else if (message.kind === 'recap') {
-        wamid = await this.graph.sendText(phoneNumberId, message.wa_id, formatRecap(message.payload as Parameters<typeof formatRecap>[0]));
+        const recap = message.payload as Parameters<typeof formatRecap>[0] & { choices?: Choices };
+        // With its buttons (« تأكيد الطلب ») when the shop uses clickable menus.
+        wamid = recap.choices ? await this.graph.sendInteractive(phoneNumberId, message.wa_id, formatRecap(recap), recap.choices) : await this.graph.sendText(phoneNumberId, message.wa_id, formatRecap(recap));
+      } else if (message.kind === 'choices') {
+        const { choices } = message.payload as unknown as { choices: Choices };
+        wamid = await this.graph.sendInteractive(phoneNumberId, message.wa_id, message.body ?? '', choices);
       } else {
         wamid = await this.graph.sendText(phoneNumberId, message.wa_id, message.body ?? '');
       }

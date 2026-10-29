@@ -41,7 +41,8 @@ export function pricesIn(text: string): number[] {
   const patterns = [
     new RegExp(`${NUMBER}\\s*${CURRENCY}(?![a-z])`, 'g'),
     new RegExp(`${CURRENCY}\\s*:?\\s*${NUMBER}`, 'g'),
-    new RegExp(`${PRICE_WORD}\\s*(?:est|est de|de|:|=|b|ب)?\\s*${NUMBER}`, 'g'),
+    // Not « سعر 3 خواتم » (the price of 3 rings): a number followed by a word is a quantity; « السعر 129 درهم » is caught above.
+    new RegExp(`${PRICE_WORD}\\s*(?:est|est de|de|:|=|b|ب)?\\s*${NUMBER}(?!\\d|\\s*[a-z\\u0621-\\u064a])`, 'g'),
   ];
   for (const pattern of patterns) for (const match of t.matchAll(pattern)) if (match[1]) found.push(toNumber(match[1]));
   return found;

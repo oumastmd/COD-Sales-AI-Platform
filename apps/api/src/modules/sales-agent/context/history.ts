@@ -17,8 +17,15 @@ export interface HistoryMessage {
 /** What a message looks like to the model. Voice notes count by their transcript; what the model cannot see is named. */
 export function messageText(message: HistoryMessage): string | null {
   switch (message.kind) {
-    case 'text':
-      return message.body;
+    case 'text': {
+      // A tap on a button or a list row: its title is the text, its id says what she picked.
+      const reply = message.payload.reply as { id?: string } | undefined;
+      return reply?.id ? `${message.body ?? ''} [bouton choisi : ${reply.id}]` : message.body;
+    }
+    case 'choices': {
+      const choices = message.payload.choices as { items?: { id: string; title: string }[] } | undefined;
+      return `[Menu cliquable envoyé : ${message.body ?? ''} — choix : ${(choices?.items ?? []).map((i) => `${i.title} (${i.id})`).join(', ')}]`;
+    }
     case 'voice':
       if (message.transcript && message.payload.transcript_uncertain) {
         return `[Vocal peu clair, la transcription est incertaine : « ${message.transcript} ». Ne devine pas ce qu'elle a dit : demande-lui gentiment de répéter ou d'écrire]`;

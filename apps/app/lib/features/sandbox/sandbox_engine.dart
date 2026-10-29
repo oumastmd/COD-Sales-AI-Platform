@@ -21,11 +21,22 @@ class SandboxLogLine {
 
 /// The AI's answer to a message written in the sandbox: what it says, what it did to get there, and the question it
 /// raised for the seller, if any.
+/// Clickable choices the server's AI sent (buttons or a list), that the seller taps to play the customer.
+class SandboxChoices {
+  const SandboxChoices({required this.items, this.listButton});
+
+  final List<({String id, String title, String? description})> items;
+  final String? listButton;
+}
+
 class SandboxTurn {
-  SandboxTurn({required String reply, required this.log, this.note, this.escalation}) : replies = [reply], raisedQuestionId = null, blocked = false;
+  SandboxTurn({required String reply, required this.log, this.note, this.escalation}) : replies = [reply], raisedQuestionId = null, blocked = false, choices = const {};
 
   /// What the server's AI answered in live mode: one line per message it wrote (text, photo, order summary).
-  const SandboxTurn.live({required this.replies, required this.log, this.note, this.raisedQuestionId, this.blocked = false}) : escalation = null;
+  const SandboxTurn.live({required this.replies, required this.log, this.note, this.raisedQuestionId, this.blocked = false, this.choices = const {}}) : escalation = null;
+
+  /// The clickable choices under a reply, by the index of that reply (live mode).
+  final Map<int, SandboxChoices> choices;
 
   /// Each message the AI wrote in this turn.
   final List<String> replies;

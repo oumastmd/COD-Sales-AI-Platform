@@ -102,4 +102,34 @@ void main() {
     expect(jsonDecode(sent[1].body), {'shopId': 'shop-1', 'mimeType': 'audio/webm', 'audioBase64': base64Encode([1, 2, 3])});
     expect(jsonDecode(sent[2].body), {'shopId': 'shop-1'});
   });
+
+  test('keeps the clickable choices of a menu, and sends a tap with its id', () async {
+    final turn = turnFromReply(
+      _l,
+      SandboxReply.fromJson(_json(messages: [
+        {'kind': 'text', 'body': 'أهلا وسهلا بك.'},
+        {'kind': 'choices', 'body': 'اختر ما يناسبك:', 'payload': {'choices': {'type': 'buttons', 'items': [{'id': 'm:offers', 'title': 'العروض والباقات'}, {'id': 'm:cats', 'title': 'المنتجات'}]}}},
+        {'kind': 'choices', 'body': 'الفئات:', 'payload': {'choices': {'type': 'list', 'button': 'الفئات', 'items': [{'id': 'c:1', 'title': 'Bagues', 'description': '3 منتجات'}]}}},
+      ])),
+    );
+    expect(turn.replies, ['أهلا وسهلا بك.', 'اختر ما يناسبك:', 'الفئات:']);
+    expect(turn.choices.keys, [1, 2]);
+    expect([for (final item in turn.choices[1]!.items) item.id], ['m:offers', 'm:cats']);
+    expect(turn.choices[2]!.listButton, 'الفئات');
+
+    final sent = <http.Request>[];
+    final api = SandboxApi(
+      ApiClient(
+        baseUrl: 'http://api.test',
+        accessToken: () => 'jwt',
+        client: MockClient((request) async {
+          sent.add(request);
+          return http.Response(jsonEncode(_json()), 200);
+        }),
+      ),
+      'shop-1',
+    );
+    await api.send('المنتجات', replyId: 'm:cats');
+    expect(jsonDecode(sent.single.body), {'shopId': 'shop-1', 'text': 'المنتجات', 'replyId': 'm:cats'});
+  });
 }

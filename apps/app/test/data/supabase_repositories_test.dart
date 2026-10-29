@@ -246,6 +246,7 @@ void main() {
       ImageMessage() => ['image', m.id, m.at, products[m.productId], m.variantLabel, m.caption, m.why, m.status],
       RecapMessage() => ['recap', m.id, m.at, [for (final l in m.lines) [l.label, l.amount]], m.total, m.address, m.question, m.why, m.status],
       SystemMessage() => ['system', m.id, m.at, m.event, ads[m.adId], m.reason, m.orderId, m.orderStatus, m.word, m.requestKind],
+      ChoicesMessage() => ['choices', m.id, m.at, m.text, [for (final c in m.choices) c.id], m.why, m.status],
     };
     final conversations = await firstOf(SupabaseConversationRepository(scope, noApi).watchConversations());
     final mockConversations = await firstOf(MockConversationRepository(store).watchConversations());

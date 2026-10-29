@@ -20,6 +20,7 @@ Un dossier par étape du projet, dans l'ordre où elles ont été faites. Chaque
 | [13-darija-agent](13-darija-agent/) | L'agent parle seulement la darija | Réponses toujours en darija en lettres arabes, pluriel poli puis singulier selon le prénom, jamais « نتا / نتي » ni « سيدي / لالة », plus de traduction en français dans les conversations : développé et validé par les tests (R0 à R8), reste la validation sur de vrais téléphones |
 | [14-app-audit](14-app-audit/) | Audit fonctionnel de l'application | Chaque fonction essayée en vrai (écran, base, 2e écran) ; premier défaut : une suppression ne met pas l'écran à jour |
 | [15-sales-agent-fusha](15-sales-agent-fusha/) | Agent de vente en arabe standard | Vendeur courtois, arabe standard simple, singulier, hors sujet ramené vers la vente : fait, à fusionner |
+| [16-interactive-messages](16-interactive-messages/) | Menus cliquables WhatsApp | Offres, catégories, produits, confirmation de commande en boutons ; parcours sans appel à l'IA : fait, à fusionner |
 
 Le résultat du design (design system et prototype) est hors de `docs/` : [`design-system/`](../design-system/) et [`prototype/`](../prototype/).
 

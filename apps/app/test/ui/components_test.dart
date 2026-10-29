@@ -2,6 +2,7 @@ import 'package:cod_sales_app/theme/cod_tokens.dart';
 import 'package:cod_sales_app/ui/components/cod_badge.dart';
 import 'package:cod_sales_app/ui/components/cod_button.dart';
 import 'package:cod_sales_app/ui/components/cod_chip.dart';
+import 'package:cod_sales_app/ui/components/cod_choices.dart';
 import 'package:cod_sales_app/ui/components/cod_icon.dart';
 import 'package:cod_sales_app/ui/components/cod_segmented.dart';
 import 'package:cod_sales_app/ui/components/cod_states.dart';
@@ -15,6 +16,21 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers.dart';
 
 void main() {
+  group('CodChoices', () {
+    testWidgets('shows the text, the label of a list and each choice; a tap gives its index', (tester) async {
+      final taps = <int>[];
+      await pumpCod(
+        tester,
+        CodChoices(text: 'اختر الفئة:', listButton: 'الفئات', choices: const [(title: 'Bagues', description: '3 منتجات'), (title: 'Colliers', description: null)], onTap: taps.add),
+      );
+      expect(find.text('اختر الفئة:'), findsOneWidget);
+      expect(find.text('الفئات'), findsOneWidget);
+      await tester.tap(find.text('Colliers'));
+      expect(taps, [1]);
+      expect(find.text('Bagues · 3 منتجات'), findsOneWidget);
+    });
+  });
+
   group('CodButton', () {
     testWidgets('calls onPressed and exposes a labelled button', (tester) async {
       var taps = 0;

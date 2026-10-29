@@ -2114,6 +2114,42 @@ abstract class AppLocalizations {
   /// **'Récapitulatif de commande'**
   String get previewRecap;
 
+  /// No description provided for @choicesList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liste de choix'**
+  String get choicesList;
+
+  /// No description provided for @choiceTapped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choix touché dans un menu'**
+  String get choiceTapped;
+
+  /// No description provided for @whyMenuServer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menu construit par le serveur à partir du catalogue (noms et prix exacts)'**
+  String get whyMenuServer;
+
+  /// No description provided for @aiConfigQuickReplies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Menus cliquables'**
+  String get aiConfigQuickReplies;
+
+  /// No description provided for @aiConfigQuickRepliesHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offres, catégories, produits et confirmation de commande en boutons que la cliente touche. Les menus de navigation ne coûtent aucun appel à l’IA.'**
+  String get aiConfigQuickRepliesHelp;
+
+  /// No description provided for @sandboxTapHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez un choix pour jouer la cliente'**
+  String get sandboxTapHint;
+
   /// No description provided for @convLoadError.
   ///
   /// In fr, this message translates to:

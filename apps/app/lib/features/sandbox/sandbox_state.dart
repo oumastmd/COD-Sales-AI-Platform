@@ -24,13 +24,16 @@ enum SandboxSender { customer, ai, note }
 /// A line of the test conversation: what the "customer" wrote, what the AI answered, or a note under an answer.
 @immutable
 class SandboxMessage {
-  const SandboxMessage.customer(this.text) : sender = SandboxSender.customer, note = null;
-  const SandboxMessage.ai(this.text) : sender = SandboxSender.ai, note = null;
-  const SandboxMessage.note(SandboxNote this.note) : sender = SandboxSender.note, text = '';
+  const SandboxMessage.customer(this.text) : sender = SandboxSender.customer, note = null, choices = null;
+  const SandboxMessage.ai(this.text, {this.choices}) : sender = SandboxSender.ai, note = null;
+  const SandboxMessage.note(SandboxNote this.note) : sender = SandboxSender.note, text = '', choices = null;
 
   final SandboxSender sender;
   final String text;
   final SandboxNote? note;
+
+  /// Buttons or a list under an answer of the server's AI (live mode).
+  final SandboxChoices? choices;
 }
 
 /// A line of the journal: a tool the AI used, what it returned, and when.
@@ -93,20 +96,20 @@ class SandboxController extends Notifier<SandboxState> {
 
   /// The "customer" writes [text]; a moment later the AI answers. A message sent while the AI is still writing takes
   /// over: only the last one is answered.
-  void send(String text) {
+  void send(String text, {String? replyId}) {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
     _timer?.cancel();
     state = state.copyWith(messages: [...state.messages, SandboxMessage.customer(trimmed)], typing: true);
     // Live, the AI really takes the time it takes; the demo pretends it takes a moment.
-    _timer = Timer(_live ? Duration.zero : thinking, () => _answer(trimmed));
+    _timer = Timer(_live ? Duration.zero : thinking, () => _answer(trimmed, replyId: replyId));
   }
 
-  Future<void> _answer(String text) async {
+  Future<void> _answer(String text, {String? replyId}) async {
     final l = lookupAppLocalizations(ref.read(localeProvider));
     final now = ref.read(clockProvider);
     if (_live) {
-      await _answerLive(l, text, now);
+      await _answerLive(l, text, now, replyId: replyId);
       return;
     }
     final turn = answerInSandbox(
@@ -143,17 +146,21 @@ class SandboxController extends Notifier<SandboxState> {
   }
 
   /// The server's agent answers: the whole agent runs (prompt, tools, check) on a test conversation of the shop.
-  Future<void> _answerLive(AppLocalizations l, String text, DateTime now) async {
+  Future<void> _answerLive(AppLocalizations l, String text, DateTime now, {String? replyId}) async {
     final SandboxTurn turn;
     try {
-      turn = turnFromReply(l, await ref.read(sandboxApiProvider).send(text));
+      turn = turnFromReply(l, await ref.read(sandboxApiProvider).send(text, replyId: replyId));
     } finally {
       // A failure (no network, budget…) is reported by the global handler; the dots must not spin for ever.
       if (state.typing) state = state.copyWith(typing: false);
     }
     final time = hhmm(now);
     state = state.copyWith(
-      messages: [...state.messages, for (final reply in turn.replies) SandboxMessage.ai(reply), if (turn.note != null) SandboxMessage.note(turn.note!)],
+      messages: [
+        ...state.messages,
+        for (final (i, reply) in turn.replies.indexed) SandboxMessage.ai(reply, choices: turn.choices[i]),
+        if (turn.note != null) SandboxMessage.note(turn.note!),
+      ],
       log: [for (final line in turn.log.reversed) SandboxLogEntry(tool: line.tool, result: line.result, ok: line.ok, time: time), ...state.log],
       typing: false,
     );

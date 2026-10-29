@@ -14,6 +14,12 @@ const input = (text: string, overrides: Partial<CheckInput> = {}): CheckInput =>
 const rules = (text: string, overrides: Partial<CheckInput> = {}) => preSendCheck(input(text, overrides)).failures.map((f) => f.rule);
 
 describe('amounts in a reply', () => {
+  it('does not take a quantity after « سعر » for a price', () => {
+    expect(pricesIn('سعر 3 خواتم Bague Soleil هو 387 درهم')).toEqual([387]);
+    expect(pricesIn('المجموع: 406')).toEqual([406]);
+    expect(pricesIn('السعر 129 درهم')).toEqual([129]);
+  });
+
   it('reads prices written in every usual way', () => {
     expect(pricesIn('La bague est à 99 DH')).toEqual([99]);
     expect(pricesIn('99dh')).toEqual([99]);

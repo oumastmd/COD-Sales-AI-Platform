@@ -30,9 +30,13 @@ class TextMessage extends Message {
     this.original,
     this.template = false,
     this.sendError,
+    this.tapped,
   });
 
   final String text;
+
+  /// The id of the button or row the customer tapped, when this message is a tap.
+  final String? tapped;
 
   /// Why WhatsApp refused the message (stored by the server when it is `failed`).
   final String? sendError;
@@ -83,6 +87,39 @@ class ImageMessage extends Message {
   final String? mediaPath;
 }
 
+/// A choice the customer can tap (a WhatsApp reply button or list row).
+class Choice {
+  const Choice({required this.id, required this.title, this.description});
+
+  final String id;
+  final String title;
+  final String? description;
+}
+
+/// Clickable choices the shop sent (menu of offers, categories, products), built by the server from the catalog.
+class ChoicesMessage extends Message {
+  const ChoicesMessage({
+    required super.id,
+    required super.at,
+    required super.sender,
+    required this.text,
+    required this.choices,
+    this.list = false,
+    this.listButton,
+    this.why = const [],
+    this.status = DeliveryStatus.read,
+  });
+
+  final String text;
+  final List<Choice> choices;
+
+  /// A list (opened by [listButton]) rather than buttons.
+  final bool list;
+  final String? listButton;
+  final List<String> why;
+  final DeliveryStatus status;
+}
+
 class RecapLine {
   const RecapLine(this.label, this.amount);
 
@@ -101,8 +138,11 @@ class RecapMessage extends Message {
     required this.question,
     this.why = const [],
     this.status = DeliveryStatus.read,
+    this.choices = const [],
   }) : super(sender: MessageSender.ai);
 
+  /// Buttons sent under the summary (« تأكيد الطلب »), when the shop uses clickable menus.
+  final List<Choice> choices;
   final List<RecapLine> lines;
   final String total;
   final String address;

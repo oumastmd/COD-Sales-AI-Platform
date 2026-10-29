@@ -1172,6 +1172,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get previewRecap => 'ملخص الطلب';
 
   @override
+  String get choicesList => 'قائمة الاختيارات';
+
+  @override
+  String get choiceTapped => 'اختيار من قائمة';
+
+  @override
+  String get whyMenuServer =>
+      'قائمة أنشأها الخادم من الكتالوج (أسماء وأسعار مضبوطة)';
+
+  @override
+  String get aiConfigQuickReplies => 'قوائم قابلة للنقر';
+
+  @override
+  String get aiConfigQuickRepliesHelp =>
+      'العروض والفئات والمنتجات وتأكيد الطلب في أزرار تنقر عليها الزبونة. قوائم التصفح لا تكلف أي استدعاء للذكاء الاصطناعي.';
+
+  @override
+  String get sandboxTapHint => 'انقر على اختيار لتلعب دور الزبونة';
+
+  @override
   String get convLoadError => 'تعذّر تحميل المحادثات.';
 
   @override

@@ -14,6 +14,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
 import '../../ui/components/cod_auto_text.dart';
+import '../../ui/components/cod_choices.dart';
 import '../../ui/components/cod_chip.dart';
 import '../../ui/components/cod_icon.dart';
 import '../../ui/components/cod_message_bubble.dart';
@@ -119,12 +120,14 @@ class _MessageView extends ConsumerWidget {
       TextMessage() => m.why,
       ImageMessage() => m.why,
       RecapMessage() => m.why,
+      ChoicesMessage() => m.why,
       _ => const <String>[],
     };
     final status = switch (m) {
       TextMessage() => m.status,
       ImageMessage() => m.status,
       RecapMessage() => m.status,
+      ChoicesMessage() => m.status,
       _ => null,
     };
     final free = m.sender != MessageSender.customer && conversation.freeUntil != null;
@@ -143,7 +146,7 @@ class _MessageView extends ConsumerWidget {
           ? null
           : WhyTrail(reasons: reasons, open: ui.reasonsOpen.contains(m.id), onToggle: () => notifier.update((s) => s.toggleReasons(m.id))),
       child: switch (m) {
-        TextMessage() => _TextBody(text: m.text),
+        TextMessage() => _TextBody(text: m.text, tapped: m.tapped != null),
         VoiceMessage() => CodVoicePlayer(
           durationLabel: mmss(m.duration),
           seed: int.tryParse(m.id.replaceAll(RegExp(r'\D'), '')) ?? 3,
@@ -154,11 +157,23 @@ class _MessageView extends ConsumerWidget {
           onToggleTranscript: () => notifier.update((s) => s.toggleTranscript(m.id)),
         ),
         ImageMessage() => _PhotoBody(message: m, product: products[m.productId]),
-        RecapMessage() => CodOrderRecap(
-          lines: [for (final line in m.lines) (label: line.label, amount: line.amount)],
-          total: m.total,
-          address: m.address,
-          question: m.question,
+        RecapMessage() => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CodOrderRecap(
+              lines: [for (final line in m.lines) (label: line.label, amount: line.amount)],
+              total: m.total,
+              address: m.address,
+              question: m.question,
+            ),
+            if (m.choices.isNotEmpty) CodChoices(text: '', choices: [for (final choice in m.choices) (title: choice.title, description: null)]),
+          ],
+        ),
+        ChoicesMessage() => CodChoices(
+          text: m.text,
+          choices: [for (final choice in m.choices) (title: choice.title, description: choice.description)],
+          listButton: m.list ? m.listButton ?? l.choicesList : null,
         ),
         SystemMessage() => const SizedBox.shrink(),
       },
@@ -176,9 +191,12 @@ class _MessageView extends ConsumerWidget {
 }
 
 class _TextBody extends StatelessWidget {
-  const _TextBody({required this.text});
+  const _TextBody({required this.text, this.tapped = false});
 
   final String text;
+
+  /// The customer tapped a button or a row of a menu: the text is its title.
+  final bool tapped;
 
   @override
   Widget build(BuildContext context) {
@@ -188,6 +206,11 @@ class _TextBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         CodAutoText(text, expand: false, style: CodText.bodyLg.copyWith(color: c.text)),
+        if (tapped)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: CodSpace.space1),
+            child: Text(AppLocalizations.of(context).choiceTapped, style: CodText.caption.copyWith(color: c.textMuted)),
+          ),
       ],
     );
   }

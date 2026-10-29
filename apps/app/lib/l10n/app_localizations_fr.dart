@@ -1181,6 +1181,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get previewRecap => 'Récapitulatif de commande';
 
   @override
+  String get choicesList => 'Liste de choix';
+
+  @override
+  String get choiceTapped => 'Choix touché dans un menu';
+
+  @override
+  String get whyMenuServer =>
+      'Menu construit par le serveur à partir du catalogue (noms et prix exacts)';
+
+  @override
+  String get aiConfigQuickReplies => 'Menus cliquables';
+
+  @override
+  String get aiConfigQuickRepliesHelp =>
+      'Offres, catégories, produits et confirmation de commande en boutons que la cliente touche. Les menus de navigation ne coûtent aucun appel à l’IA.';
+
+  @override
+  String get sandboxTapHint => 'Touchez un choix pour jouer la cliente';
+
+  @override
   String get convLoadError => 'Impossible de charger les conversations.';
 
   @override

@@ -190,6 +190,13 @@ class _AiConfigScreenState extends ConsumerState<AiConfigScreen> {
             value: settings.emojis,
             onChanged: (value) => _save(l, (s) => s.copyWith(emojis: value)),
           ),
+          CodSwitchRow(
+            padded: false,
+            title: l.aiConfigQuickReplies,
+            subtitle: l.aiConfigQuickRepliesHelp,
+            value: settings.quickReplies,
+            onChanged: (value) => _save(l, (s) => s.copyWith(quickReplies: value)),
+          ),
         ],
       ),
       CodSectionHeader(title: l.settingsSectionNegotiation),

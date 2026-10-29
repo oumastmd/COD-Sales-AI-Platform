@@ -11,6 +11,7 @@ class AiSettings {
     this.aiInstructions = '',
     this.tone = AiTone.mirror,
     this.emojis = false,
+    this.quickReplies = true,
     this.quietHoursOn = true,
     this.quietStartHour = 23,
     this.quietEndHour = 8,
@@ -36,6 +37,9 @@ class AiSettings {
   final String aiInstructions;
   final AiTone tone;
   final bool emojis;
+
+  /// Clickable menus in the conversations (offers, categories, products, the order to confirm).
+  final bool quickReplies;
 
   /// Notifications are kept until [quietEndHour] during quiet hours.
   final bool quietHoursOn;
@@ -73,6 +77,7 @@ class AiSettings {
     String? aiInstructions,
     AiTone? tone,
     bool? emojis,
+    bool? quickReplies,
     bool? quietHoursOn,
     int? quietStartHour,
     int? quietEndHour,
@@ -94,6 +99,7 @@ class AiSettings {
     aiInstructions: aiInstructions ?? this.aiInstructions,
     tone: tone ?? this.tone,
     emojis: emojis ?? this.emojis,
+    quickReplies: quickReplies ?? this.quickReplies,
     quietHoursOn: quietHoursOn ?? this.quietHoursOn,
     quietStartHour: quietStartHour ?? this.quietStartHour,
     quietEndHour: quietEndHour ?? this.quietEndHour,

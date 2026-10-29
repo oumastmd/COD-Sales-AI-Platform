@@ -7,6 +7,7 @@ import '../../core/bidi.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../theme/cod_tokens.dart';
+import '../../ui/components/cod_choices.dart';
 import '../../ui/components/cod_app_bar.dart';
 import '../../ui/components/cod_auto_text.dart';
 import '../../ui/components/cod_banner.dart';
@@ -40,6 +41,8 @@ class _SandboxScreenState extends ConsumerState<SandboxScreen> {
     super.dispose();
   }
 
+  void _tap(String id, String title) => ref.read(sandboxProvider.notifier).send(title, replyId: id);
+
   void _send(String text) {
     ref.read(sandboxProvider.notifier).send(text);
     _input.clear();
@@ -52,7 +55,7 @@ class _SandboxScreenState extends ConsumerState<SandboxScreen> {
     final controller = ref.read(sandboxProvider.notifier);
     final desktop = context.isDesktop;
 
-    final chat = _ChatPane(state: state, input: _input, onSend: _send);
+    final chat = _ChatPane(state: state, input: _input, onSend: _send, onTap: _tap);
     final log = _LogPane(entries: state.log);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,11 +102,12 @@ class _SandboxScreenState extends ConsumerState<SandboxScreen> {
 
 /// The test conversation, the suggested messages and the field to write one.
 class _ChatPane extends StatelessWidget {
-  const _ChatPane({required this.state, required this.input, required this.onSend});
+  const _ChatPane({required this.state, required this.input, required this.onSend, required this.onTap});
 
   final SandboxState state;
   final TextEditingController input;
   final ValueChanged<String> onSend;
+  final void Function(String id, String title) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +125,7 @@ class _ChatPane extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(child: _Thread(state: state)),
+        Expanded(child: _Thread(state: state, onTap: onTap)),
         CodChipStrip(
           top: 4,
           chips: [
@@ -184,9 +188,10 @@ class _SendButton extends StatelessWidget {
 
 /// The messages, sticking to the bottom of the pane like a chat does: a short conversation sits right above the suggestions.
 class _Thread extends StatelessWidget {
-  const _Thread({required this.state});
+  const _Thread({required this.state, required this.onTap});
 
   final SandboxState state;
+  final void Function(String id, String title) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +221,16 @@ class _Thread extends StatelessWidget {
                   SandboxSender.ai => CodMessageBubble(
                     side: CodMessageSide.ai,
                     who: l.whoAi,
-                    child: CodAutoText(message.text, expand: false, style: CodText.bodyLg.copyWith(color: c.text)),
+                    child: switch (message.choices) {
+                      // The seller plays the customer: tapping a choice sends it as she would on her phone.
+                      final choices? => CodChoices(
+                        text: message.text,
+                        choices: [for (final item in choices.items) (title: item.title, description: item.description)],
+                        listButton: choices.listButton,
+                        onTap: (i) => onTap(choices.items[i].id, choices.items[i].title),
+                      ),
+                      null => CodAutoText(message.text, expand: false, style: CodText.bodyLg.copyWith(color: c.text)),
+                    },
                   ),
                   SandboxSender.note => _Note(note: message.note!),
                 },

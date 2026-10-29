@@ -64,7 +64,7 @@ describe('real OpenAI: the agent as a merchant', () => {
 
   it('4. haggles like a merchant: resists, then concedes a little, with the server’s numbers', async () => {
     const opening = 'bghit 3 bagues soleil dahabi taille 54 l agadir';
-    await sandbox.send(DEMO_SHOP, opening);
+    show('haggle opening', await sandbox.send(DEMO_SHOP, opening));
     const first = await sandbox.send(DEMO_SHOP, 'taman bzaf 3lia, dir lia ghir 300 dh');
     show('haggle 1', first);
     expect(first.tools.map((t) => t.name)).toContain('negotiate');

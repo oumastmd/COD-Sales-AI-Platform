@@ -15,12 +15,15 @@ import { AgentDeliveryService } from './agent-delivery.service.js';
 import { KnowledgeService } from '../knowledge/knowledge.service.js';
 import { allowedAmounts } from './checks/amounts.js';
 import { preSendCheck, type CheckFailure, type CheckRule } from './checks/pre-send-check.js';
-import { CONFIRM_QUESTION, recapLeadPhrase, waitingMessage } from './checks/waiting-message.js';
+import { CONFIRM_QUESTION, orderThanksPhrase, recapLeadPhrase, waitingMessage } from './checks/waiting-message.js';
 import { SalesContextService, type SalesContext } from './context/sales-context.service.js';
 import { OrderDraftService } from '../orders/order-draft.service.js';
 import { SalesToolsFactory } from './tools/sales-tools.factory.js';
 import { plainWords } from './tools/tool-kit.js';
 import { TurnState } from './tools/turn-state.js';
+import { buildMenu, isBrowseChoice } from './menus/menu-builder.js';
+import { CHOICE, mainMenu } from './menus/menus.js';
+import { queueMenu } from './menus/queue-menu.js';
 
 export type SkipReason =
   | 'no_conversation'
@@ -163,6 +166,29 @@ export class SalesAgentService {
 
     const state = new TurnState(shopId, conversationId, context, today);
     const sandbox = context.conversation.sandbox;
+    // A tap that browses the catalog (offers, a category, a product, a pack) is answered by the server: the menu and its photos,
+    // with no AI call (exact names and prices, nothing to check, no cost).
+    if (context.quickReplies && context.tappedChoice && isBrowseChoice(context.tappedChoice)) {
+      const menu = await buildMenu(this.database.db, shopId, context.catalog, context.tappedChoice);
+      if (menu) {
+        await queueMenu(this.tools.menuDeps, state, menu);
+        const draft: TurnDraft = { text: '', check: { result: 'passed', failures: [] }, state, context, model: 'menu', usage: { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0 }, costDh: 0, durationMs: 0, sandbox };
+        const delivery = await this.delivery.deliver(draft);
+        return { status: 'replied', draft, ...delivery };
+      }
+    }
+    // « تأكيد الطلب » under the summary: the server sends the order to the seller itself (seen with the real model: it answered
+    // « your order is confirmed » and never called confirm_order). If it cannot (the order changed…), the model takes over.
+    if (context.tappedChoice === CHOICE.confirm) {
+      const result = await this.orders.submitForValidation(shopId, conversationId);
+      if (result.ok) {
+        state.submittedOrder = { number: result.order.number };
+        state.calls.push({ name: 'confirm_order', input: { tapped: CHOICE.confirm }, output: { ok: true, orderNumber: result.order.number, status: 'to_validate' } });
+        const draft: TurnDraft = { text: orderThanksPhrase(), check: { result: 'passed', failures: [] }, state, context, model: 'menu', usage: { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0 }, costDh: 0, durationMs: 0, sandbox };
+        const delivery = await this.delivery.deliver(draft);
+        return { status: 'replied', draft, ...delivery };
+      }
+    }
     try {
       let first = await this.generate(shopId, conversationId, sandbox, context, state, context.messages);
       // The model sometimes completes the order and forgets the summary (seen with the real model): the server sends it.
@@ -200,6 +226,8 @@ export class SalesAgentService {
         const delivery = await this.delivery.deliver(draft);
         return { status: 'replied', draft, ...delivery };
       }
+      // The first answer of a conversation comes with the main menu (offers, products, the seller), unless the model chose one.
+      if (context.quickReplies && !context.shopReplied && !state.menu && !state.recap && !state.escalation && !state.handoff) await queueMenu(this.tools.menuDeps, state, mainMenu());
       const draft: TurnDraft = { text, check: { result, failures: [] }, state, context, model: first.model, usage, costDh, durationMs, sandbox };
       const delivery = await this.delivery.deliver(draft);
       return { status: 'replied', draft, ...delivery };

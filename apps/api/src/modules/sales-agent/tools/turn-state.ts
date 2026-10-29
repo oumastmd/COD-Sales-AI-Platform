@@ -1,4 +1,5 @@
 import type { RecapPayload } from '../../orders/order-draft.service.js';
+import type { Menu } from '../menus/menus.js';
 import type { SalesContext } from '../context/sales-context.service.js';
 
 export interface PendingMedia {
@@ -29,6 +30,8 @@ export class TurnState {
   escalation: { id: string; reason: string } | null = null;
   handoff: { id: string; kind: string } | null = null;
   submittedOrder: { number: number } | null = null;
+  /** Clickable choices sent after the reply (built by the server from the catalog). */
+  menu: Menu | null = null;
   /** Amounts in dirhams that a tool returned this turn. */
   readonly amounts = new Set<number>();
 

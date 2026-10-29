@@ -31,7 +31,7 @@ export class InboundMessageService {
 
     const row = await tx
       .insertInto('messages')
-      .values({ shop_id: shopId, conversation_id: conversationId, sender: 'customer', wa_message_id: message.id, created_at: sentAt, ...content(message) })
+      .values({ shop_id: shopId, conversation_id: conversationId, sender: 'customer', wa_message_id: message.id, created_at: sentAt, ...inboundContent(message) })
       .onConflict((conflict) => conflict.columns(['shop_id', 'wa_message_id']).doNothing())
       .returning(['id', 'kind'])
       .executeTakeFirst();
@@ -126,7 +126,7 @@ export class InboundMessageService {
 }
 
 /** Maps the message of Meta onto the columns of `messages`; what we cannot show is stored as « unsupported », never dropped. */
-function content(message: InboundMessage) {
+export function inboundContent(message: InboundMessage) {
   const referral = message.referral ? { referral: message.referral } : {};
   const file = (part: { id?: string | undefined; mime_type?: string | undefined } | undefined) => ({
     wa_media_id: part?.id ?? null,
@@ -135,6 +135,14 @@ function content(message: InboundMessage) {
   switch (message.type) {
     case 'text':
       return { kind: 'text' as const, body: (message.text?.body ?? '').slice(0, MAX_TEXT), payload: JSON.stringify(referral) };
+    case 'interactive': {
+      // A tap is a text message to everyone (the app, the agent): its title, and what was tapped in the payload.
+      const reply = message.interactive?.button_reply ?? message.interactive?.list_reply;
+      if (!reply) return { kind: 'unsupported' as const, payload: JSON.stringify({ wa_type: 'interactive' }) };
+      return { kind: 'text' as const, body: reply.title.slice(0, MAX_TEXT), payload: JSON.stringify({ reply: { id: reply.id.slice(0, 256), title: reply.title } }) };
+    }
+    case 'button':
+      return { kind: 'text' as const, body: (message.button?.text ?? '').slice(0, MAX_TEXT), payload: JSON.stringify({ reply: { id: (message.button?.payload ?? '').slice(0, 256), title: message.button?.text ?? '' } }) };
     case 'audio':
       return { kind: 'voice' as const, payload: JSON.stringify({ ...file(message.audio), ...referral }) };
     case 'image':

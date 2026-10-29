@@ -26,7 +26,7 @@ describe('prompt context on the demo data', () => {
   it('puts the right data in the fixed part', async () => {
     const { system, promptVersion } = await context.build(db(), DEMO_SHOP, KHADIJA, { now: NOON });
     // The demo shop has instructions of its own: the version carries the start of their hash.
-    expect(promptVersion).toMatch(/^v3\.0\+[0-9a-f]{8}$/);
+    expect(promptVersion).toMatch(/^v3\.1\+[0-9a-f]{8}$/);
     expect(system).toContain('Tu es le vendeur');
     // One language (standard Arabic, Arabic letters), one form of address (singular), and the aim: to sell.
     expect(system).toContain('tu réponds TOUJOURS en ARABE STANDARD');
@@ -122,7 +122,7 @@ describe('prompt context: cache and history (throw-away shop)', () => {
 
   it('writes the shop profile, the instructions and the categories of a throw-away shop, and hashes the instructions into the version', async () => {
     const bare = await context.build(db(), shopId(), conversationId, { now: NOON });
-    expect(bare.promptVersion).toBe('v3.0');
+    expect(bare.promptVersion).toBe('v3.1');
     expect(bare.system).not.toContain('## La boutique');
     expect(bare.system).not.toContain('## Instructions de la vendeuse');
     expect(bare.system).toContain('### Bagues');
@@ -132,7 +132,7 @@ describe('prompt context: cache and history (throw-away shop)', () => {
     expect(set.system).toContain('## La boutique\nMétier : Parfums\nParfums de Grasse pour femmes.');
     expect(set.system).toContain('## Instructions de la vendeuse');
     expect(set.system).toContain('Propose toujours la livraison express.');
-    expect(set.promptVersion).toMatch(/^v3\.0\+[0-9a-f]{8}$/);
+    expect(set.promptVersion).toMatch(/^v3\.1\+[0-9a-f]{8}$/);
     // Same text, same bytes; another text, another version.
     expect((await context.build(db(), shopId(), conversationId, { now: NOON })).system).toBe(set.system);
     await db().updateTable('shop_settings').set({ ai_instructions: 'Sois brève.' }).where('shop_id', '=', shopId()).execute();

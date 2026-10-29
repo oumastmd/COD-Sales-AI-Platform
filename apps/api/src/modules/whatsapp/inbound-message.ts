@@ -12,6 +12,9 @@ export const inboundMessage = z.looseObject({
   audio: media.optional(),
   image: media.optional(),
   video: media.optional(),
+  // A tap on a reply button or a list row we sent; `button` is the tap on a template's quick-reply button.
+  interactive: z.looseObject({ type: z.string().optional(), button_reply: z.looseObject({ id: z.string(), title: z.string() }).optional(), list_reply: z.looseObject({ id: z.string(), title: z.string(), description: z.string().optional() }).optional() }).optional(),
+  button: z.looseObject({ payload: z.string().optional(), text: z.string().optional() }).optional(),
   location: z.looseObject({ latitude: z.number(), longitude: z.number(), name: z.string().optional(), address: z.string().optional() }).optional(),
   referral: z.looseObject({ source_id: z.string().optional(), source_type: z.string().optional(), headline: z.string().optional() }).optional(),
 });

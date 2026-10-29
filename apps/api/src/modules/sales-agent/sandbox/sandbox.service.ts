@@ -40,11 +40,12 @@ export class SandboxService {
     private readonly storage: MediaStorageService,
   ) {}
 
-  async send(shopId: string, text: string): Promise<SandboxResult> {
+  /** A message of the seller playing the customer; `replyId` when she taps a button or a row of a menu (its title is `text`). */
+  async send(shopId: string, text: string, replyId?: string): Promise<SandboxResult> {
     const conversationId = await this.ensureConversation(shopId);
     const now = new Date();
     await this.database.transaction(async (tx) => {
-      await tx.insertInto('messages').values({ shop_id: shopId, conversation_id: conversationId, kind: 'text', sender: 'customer', body: text }).execute();
+      await tx.insertInto('messages').values({ shop_id: shopId, conversation_id: conversationId, kind: 'text', sender: 'customer', body: text, ...(replyId ? { payload: JSON.stringify({ reply: { id: replyId, title: text } }) } : {}) }).execute();
       await tx.updateTable('conversations').set({ last_customer_message_at: now, last_activity_at: now }).where('id', '=', conversationId).where('shop_id', '=', shopId).execute();
     });
     return this.turn(shopId, conversationId, now);

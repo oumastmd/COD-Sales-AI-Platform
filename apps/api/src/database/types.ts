@@ -61,7 +61,7 @@ export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
 
 export type MemberRole = "admin" | "agent" | "owner";
 
-export type MessageKind = "image" | "location" | "recap" | "system" | "text" | "unsupported" | "video" | "voice";
+export type MessageKind = "image" | "choices" | "location" | "recap" | "system" | "text" | "unsupported" | "video" | "voice";
 
 export type MessageSender = "ai" | "customer" | "seller" | "system";
 
@@ -616,6 +616,7 @@ export interface ShopSettings {
    * « Informations produits et garanties »: the only source of the AI's answers about materials, durability and warranty.
    */
   quality_sheet: Generated<string>;
+  quick_replies_enabled: Generated<boolean>;
   quiet_end: Generated<string>;
   quiet_hours_enabled: Generated<boolean>;
   quiet_start: Generated<string>;

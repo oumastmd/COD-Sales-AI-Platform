@@ -252,6 +252,8 @@ void main() {
               ['image', m['pid'], finishLabels[m['metal']], m['cap'], protoWhy(m['why']), m['status']],
               reason: where,
             );
+          case ChoicesMessage():
+            fail('$where: the prototype has no clickable menus');
           case RecapMessage():
             final r = m['r'] as Map<String, dynamic>;
             // The labels the server writes (delivery, offer, gift) and the closing question are darija now; the amounts, the total and

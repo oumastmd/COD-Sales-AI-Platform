@@ -318,6 +318,8 @@ _Json _message(Message m) => switch (m) {
     address: m.address,
     question: m.question,
   ),
+  // The demo has no clickable menus (they are built by the server from the real catalog).
+  ChoicesMessage() => throw UnsupportedError('clickable menus are not part of the demo data'),
   SystemMessage() => _messageRow(
     m,
     'system',

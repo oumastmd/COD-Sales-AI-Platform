@@ -54,6 +54,12 @@ export interface SalesContext {
   orders: CustomerOrder[];
   /** Phone numbers already in the conversation, as digits. */
   knownPhones: string[];
+  /** Clickable menus are on for this shop. */
+  quickReplies: boolean;
+  /** The shop (AI or seller) already wrote in this conversation. */
+  shopReplied: boolean;
+  /** The id of the button or row she tapped, when her new message is that tap alone. */
+  tappedChoice: string | null;
 }
 
 export interface BuildContextOptions {
@@ -74,7 +80,7 @@ export class SalesContextService {
     const shop = await db
       .selectFrom('shops')
       .innerJoin('shop_settings', 'shop_settings.shop_id', 'shops.id')
-      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.store_kind', 'shop_settings.store_profile', 'shop_settings.ai_instructions', 'shop_settings.quality_sheet', 'shop_settings.return_policy', 'shop_settings.free_delivery_from_dh', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end'])
+      .select(['shops.name', 'shops.timezone', 'shop_settings.ai_tone', 'shop_settings.use_emojis', 'shop_settings.store_kind', 'shop_settings.store_profile', 'shop_settings.ai_instructions', 'shop_settings.quality_sheet', 'shop_settings.return_policy', 'shop_settings.free_delivery_from_dh', 'shop_settings.quiet_hours_enabled', 'shop_settings.quiet_start', 'shop_settings.quiet_end', 'shop_settings.quick_replies_enabled'])
       .where('shops.id', '=', shopId)
       .executeTakeFirst();
     if (!shop) throw new NotFoundException('shop not found');
@@ -180,6 +186,9 @@ export class SalesContextService {
       orders: customerOrders,
       lastAiText: [...history].reverse().find((m) => m.sender === 'ai' && m.kind === 'text' && !!m.body)?.body ?? null,
       knownPhones,
+      quickReplies: shop.quick_replies_enabled,
+      shopReplied: history.some((m) => m.sender === 'ai' || m.sender === 'seller'),
+      tappedChoice: tappedChoice(history),
     };
   }
 
@@ -200,3 +209,13 @@ export class SalesContextService {
   }
 }
 
+
+/** The tap that is her whole new burst (one message after the shop's last one), or null. */
+function tappedChoice(history: HistoryMessage[]): string | null {
+  const readable = history.filter((m) => m.kind !== 'system');
+  const last = readable.at(-1);
+  const before = readable.at(-2);
+  if (!last || last.sender !== 'customer' || (before && before.sender === 'customer')) return null;
+  const id = (last.payload.reply as { id?: unknown } | undefined)?.id;
+  return typeof id === 'string' ? id : null;
+}

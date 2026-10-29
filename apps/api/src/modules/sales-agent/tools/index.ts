@@ -11,6 +11,7 @@ import { negotiate } from './negotiate.js';
 import { searchProducts } from './search-products.js';
 import { requestConfirmation } from './request-confirmation.js';
 import { sendMedia } from './send-media.js';
+import { showMenu } from './show-menu.js';
 import type { ToolDeps } from './tool-kit.js';
 import type { TurnState } from './turn-state.js';
 import { upsertOrderDraft } from './upsert-order-draft.js';
@@ -26,6 +27,7 @@ export function buildTools(deps: ToolDeps, state: TurnState): ToolSet {
     negotiate: negotiate(deps, state),
     get_order_status: getOrderStatus(deps, state),
     send_media: sendMedia(deps, state),
+    ...(state.context.quickReplies ? { show_menu: showMenu(deps, state) } : {}),
     upsert_order_draft: upsertOrderDraft(deps, state),
     request_confirmation: requestConfirmation(deps, state),
     confirm_order: confirmOrder(deps, state),
