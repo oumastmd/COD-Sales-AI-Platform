@@ -9,7 +9,6 @@ import 'app/app.dart';
 import 'app/config.dart';
 import 'app/intro_seen.dart';
 import 'core/clock.dart';
-import 'data/api/api_client.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,10 +24,6 @@ Future<void> main() async {
     overrides: [if (config.isLive) introSeenProvider.overrideWith(() => IntroSeen(introSeen))],
   );
   // An action that fails on the server is never handled by the button that fired it: it surfaces here.
-  PlatformDispatcher.instance.onError = (error, stack) {
-    if (error is! ApiException) return false;
-    reportApiError(container, error);
-    return true;
-  };
+  PlatformDispatcher.instance.onError = (error, stack) => reportUncaught(container, error);
   runApp(UncontrolledProviderScope(container: container, child: const CodApp()));
 }

@@ -422,6 +422,85 @@ void main() {
     });
   });
 
+  // A screen stays open on one stream. What the seller deletes (here, or on another device) must leave that stream without
+  // reloading the page: Supabase does not send a deletion to a subscription filtered on `shop_id`.
+  group('deletions reach a stream that stays open', () {
+    /// The latest value of [stream], kept open like a screen does.
+    Future<_Open<T>> open<T>(Stream<T> stream) async {
+      final opened = _Open<T>();
+      opened.subscription = stream.listen(opened.receive);
+      addTearDown(opened.subscription.cancel);
+      await opened.until((_) => true);
+      // The channel is subscribed a moment after the first read; a change made before that is read at the next one.
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+      return opened;
+    }
+
+    parity('a category created then deleted leaves the list', () async {
+      final catalog = SupabaseCatalogRepository(scope, now);
+      final categories = await open(catalog.watchCategories());
+      final created = await catalog.createCategory(name: 'Catégorie à supprimer');
+      try {
+        await categories.until((list) => list.any((c) => c.id == created.id));
+        await catalog.deleteCategory(created.id);
+      } finally {
+        await client.from('categories').delete().eq('name', 'Catégorie à supprimer');
+      }
+      await categories.until((list) => !list.any((c) => c.id == created.id));
+    });
+
+    parity('a jewel, its variant, a pack and an offer', () async {
+      final catalog = SupabaseCatalogRepository(scope, now);
+      final ring = (await firstOf(catalog.watchCategories())).firstWhere((c) => c.name == 'Bagues').id;
+      final products = await open(catalog.watchProducts());
+      final packs = await open(catalog.watchPacks());
+      final offers = await open(catalog.watchOffers());
+      final jewel = await catalog.createProduct(name: 'Bague à supprimer', categoryId: ring, price: 99, points: const [], optionNames: const ['Finition'], optionValues: const [['Doré']]);
+      try {
+        await products.until((list) => list.any((p) => p.id == jewel.id));
+        await catalog.addVariant(jewel.id, ['Argenté']);
+        await products.until((list) => list.firstWhere((p) => p.id == jewel.id).variants.length == 2);
+        final silver = products.latest.firstWhere((p) => p.id == jewel.id).variants.last.id;
+        await client.from('variants').delete().eq('id', silver);
+        await products.until((list) => list.firstWhere((p) => p.id == jewel.id).variants.length == 1);
+
+        await catalog.createPack(name: 'Pack à supprimer', productIds: [jewel.id], price: 90);
+        await packs.until((list) => list.any((p) => p.name == 'Pack à supprimer'));
+        await client.from('packs').delete().eq('name', 'Pack à supprimer');
+        await packs.until((list) => !list.any((p) => p.name == 'Pack à supprimer'));
+
+        await catalog.createOffer(kind: OfferKind.freeShipping, name: 'Offre à supprimer', from: DateTime.utc(2026, 11), to: DateTime.utc(2026, 11, 30));
+        await offers.until((list) => list.any((o) => o.name == 'Offre à supprimer'));
+        await client.from('offers').delete().eq('name', 'Offre à supprimer');
+        await offers.until((list) => !list.any((o) => o.name == 'Offre à supprimer'));
+      } finally {
+        await client.from('products').delete().eq('id', jewel.id);
+      }
+      await products.until((list) => !list.any((p) => p.id == jewel.id));
+    });
+
+    parity('a city, a courier and a banned phrase', () async {
+      final cities = await open(SupabaseCityRepository(scope, now).watchCities());
+      final couriers = await open(SupabaseCourierRepository(scope).watchCouriers());
+      final rules = await open(SupabaseKnowledgeRepository(scope, now).watchRules());
+      await SupabaseCityRepository(scope, now).addCity(const City(name: 'Ville à supprimer', altNames: [], fee: 40, deliveryHours: 72));
+      await SupabaseCourierRepository(scope).addCourier(name: 'Livreur à supprimer', phone: '661 99 88 77', cities: const ['Agadir']);
+      await client.from('banned_phrases').insert({'shop_id': scope.shopId, 'phrase': 'phrase à supprimer'});
+      try {
+        await cities.until((list) => list.any((c) => c.name == 'Ville à supprimer'));
+        await couriers.until((list) => list.any((c) => c.name == 'Livreur à supprimer'));
+        await rules.until((value) => value.banned.contains('phrase à supprimer'));
+      } finally {
+        await client.from('cities').delete().eq('name', 'Ville à supprimer');
+        await client.from('couriers').delete().eq('name', 'Livreur à supprimer');
+        await client.from('banned_phrases').delete().eq('phrase', 'phrase à supprimer');
+      }
+      await cities.until((list) => !list.any((c) => c.name == 'Ville à supprimer'));
+      await couriers.until((list) => !list.any((c) => c.name == 'Livreur à supprimer'));
+      await rules.until((value) => !value.banned.contains('phrase à supprimer'));
+    });
+  });
+
   parity('a read that fails is tried again by itself and the stream recovers', () async {
     var calls = 0;
     final events = <String>[];
@@ -550,3 +629,24 @@ const _tinyPng = [
   0x89, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0xF8, 0xCF, 0xC0, 0xF0, 0x1F, 0x00, 0x05, 0x00, 0x01, 0xFF, 0x89, 0x99, 0x3D, 0x1D, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45,
   0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
 ];
+
+/// The latest value a stream sent, and a way to wait until it satisfies a condition.
+class _Open<T> {
+  late final StreamSubscription<T> subscription;
+  late T latest;
+  var _has = false;
+
+  void receive(T value) {
+    latest = value;
+    _has = true;
+  }
+
+  Future<void> until(bool Function(T value) condition) async {
+    final end = DateTime.now().add(const Duration(seconds: 8));
+    while (DateTime.now().isBefore(end)) {
+      if (_has && condition(latest)) return;
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
+    fail('the stream never reached the expected value (last: ${_has ? latest : 'nothing'})');
+  }
+}

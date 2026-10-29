@@ -7,6 +7,12 @@ class CategoryNotEmptyException implements Exception {
   const CategoryNotEmptyException();
 }
 
+/// An offer cannot be switched on before it holds what the server needs to compute with it (a special price needs its jewel and
+/// its price).
+class OfferIncompleteException implements Exception {
+  const OfferIncompleteException();
+}
+
 /// Two categories of a shop cannot have the same name.
 class CategoryNameTakenException implements Exception {
   const CategoryNameTakenException();
@@ -43,7 +49,8 @@ abstract interface class CatalogRepository {
 
   /// Adds [delta] to the stock of a variant, never below 0.
   Future<void> adjustStock(String productId, String variantId, int delta);
-  Future<void> addPhoto(String productId, String variantId);
+  /// Asks for a photo and attaches it to a variant. False when the seller cancelled: nothing was added.
+  Future<bool> addPhoto(String productId, String variantId);
 
   /// Adds a variant with these option values (one per option of the product), no stock and no photo.
   Future<void> addVariant(String productId, List<String> options);

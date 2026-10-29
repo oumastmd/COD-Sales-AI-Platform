@@ -30,6 +30,7 @@ class _CategoryForm extends ConsumerStatefulWidget {
 class _CategoryFormState extends ConsumerState<_CategoryForm> {
   late final _name = TextEditingController(text: widget.category?.name ?? '');
   late final _description = TextEditingController(text: widget.category?.description ?? '');
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -45,6 +46,9 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
     if (name.isEmpty) return toast.show(CodToastData(l.categoryInvalid));
     final repository = ref.read(catalogRepositoryProvider);
     final category = widget.category;
+    // One request at a time: a second tap would meet the name of the first.
+    if (_busy) return;
+    _busy = true;
     try {
       if (category == null) {
         await repository.createCategory(name: name, description: _description.text);
@@ -52,8 +56,10 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
         await repository.saveCategory(category.copyWith(name: name, description: _description.text));
       }
     } on CategoryNameTakenException {
+      _busy = false;
       return toast.show(CodToastData(l.categoryNameTaken));
     } on Object {
+      _busy = false;
       return toast.show(CodToastData(l.saveFailed));
     }
     if (!mounted) return;
@@ -65,10 +71,17 @@ class _CategoryFormState extends ConsumerState<_CategoryForm> {
     final l = AppLocalizations.of(context);
     final toast = ref.read(codToastProvider.notifier);
     final category = widget.category!;
+    if (_busy) return;
+    _busy = true;
     try {
       await ref.read(catalogRepositoryProvider).deleteCategory(category.id);
     } on CategoryNotEmptyException {
+      _busy = false;
       toast.show(CodToastData(l.categoryNotEmpty));
+      return;
+    } on Object {
+      _busy = false;
+      toast.show(CodToastData(l.saveFailed));
       return;
     }
     if (!mounted) return;

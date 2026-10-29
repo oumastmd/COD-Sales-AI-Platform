@@ -1,3 +1,4 @@
+import '../../core/formats.dart';
 import '../models/activity.dart';
 import '../models/city.dart';
 import '../models/courier.dart';
@@ -33,6 +34,7 @@ class MockCityRepository implements CityRepository {
 
   @override
   Future<void> addCity(City city) async {
+    if (_db.cities.value.any((c) => c.name.toLowerCase() == city.name.trim().toLowerCase())) throw const CityNameTakenException();
     final added = City(name: city.name.trim(), altNames: city.altNames, fee: city.fee, deliveryHours: city.deliveryHours, isNew: true);
     _db.cities.update((list) => List.unmodifiable([...list, added]));
   }
@@ -65,7 +67,7 @@ class MockCourierRepository implements CourierRepository {
   Future<void> addCourier({required String name, required String phone, required List<String> cities}) async {
     final trimmed = name.trim();
     if (trimmed.isEmpty) return;
-    final courier = Courier(id: _db.nextId('cr'), name: trimmed, contact: trimmed, phone: '+212 $phone', cities: cities);
+    final courier = Courier(id: _db.nextId('cr'), name: trimmed, contact: trimmed, phone: formatPhone(moroccanMobile(phone) ?? ''), cities: cities);
     _db.couriers.update((list) => List.unmodifiable([...list, courier]));
   }
 }
@@ -98,6 +100,9 @@ class MockKnowledgeRepository implements KnowledgeRepository {
 
   @override
   Future<void> saveRules(ShopRules rules) async => _db.rules.value = rules;
+
+  @override
+  Future<void> updateRules(ShopRules Function(ShopRules rules) change) async => _db.rules.value = change(_db.rules.value);
 }
 
 class MockSettingsRepository implements SettingsRepository {
@@ -114,6 +119,9 @@ class MockSettingsRepository implements SettingsRepository {
     // The cost screens read the budget from the figures of the shop.
     _db.shopStats.value = _db.shopStats.value.withBudget(settings.monthlyBudget, settings.budgetAlertPercent);
   }
+
+  @override
+  Future<void> updateSettings(AiSettings Function(AiSettings settings) change) => saveSettings(change(_db.settings.value));
 }
 
 class MockStatsRepository implements StatsRepository {

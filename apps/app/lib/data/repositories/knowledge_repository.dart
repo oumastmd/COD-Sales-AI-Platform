@@ -11,4 +11,8 @@ abstract interface class KnowledgeRepository {
   Future<void> restoreAnswer(LearnedAnswer answer);
   Stream<ShopRules> watchRules();
   Future<void> saveRules(ShopRules rules);
+
+  /// Applies [change] to the rules as they are in the database *now* and keeps the result: two phrases added one after the
+  /// other are both kept, even when the screen has not received the first yet.
+  Future<void> updateRules(ShopRules Function(ShopRules rules) change);
 }

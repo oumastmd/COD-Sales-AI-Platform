@@ -1,4 +1,9 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../data/api/api_client.dart';
 import '../data/providers.dart';
@@ -20,4 +25,20 @@ void reportApiError(ProviderContainer container, ApiException error) {
   };
   container.read(codToastProvider.notifier).show(CodToastData(message));
   if (error.kind == ApiErrorKind.unauthorized) container.read(authRepositoryProvider).signOut();
+}
+
+/// A failure nobody caught, as `PlatformDispatcher.onError` receives it: a write the seller made that the API or the database
+/// refused, or that the network lost. The screens fire many of them without waiting (a switch, a stock step): one toast says it
+/// did not hold. Returns false for anything else (a bug), which keeps its normal course.
+bool reportUncaught(ProviderContainer container, Object error) {
+  if (error is ApiException) {
+    reportApiError(container, error);
+    return true;
+  }
+  if (error is PostgrestException || error is SocketException || error is http.ClientException || error is TimeoutException) {
+    final l = lookupAppLocalizations(container.read(localeProvider));
+    container.read(codToastProvider.notifier).show(CodToastData(error is PostgrestException ? l.saveFailed : l.apiErrorOffline));
+    return true;
+  }
+  return false;
 }

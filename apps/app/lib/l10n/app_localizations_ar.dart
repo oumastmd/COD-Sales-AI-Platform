@@ -3927,4 +3927,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whySentAfterAction => 'أُرسل مباشرة بعد إجرائك';
+
+  @override
+  String get cityNameTaken => 'هاد المدينة موجودة من قبل.';
+
+  @override
+  String get courierPhoneInvalid => 'رقم غير صحيح. مثال: 06 61 99 88 77.';
+
+  @override
+  String get offerIncomplete => 'هاد العرض خاصو منتوج وثمن قبل ما يتفعل.';
 }

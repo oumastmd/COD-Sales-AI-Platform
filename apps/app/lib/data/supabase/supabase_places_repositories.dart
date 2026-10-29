@@ -1,3 +1,5 @@
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../core/formats.dart';
 import '../models/city.dart';
 import '../models/courier.dart';
@@ -38,14 +40,19 @@ class SupabaseCityRepository implements CityRepository {
 
   @override
   Future<void> addCity(City city) async {
-    await _scope.client.from('cities').insert({
-    'shop_id': _scope.shopId,
-    'name': city.name.trim(),
-    'alt_names': city.altNames,
-    'fee_dh': city.fee,
-    'delivery_hours': city.deliveryHours,
-    'served': true,
-  });
+    try {
+      await _scope.client.from('cities').insert({
+        'shop_id': _scope.shopId,
+        'name': city.name.trim(),
+        'alt_names': city.altNames,
+        'fee_dh': city.fee,
+        'delivery_hours': city.deliveryHours,
+        'served': true,
+      });
+    } on PostgrestException catch (error) {
+      if (error.code == '23505') throw const CityNameTakenException();
+      rethrow;
+    }
   }
 
   // The app knows a city by its name (unique, whatever the capitals).
@@ -92,7 +99,8 @@ class SupabaseCourierRepository implements CourierRepository {
       'shop_id': _scope.shopId,
       'name': trimmed,
       'contact_name': trimmed,
-      'phone': '+212${phone.replaceAll(RegExp(r'\D'), '')}',
+      // No number is allowed; one that is typed is a Moroccan mobile (the sheet checks it, the database too).
+      'phone': moroccanMobile(phone),
       'served_cities': cities,
     });
   }

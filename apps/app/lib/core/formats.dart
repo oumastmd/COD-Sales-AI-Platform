@@ -72,3 +72,17 @@ String formatPhone(String phone) {
   final match = RegExp(r'^\+212(\d{3})(\d{2})(\d{2})(\d{2})$').firstMatch(phone);
   return match == null ? phone : '+212 ${match[1]} ${match[2]} ${match[3]} ${match[4]}';
 }
+
+/// A Moroccan mobile number as the seller types it (`0661998877`, `06 61 99 88 77`, `+212 661 99 88 77`) in E.164
+/// (`+212661998877`), or null when it is not one (a mobile starts with 5, 6 or 7 after the 0).
+String? moroccanMobile(String input) {
+  var digits = input.replaceAll(RegExp(r'\D'), '');
+  if (digits.startsWith('00212')) {
+    digits = digits.substring(5);
+  } else if (digits.startsWith('212')) {
+    digits = digits.substring(3);
+  } else if (digits.startsWith('0')) {
+    digits = digits.substring(1);
+  }
+  return RegExp(r'^[5-7]\d{8}$').hasMatch(digits) ? '+212$digits' : null;
+}

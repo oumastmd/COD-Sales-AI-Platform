@@ -33,6 +33,7 @@ class _PackFormState extends ConsumerState<_PackForm> {
 
   /// In the order they were picked: the composition lists them that way.
   final _picked = <String>[];
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -45,11 +46,19 @@ class _PackFormState extends ConsumerState<_PackForm> {
     final l = AppLocalizations.of(context);
     final toast = ref.read(codToastProvider.notifier);
     final price = int.tryParse(_price.text.trim()) ?? 0;
-    if (_name.text.trim().isEmpty || _picked.length < 2 || price == 0) {
+    if (_name.text.trim().isEmpty || _picked.length < 2 || price <= 0) {
       toast.show(CodToastData(l.toastPackInvalid));
       return;
     }
-    await ref.read(catalogRepositoryProvider).createPack(name: _name.text, productIds: _picked, price: price);
+    // One request at a time: a second tap would make a second pack.
+    if (_saving) return;
+    _saving = true;
+    try {
+      await ref.read(catalogRepositoryProvider).createPack(name: _name.text, productIds: _picked, price: price);
+    } on Object {
+      _saving = false;
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastPackCreated));
   }

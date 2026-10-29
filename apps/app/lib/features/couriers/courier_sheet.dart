@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/formats.dart';
 import '../../data/models/city.dart';
 import '../../data/providers.dart';
 import '../../data/streams.dart';
@@ -38,11 +39,22 @@ class _CourierFormState extends ConsumerState<_CourierForm> {
     super.dispose();
   }
 
+  bool _saving = false;
+
   Future<void> _add() async {
     final l = AppLocalizations.of(context);
     final toast = ref.read(codToastProvider.notifier);
-    if (_name.text.trim().isEmpty) return;
-    await ref.read(courierRepositoryProvider).addCourier(name: _name.text, phone: _phone.text.trim(), cities: _cities());
+    if (_name.text.trim().isEmpty || _saving) return;
+    // A number is optional; one that is typed must be a Moroccan mobile, with or without its leading 0.
+    final phone = _phone.text.trim();
+    if (phone.isNotEmpty && moroccanMobile(phone) == null) return toast.show(CodToastData(l.courierPhoneInvalid));
+    _saving = true;
+    try {
+      await ref.read(courierRepositoryProvider).addCourier(name: _name.text, phone: phone, cities: _cities());
+    } on Object {
+      _saving = false;
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastCourierAdded));
   }

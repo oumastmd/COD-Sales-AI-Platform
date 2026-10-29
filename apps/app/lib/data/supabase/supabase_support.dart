@@ -47,7 +47,7 @@ bool isRecent(DateTime createdAt, DateTime now, {Duration within = const Duratio
 int _channelCounter = 0;
 
 /// A value read from the database that follows it live: [fetch] runs once at once, then again whenever a row of
-/// one of [tables] changes in the shop (and when the connection comes back after a break). The list is read again
+/// one of [tables] changes in the shop, or a row is deleted from one of them (and when the connection comes back after a break). The list is read again
 /// instead of patching the rows received: simple, and always what the database holds.
 ///
 /// A failed read is sent as an error and tried again by itself — after [retryAfter], then twice as long each time, up to
@@ -112,6 +112,9 @@ Stream<T> watchQuery<T>(
           filter: PostgresChangeFilter(type: PostgresChangeFilterType.eq, column: 'shop_id', value: scope.shopId),
           callback: (_) => changed(),
         );
+        // A deletion cannot be filtered: the old row only holds its key, so Supabase never sends it to the subscription above.
+        // This one hears every deletion of the table and only triggers a read, which the database policies keep to the shop.
+        created.onPostgresChanges(event: PostgresChangeEvent.delete, schema: 'public', table: table, callback: (_) => changed());
       }
       created.subscribe((status, error) {
         // A subscription that cannot be made (a table missing from the publication, the connection lost) is an error the

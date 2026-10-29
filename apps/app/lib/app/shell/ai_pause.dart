@@ -19,14 +19,13 @@ Future<void> toggleAiPause(BuildContext context, WidgetRef ref) async {
   final repository = ref.read(settingsRepositoryProvider);
   final toast = ref.read(codToastProvider.notifier);
   if (settings.paused) {
-    await repository.saveSettings(settings.copyWith(paused: false));
+    await repository.updateSettings((s) => s.copyWith(paused: false));
     toast.show(CodToastData(l.toastResumed));
     return;
   }
   final confirmed = await showCodSheet<bool>(context, title: l.pauseSheetTitle, builder: (context) => const _PauseSheet());
   if (confirmed != true) return;
-  final latest = ref.read(settingsProvider).value ?? settings;
-  await repository.saveSettings(latest.copyWith(paused: true));
+  await repository.updateSettings((s) => s.copyWith(paused: true));
   toast.show(CodToastData(l.toastPaused));
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/city.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/city_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/cod_theme.dart';
 import '../../ui/components/cod_button.dart';
@@ -34,6 +35,7 @@ class _CityFormState extends ConsumerState<_CityForm> {
   late final _alts = TextEditingController(text: widget.alts);
   late final _fee = TextEditingController(text: widget.fee);
   final _delay = TextEditingController(text: '48 h');
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -56,9 +58,20 @@ class _CityFormState extends ConsumerState<_CityForm> {
     final alts = [
       for (final alt in _alts.text.split(',')) ...[if (alt.trim().isNotEmpty) alt.trim()],
     ];
-    await ref.read(cityRepositoryProvider).addCity(
-      City(name: name, altNames: alts, fee: fee, deliveryHours: parseDelayHours(_delay.text), isNew: true),
-    );
+    // One request at a time: a second tap while the first is on its way would only meet the first one's name.
+    if (_saving) return;
+    _saving = true;
+    try {
+      await ref.read(cityRepositoryProvider).addCity(
+        City(name: name, altNames: alts, fee: fee, deliveryHours: parseDelayHours(_delay.text), isNew: true),
+      );
+    } on CityNameTakenException {
+      _saving = false;
+      return toast.show(CodToastData(l.cityNameTaken));
+    } on Object {
+      _saving = false;
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastCityAdded(name)));
   }

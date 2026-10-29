@@ -37,38 +37,63 @@ class SupabaseSettingsRepository implements SettingsRepository {
 
   final ShopScope _scope;
 
-  @override
-  Stream<AiSettings> watchSettings() => watchQuery(_scope, ['shop_settings'], () async {
+  Future<AiSettings> _fetch() async {
     final shop = await _scope.client.from('shops').select('name').eq('id', _scope.shopId).single();
     final settings = await _scope.client.from('shop_settings').select().eq('shop_id', _scope.shopId).single();
     return settingsFromRows(shop['name'] as String, settings);
-  });
+  }
 
   @override
-  Future<void> saveSettings(AiSettings settings) async {
-    await _scope.client.from('shops').update({'name': settings.shopName.trim()}).eq('id', _scope.shopId);
-    // Written last: it is the table the stream follows, so the new name comes with it.
-    await _scope.client.from('shop_settings').update({
-      'store_kind': settings.storeKind.trim(),
-      'store_profile': settings.storeProfile.trim(),
-      'ai_instructions': settings.aiInstructions.trim(),
-      'ai_tone': settings.tone.name,
-      'use_emojis': settings.emojis,
-      'ai_paused': settings.paused,
-      'parcel_opening_allowed': settings.parcelOpeningAllowed,
-      'quiet_hours_enabled': settings.quietHoursOn,
-      'quiet_start': _hour(settings.quietStartHour),
-      'quiet_end': _hour(settings.quietEndHour),
-      'fallback_minutes': settings.fallbackMinutes,
-      'notify_questions': settings.notifyQuestions,
-      'notify_orders': settings.notifyOrders,
-      'notify_budget': settings.notifyBudget,
-      'notify_evening_recap': settings.notifyEveningRecap,
-      'monthly_budget_dh': settings.monthlyBudget,
-      'budget_alert_percent': settings.budgetAlertPercent,
-      'negotiation_max_percent': settings.negotiationMaxPercent,
-      'free_delivery_from_dh': settings.freeDeliveryFromDh,
-    }).eq('shop_id', _scope.shopId);
+  Stream<AiSettings> watchSettings() => watchQuery(_scope, ['shop_settings'], _fetch);
+
+  /// The columns of `shop_settings` with the value of [settings] (the name is in `shops`).
+  static Map<String, Object?> _columns(AiSettings settings) => {
+    'store_kind': settings.storeKind.trim(),
+    'store_profile': settings.storeProfile.trim(),
+    'ai_instructions': settings.aiInstructions.trim(),
+    'ai_tone': settings.tone.name,
+    'use_emojis': settings.emojis,
+    'ai_paused': settings.paused,
+    'parcel_opening_allowed': settings.parcelOpeningAllowed,
+    'quiet_hours_enabled': settings.quietHoursOn,
+    'quiet_start': _hour(settings.quietStartHour),
+    'quiet_end': _hour(settings.quietEndHour),
+    'fallback_minutes': settings.fallbackMinutes,
+    'notify_questions': settings.notifyQuestions,
+    'notify_orders': settings.notifyOrders,
+    'notify_budget': settings.notifyBudget,
+    'notify_evening_recap': settings.notifyEveningRecap,
+    'monthly_budget_dh': settings.monthlyBudget,
+    'budget_alert_percent': settings.budgetAlertPercent,
+    'negotiation_max_percent': settings.negotiationMaxPercent,
+    'free_delivery_from_dh': settings.freeDeliveryFromDh,
+  };
+
+  /// Writes [after] over [before]: only what differs, the name first and `shop_settings` last (the table the stream follows,
+  /// so the new name comes with it).
+  Future<void> _write(AiSettings? before, AiSettings after) async {
+    final nameChanged = before == null || before.shopName.trim() != after.shopName.trim();
+    if (nameChanged) await _scope.client.from('shops').update({'name': after.shopName.trim()}).eq('id', _scope.shopId);
+    final old = before == null ? const <String, Object?>{} : _columns(before);
+    final changed = {for (final entry in _columns(after).entries) if (!old.containsKey(entry.key) || old[entry.key] != entry.value) entry.key: entry.value};
+    // Written even when only the name changed (with a value it already has): the stream follows this table.
+    if (changed.isNotEmpty || nameChanged) await _scope.client.from('shop_settings').update(changed.isEmpty ? {'ai_paused': after.paused} : changed).eq('shop_id', _scope.shopId);
+  }
+
+  @override
+  Future<void> saveSettings(AiSettings settings) => _write(null, settings);
+
+  /// One change at a time, in the order they were asked.
+  Future<void> _queue = Future.value();
+
+  @override
+  Future<void> updateSettings(AiSettings Function(AiSettings settings) change) {
+    final run = _queue.then((_) async {
+      final current = await _fetch();
+      await _write(current, change(current));
+    });
+    _queue = run.then((_) {}, onError: (Object _) {});
+    return run;
   }
 
   static String _hour(int hour) => '${hour.toString().padLeft(2, '0')}:00';
@@ -133,8 +158,7 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
     await _scope.client.from('knowledge_entries').update({'active': true}).eq('id', answer.id);
   }
 
-  @override
-  Stream<ShopRules> watchRules() => watchQuery(_scope, ['shop_settings', 'banned_phrases'], () async {
+  Future<ShopRules> _fetchRules() async {
     final settings = await _scope.client.from('shop_settings').select('quality_sheet, return_policy').eq('shop_id', _scope.shopId).single();
     final banned = await _scope.client.from('banned_phrases').select('phrase').order('created_at', ascending: true).order('id', ascending: true);
     return ShopRules(
@@ -142,7 +166,20 @@ class SupabaseKnowledgeRepository implements KnowledgeRepository {
       banned: [for (final row in banned) row['phrase'] as String],
       returnPolicy: (settings['return_policy'] as String?) ?? '',
     );
-  });
+  }
+
+  @override
+  Stream<ShopRules> watchRules() => watchQuery(_scope, ['shop_settings', 'banned_phrases'], _fetchRules);
+
+  /// One change at a time, in the order they were asked.
+  Future<void> _rulesQueue = Future.value();
+
+  @override
+  Future<void> updateRules(ShopRules Function(ShopRules rules) change) {
+    final run = _rulesQueue.then((_) async => saveRules(change(await _fetchRules())));
+    _rulesQueue = run.then((_) {}, onError: (Object _) {});
+    return run;
+  }
 
   @override
   Future<void> saveRules(ShopRules rules) async {

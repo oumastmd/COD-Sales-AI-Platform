@@ -26,6 +26,7 @@ class _AltNameForm extends ConsumerStatefulWidget {
 
 class _AltNameFormState extends ConsumerState<_AltNameForm> {
   final _alt = TextEditingController();
+  bool _busy = false;
 
   @override
   void dispose() {
@@ -38,7 +39,14 @@ class _AltNameFormState extends ConsumerState<_AltNameForm> {
     final toast = ref.read(codToastProvider.notifier);
     final alt = _alt.text.trim();
     if (alt.isEmpty) return;
-    await ref.read(cityRepositoryProvider).addAltName(widget.cityName, alt);
+    if (_busy) return;
+    _busy = true;
+    try {
+      await ref.read(cityRepositoryProvider).addAltName(widget.cityName, alt);
+    } on Object {
+      _busy = false;
+      return toast.show(CodToastData(l.saveFailed));
+    }
     if (mounted) Navigator.of(context).pop();
     toast.show(CodToastData(l.toastCityAltAdded(alt, widget.cityName)));
   }

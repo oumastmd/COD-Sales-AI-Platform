@@ -75,8 +75,10 @@ class MockCatalogRepository implements CatalogRepository {
       _updateVariant(productId, variantId, (v) => v.copyWith(stock: v.stock + delta < 0 ? 0 : v.stock + delta));
 
   @override
-  Future<void> addPhoto(String productId, String variantId) async =>
-      _updateVariant(productId, variantId, (v) => v.copyWith(hasPhoto: true));
+  Future<bool> addPhoto(String productId, String variantId) async {
+    _updateVariant(productId, variantId, (v) => v.copyWith(hasPhoto: true));
+    return true;
+  }
 
   @override
   Future<void> addVariant(String productId, List<String> options) async {
